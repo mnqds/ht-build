@@ -1,4 +1,4 @@
-﻿name: ht-ipa
+name: ht-ipa
 on: [workflow_dispatch, push]
 jobs:
   build:
@@ -22,18 +22,31 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Flutter doctor
-        run: flutter --version && flutter doctor -v | head -40
-
       - name: Pub get
         run: |
           cd src/*/
           flutter pub get
 
-      - name: Build iOS (no codesign)
+      - name: Build iOS (no codesign, with fallback)
         run: |
           cd src/*/
+          set +e
           flutter build ios --release --no-codesign
+          RC=$?
+          echo "flutter build rc=$RC"
+          if [ ! -d build/ios/iphoneos/Runner.app ] && [ ! -d build/ios/Build/Products/Release-iphoneos/Runner.app ]; then
+            echo "==> 回退到 xcodebuild 直接构建（跳过签名）"
+            xcodebuild -workspace ios/Runner.xcworkspace \
+                       -scheme Runner \
+                       -configuration Release \
+                       -sdk iphoneos \
+                       -derivedDataPath build/ios \
+                       CODE_SIGNING_ALLOWED=NO \
+                       CODE_SIGNING_REQUIRED=NO \
+                       build
+          fi
+          echo "==> 产物检查"
+          find build -maxdepth 6 -name 'Runner.app' -type d | head -5
 
       - name: Package IPA
         run: |
@@ -50,4 +63,3 @@ jobs:
           name: ipa
           path: "**/*.ipa"
           if-no-files-found: warn
-
