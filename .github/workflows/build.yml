@@ -10,7 +10,7 @@ jobs:
       - name: Fetch source
         run: |
           curl -L --retry 3 -o src.zip \
-            https://github.com/mnqds/ht-build/releases/download/src-v6/src.zip
+            https://github.com/mnqds/ht-build/releases/download/src-v7/src.zip
           ls -lh src.zip
           mkdir -p src
           unzip -q src.zip -d src
