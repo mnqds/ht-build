@@ -1,0 +1,78 @@
+name: ht-ipa
+on: [workflow_dispatch, push]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch source
+        run: |
+          TAG=$(echo "${{ github.event.inputs.tag || 'src-v28' }}")
+          echo "SRC_TAG=$TAG" >> $GITHUB_ENV
+          curl -L --retry 3 -o src.zip \
+            "https://github.com/mnqds/ht-build/releases/download/$TAG/src.zip"
+          ls -lh src.zip
+          mkdir -p src
+          unzip -q src.zip -d src
+          ls src
+
+      - name: 立即删除源码发布（缩短公开窗口）
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "$SRC_TAG" ]; then
+            gh api -X DELETE "repos/${{ github.repository }}/releases/tags/$SRC_TAG" || echo "release 清理跳过"
+          fi
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Pub get + 生成配置
+        run: |
+          cd src/*/
+          flutter pub get
+          flutter build ios --config-only --release || true
+
+      - name: Pod install
+        run: |
+          cd src/*/
+          if [ ! -f ios/Podfile ]; then
+            flutter build ios --release --no-codesign || true
+          fi
+          cd ios && pod install --repo-update && cd ..
+
+      - name: Build with xcodebuild (unsigned)
+        run: |
+          cd src/*/
+          set -o pipefail
+          xcodebuild -workspace ios/Runner.xcworkspace \
+                     -scheme Runner -configuration Release -sdk iphoneos \
+                     -derivedDataPath build/ios \
+                     CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+                     CODE_SIGN_IDENTITY="" build | tail -40
+          find build -type d -name 'Runner.app' -exec du -sm {} \;
+
+      - name: Package IPA (pick largest)
+        run: |
+          cd src/*/
+          BEST=$(find build -type d -name 'Runner.app' -exec du -sm {} \; | sort -rn | head -1 | cut -f2)
+          SIZE=$(du -sm "$BEST" | cut -f1)
+          echo "选中: $BEST (${SIZE} MB)"
+          if [ "$SIZE" -lt 5 ]; then echo "::error::Runner.app 只有 ${SIZE}MB"; exit 1; fi
+          mkdir -p /tmp/out/Payload
+          cp -R "$BEST" /tmp/out/Payload/
+          cd /tmp/out && zip -qry "$GITHUB_WORKSPACE/ht-unsigned.ipa" Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: "**/*.ipa"
+          retention-days: 3
