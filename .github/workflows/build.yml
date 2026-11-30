@@ -1,4 +1,4 @@
-name: ht-ipa
+﻿name: ht-ipa
 on: [workflow_dispatch, push]
 jobs:
   build:
@@ -8,13 +8,12 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Fetch source
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release download src-v1 --pattern '*.zip' --clobber --dir .
-          ls -lh *.zip
+          curl -L --retry 3 -o src.zip \
+            https://github.com/mnqds/ht-build/releases/download/src-v1/src.zip
+          ls -lh src.zip
           mkdir -p src
-          unzip -q *.zip -d src
+          unzip -q src.zip -d src
           ls src
 
       - name: Setup Flutter
@@ -51,3 +50,4 @@ jobs:
           name: ipa
           path: "**/*.ipa"
           if-no-files-found: warn
+
