@@ -1,0 +1,27 @@
+workflows:
+  ios-ipa:
+    name: iOS IPA 云打包
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      vars:
+        BUILD_SALT: $CM_BUILD_ID
+    scripts:
+      - name: Pub get
+        script: |
+          flutter pub get
+      - name: Build iOS (no codesign, obfuscated)
+        script: |
+          flutter build ios --release --no-codesign \
+            --obfuscate --split-debug-info=build/symbols \
+            --dart-define=BUILD_SALT=$BUILD_SALT
+      - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -r build/ios/iphoneos/Runner.app Payload/
+          zip -r 社交模拟器.ipa Payload
+    artifacts:
+      - 社交模拟器.ipa

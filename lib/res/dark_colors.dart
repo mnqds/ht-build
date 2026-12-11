@@ -1,0 +1,129 @@
+import 'package:flutter/material.dart';
+
+import '../data/wx_dark_store.dart';
+
+/// 深色取色（对标 22.apk values-night/colors.xml 浅色→深色映射）。
+/// 深色关：原样返回浅色；深色开：查表得深色，未入表按回退规则。
+/// 用法：Color(0xFFxxxxxx) → dc(0xFFxxxxxx)；白色卡片底 → dcCard。
+Color dc(int lightArgb) {
+  if (!WxDarkStore.instance.isDark) return Color(lightArgb);
+  final v = _night[lightArgb];
+  if (v != null) return Color(v);
+  // 纯白/带透明度浅色（按钮白字、卡片白描边等）保持不动
+  if (lightArgb == 0xFFFFFFFF || (lightArgb >> 24) != 0xFF) {
+    return Color(lightArgb);
+  }
+  final rgb = lightArgb & 0xFFFFFF;
+  // 未入表的深色文字（≈textBlack/we_chat_textBack 系）→ #D0D1D2
+  if (rgb <= 0x3F3F3F) return const Color(0xFFD0D1D2);
+  // 未入表的中灰文字（≈text_message 系）→ #8C8D8E
+  if (rgb <= 0x9F9F9F) return const Color(0xFF8C8D8E);
+  // 未入表的浅灰（≈分割块/面板底）→ #101112
+  return const Color(0xFF101112);
+}
+
+/// 白色卡片/页面底色（原 we_chat_mine_frame #FFFFFFFF → 夜间 #17191A）。
+/// 用于 Scaffold/Container/卡片背景：Colors.white → dcCard。
+Color get dcCard =>
+    WxDarkStore.instance.isDark ? const Color(0xFF17191A) : Colors.white;
+
+/// 全局页面灰底（原 we_chat_top #FFEFEFEF → 夜间 #101112）。
+Color get dcPageBg =>
+    WxDarkStore.instance.isDark ? const Color(0xFF101112) : const Color(0xFFEFEFEF);
+
+/// 22.apk values-night/colors.xml：浅色 argb → 深色 argb。
+/// （同值多映射取首个，与资源查找顺序一致）
+const Map<int, int> _night = {
+  0xFFB2B2B2: 0xFF8C8D8E,
+  0xFFD2D3D4: 0xFF101112,
+  0xFFD6D6D6: 0xFF242526,
+  0xFFD9D9D9: 0xFF151617,
+  0xFFE4E5E6: 0xFF242526,
+  0xFFE6E6E6: 0xFF101112,
+  0xFFE8E8E8: 0xFF242526,
+  0xFFECEDEE: 0xFF101112,
+  0xFFEEEEEE: 0xFF101112,
+  0xFFF2F2F2: 0xFF101112,
+  0xFFF6F6F6: 0xFF1E1E1E,
+  0xFFF6F7F8: 0xFF202122,
+  0xFFF7F7F7: 0xFF1E1E1E,
+  0xFFFEE7CC: 0xFFBC8344,
+  0xFF05C160: 0xFFDADBDC,
+  0xFF171819: 0xFFD0D1D2,
+  0xFF18191A: 0xFFD1D1D1,
+  0xFF19AE57: 0xFFD0D1D2,
+  0xFF566B95: 0xFF7A8FA8,
+  0xFF586A90: 0xFF7A8FA8,
+  0xFF808080: 0xFF8C8D8E,
+  0xFFB7B7B7: 0xFF8C8D8E,
+  0xFFD0D0D0: 0xFF242526,
+  0xFFD7D8D9: 0xFF242526,
+  0xFFDDDEDF: 0xFF242526,
+  0xFFFCB056: 0xFFECA353,
+  0xFF303030: 0xFF7B7B7B,
+  0xFF444444: 0xFFFFFFFF,
+  0xFF526091: 0xFF7F8FA7,
+  0xFF666666: 0xFF999999,
+  0xFFA5A5A5: 0xFF595959,
+  0xFFAFB8C9: 0xFF454C5C,
+  0xFFB6B6B6: 0xFF626262,
+  0xFFCA9760: 0xFFCA9760,
+  0xFFCA9968: 0xFFCA9968,
+  0xFFE1E1E1: 0xFF242424,
+  0xFFE4E4E4: 0xFF1D1D1D,
+  0xFFF8E9D2: 0xFFF8E9D2,
+  0xFFFFC17F: 0xFFFFC17F,
+  0xFFFFE5BD: 0xFFFFE5BD,
+  0xFFFFF9E5: 0xFF604625,
+  0xFFDEDEDE: 0xFF343536,
+  0xFFFBE4BC: 0xFFEFD2B1,
+  0xFF050505: 0xFFD0D1D2,
+  0xFF060606: 0xFFD0D1D2,
+  0xFF090909: 0xFFD0D1D2,
+  0xFF0C0C0C: 0xFFD0D1D2,
+  0xFF141414: 0xFF8C8D8E,
+  0xFF181818: 0xFFD0D1D2,
+  0xFF191919: 0xFFD0D1D2,
+  0xFF333333: 0xFFD0D1D2,
+  0xFF343436: 0xFFFFFFFF,
+  0xFF576B95: 0xFF7A8FA8,
+  0xFF616F95: 0xFF7A8FA8,
+  0xFF707070: 0xFFD0D1D2,
+  0xFF716F76: 0xFF8C8D8E,
+  0xFF717171: 0xFFA0A0A0,
+  0xFF7B7B7B: 0xFF8C8D8E,
+  0xFF7F7F7F: 0xFF8C8D8E,
+  0xFF838383: 0xFF8C8D8E,
+  0xFF878787: 0xFF8C8D8E,
+  0xFF888888: 0xFF8C8D8E,
+  0xFF939393: 0xFF8C8D8E,
+  0xFFEDA150: 0xFFEDA04C,
+  0xFFEDEDED: 0xFF17191A,
+  0xFFA5A4A9: 0xFF8C8D8E,
+  0xFFB0B057: 0xFFC28A4D,
+  0xFFB4B4B4: 0xFF58595A,
+  0xFFB5B5B5: 0xFF8C8D8E,
+  0xFFB9B9B9: 0xFF8C8D8E,
+  0xFFECECEC: 0xFF101112,
+  // 本项目常用、values-night 中未列值的同族色，按夜色表同族规则补齐：
+  0xFFEFEFEF: 0xFF101112, // we_chat_top 页面灰底
+  0xFF171717: 0xFFD0D1D2, // 导航标题
+  0xFF222222: 0xFFD0D1D2, // 会话名/正文
+  0xFF000000: 0xFFD0D1D2,
+  0xFF283149: 0xFFD0D1D2, // 小微页文字
+  0xFFE0E0E0: 0xFF242526, // 分割线族
+  0xFFE2E2E2: 0xFF242526,
+  0xFFE5E5E5: 0xFF242526,
+  0xFFD5D5D5: 0xFF242526,
+  0xFFD8D8D8: 0xFF242526,
+  0xFFA7A7A7: 0xFF8C8D8E, // 次要文字族
+  0xFF868686: 0xFF8C8D8E,
+  0xFF878889: 0xFF8C8D8E,
+  0xFF7C7C7C: 0xFF8C8D8E,
+  0xFF484848: 0xFF8C8D8E,
+  0xFF9E9E9E: 0xFF8C8D8E,
+  0xFF999999: 0xFF8C8D8E,
+  0xFFF8F8F8: 0xFF1E1E1E, // 输入栏底族
+  0xFFFAFAFA: 0xFF1E1E1E,
+  0xFFEBEBEB: 0xFF242526,
+};
