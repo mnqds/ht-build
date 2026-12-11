@@ -1,0 +1,51 @@
+name: iOS Keyboard Probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'ci/keyboard-probe'
+
+jobs:
+  probe:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - run: flutter --version
+
+      - run: flutter pub get
+
+      - name: Boot iOS simulator (software keyboard)
+        run: |
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          xcrun simctl list devices available
+          UDID=$(xcrun simctl list devices available | grep 'iPhone' | grep -E 'iPhone (17 Pro|17|16 Pro|16|15 Pro)' | head -1 | grep -oE '[0-9A-F-]{36}')
+          if [ -z "$UDID" ]; then
+            UDID=$(xcrun simctl list devices available | grep 'iPhone' | head -1 | grep -oE '[0-9A-F-]{36}')
+          fi
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          open -a Simulator || true
+          xcrun simctl bootstatus "$UDID" -b
+
+      - name: Run keyboard integration test
+        run: flutter test integration_test/zfb_keyboard_test.dart -d "$UDID" --reporter expanded
+
+      - name: Screenshot on failure
+        if: failure()
+        run: |
+          xcrun simctl io "$UDID" screenshot /tmp/kb-fail.png || true
+        continue-on-error: true
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: kb-fail-screenshot
+          path: /tmp/kb-fail.png
+          if-no-files-found: ignore

@@ -1,0 +1,176 @@
+name: social_simulator
+description: "微信/支付宝界面交互静态模拟器（视觉与交互对标复刻，纯本地数据，无联网功能）"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  image_picker: ^1.1.2
+  local_auth: ^2.3.0
+  path_provider: ^2.1.4
+  shared_preferences: ^2.3.2
+  # 腾讯地图 + 定位（对标 22.apk 的 TencentMap SDK 真实定位/POI）
+  tencent_map_flutter: ^0.1.0
+  latlong2: ^0.9.0
+  geolocator: ^12.0.0
+  permission_handler: ^11.3.1
+  # 语音消息真实录制/播放（对标 22.apk WechatDetailActivity$r2 的 mrUtil.recorderStart/Save
+  # 与 jy0 语音气泡点击 audioPlay(msgContent2)）
+  record: ^6.2.1
+  audioplayers: ^6.6.0
+  flutter_svg: ^2.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/img/
+    - assets/img/ali_emoji/
+    - assets/img/night/
+    - assets/images/avatar/random/
+    - assets/images/alipay/
+    - assets/images/alipay/balance/
+    - assets/images/alipay/balance_freeze/
+    - assets/images/alipay/bill/
+    - assets/images/alipay/borrow/
+    - assets/images/alipay/business_card/
+    - assets/images/alipay/chat/
+    - assets/images/alipay/chat/dark/
+    - assets/images/alipay/chat/emoji/
+    - assets/images/alipay/chat/light/
+    - assets/images/alipay/chat/light/bottom/
+    - assets/images/alipay/check/
+    - assets/images/alipay/common/
+    - assets/images/alipay/common/dark/
+    - assets/images/alipay/common/heika/
+    - assets/images/alipay/common/light/
+    - assets/images/alipay/common/light/huanxin/
+    - assets/images/alipay/contacts/
+    - assets/images/alipay/email_send_suc/
+    - assets/images/alipay/envelope_details/
+    - assets/images/alipay/envelope_record/
+    - assets/images/alipay/flowers/
+    - assets/images/alipay/flowers/dark/
+    - assets/images/alipay/flowers/light/
+    - assets/images/alipay/fortune/
+    - assets/images/alipay/fortune/dark/
+    - assets/images/alipay/fortune/heika/
+    - assets/images/alipay/fortune/light/
+    - assets/images/alipay/friend_personal/
+    - assets/images/alipay/fund/
+    - assets/images/alipay/fun_transfer/
+    - assets/images/alipay/gold/
+    - assets/images/alipay/index/
+    - assets/images/alipay/index/feature/
+    - assets/images/alipay/index/feature/heika/
+    - assets/images/alipay/index/feature/huanxin/
+    - assets/images/alipay/index/heika/
+    - assets/images/alipay/me/
+    - assets/images/alipay/me/heika/
+    - assets/images/alipay/me/huanxin/
+    - assets/images/alipay/merchant_home/
+    - assets/images/alipay/message/
+    - assets/images/alipay/message/heika/
+    - assets/images/alipay/pay_suc/
+    - assets/images/alipay/send_red_envelope/
+    - assets/images/alipay/sesame/
+    - assets/images/alipay/sesame_me/
+    - assets/images/alipay/sesame_record/
+    - assets/images/alipay/setting/
+    - assets/images/alipay/small_load/
+    - assets/images/alipay/tabs/
+    - assets/images/alipay/tabs/active/
+    - assets/images/alipay/tabs/active/huanxin/
+    - assets/images/alipay/tabs/dark/
+    - assets/images/alipay/tabs/dark/huanxin/
+    - assets/images/alipay/tabs/heika/
+    - assets/images/alipay/tabs/heika/active/
+    - assets/images/alipay/tabs/light/
+    - assets/images/alipay/tabs/light/huanxin/
+    - assets/images/alipay/total_assets/
+    - assets/images/alipay/wangshang_loan/
+    - assets/images/alipay/withdrawal/
+    - assets/images/alipay/yue_bao/
+    - assets/images/alipay/yuebao_detail_big/
+    - assets/text/
+
+  fonts:
+    # 微信系统字体（英文/数字）
+    - family: WeChatSans
+      fonts:
+        - asset: assets/fonts/WeChatSansStd-Regular.ttf
+        - asset: assets/fonts/WeChatSansStd-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/WeChatSansStd-Bold.ttf
+          weight: 700
+    - family: WeChatSansSS
+      fonts:
+        - asset: assets/fonts/WeChatSansSS-Medium.ttf
+          weight: 500
+    - family: WeChatSansSup
+      fonts:
+        - asset: assets/fonts/WeChatSansSuperscript-Regular.ttf
+        - asset: assets/fonts/WeChatSansSuperscript-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/WeChatSansSuperscript-Bold.ttf
+          weight: 700
+    # 支付宝数字字体
+    - family: AlipayNumber
+      fonts:
+        - asset: assets/fonts/AlipayNumber.ttf
+    - family: DINPro
+      fonts:
+        - asset: assets/fonts/DINPro-Medium.ttf
+          weight: 500
+    - family: SFProDisplay
+      fonts:
+        - asset: assets/fonts/sf-pro-display_medium_woff.ttf
+          weight: 500
+    # 中文正文字体（与参考 APK 同源：思源黑体）
+    - family: SourceHanSans
+      fonts:
+        - asset: assets/fonts/SourceHanSansCN-Regular.otf
+        - asset: assets/fonts/SourceHanSansCN-Medium.otf
+          weight: 500
+    # iOS 风格标题
+    - family: PingFangSC
+      fonts:
+        - asset: assets/fonts/PingFangSC-Semibold.ttf
+          weight: 600
+    # 手写体（营销金额）
+    - family: Sacramento
+      fonts:
+        - asset: assets/fonts/Sacramento-Regular.ttf
+    # ── 以下 5 个字体由咻一秀 1.3.6 原包提取，补齐原版独有字形 ──
+    # 支付宝大金额窄体（余额/到账/账单数字）
+    - family: DINCondensed
+      fonts:
+        - asset: assets/fonts/DINCondensed-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/DINCondensedC.ttf
+    # 支付宝金额（原版文件名带括号与空格，YAML 需引号）
+    - family: DINProAlipay
+      fonts:
+        - asset: "assets/fonts/DINPro-Medium-Alipay.ttf"
+          weight: 500
+    # 等宽（文件传输/代码块/大小显示）
+    - family: Menlo
+      fonts:
+        - asset: assets/fonts/Menlo-Regular-1.ttf
+    # 微信上标中等字重
+    - family: WeChatSansSupMid
+      fonts:
+        - asset: assets/fonts/WeChatSansSuperscript-Medium.ttf
+          weight: 500
