@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <g fill="none" stroke="#f2eee3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 14h35a7 7 0 0 1 7 7v36a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7V21a7 7 0 0 1 7-7Z"/>
+    <path d="M10 28h49M18 45h13"/>
+  </g>
+  <text x="45" y="51" fill="#f2eee3" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">¥</text>
+</svg>
