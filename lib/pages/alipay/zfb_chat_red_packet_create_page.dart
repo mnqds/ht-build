@@ -27,6 +27,14 @@ class _ZfbChatRedPacketCreatePageState
   String _amount = ''; // 输入原文
   final TextEditingController _desc = TextEditingController();
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _showKeyboard();
+    });
+  }
+
   /// 接收者（当前展示的用户）
   Contact get _display => _isMine ? ZfbData.self : widget.otherUser;
 
@@ -210,17 +218,17 @@ class _ZfbChatRedPacketCreatePageState
                   behavior: HitTestBehavior.opaque,
                   onTap: _send,
                   child: Container(
-                    width: 222,
-                    height: 48,
-                    margin: const EdgeInsets.only(top: 15),
+                    width: 223.3,
+                    height: 48.7,
+                    margin: const EdgeInsets.only(top: 22.3),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFF003D),
-                      borderRadius: BorderRadius.circular(24),
+                      color: const Color(0xFFFF2A4B),
+                      borderRadius: BorderRadius.circular(24.35),
                     ),
                     child: const Text('发红包',
                         style: TextStyle(
-                            fontSize: 18,
+                            fontSize: 16,
                             color: Colors.white,
                             fontFamily: 'SourceHanSans')),
                   ),

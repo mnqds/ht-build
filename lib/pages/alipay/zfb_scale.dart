@@ -41,3 +41,60 @@ class ZfbScale extends StatelessWidget {
     );
   }
 }
+
+/// 支付宝风格页面转场：新页面从右滑入，同时旧页面向左轻微视差位移。
+///
+/// 与 [MaterialPageRoute] 的默认缩放淡入不同，原版是纯滑入（约 300ms 缓出）。
+class ZfbSlideRoute<T> extends PageRoute<T> {
+  final WidgetBuilder builder;
+
+  ZfbSlideRoute({required this.builder});
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 300);
+
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 250);
+
+  @override
+  Color? get barrierColor => null;
+
+  @override
+  String? get barrierLabel => null;
+
+  @override
+  bool get maintainState => true;
+
+  @override
+  Widget buildPage(BuildContext context, Animation<double> animation,
+          Animation<double> secondaryAnimation) =>
+      builder(context);
+
+  @override
+  Widget buildTransitions(BuildContext context, Animation<double> animation,
+      Animation<double> secondaryAnimation, Widget child) {
+    final enter = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+    final exit = CurvedAnimation(
+      parent: secondaryAnimation,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+    return SlideTransition(
+      position: Tween<Offset>(
+        begin: const Offset(1, 0),
+        end: Offset.zero,
+      ).animate(enter),
+      child: SlideTransition(
+        position: Tween<Offset>(
+          begin: Offset.zero,
+          end: const Offset(-0.28, 0),
+        ).animate(exit),
+        child: child,
+      ),
+    );
+  }
+}

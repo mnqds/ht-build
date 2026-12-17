@@ -1,0 +1,3 @@
+C:/Users/Administrator/Desktop/幻图源码_social_simulator/local_pkgs/jni/android/.cxx/Debug/2a6c5d2o/x86_64/CMakeFiles/jni.dir
+C:/Users/Administrator/Desktop/幻图源码_social_simulator/local_pkgs/jni/android/.cxx/Debug/2a6c5d2o/x86_64/CMakeFiles/edit_cache.dir
+C:/Users/Administrator/Desktop/幻图源码_social_simulator/local_pkgs/jni/android/.cxx/Debug/2a6c5d2o/x86_64/CMakeFiles/rebuild_cache.dir

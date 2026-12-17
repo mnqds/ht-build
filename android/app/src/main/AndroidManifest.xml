@@ -3,6 +3,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- 语音消息录制（对标 22.apk hasVoicePermission 的 RECORD_AUDIO） -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- 扫一扫：真实调用摄像头预览 -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- 相册选图/聊天背景所需：Android 13+ 读媒体图，低版本读外部存储 -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />

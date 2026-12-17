@@ -22,6 +22,12 @@ Future<T?> showAppDialog<T>({
   Color? barrierColor,
   bool useSafeArea = true,
   bool? requestFocus, // 兼容旧调用，内部忽略（showGeneralDialog 无此参数）
+  /// 入场时的初始缩放（默认 0.94，改动更大的弹层可传更小值）。
+  double scaleFrom = 0.94,
+  /// 入场时长（默认 M.dialog）。
+  Duration? duration,
+  /// 入场曲线（默认 M.easeEnter）。
+  Curve? curve,
 }) {
   final label = MaterialLocalizations.of(context).modalBarrierDismissLabel;
   return showGeneralDialog<T>(
@@ -29,7 +35,7 @@ Future<T?> showAppDialog<T>({
     barrierDismissible: barrierDismissible,
     barrierLabel: label,
     barrierColor: barrierColor ?? const Color(0x66000000),
-    transitionDuration: M.dialog,
+    transitionDuration: duration ?? M.dialog,
     pageBuilder: (ctx, _, __) {
       final child = Builder(builder: builder);
       return useSafeArea ? SafeArea(child: child) : child;
@@ -37,13 +43,13 @@ Future<T?> showAppDialog<T>({
     transitionBuilder: (ctx, animation, secondary, child) {
       final curved = CurvedAnimation(
         parent: animation,
-        curve: M.easeEnter,
+        curve: curve ?? M.easeEnter,
         reverseCurve: M.easeExit,
       );
       return FadeTransition(
         opacity: curved,
         child: ScaleTransition(
-          scale: Tween<double>(begin: 0.94, end: 1.0).animate(curved),
+          scale: Tween<double>(begin: scaleFrom, end: 1.0).animate(curved),
           child: child,
         ),
       );

@@ -349,7 +349,7 @@ class _WMPaint extends CustomPainter {
       -diag / 2 - rnd.nextDouble() * 200,
     );
 
-    final text = '仅供娱乐 · $suffix';
+    final text = '星图 · 模拟页面';
     final tp = TextPainter(
       text: TextSpan(
         text: text,

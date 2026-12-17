@@ -513,7 +513,7 @@ class ZfbBlackMsgStore {
     // 1 消息盒子（两行摘要 + 右侧箭头）
     sessions.add(ZfbBlackSession(
       id: 'zfb_black_box',
-      contact: mk('zfb_black_box', '消息盒子', 'assets/img/zfb_msg_box_avatar.png'),
+      contact: mk('zfb_black_box', '通知消息', 'assets/img/zfb_msg_box_avatar.png'),
       message: '支付宝商家服务 | 今日第1笔收入，共计¥200.00',
       updateTime: now.subtract(const Duration(minutes: 5)),
       hasChevron: true,
@@ -529,8 +529,7 @@ class ZfbBlackMsgStore {
       contact: mk('zfb_black_follow', '关注动态', 'assets/img/zfb_msg_follow.png'),
       message: '支付宝市民中心：你关注的生活号有新动态',
       updateTime: now.subtract(const Duration(minutes: 10)),
-      timeText: '12:19',
-      showTime: true,
+      showTime: false,
       dotOnly: true, // 只显示红点，不显示数字
     ));
     // 3 生活号
@@ -565,7 +564,7 @@ class ZfbBlackMsgStore {
     recommends.add(ZfbBlackRecommend(
       name: '示例好友2',
       avatar: 'assets/img/zfb_msg_av_rec1.png',
-      certified: true,
+      certified: false,
       sex: 0,
     ));
     recommends.add(ZfbBlackRecommend(
@@ -1693,7 +1692,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
               child: Column(
                 children: [
                   SizedBox(
-                    height: 160,
+                    height: 146.7,
                     width: double.infinity,
                     child: Image.asset(
                       'assets/images/alipay/message/heika/beijing.jpg',
@@ -1751,19 +1750,19 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
   /// 顶部深色区：160dp（标题栏 50dp + 入口区），背景由原版头图提供
   Widget _blackHeader() {
     return SizedBox(
-      height: 160,
+      height: 146.7,
       width: double.infinity,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           if (!_store.hideTopEntry) ...[
-            Positioned(top: 82.3, left: 20.7, child: _entryCircle(0)),
-            Positioned(top: 82.3, left: 102.7, child: _entryCircle(1)),
+            Positioned(top: 76.5, left: 15.5, child: _entryCircle(0)),
+            Positioned(top: 76.5, left: 89.2, child: _entryCircle(1)),
           ],
           Positioned(
             left: 0,
             right: 0,
-            top: _blackTopInset(context) - 3,
+            top: _blackTopInset(context) - 5.3,
             child: _titleBar(),
           ),
         ],
@@ -1786,16 +1785,16 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 i == 0
                     ? 'assets/img/zfb_msg_entry_left.png'
                     : 'assets/img/zfb_msg_entry_right.png',
-                width: 46.3,
-                height: 46.3,
+                width: i == 0 ? 41.3 : 43.8,
+                height: i == 0 ? 41.3 : 43.8,
                 fit: BoxFit.contain),
-            const SizedBox(height: 11),
+            const SizedBox(height: 8),
             Text(name,
                 maxLines: 1,
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                    fontSize: 13,
+                    fontSize: 12.2,
                     color: Colors.white,
                     fontFamily: 'SourceHanSans')),
           ],
@@ -2010,24 +2009,23 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
 
   /// cl_title 50dp：「消息(n)」+ 清扫图标 + 搜索框 + 通讯录 + 「+」
   Widget _titleBar() {
-    final n = _store.tabUnread;
-    final title = n <= 0 ? '消息' : (n > 99 ? '消息(99)' : '消息($n)');
+    const title = '消息';
     return SizedBox(
       height: 50,
       child: Stack(
         children: [
-          // tv_left 「消息(n)」11dp 起，原版实测文字略低于几何中心 1.3dp
+          // tv_left 「消息」11dp 起，原版实测文字略低于几何中心 1.3dp
           Positioned(
-            left: 11,
+            left: 10.3,
             top: 1.3,
             bottom: 0,
             child: Center(
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: _showMsgSettings,
-                child: Text(title,
-                    style: const TextStyle(
-                        fontSize: 18.5,
+                child: const Text(title,
+                    style: TextStyle(
+                        fontSize: 16.5,
                         color: Colors.white,
                         fontFamily: 'SourceHanSans')),
               ),
@@ -2035,7 +2033,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
           ),
           // 清扫圆形按钮（#37476A 圆底 + 浅色图标）→ 消息设置面板
           Positioned(
-            left: 78.3,
+            left: 54.7,
             top: 0,
             bottom: 0,
             child: GestureDetector(
@@ -2043,8 +2041,8 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
               onTap: _showMsgSettings,
               child: Center(
                 child: Container(
-                  width: 26.7,
-                  height: 26.7,
+                  width: 28,
+                  height: 28,
                   decoration: const BoxDecoration(
                       color: Color(0xFF37476A), shape: BoxShape.circle),
                   child: Center(
@@ -2052,7 +2050,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                       colorFilter: const ColorFilter.mode(
                           Color(0xFFE6ECF7), BlendMode.srcIn),
                       child: Image.asset('assets/img/zfb_msg_clear.png',
-                          width: 18.5, height: 18.5, fit: BoxFit.contain),
+                          width: 19.5, height: 19.5, fit: BoxFit.contain),
                     ),
                   ),
                 ),
@@ -2061,28 +2059,33 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
           ),
           // 搜索框（白底 34.7dp 高，圆角 17.3）
           Positioned(
-            left: 114.7,
-            top: 7.7,
-            width: 161.3,
-            height: 34.7,
+            left: 83,
+            top: 9.5,
+            width: 199,
+            height: 31,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _openSearch,
               child: Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(17.3),
+                  borderRadius: BorderRadius.circular(15.5),
                 ),
                 child: Row(
                   children: [
-                    const SizedBox(width: 17),
-                    Image.asset('assets/img/zfb_msg_search.png',
-                        width: 15, height: 15, fit: BoxFit.contain),
-                    const SizedBox(width: 5.7),
+                    const SizedBox(width: 15.5),
+                    ColorFiltered(
+                      colorFilter: const ColorFilter.mode(
+                          Color(0xFFBFBFBF), BlendMode.srcIn),
+                      child: Image.asset('assets/img/zfb_msg_search.png',
+                          width: 13.5, height: 13.5, fit: BoxFit.contain),
+                    ),
+                    const SizedBox(width: 4.5),
                     const Text('搜索好友等',
                         style: TextStyle(
                             fontSize: 14,
-                            color: Color(0xFF999999),
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF8E8E8E),
                             fontFamily: 'SourceHanSans')),
                   ],
                 ),
@@ -2091,18 +2094,18 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
           ),
           // 通讯录
           Positioned(
-            right: 50,
+            right: 40.8,
             top: 0,
             bottom: 0,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _openSearch,
               child: SizedBox(
-                width: 30,
+                width: 32,
                 height: 50,
                 child: Center(
                   child: Image.asset('assets/img/zfb_msg_contacts.png',
-                      width: 26,
+                      width: 29,
                       height: 30,
                       fit: BoxFit.contain,
                       color: const Color(0xFFE9F0FA),
@@ -2113,19 +2116,19 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
           ),
           // 「+」深色菜单
           Positioned(
-            right: 12.7,
+            right: 5,
             top: 0,
             bottom: 0,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _showPlusMenu,
               child: SizedBox(
-                width: 22,
+                width: 32,
                 height: 50,
                 child: Center(
                   child: Image.asset('assets/img/zfb_msg_plus.png',
-                      width: 21.7,
-                      height: 21.7,
+                      width: 30,
+                      height: 30,
                       fit: BoxFit.contain,
                       color: const Color(0xFFE9F0FA),
                       colorBlendMode: BlendMode.srcIn),
@@ -2245,7 +2248,8 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w600,
                             color: nameColor,
                             fontFamily: 'SourceHanSans')),
                   ),
@@ -2271,8 +2275,8 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
             // 摘要（原版实测：距行顶 37.6dp，视觉上与名称留出约 8.5dp 间距）
             Positioned(
               left: 74.3,
-              right: s.hasChevron ? 12.3 : 42,
-              top: 36.3,
+              right: s.hasChevron ? 20 : 24,
+              top: 35.5,
               child: _digestText(s),
             ),
             // 时间
@@ -2295,14 +2299,14 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 bottom: 0,
                 child: Center(
                   child: Image.asset('assets/img/zfb_msg_chevron.png',
-                      width: 7, height: 12),
+                      width: 9, height: 16),
                 ),
               ),
             // 未读：红点 / 数字角标
             if (s.unread > 0)
               Positioned(
                 right: 11.7,
-                top: s.dotOnly ? 23 : null,
+                top: s.dotOnly ? 35 : null,
                 bottom: s.dotOnly ? null : 17,
                 child: s.dotOnly
                     ? Container(
@@ -2348,8 +2352,8 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                  fontSize: 13.7,
-                  height: 1.6,
+                  fontSize: 11.6,
+                  height: 1.75,
                   color: Color(0xFF999999),
                   fontFamily: 'SourceHanSans')),
           const SizedBox(height: 2),
@@ -2359,15 +2363,15 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 TextSpan(
                     text: s.line2Tag,
                     style: const TextStyle(
-                        fontSize: 13.7,
-                        height: 1.6,
+                        fontSize: 11.6,
+                        height: 1.75,
                         color: Color(0xFF1677FF),
                         fontFamily: 'SourceHanSans')),
                 TextSpan(
                     text: s.line2Text,
                     style: const TextStyle(
-                        fontSize: 13.7,
-                        height: 1.6,
+                        fontSize: 11.6,
+                        height: 1.75,
                         color: Color(0xFF999999),
                         fontFamily: 'SourceHanSans')),
               ]),
@@ -2383,13 +2387,13 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
           TextSpan(
               text: '[转账]',
               style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 12.5,
                   color: Color(0xFFD94C49),
                   fontFamily: 'SourceHanSans')),
           TextSpan(
               text: '请收款',
               style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 12.5,
                   color: Color(0xFF999999),
                   fontFamily: 'SourceHanSans')),
         ]),
@@ -2401,8 +2405,8 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(
-            fontSize: 13.7,
-            height: 1.6,
+            fontSize: 11.8,
+            height: 1.7,
             color: Color(0xFF999999),
             fontFamily: 'SourceHanSans'));
   }
@@ -3249,8 +3253,8 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
   Widget build(BuildContext context) {
     final padTop = _blackTopInset(context);
     final safeBottom = MediaQuery.paddingOf(context).bottom;
-    // 原版底部栏距屏底 37.8dp（含 home indicator 安全区）
-    final btnBottom = safeBottom + 8.4 < 37.8 ? 37.8 : safeBottom + 8.4;
+    // 原版同机实测：底部按钮下沿距屏幕底部 22px（7.3dp）
+    final btnBottom = safeBottom + 7.3;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark
           .copyWith(statusBarColor: Colors.transparent),
@@ -3275,7 +3279,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
             Positioned(
               left: 7.2,
               right: 7.2,
-              top: 132.9,
+              top: 101.7,
               height: 126.3,
               child: DecoratedBox(
                 decoration: BoxDecoration(
@@ -3293,10 +3297,10 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                 ),
               ),
             ),
-            // 头像 57dp、left 19.1、top 99.2（压在面板上沿）
+            // 原版同机实测：头像 57dp、left 19.1、top 68
             Positioned(
               left: 19.1,
-              top: 99.2,
+              top: 68,
               child: ClipOval(
                 child: avatarImage(r.avatar, width: 57.1, height: 57.1),
               ),
@@ -3304,7 +3308,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
             // 姓名（ink 中心 134.6dp），有备注优先显示备注
             Positioned(
               left: 90.5,
-              top: 126.6,
+              top: 95.4,
               height: 16,
               child: Align(
                 alignment: Alignment.centerLeft,
@@ -3320,7 +3324,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
             // 支付宝账户（ink 中心 177dp）
             Positioned(
               left: 19.4,
-              top: 169,
+              top: 137.8,
               height: 16,
               child: Align(
                 alignment: Alignment.centerLeft,
@@ -3335,7 +3339,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
             // 真实姓名 + 性别 + 已认证（ink 中心 191.4dp）
             Positioned(
               left: 19.4,
-              top: 183.4,
+              top: 152.2,
               height: 16,
               child: Row(
                 children: [
@@ -3377,28 +3381,26 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                 ],
               ),
             ),
-            // 面板内「更多资料」行：ink 中心 235.6dp
+            // 三行位置与高度均按原版同机语义边界换算
             Positioned(
               left: 7.2,
               right: 7.2,
-              top: 219.1,
-              height: 40.1,
+              top: 180.7,
+              height: 48.3,
               child: _moreRow(),
             ),
-            // 动态卡片：296.9..343.8
             Positioned(
               left: 7.2,
               right: 7.2,
-              top: 267.8,
-              height: 46.9,
+              top: 236,
+              height: 48.3,
               child: _rowCard('动态', onTap: _openMoments),
             ),
-            // 资金往来记录卡片
             Positioned(
               left: 7.2,
               right: 7.2,
-              top: 322.5,
-              height: 46.6,
+              top: 291.3,
+              height: 48.3,
               child: _rowCard('资金往来记录',
                   onTap: _openTransferRecords, chevron: true),
             ),
@@ -3426,7 +3428,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
         children: [
           Positioned(
             left: 14.9,
-            top: padTop + 42.4,
+            top: padTop + 5.3,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => Navigator.pop(context),
@@ -3443,9 +3445,9 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
           ),
           Positioned(
             right: 47.9,
-            top: padTop + 43.3,
-            width: 65.1,
-            height: 14,
+            top: padTop + 9.1,
+            width: 67.7,
+            height: 19,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _editRemark,
@@ -3466,7 +3468,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
           ),
           Positioned(
             right: 15,
-            top: padTop + 47.7,
+            top: padTop + 14.1,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _openSettings,

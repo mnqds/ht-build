@@ -194,7 +194,7 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
       RImg.xingtuAliBlackTabMe,
     ];
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+      padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 8),
       child: SizedBox(
         height: 190 * u,
         child: Stack(

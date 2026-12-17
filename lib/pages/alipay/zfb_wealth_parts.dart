@@ -68,53 +68,50 @@ class ZfbWealthBg extends StatelessWidget {
   }
 }
 
-/// 星图「模拟页面」水印层，位置为原版 dump 实测的 8 个点。
+/// 星图「模拟页面」水印层，中心点为原版 1080 截图 UI dump 实测值。
 class ZfbWatermarks extends StatelessWidget {
-  const ZfbWatermarks({super.key, required this.u, this.rotateDeg = -15});
+  const ZfbWatermarks({super.key, required this.u, this.rotateDeg = -20});
 
   final double u;
   final double rotateDeg;
 
-  static const List<List<double>> _spots = [
-    [163, 355],
-    [766, 355],
-    [308, 958],
-    [911, 958],
-    [163, 1561],
-    [766, 1561],
-    [308, 2164],
-    [911, 2164],
+  static const List<List<double>> _centers = [
+    [237.5, 363.5],
+    [777.5, 363.5],
+    [367.5, 902.5],
+    [907.5, 902.5],
+    [237.5, 1441.5],
+    [777.5, 1441.5],
+    [367.5, 1980.5],
+    [907.5, 1980.5],
   ];
 
   @override
   Widget build(BuildContext context) {
+    double P(double v) => v * u * 1206 / 1080;
     return Stack(
       children: [
-        for (final spot in _spots)
+        for (final center in _centers)
           Positioned(
-            left: spot[0] * u,
-            top: spot[1] * u,
-            width: 204 * u,
-            height: 103 * u,
-            child: Center(
-              child: Transform.rotate(
-                angle: rotateDeg * math.pi / 180,
-                child: Container(
-                  width: 200 * u,
-                  height: 56 * u,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: const Color(0x5EC9D6EE),
-                    borderRadius: BorderRadius.circular(28 * u),
-                  ),
-                  child: Text(
-                    '星图 · 模拟页面',
-                    style: TextStyle(
-                      fontSize: 24 * u,
-                      height: 1.0,
-                      color: const Color(0xAA2E4E86),
-                      fontFamily: 'SourceHanSans',
-                    ),
+            left: P(center[0] - 225),
+            top: P(center[1] - 50),
+            width: P(450),
+            height: P(100),
+            child: Transform.rotate(
+              angle: rotateDeg * math.pi / 180,
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: const Color(0x5EC9D6EE),
+                  borderRadius: BorderRadius.circular(P(50)),
+                ),
+                child: Text(
+                  '星图 · 模拟页面',
+                  style: TextStyle(
+                    fontSize: P(48),
+                    height: 1.0,
+                    color: const Color(0xAA2E4E86),
+                    fontFamily: 'SourceHanSans',
                   ),
                 ),
               ),

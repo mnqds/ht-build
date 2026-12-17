@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/chat.dart';
 import '../models/trans_helper.dart';
+import '../res/r_img.dart';
 import '../pages/alipay/tabs/zfb_black_messages_page.dart';
 import 'wx_bill_statistics_store.dart';
 import 'wx_chat_store.dart';
@@ -14,9 +15,12 @@ import 'wx_moments_store.dart';
 import 'wx_profile_store.dart';
 import 'wx_sticker_store.dart';
 import 'wx_wallet_store.dart';
+import 'zfb_bank_store.dart';
 import 'zfb_bill_store.dart';
 import 'zfb_data.dart';
+import 'zfb_service_msg_store.dart';
 import 'zfb_theme_store.dart';
+import 'zfb_transfer_store.dart';
 import 'zfb_xiaohebao_store.dart';
 
 /// 统一数据持久化：SharedPreferences 存 JSON。
@@ -34,6 +38,9 @@ class AppPersist {
   static const _kMoments = 'persist_moments_v1';
   static const _kBillStats = 'persist_bill_stats_v1';
   static const _kZfbBills = 'persist_zfb_bills_v1';
+  static const _kZfbTransfer = 'persist_zfb_transfer_v1';
+  static const _kZfbBank = 'persist_zfb_bank_v1';
+  static const _kZfbServiceMsg = 'persist_zfb_service_msg_v1';
   static const _kZfbData = 'persist_zfb_data_v1';
   static const _kDark = 'persist_dark_v1';
   static const _kZfbBlackMsg = 'persist_zfb_black_msg_v1';
@@ -187,6 +194,9 @@ class AppPersist {
     await loadMoments();
     await loadBillStatistics();
     await loadZfbBills();
+    await loadZfbTransfer();
+    await loadZfbBank();
+    await loadZfbServiceMsg();
     await loadZfbData();
     await loadZfbBlackMsg();
     await loadWxStickers();
@@ -219,6 +229,9 @@ class AppPersist {
     await saveMoments();
     await saveBillStatistics();
     await saveZfbBills();
+    await saveZfbTransfer();
+    await saveZfbBank();
+    await saveZfbServiceMsg();
     await saveZfbData();
     await saveZfbBlackMsg();
     await saveWxStickers();
@@ -649,6 +662,25 @@ class AppPersist {
           'payNote': b.payNote,
           'isShowCode': b.isShowCode,
           'isBalance': b.isBalance,
+          'remark': b.remark,
+          'includeInStats': b.includeInStats,
+          'customTitle': b.customTitle,
+          'txn': b.txn,
+          'showNameArrow': b.showNameArrow,
+          'showStatusArrow': b.showStatusArrow,
+          'showListStatus': b.showListStatus,
+          'tradeStatus': b.tradeStatus,
+          'listTitleOverride': b.listTitleOverride,
+          'listSubtitleOverride': b.listSubtitleOverride,
+          'showOrderCode': b.showOrderCode,
+          'showMiniProgram': b.showMiniProgram,
+          'showOrderDetail': b.showOrderDetail,
+          'showConsumeFootprint': b.showConsumeFootprint,
+          'showSatisfaction': b.showSatisfaction,
+          'payMethod': b.payMethod,
+          'bottomFeatures': b.bottomFeatures,
+          'tag': b.tag,
+          'showTradeDetail': b.showTradeDetail,
         },
     ];
     (await _sp).setString(_kZfbBills, jsonEncode(arr));
@@ -656,10 +688,14 @@ class AppPersist {
 
   Future<void> loadZfbBills() async {
     final s = (await _sp).getString(_kZfbBills);
-    if (s == null || s.isEmpty) return;
+    final st = ZfbBillStore.instance;
+    if (s == null || s.isEmpty) {
+      // 首次启动：播种原版默认余额明细（可编辑、持久化）
+      st.seedDefault();
+      return;
+    }
     try {
       final arr = jsonDecode(s) as List;
-      final st = ZfbBillStore.instance;
       st.persistLoading = true;
       st.bills.clear();
       for (final e in arr) {
@@ -674,12 +710,142 @@ class AppPersist {
           payNote: e['payNote'] as String? ?? '转账红包',
           isShowCode: e['isShowCode'] as int? ?? 0,
           isBalance: e['isBalance'] as bool? ?? false,
+          remark: e['remark'] as String? ?? '转账',
+          includeInStats: e['includeInStats'] as bool? ?? true,
+          customTitle: e['customTitle'] as String? ?? '',
+          txn: e['txn'] as String? ?? '',
+          showNameArrow: e['showNameArrow'] as bool? ?? true,
+          showStatusArrow: e['showStatusArrow'] as bool? ?? false,
+          showListStatus: e['showListStatus'] as bool? ?? false,
+          tradeStatus: e['tradeStatus'] as String? ?? '',
+          listTitleOverride: e['listTitleOverride'] as String? ?? '',
+          listSubtitleOverride: e['listSubtitleOverride'] as String? ?? '',
+          showOrderCode: e['showOrderCode'] as bool? ?? true,
+          showMiniProgram: e['showMiniProgram'] as bool? ?? false,
+          showOrderDetail: e['showOrderDetail'] as bool? ?? false,
+          showConsumeFootprint: e['showConsumeFootprint'] as bool? ?? true,
+          showSatisfaction: e['showSatisfaction'] as bool? ?? false,
+          payMethod: e['payMethod'] as String? ?? '余额',
+          bottomFeatures: (e['bottomFeatures'] as List?)?.cast<String>() ??
+              const ['联系收款方', '查看往来记录', '往来流水证明', '申请电子回单'],
+          tag: e['tag'] as String? ?? '',
+          showTradeDetail: e['showTradeDetail'] as bool? ?? false,
         ));
       }
       st.persistLoading = false;
       st.notifyListeners();
     } catch (_) {
       ZfbBillStore.instance.persistLoading = false;
+    }
+  }
+
+  // ---------------- 支付宝转账记录（ZfbTransferStore） ----------------
+
+  Future<void> saveZfbTransfer() async {
+    final arr = [
+      for (final r in ZfbTransferStore.instance.records) r.toJson(),
+    ];
+    (await _sp).setString(_kZfbTransfer, jsonEncode(arr));
+  }
+
+  Future<void> loadZfbTransfer() async {
+    final s = (await _sp).getString(_kZfbTransfer);
+    if (s == null || s.isEmpty) return;
+    try {
+      final arr = jsonDecode(s) as List;
+      final st = ZfbTransferStore.instance;
+      st.persistLoading = true;
+      st.records.clear();
+      for (final e in arr) {
+        if (e is! Map) continue;
+        st.records.add(TransferRecord.fromJson(Map<String, dynamic>.from(e)));
+      }
+      if (st.records.isEmpty) {
+        // 兜底：至少保留一条默认记录
+        st.records.add(TransferRecord(
+          moneyCents: 8800,
+          dateMs: DateTime(2026, 12, 11).millisecondsSinceEpoch,
+          receiver: 'TestBZ(**思)',
+          avatar: RImg.rrAvatarFriend,
+          note: '',
+        ));
+      }
+      st.persistLoading = false;
+      st.notifyListeners();
+    } catch (_) {
+      ZfbTransferStore.instance.persistLoading = false;
+    }
+  }
+
+  // ---------------- 支付宝服务/支付消息文案（ZfbServiceMsgStore） ----------------
+
+  Future<void> saveZfbServiceMsg() async {
+    (await _sp).setString(
+        _kZfbServiceMsg, jsonEncode(ZfbServiceMsgStore.instance.toJson()));
+  }
+
+  Future<void> loadZfbServiceMsg() async {
+    final s = (await _sp).getString(_kZfbServiceMsg);
+    if (s == null || s.isEmpty) return;
+    try {
+      final m = jsonDecode(s);
+      if (m is Map) {
+        ZfbServiceMsgStore.instance.fromJson(Map<String, dynamic>.from(m));
+      }
+    } catch (_) {}
+  }
+
+  // ---------------- 支付宝银行卡（ZfbBankStore） ----------------
+
+  Future<void> saveZfbBank() async {
+    final s = ZfbBankStore.instance;
+    (await _sp).setString(
+        _kZfbBank,
+        jsonEncode({
+          'cardCount': s.cardCount,
+          'monthSpendCents': s.monthSpendCents,
+          'savedCents': s.savedCents,
+          'promoMaxCents': s.promoMaxCents,
+          'promoBank': s.promoBank,
+          'promoCondition': s.promoCondition,
+          'card1Name': s.card1Name,
+          'card1Type': s.card1Type,
+          'card1Last4': s.card1Last4,
+          'card2Name': s.card2Name,
+          'card2Type': s.card2Type,
+          'card2Last4': s.card2Last4,
+          'notice1Text': s.notice1Text,
+          'notice1Tail': s.notice1Tail,
+          'notice2Text': s.notice2Text,
+        }));
+  }
+
+  Future<void> loadZfbBank() async {
+    final s = (await _sp).getString(_kZfbBank);
+    if (s == null || s.isEmpty) return;
+    try {
+      final m = jsonDecode(s) as Map;
+      final bk = ZfbBankStore.instance;
+      bk.persistLoading = true;
+      bk.cardCount = m['cardCount'] as int? ?? 26;
+      bk.monthSpendCents = m['monthSpendCents'] as int? ?? 1286000;
+      bk.savedCents = m['savedCents'] as int? ?? 11659;
+      bk.promoMaxCents = m['promoMaxCents'] as int? ?? 1000;
+      bk.promoBank = m['promoBank'] as String? ?? '兴业银行储蓄卡';
+      bk.promoCondition = m['promoCondition'] as String? ?? '满1.0元可享';
+      bk.card1Name = m['card1Name'] as String? ?? '交通银行';
+      bk.card1Type = m['card1Type'] as String? ?? '储蓄卡';
+      bk.card1Last4 = m['card1Last4'] as String? ?? '6666';
+      bk.card2Name = m['card2Name'] as String? ?? '工商银行';
+      bk.card2Type = m['card2Type'] as String? ?? '信用卡';
+      bk.card2Last4 = m['card2Last4'] as String? ?? '8888';
+      bk.notice1Text = m['notice1Text'] as String? ?? '浦发银行(2281) 有收入';
+      bk.notice1Tail = m['notice1Tail'] as String? ?? '11-01';
+      bk.notice2Text = m['notice2Text'] as String? ?? '光大银行信用卡(9368)需重新绑定后恢复使用';
+      bk.persistLoading = false;
+      bk.notifyListeners();
+    } catch (_) {
+      ZfbBankStore.instance.persistLoading = false;
     }
   }
 
@@ -868,6 +1034,16 @@ class AppPersist {
               ),
             ));
       st.sortSessions();
+      // 旧持久化兼容：系统会话名称与原版红点样式对齐
+      for (final s in st.sessions) {
+        if (s.id == 'zfb_black_box' && s.contact.name == '消息盒子') {
+          s.contact = s.contact.copyWith(name: '通知消息');
+        }
+        if (s.id == 'zfb_black_follow') {
+          s.dotOnly = true;
+          if (s.unread == 0) s.unread = 1;
+        }
+      }
       // 兼容旧版本持久化（无会话/无推荐时允许重新写入原版默认数据）
       st.seeded = st.sessions.isNotEmpty || st.recommends.isNotEmpty;
     } catch (_) {}

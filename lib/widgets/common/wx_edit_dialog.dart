@@ -25,6 +25,10 @@ Future<String?> showWxEditTextDialog(
   final controller = TextEditingController(text: initial);
   return showAppDialog<String>(
     context: context,
+    // 原版弹层入场更明显：从 0.86 放大到 1.0，约 200ms 缓出
+    scaleFrom: 0.86,
+    duration: const Duration(milliseconds: 200),
+    curve: Curves.easeOutCubic,
     builder: (ctx) {
       return Dialog(
         backgroundColor: dcCard,

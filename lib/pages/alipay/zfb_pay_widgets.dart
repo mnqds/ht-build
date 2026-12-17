@@ -147,11 +147,10 @@ class _AliKeyboardBodyState extends State<_AliKeyboardBody> {
     final keyboard = Container(
       color: Colors.white,
       child: SizedBox(
-        // 40dp 下箭头行 + 4×57.6dp 键盘行 + 底部空白（原版实测）
+        // 原版同机实测：红包键盘首行从 1772px 开始，四行各 143px
         height: widget.transferTip
-            ? 281.33
-            : 270.4 +
-                30 +
+            ? 287
+            : 231.7 +
                 (MediaQuery.of(context).padding.bottom > 30
                     ? MediaQuery.of(context).padding.bottom
                     : 0),
@@ -161,7 +160,7 @@ class _AliKeyboardBodyState extends State<_AliKeyboardBody> {
               const SizedBox(
                 height: 12,
                 child: Center(
-                  child: Text('转账保障中心',
+                  child: Text('转账保障中',
                       style: TextStyle(
                           fontSize: 10,
                           color: Color(0xFFCCCCCC),
@@ -261,16 +260,16 @@ class _AliKeyboardBodyState extends State<_AliKeyboardBody> {
                 ],
               ),
             ),
-            // 键盘与屏幕底部之间留白（原版实测约 30dp）
-            if (!widget.transferTip)
-              const SizedBox(height: 30),
+            if (!widget.transferTip &&
+                MediaQuery.of(context).padding.bottom > 30)
+              SizedBox(height: MediaQuery.of(context).padding.bottom),
           ],
         ),
       ),
     );
     if (!widget.transferTip) return keyboard;
     return SizedBox(
-      height: _tipVisible ? 332.33 : 281.33,
+      height: _tipVisible ? 332.33 : 287,
       child: Column(
         children: [
           if (_tipVisible) ...[
@@ -316,7 +315,7 @@ class _AliKeyboardBodyState extends State<_AliKeyboardBody> {
                 ),
               ),
             ),
-            const SizedBox(height: 16.67),
+            const SizedBox(height: 11),
           ],
           keyboard,
         ],
@@ -768,9 +767,11 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
   Widget _kbRow(String a, String b, String c) {
     return Row(children: [
       Expanded(child: _kbKey(a)),
-      Container(width: 1, height: widget.android ? _kbRowH : 52, color: _kbGray),
+      Container(
+          width: 1, height: widget.android ? _kbRowH : 52, color: _kbGray),
       Expanded(child: _kbKey(b)),
-      Container(width: 1, height: widget.android ? _kbRowH : 52, color: _kbGray),
+      Container(
+          width: 1, height: widget.android ? _kbRowH : 52, color: _kbGray),
       Expanded(child: _kbKey(c)),
     ]);
   }
@@ -957,35 +958,44 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
           ] else ...[
             // 原IPA：卡区底→密码框顶 58pt
             SizedBox(height: widget.android ? 19 : 58),
-            // 6 格密码框：白底 47×45、间距9、圆角8，待输入框 1pt 蓝边，已输入显示实心黑点
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (var i = 0; i < 6; i++) ...[
-                  if (i > 0) SizedBox(width: widget.android ? 9 : 9),
-                  Container(
-                    width: widget.android ? 47 : 42,
-                    height: widget.android ? 45 : 40,
-                    decoration: BoxDecoration(
-                      color: widget.android ? Colors.white : const Color(0xFFF5F5F5),
-                      borderRadius: BorderRadius.circular(8),
-                      border: i == _pwd.length
-                          ? Border.all(color: _blue, width: 1)
+            // 6 格密码框：原版实测每格 62×50dp、紧贴无间距，整行圆角 8，
+            // 当前格 1pt 蓝边，已输入显示实心黑点
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (var i = 0; i < 6; i++)
+                    Container(
+                      width: 62,
+                      height: 50,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border(
+                          right: i == 5
+                              ? BorderSide.none
+                              : const BorderSide(
+                                  color: Color(0xFFEDEDED), width: 0.5),
+                        ),
+                      ),
+                      foregroundDecoration: i == _pwd.length
+                          ? BoxDecoration(
+                              border: Border.all(color: _blue, width: 1),
+                              borderRadius: BorderRadius.circular(4),
+                            )
                           : null,
-                    ),
-                    child: i < _pwd.length
-                        ? Center(
-                            child: Container(
-                              width: widget.android ? 10 : 9,
-                              height: widget.android ? 10 : 9,
+                      child: i < _pwd.length
+                          ? Container(
+                              width: 10,
+                              height: 10,
                               decoration: const BoxDecoration(
                                   color: Colors.black, shape: BoxShape.circle),
-                            ),
-                          )
-                        : null,
-                  ),
+                            )
+                          : null,
+                    ),
                 ],
-              ],
+              ),
             ),
             SizedBox(height: widget.android ? 16 : 30),
             // 数字键盘：4×3，行高51.3，1px 淡线；第4行左灰空/中0白/右删除灰
@@ -1528,7 +1538,17 @@ Future<void> showZfbMoneyEdit(
     },
   );
   if (r == null) return;
-  onSure((double.parse(r) * 100).truncate());
+  // 按字符串截断到分（对齐原 BigDecimal(str)*100 longValue，避免 double 精度丢分）
+  final t = r.trim();
+  final neg = t.startsWith('-');
+  final s = neg ? t.substring(1) : t;
+  final dot = s.indexOf('.');
+  final intRaw = dot < 0 ? s : s.substring(0, dot);
+  final intPart = intRaw.isEmpty ? '0' : intRaw;
+  var dec = dot < 0 ? '' : s.substring(dot + 1);
+  dec = dec.length >= 2 ? dec.substring(0, 2) : dec.padRight(2, '0');
+  final fen = int.parse(intPart) * 100 + int.parse(dec);
+  onSure(neg ? -fen : fen);
 }
 
 /// EditNameDialog type1（整数）：Integer.parseInt，解析失败不关闭弹窗、不提示。
@@ -1646,4 +1666,61 @@ Widget _billTypeItem(
               color: Colors.black, fontFamily: 'SourceHanSans')),
     ),
   );
+}
+
+/// 商家服务橙色「¥」圆圈（原版为圆头细线¥，非黑体方头字）。
+/// [diameter] 圆圈直径；¥ 宽≈0.52d、高≈0.62d。
+class ZfbYuanCircle extends StatelessWidget {
+  final double diameter;
+  const ZfbYuanCircle({super.key, required this.diameter});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: diameter,
+      height: diameter,
+      alignment: Alignment.center,
+      decoration: const BoxDecoration(
+        color: Color(0xFFF3B33C),
+        shape: BoxShape.circle,
+      ),
+      child: CustomPaint(
+        size: Size(diameter * 0.52, diameter * 0.62),
+        painter: _YuanCirclePainter(diameter * 0.073),
+      ),
+    );
+  }
+}
+
+class _YuanCirclePainter extends CustomPainter {
+  final double stroke;
+  const _YuanCirclePainter(this.stroke);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final paint = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final p = Path()
+      ..moveTo(w * 0.12, h * 0.02)
+      ..lineTo(w * 0.5, h * 0.34)
+      ..moveTo(w * 0.88, h * 0.02)
+      ..lineTo(w * 0.5, h * 0.34)
+      ..moveTo(w * 0.06, h * 0.50)
+      ..lineTo(w * 0.94, h * 0.50)
+      ..moveTo(w * 0.16, h * 0.70)
+      ..lineTo(w * 0.84, h * 0.70)
+      ..moveTo(w * 0.5, h * 0.34)
+      ..lineTo(w * 0.5, h * 0.98);
+    canvas.drawPath(p, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _YuanCirclePainter oldDelegate) =>
+      oldDelegate.stroke != stroke;
 }

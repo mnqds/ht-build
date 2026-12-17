@@ -6,9 +6,6 @@ import '../../widgets/common/wx_edit_dialog.dart' show showWxEditTextDialog;
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
 
-/// 余额宝（新版整图模式：zfb_act_yuebao.xml）
-/// 根 bg #f4f4f4，NestedScrollView[yuebao_top(iv_top fitXY) + iv_bottom fitXY]
-/// + yuebao_back 48×48 返回区
 class ZfbYuebaoPage extends StatefulWidget {
   const ZfbYuebaoPage({super.key});
 
@@ -17,6 +14,7 @@ class ZfbYuebaoPage extends StatefulWidget {
 }
 
 class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
+  static const _assets = 'assets/images/alipay/yue_bao';
   static const _heikaLogos = [
     RImg.heika0,
     RImg.heika1,
@@ -24,241 +22,785 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
     RImg.iconAlipayYuebaoBlackcardLogo,
   ];
 
-  /// 财富黑卡角标档位（默认 V3，点击循环切换 成长版→V1→V2→V3）
   int _cardLv = 3;
+  bool _hidden = false;
+  bool _showNotice = true;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: ZfbThemeStore.instance,
-      builder: (context, _) => PageAnnotated(
-        darkIcons: false,
-        child: ZfbScale(
-          child: Scaffold(
-            backgroundColor: const Color(0xFFF4F4F4),
-            body: Stack(
-              children: [
-                SingleChildScrollView(
-                  child: Column(
+      builder: (context, _) {
+        final s = ZfbThemeStore.instance;
+        return PageAnnotated(
+          darkIcons: false,
+          child: ZfbScale(
+            child: Scaffold(
+              backgroundColor: const Color(0xFFF2F2F0),
+              body: SingleChildScrollView(
+                child: SizedBox(
+                  width: 360,
+                  height: 781.333,
+                  child: Stack(
                     children: [
-                      _topImage(context),
-                      Image.asset(
-                        RImg.zfbYuebaoDetailBottom,
-                        width: double.infinity,
-                        fit: BoxFit.fitWidth,
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 0,
+                        height: 433.333,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: const [
+                                Color(0xFFFE6B39),
+                                Color(0xFFFC733B),
+                                Color(0xFFFB9D54),
+                                Color(0xFFF8B68A),
+                                Color(0xFFF5D5C1),
+                                Color(0xFFF3EAE4),
+                                Color(0xFFF2F2F0),
+                              ],
+                              stops: const [0, .23, .385, .538, .692, .846, 1],
+                            ),
+                          ),
+                        ),
+                      ),
+                      _buildHeader(context, s),
+                      _buildMainCard(context, s),
+                      _buildFinanceCard(),
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 741.833,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              '余额宝对应货币基金销售服务由蚂蚁基金等提供',
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                height: 1.2,
+                                color: const Color(0xFFC6C6C2),
+                                fontFamily: 'SourceHanSans',
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            Image.asset(
+                              '$_assets/yiwen.png',
+                              width: 10.667,
+                              height: 10.667,
+                              fit: BoxFit.contain,
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
                 ),
-                // 返回点击区（对标 yuebao_back 48×48）
-                Positioned(
-                  top: MediaQuery.paddingOf(context).top,
-                  left: 0,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => Navigator.maybePop(context),
-                    child: const SizedBox(width: 48, height: 48),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
+        );
+      },
+    );
+  }
+
+  Widget _buildHeader(BuildContext context, ZfbThemeStore s) {
+    return Stack(
+      children: [
+        Positioned(
+          left: 0,
+          top: 24,
+          width: 48.667,
+          height: 41.333,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => Navigator.maybePop(context),
+            child: const Center(
+              child: Icon(
+                Icons.arrow_back_ios_new,
+                size: 20,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          left: 154.667,
+          top: 32.667,
+          width: 50.667,
+          height: 18,
+          child: Image.asset('$_assets/title.png', fit: BoxFit.fill),
+        ),
+        Positioned(
+          left: 90,
+          right: 90,
+          top: 54,
+          height: 22.667,
+          child: Center(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () async {
+                final r = await showWxEditTextDialog(
+                  context,
+                  title: '七日年化',
+                  initial: s.yuebaoRate,
+                  hint: '请输入七日年化收益率',
+                  appendColon: false,
+                );
+                if (r != null && r.isNotEmpty) {
+                  s.setYuebaoRate(r.trim());
+                }
+              },
+              child: Container(
+                width: 126.667,
+                height: 20,
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                decoration: BoxDecoration(
+                  color: const Color(0x20FFFFFF),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  '七日年化${s.yuebaoRate}% ›',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    height: 1,
+                    color: Colors.white,
+                    fontFamily: 'SourceHanSans',
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          left: 281.667,
+          top: 30,
+          width: 26,
+          height: 26,
+          child: Image.asset('$_assets/pifu.png', fit: BoxFit.contain),
+        ),
+        const Positioned(
+          left: 315,
+          top: 24,
+          width: 45,
+          height: 41.333,
+          child: Center(
+            child: Icon(Icons.more_horiz, size: 22, color: Colors.white),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMainCard(BuildContext context, ZfbThemeStore s) {
+    final total = _hidden ? '******' : ZfbThemeStore.fmtMoney(s.blackMoneyTotal);
+    final available = _hidden
+        ? '******'
+        : ZfbThemeStore.fmtMoney(s.blackMoneyTotal).replaceAll(',', '');
+    return Positioned(
+      left: 13.333,
+      top: 90.667,
+      width: 333.333,
+      height: 457,
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(13.333),
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFFFBE3D7),
+              Color(0xFFFFFBF8),
+              Colors.white,
+              Colors.white,
+            ],
+            stops: [0, .18, .42, 1],
+          ),
+          boxShadow: const [
+            BoxShadow(color: Color(0x0A000000), blurRadius: 8),
+          ],
+        ),
+        child: Stack(
+          children: [
+            Positioned(
+              left: 21,
+              top: 30.667,
+              child: Text(
+                '总金额(元)',
+                style: TextStyle(
+                  fontSize: 12.5,
+                  height: 1.2,
+                  color: const Color(0xFF888888),
+                  fontFamily: 'SourceHanSans',
+                ),
+              ),
+            ),
+            Positioned(
+              left: 81.333,
+              top: 27.667,
+              width: 25,
+              height: 20,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => setState(() => _hidden = !_hidden),
+                child: Center(
+                  child: Image.asset(
+                    _hidden ? '$_assets/eye_off.png' : '$_assets/eye.png',
+                    width: 18,
+                    height: 18,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 111.667,
+              top: 29.667,
+              width: 61.333,
+              height: 16,
+              child: Image.asset('$_assets/zijinaq.png', fit: BoxFit.fill),
+            ),
+            Positioned(
+              left: 228,
+              top: 26.667,
+              width: 105.333,
+              height: 25.333,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => setState(() => _cardLv = (_cardLv + 1) % 4),
+                child: Image.asset(_heikaLogos[_cardLv], fit: BoxFit.contain),
+              ),
+            ),
+            Positioned(
+              left: 21.667,
+              top: 51,
+              width: 290,
+              height: 50.333,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _editTotal(context),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          total,
+                          style: const TextStyle(
+                            fontSize: 38.5,
+                            height: 1,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF333438),
+                            fontFamily: 'AlipayNumber',
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        const Icon(
+                          Icons.chevron_right,
+                          size: 18,
+                          color: Color(0xFFBDBDBD),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 16.333,
+              top: 116.333,
+              width: 300.667,
+              height: 62.333,
+              child: Image.asset('$_assets/keyongbg.png', fit: BoxFit.fill),
+            ),
+            Positioned(
+              left: 32,
+              top: 129,
+              height: 20,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _editTotal(context),
+                child: Row(
+                  children: [
+                    Image.asset(
+                      '$_assets/keyong.png',
+                      width: 24,
+                      height: 13.6,
+                      fit: BoxFit.fill,
+                    ),
+                    const SizedBox(width: 17),
+                    Text(
+                      available,
+                      style: const TextStyle(
+                        fontSize: 16.5,
+                        height: 1.2,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF333333),
+                        fontFamily: 'AlipayNumber',
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Positioned(
+              left: 178,
+              top: 129,
+              height: 20,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showZfbMoneyEdit(
+                  context,
+                  title: '设置攒着金额',
+                  hint: '请输入攒着金额',
+                  onSure: (fen) => s.setBlackFinance(yuebaoZan: fen),
+                ),
+                child: Row(
+                  children: [
+                    Image.asset(
+                      '$_assets/zanzhe2.png',
+                      width: 24,
+                      height: 13.6,
+                      fit: BoxFit.fill,
+                    ),
+                    const SizedBox(width: 10),
+                    Text(
+                      ZfbThemeStore.fmtMoney(s.blackYuebaoZan),
+                      style: const TextStyle(
+                        fontSize: 16.5,
+                        height: 1.2,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF333333),
+                        fontFamily: 'AlipayNumber',
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Positioned(
+              left: 289,
+              top: 132.667,
+              width: 16.333,
+              height: 16.333,
+              child: Image.asset('$_assets/add.png', fit: BoxFit.contain),
+            ),
+            Positioned(
+              left: 17.333,
+              top: 194.667,
+              child: Row(
+                children: [
+                  Text(
+                    '昨日收益(元)',
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      height: 1.2,
+                      color: const Color(0xFF888888),
+                      fontFamily: 'SourceHanSans',
+                    ),
+                  ),
+                  const SizedBox(width: 2),
+                  Image.asset('$_assets/yiwen.png', width: 5, height: 5),
+                ],
+              ),
+            ),
+            Positioned(
+              left: 124,
+              top: 194.667,
+              child: Text(
+                '累计收益(元)',
+                style: TextStyle(
+                  fontSize: 11.5,
+                  height: 1.2,
+                  color: const Color(0xFF888888),
+                  fontFamily: 'SourceHanSans',
+                ),
+              ),
+            ),
+            Positioned(
+              left: 228,
+              top: 194.667,
+              child: Text(
+                '收益+',
+                style: TextStyle(
+                  fontSize: 11.5,
+                  height: 1.2,
+                  color: const Color(0xFF888888),
+                  fontFamily: 'SourceHanSans',
+                ),
+              ),
+            ),
+            Positioned(
+              left: 17.333,
+              top: 220,
+              width: 105.333,
+              height: 31,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showZfbMoneyEdit(
+                  context,
+                  title: '设置昨日收益',
+                  hint: '请输入昨日收益金额',
+                  onSure: (fen) => s.setBlackLicai(yueBaoEarn: fen),
+                ),
+                child: Text(
+                  s.blackYueBaoEarn == 0
+                      ? '暂无收益'
+                      : ZfbThemeStore.fmtMoney(s.blackYueBaoEarn),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    height: 1.2,
+                    color: Color(0xFFEF5B43),
+                    fontFamily: 'AlipayNumber',
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 124,
+              top: 220,
+              width: 105.333,
+              height: 31,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showZfbMoneyEdit(
+                  context,
+                  title: '设置累计收益',
+                  hint: '请输入累计收益金额',
+                  onSure: (fen) => s.setBlackFinance(yuebaoTotalEarn: fen),
+                ),
+                child: Text(
+                  ZfbThemeStore.fmtMoney(s.blackYuebaoTotalEarn).replaceAll(',', ''),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    height: 1.2,
+                    color: Color(0xFF333333),
+                    fontFamily: 'AlipayNumber',
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 228,
+              top: 220,
+              width: 53.667,
+              height: 20.667,
+              child: Image.asset('$_assets/yqs.png', fit: BoxFit.fill),
+            ),
+            Positioned(
+              left: 21.667,
+              top: 269,
+              width: 145,
+              height: 47.667,
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF8F5F0),
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: const Text(
+                  '转出',
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Color(0xFFE89A78),
+                    fontFamily: 'SourceHanSans',
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 166.667,
+              top: 269,
+              width: 145,
+              height: 47.667,
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFFFC943F), Color(0xFFFC7634)],
+                  ),
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: const Text(
+                  '转入',
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Colors.white,
+                    fontFamily: 'SourceHanSans',
+                  ),
+                ),
+              ),
+            ),
+            if (_showNotice) ...[
+              Positioned(
+                left: 19,
+                top: 324.333,
+                width: 294.333,
+                height: 49.667,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFEF7F5),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 31.667,
+                top: 341,
+                child: Text(
+                  '转入有红包可使用，最高1.58元',
+                  style: TextStyle(
+                    fontSize: 13.25,
+                    height: 1.2,
+                    color: const Color(0xFF333333),
+                    fontFamily: 'SourceHanSans',
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 281,
+                top: 334.667,
+                width: 32.333,
+                height: 32.333,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => setState(() => _showNotice = false),
+                  child: const Center(
+                    child: Icon(Icons.close, size: 13, color: Color(0xFFB9B3AE)),
+                  ),
+                ),
+              ),
+            ],
+            Positioned(
+              left: 119.667,
+              top: 382.333,
+              child: Row(
+                children: [
+                  Image.asset(
+                    '$_assets/dingshi.png',
+                    width: 14.667,
+                    height: 14.333,
+                    fit: BoxFit.contain,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    '定时转入',
+                    style: TextStyle(
+                      fontSize: 14,
+                      height: 1.2,
+                      color: const Color(0xFF333333),
+                      fontFamily: 'SourceHanSans',
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  const Icon(
+                    Icons.chevron_right,
+                    size: 16.333,
+                    color: Color(0xFFB5B0AB),
+                  ),
+                ],
+              ),
+            ),
+            Positioned(
+              left: 12,
+              top: 426.667,
+              child: const Text(
+                '账户服务',
+                style: TextStyle(
+                  fontSize: 13.5,
+                  height: 1.2,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF222222),
+                  fontFamily: 'SourceHanSans',
+                ),
+              ),
+            ),
+            Positioned(
+              right: 12,
+              top: 429.333,
+              child: Row(
+                children: [
+                  Text(
+                    '更多',
+                    style: TextStyle(
+                      fontSize: 11,
+                      height: 1.2,
+                      color: const Color(0xFF888888),
+                      fontFamily: 'SourceHanSans',
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right, size: 12, color: Color(0xFFBDBDBD)),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _topImage(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final w = constraints.maxWidth;
-        const srcW = 3792.0;
-        const srcH = 5649.0;
-        final topH = w * srcH / srcW;
-        final s = ZfbThemeStore.instance;
+  Widget _buildFinanceCard() {
+    return Positioned(
+      left: 13.333,
+      top: 560,
+      width: 333.333,
+      height: 171.333,
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Stack(
+          children: [
+            Positioned(
+              left: 12,
+              top: 11.333,
+              child: const Text(
+                '稳健理财',
+                style: TextStyle(
+                  fontSize: 14.5,
+                  height: 1.2,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF222222),
+                  fontFamily: 'SourceHanSans',
+                ),
+              ),
+            ),
+            Positioned(
+              right: 12,
+              top: 13.333,
+              child: Row(
+                children: [
+                  Text(
+                    '追求更高收益',
+                    style: TextStyle(
+                      fontSize: 11,
+                      height: 1.2,
+                      color: const Color(0xFF888888),
+                      fontFamily: 'SourceHanSans',
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right, size: 12, color: Color(0xFFBDBDBD)),
+                ],
+              ),
+            ),
+            Positioned(
+              left: 12,
+              right: 12,
+              top: 45.333,
+              child: const Divider(height: .333, thickness: .333, color: Color(0xFFEEEEEE)),
+            ),
+            _financeRow(
+              top: 57.333,
+              title: '活期理财',
+              subtitle: '灵活申赎',
+              rate: '2.10%',
+            ),
+            Positioned(
+              left: 12,
+              right: 12,
+              top: 107.333,
+              child: const Divider(height: .333, thickness: .333, color: Color(0xFFEEEEEE)),
+            ),
+            _financeRow(
+              top: 118.667,
+              title: '定期理财',
+              subtitle: '追求更高收益',
+              rate: '3.26%',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
-        return SizedBox(
-          width: w,
-          height: topH,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.asset(
-                RImg.zfbYuebaoDetailTop,
-                width: w,
-                height: topH,
-                fit: BoxFit.fill,
+  Widget _financeRow({
+    required double top,
+    required String title,
+    required String subtitle,
+    required String rate,
+  }) {
+    return Positioned(
+      left: 12,
+      right: 12,
+      top: top,
+      height: 50,
+      child: Stack(
+        children: [
+          Positioned(
+            left: 0,
+            top: 0,
+            child: Text(
+              title,
+              style: const TextStyle(
+                fontSize: 13.5,
+                height: 1.2,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF222222),
+                fontFamily: 'SourceHanSans',
               ),
-              // 七日年化 0.8180% >（pill 为空，需叠加，居中，可点击修改）
-              Positioned(
-                left: 0,
-                right: 0,
-                top: topH * 0.128,
-                child: Center(
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () async {
-                      final r = await showWxEditTextDialog(context,
-                          title: '七日年化',
-                          initial: s.yuebaoRate,
-                          hint: '请输入七日年化收益率',
-                          appendColon: false);
-                      if (r != null && r.isNotEmpty) {
-                        s.setYuebaoRate(r.trim());
-                      }
-                    },
-                    child: Text(
-                      '七日年化 ${s.yuebaoRate}% >',
-                      style: TextStyle(
-                        fontSize: w * 0.032,
-                        color: Colors.white,
-                        fontFamily: 'SourceHanSans',
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              // 总金额 0.00（原 tv_total）
-              Positioned(
-                left: w * 0.075,
-                top: topH * 0.29,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => showZfbMoneyEdit(
-                    context,
-                    title: '设置总金额',
-                    hint: '请输入总金额',
-                    onSure: (fen) => s.setBlackLicai(yueBao: fen),
-                  ),
-                  child: Text(
-                    ZfbThemeStore.fmtMoney(s.blackYueBao),
-                    style: TextStyle(
-                      fontSize: w * 0.09,
-                      fontWeight: FontWeight.w500,
-                      color: const Color(0xFF333438),
-                      fontFamily: 'AlipayNumber',
-                      height: 1.0,
-                    ),
-                  ),
-                ),
-              ),
-              // 总金额(元) 右侧眼睛图标（顶部整图未含该图标，按参考截图叠加）
-              // 参考图实测（402pt 基准）：标签右缘 98.0pt，眼睛 107.0~125.7pt（宽 18.7）、
-              // 高 149.7~163.0pt（高 13.3）；顶图 pt 高 = 402*5649/3792 = 598.7pt
-              // → left 107/402 = 0.2662w；top 149.7/598.7 = 0.2501topH；
-              //   height 13.3/598.7 = 0.0222topH；素材 68:47 → width = height*1.447
-              Positioned(
-                left: w * 0.2662,
-                top: topH * 0.2420,
-                child: Image.asset(
-                  RImg.iconAlipayYuEBaoEye,
-                  width: topH * 0.0321,
-                  height: topH * 0.0222,
-                  fit: BoxFit.contain,
-                ),
-              ),
-              // 财富黑卡 V3 角标（对标原IPA截图：x 291.0-387.0pt、y 147.7-167.7pt；
-              // 点击循环切换 成长版/V1/V2/V3 四档角标）
-              Positioned(
-                right: w * 0.0266,
-                top: topH * 0.2466,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => setState(() => _cardLv = (_cardLv + 1) % 4),
-                  child: Image.asset(
-                    _heikaLogos[_cardLv],
-                    width: w * 0.2396,
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              ),
-              // 可用 0.00（原 tv_available，「可用」标签右侧）
-              Positioned(
-                left: w * 0.21,
-                top: topH * 0.414,
-                child: Text(
-                  ZfbThemeStore.fmtMoney(s.blackYueBao),
-                  style: TextStyle(
-                    fontSize: w * 0.04,
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFF333333),
-                    fontFamily: 'AlipayNumber',
-                  ),
-                ),
-              ),
-              // 攒着（「攒着」标签右侧，点击编辑）
-              Positioned(
-                left: w * 0.62,
-                top: topH * 0.414,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => showZfbMoneyEdit(
-                    context,
-                    title: '设置攒着金额',
-                    hint: '请输入攒着金额',
-                    onSure: (fen) => s.setBlackFinance(yuebaoZan: fen),
-                  ),
-                  child: Text(
-                    ZfbThemeStore.fmtMoney(s.blackYuebaoZan),
-                    style: TextStyle(
-                      fontSize: w * 0.04,
-                      fontWeight: FontWeight.w500,
-                      color: const Color(0xFF333333),
-                      fontFamily: 'AlipayNumber',
-                    ),
-                  ),
-                ),
-              ),
-              // 昨日收益 暂无收益（红）
-              Positioned(
-                left: w * 0.075,
-                top: topH * 0.555,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => showZfbMoneyEdit(
-                    context,
-                    title: '设置昨日收益',
-                    hint: '请输入昨日收益金额',
-                    onSure: (fen) => s.setBlackLicai(yueBaoEarn: fen),
-                  ),
-                  child: Text(
-                    s.blackYueBaoEarn == 0
-                        ? '暂无收益'
-                        : ZfbThemeStore.fmtMoney(s.blackYueBaoEarn),
-                    style: TextStyle(
-                      fontSize: w * 0.048,
-                      color: const Color(0xFFEF7043),
-                      fontFamily: 'AlipayNumber',
-                    ),
-                  ),
-                ),
-              ),
-              // 累计收益 0.00
-              Positioned(
-                left: w * 0.395,
-                top: topH * 0.555,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => showZfbMoneyEdit(
-                    context,
-                    title: '设置累计收益',
-                    hint: '请输入累计收益金额',
-                    onSure: (fen) => s.setBlackFinance(yuebaoTotalEarn: fen),
-                  ),
-                  child: Text(
-                    ZfbThemeStore.fmtMoney(s.blackYuebaoTotalEarn),
-                    style: TextStyle(
-                      fontSize: w * 0.048,
-                      color: const Color(0xFF333333),
-                      fontFamily: 'AlipayNumber',
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
-        );
-      },
+          Positioned(
+            left: 0,
+            top: 24,
+            child: Text(
+              subtitle,
+              style: const TextStyle(
+                fontSize: 11,
+                height: 1.2,
+                color: Color(0xFF888888),
+                fontFamily: 'SourceHanSans',
+              ),
+            ),
+          ),
+          Positioned(
+            right: 0,
+            top: 0,
+            child: Text(
+              rate,
+              style: const TextStyle(
+                fontSize: 15,
+                height: 1.2,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFFEA4037),
+                fontFamily: 'AlipayNumber',
+              ),
+            ),
+          ),
+          Positioned(
+            right: 0,
+            top: 24,
+            child: Text(
+              '成立以来年化增长',
+              style: const TextStyle(
+                fontSize: 11,
+                height: 1.2,
+                color: Color(0xFF888888),
+                fontFamily: 'SourceHanSans',
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _editTotal(BuildContext context) {
+    showZfbMoneyEdit(
+      context,
+      title: '设置总金额',
+      hint: '请输入总金额',
+      onSure: (fen) => ZfbThemeStore.instance.setBlackLicai(moneyTotal: fen),
     );
   }
 }

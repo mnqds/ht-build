@@ -8,6 +8,7 @@ import '../zfb_ant_credit_pay_page.dart';
 import '../zfb_balance_page.dart';
 import '../zfb_bill_list_page.dart';
 import '../zfb_borrow_money_page.dart';
+import '../zfb_merchant_service_page.dart';
 import '../zfb_setting_page.dart';
 import '../zfb_total_assets_new_page.dart';
 import '../zfb_vip_grade_page.dart';
@@ -440,26 +441,30 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
                 color: const Color(0xFFF5F5F5)),
             SizedBox(
               height: 42,
-              child: Row(
-                children: [
-                  const SizedBox(width: 10),
-                  Padding(
-                    padding: const EdgeInsets.all(1),
-                    child: Image.asset(RImg.meMerchant,
-                        width: 23, height: 23, fit: BoxFit.contain),
-                  ),
-                  const SizedBox(width: 10),
-                  const Text('商家服务',
-                      style: TextStyle(
-                          fontSize: 17,
-                          color: Color(0xFF3E3E3E),
-                          fontFamily: 'SourceHanSans')),
-                  const Spacer(),
-                  const SizedBox(width: 5),
-                  Image.asset(RImg.iconAlipayMineBackBlack,
-                      width: 7, height: 12, fit: BoxFit.contain),
-                  const SizedBox(width: 10),
-                ],
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _push(const ZfbMerchantServicePage()),
+                child: Row(
+                  children: [
+                    const SizedBox(width: 10),
+                    Padding(
+                      padding: const EdgeInsets.all(1),
+                      child: Image.asset(RImg.meMerchant,
+                          width: 23, height: 23, fit: BoxFit.contain),
+                    ),
+                    const SizedBox(width: 10),
+                    const Text('商家服务',
+                        style: TextStyle(
+                            fontSize: 17,
+                            color: Color(0xFF3E3E3E),
+                            fontFamily: 'SourceHanSans')),
+                    const Spacer(),
+                    const SizedBox(width: 5),
+                    Image.asset(RImg.iconAlipayMineBackBlack,
+                        width: 7, height: 12, fit: BoxFit.contain),
+                    const SizedBox(width: 10),
+                  ],
+                ),
               ),
             ),
             SizedBox(

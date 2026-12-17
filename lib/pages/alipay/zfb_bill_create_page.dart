@@ -29,16 +29,34 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
 
   /// Spinner entries=@array/aliBillType（20 项，默认选中第一项）
   static const List<String> _aliBillTypes = [
-    '转账红包', '餐饮美食', '服饰美容', '生活日用', '日常缴费', '交通出行', '通讯物流', '休闲娱乐',
-    '医疗保健', '住房物业', '文体教育', '投资理财', '金融保险', '信用借还', '人情往来', '公益慈善',
-    '经营所得', '职业酬劳', '奖金红包', '其他',
+    '转账红包',
+    '餐饮美食',
+    '服饰美容',
+    '生活日用',
+    '日常缴费',
+    '交通出行',
+    '通讯物流',
+    '休闲娱乐',
+    '医疗保健',
+    '住房物业',
+    '文体教育',
+    '投资理财',
+    '金融保险',
+    '信用借还',
+    '人情往来',
+    '公益慈善',
+    '经营所得',
+    '职业酬劳',
+    '奖金红包',
+    '其他',
   ];
 
   int? _type; // 1红包 2转账 3群收款 4二维码收付款 5自定义
   String _typeName = '';
   String _head = '';
   String _titleQ = ''; // q0：type 1/2/3 标题（选好友回填）
-  final TextEditingController _titlePCtrl = TextEditingController(); // P：type4/5 标题
+  final TextEditingController _titlePCtrl =
+      TextEditingController(); // P：type4/5 标题
   int? _timeMs;
   final TextEditingController _moneyCtrl = TextEditingController(); // M
   int? _changeType; // 1收入 0支出
@@ -83,8 +101,7 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
                           ? _titleEditRow()
                           : _row('账单标题', value: _titleQ, onTap: _chooseTitle),
                       _divider(),
-                      _row('选择时间',
-                          value: _timeText, onTap: _chooseTime),
+                      _row('选择时间', value: _timeText, onTap: _chooseTime),
                       _divider(),
                       _moneyRow(),
                       _divider(),
@@ -116,8 +133,8 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
 
   /// 原 e/V：showBillTypeDialog("选择账单类型", 5 项)；type4/5 显示扫码退款行
   Future<void> _chooseType() async {
-    await showZfbBillTypeDialog(context, title: '选择账单类型',
-        items: _typeNames, onSelected: (i) {
+    await showZfbBillTypeDialog(context, title: '选择账单类型', items: _typeNames,
+        onSelected: (i) {
       setState(() {
         _type = i + 1;
         _typeName = _typeNames[i];
@@ -128,8 +145,8 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
   /// 原 h/R：type5 → 相册选图；其余（含未选类型）→ 选好友并回填头像与标题
   Future<void> _chooseImage() async {
     if (_type == 5) {
-      final x =
-          await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 90);
+      final x = await ImagePicker()
+          .pickImage(source: ImageSource.gallery, imageQuality: 90);
       if (x == null) return;
       setState(() => _head = x.path);
       return;
@@ -172,8 +189,8 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
 
   /// 原 k/W：showBillTypeDialog("选择流水类型", 收入/支出)
   Future<void> _chooseChangeType() async {
-    await showZfbBillTypeDialog(context, title: '选择流水类型',
-        items: const ['收入', '支出'], onSelected: (i) {
+    await showZfbBillTypeDialog(context,
+        title: '选择流水类型', items: const ['收入', '支出'], onSelected: (i) {
       setState(() {
         _changeType = i == 0 ? 1 : 0;
         _changeTypeName = i == 0 ? '收入' : '支出';
@@ -322,7 +339,9 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
             const SizedBox(width: 12),
             Text(title,
                 style: const TextStyle(
-                    fontSize: 15, color: Colors.black, fontFamily: 'SourceHanSans')),
+                    fontSize: 15,
+                    color: Colors.black,
+                    fontFamily: 'SourceHanSans')),
             const Spacer(),
             if (value.isNotEmpty)
               Text(value,
@@ -353,7 +372,9 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
           const SizedBox(width: 12),
           const Text('账单标题',
               style: TextStyle(
-                  fontSize: 15, color: Colors.black, fontFamily: 'SourceHanSans')),
+                  fontSize: 15,
+                  color: Colors.black,
+                  fontFamily: 'SourceHanSans')),
           const Spacer(),
           SizedBox(
             width: 150,
@@ -361,7 +382,9 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
               controller: _titlePCtrl,
               textAlign: TextAlign.right,
               style: const TextStyle(
-                  fontSize: 15, color: Colors.black, fontFamily: 'SourceHanSans'),
+                  fontSize: 15,
+                  color: Colors.black,
+                  fontFamily: 'SourceHanSans'),
               decoration: const InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
@@ -387,10 +410,12 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
           const SizedBox(width: 12),
           const Text('输入金额',
               style: TextStyle(
-                  fontSize: 15, color: Colors.black, fontFamily: 'SourceHanSans')),
+                  fontSize: 15,
+                  color: Colors.black,
+                  fontFamily: 'SourceHanSans')),
           const Spacer(),
           ConstrainedBox(
-            constraints: const BoxConstraints(minWidth: 200),
+            constraints: const BoxConstraints(minWidth: 200, maxWidth: 200),
             child: TextField(
               controller: _moneyCtrl,
               textAlign: TextAlign.right,
@@ -401,7 +426,9 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
                 FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
               ],
               style: const TextStyle(
-                  fontSize: 15, color: Colors.black, fontFamily: 'SourceHanSans'),
+                  fontSize: 15,
+                  color: Colors.black,
+                  fontFamily: 'SourceHanSans'),
               decoration: const InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
@@ -429,7 +456,9 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
           const SizedBox(width: 12),
           const Text('备注',
               style: TextStyle(
-                  fontSize: 15, color: Colors.black, fontFamily: 'SourceHanSans')),
+                  fontSize: 15,
+                  color: Colors.black,
+                  fontFamily: 'SourceHanSans')),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -437,7 +466,9 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
                 controller: _remarkCtrl,
                 textAlign: TextAlign.right,
                 style: const TextStyle(
-                    fontSize: 15, color: Colors.black, fontFamily: 'SourceHanSans'),
+                    fontSize: 15,
+                    color: Colors.black,
+                    fontFamily: 'SourceHanSans'),
                 decoration: const InputDecoration(
                   isDense: true,
                   border: InputBorder.none,
@@ -521,7 +552,9 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
           ),
           child: const Text('确定',
               style: TextStyle(
-                  fontSize: 15, color: Colors.white, fontFamily: 'SourceHanSans')),
+                  fontSize: 15,
+                  color: Colors.white,
+                  fontFamily: 'SourceHanSans')),
         ),
       ),
     );
