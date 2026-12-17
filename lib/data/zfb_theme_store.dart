@@ -75,20 +75,23 @@ class ZfbThemeStore extends ChangeNotifier {
   }
 
   // ---- 新版星图理财页（金额单位：分）----
-  int blackMoneyTotal = 123456789;
+  int blackMoneyTotal = 52177890;
   String blackMoneyTotalText = ''; // 自定义余额原文，支持中文和负数
-  int blackEarn = 66666;
-  int blackFamilyNum = 88;
-  int blackYueBao = 2000000;
-  int blackYueBaoEarn = 0; // 余额宝子页面收益
-  int blackDingQi = 2000000;
-  int blackDingQiEarn = -1000;
-  int blackFund = 2000000;
+  int blackEarn = 3235;
+  int blackFamilyNum = 7;
+  int blackYueBao = 767210;
+  int blackYueBaoEarn = 140; // 余额宝子页面收益
+  int blackDingQi = 16195013;
+  int blackDingQiEarn = 2964;
+  int blackFund = 4577420;
   int blackFundEarn = -1000;
-  int blackGold = 2000000;
-  int blackGoldEarn = 1000;
-  int blackBangNiTou = 2000000;
-  int blackBangNiTouEarn = 1000;
+  int blackGold = 13159322;
+  int blackGoldEarn = 2408;
+  int blackBangNiTou = 4727958;
+  int blackBangNiTouEarn = 865;
+  // 总资产「三笔钱」中的活期/稳健收益（原版独立展示值）
+  int blackHuQiEarn = 1122;
+  int blackWenJianEarn = 2009;
   int blackSecurity = 0; // 旧版券商理财字段，供其他页面使用
   int blackHuaBei = 2000000;
   int blackJieBei = 10000000;
@@ -121,6 +124,8 @@ class ZfbThemeStore extends ChangeNotifier {
     int? goldEarn,
     int? bangNiTou,
     int? bangNiTouEarn,
+    int? huQiEarn,
+    int? wenJianEarn,
     int? security,
     int? huaBei,
     int? jieBei,
@@ -151,6 +156,8 @@ class ZfbThemeStore extends ChangeNotifier {
     blackGoldEarn = goldEarn ?? blackGoldEarn;
     blackBangNiTou = bangNiTou ?? blackBangNiTou;
     blackBangNiTouEarn = bangNiTouEarn ?? blackBangNiTouEarn;
+    blackHuQiEarn = huQiEarn ?? blackHuQiEarn;
+    blackWenJianEarn = wenJianEarn ?? blackWenJianEarn;
     blackSecurity = security ?? blackSecurity;
     blackHuaBei = huaBei ?? blackHuaBei;
     blackJieBei = jieBei ?? blackJieBei;
@@ -193,7 +200,7 @@ class ZfbThemeStore extends ChangeNotifier {
   }
 
   // ---- 余额宝七日年化收益率（原 YuEBaoActivity，可编辑）----
-  String yuebaoRate = '0.8180';
+  String yuebaoRate = '0.9650';
 
   void setYuebaoRate(String rate) {
     yuebaoRate = rate;
@@ -212,6 +219,37 @@ class ZfbThemeStore extends ChangeNotifier {
   void setBlackBank({String? name, String? last4}) {
     if (name != null) blackBankName = name;
     if (last4 != null) blackBankLast4 = last4;
+    notifyListeners();
+  }
+
+  // ---- 商家服务（可修改数据）----
+  String blackMerchantName = '小牛';
+  int blackMerchantTodayFen = 0; // 今日收款金额（分）
+  int blackMerchantTodayCount = 0; // 今日收款笔数
+  int blackMerchantPoints = 0; // 商家积分
+  int blackMerchantStoreFen = 0; // 门店面板收款金额（分）
+  int blackMerchantStoreCount = 0; // 门店面板收款笔数
+  int blackMerchantToolCount = 1; // 我的收钱工具数量
+  String blackMerchantAssistantTime = '23小时前';
+
+  void setMerchant({
+    String? name,
+    int? todayFen,
+    int? todayCount,
+    int? points,
+    int? storeFen,
+    int? storeCount,
+    int? toolCount,
+    String? assistantTime,
+  }) {
+    blackMerchantName = name ?? blackMerchantName;
+    blackMerchantTodayFen = todayFen ?? blackMerchantTodayFen;
+    blackMerchantTodayCount = todayCount ?? blackMerchantTodayCount;
+    blackMerchantPoints = points ?? blackMerchantPoints;
+    blackMerchantStoreFen = storeFen ?? blackMerchantStoreFen;
+    blackMerchantStoreCount = storeCount ?? blackMerchantStoreCount;
+    blackMerchantToolCount = toolCount ?? blackMerchantToolCount;
+    blackMerchantAssistantTime = assistantTime ?? blackMerchantAssistantTime;
     notifyListeners();
   }
 
@@ -241,8 +279,8 @@ class ZfbThemeStore extends ChangeNotifier {
   }
 
   // ---- 资金/信用页共享数据（对标原 SP no1.d.*，金额单位：分）----
-  int blackBalance = 2000000; // 余额 no1.d.p（总资产页/余额页/理财页共用）
-  int blackYuebaoTotalEarn = 0; // 余额宝累计收益 no1.d.y
+  int blackBalance = 12750966; // 余额 no1.d.p（总资产页/余额页/理财页共用）
+  int blackYuebaoTotalEarn = 888888; // 余额宝累计收益 no1.d.y
   int blackYuebaoZan = 0; // 余额宝「攒着」金额（分）
   int blackAntUsed = 0; // 花呗已用额度 no1.d.z
   int blackAntTotal = 0; // 花呗总额度 no1.d.A

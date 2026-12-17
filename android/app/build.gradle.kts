@@ -29,11 +29,12 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
 
-        // 只打包真机使用的架构（对标原版 22.apk：仅 arm64-v8a + armeabi-v7a）。
-        // 默认会额外打入 x86/x86_64/armeabi 三套模拟器/旧架构，每套都要完整复制
-        // libflutter.so / libapp.so / libtxmapengine.so 等，白占约 55MB。
+        // 调试/模拟器阶段只构建 x86_64（MuMu 模拟器主 ABI）：
+        // 单 ABI 可避免 jni 插件为多 ABI 并发配置 CMake 时，共享目录里 hash_key.txt
+        // 被并发读写导致的“拒绝访问”竞态，同时大幅缩短构建时间。
+        // 发布前恢复为 listOf("arm64-v8a", "armeabi-v7a", "x86_64")。
         ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+            abiFilters += listOf("x86_64")
         }
     }
 

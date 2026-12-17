@@ -5,12 +5,13 @@ import '../../../data/zfb_theme_store.dart';
 import '../../../res/r_img.dart';
 import '../../../widgets/common/ui.dart';
 import '../../wechat/wx_create_dialogs.dart';
+import '../zfb_alipay_settings_page.dart';
 import '../zfb_ant_credit_pay_page.dart';
 import '../zfb_balance_page.dart';
-import '../zfb_bank_edit_page.dart';
+import '../zfb_bank_cards_page.dart';
 import '../zfb_bill_list_page.dart';
 import '../zfb_borrow_money_page.dart';
-import '../zfb_setting_page.dart';
+import '../zfb_merchant_service_page.dart';
 import '../zfb_total_assets_new_page.dart';
 import '../zfb_vip_grade_page.dart';
 import '../zfb_yuebao_page.dart';
@@ -74,8 +75,13 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
     return '188******88';
   }
 
-  /// 会员行角标：原版黑金页固定显示「V 财富黑卡 V3」
-  String get _wealthBadge => 'assets/img/xingtu_ali_wealth_badge-v3.png';
+  /// 会员行角标：随财富黑卡等级切换（V1/V1先享→V1，V3→V3，V2及S1/S2/蓝→V2）
+  String get _wealthBadge {
+    final lv = store.blackLevel;
+    if (lv == 3) return 'assets/img/xingtu_ali_wealth_badge-v3.png';
+    if (lv == 0 || lv == 1) return 'assets/img/xingtu_ali_wealth_badge-v1.png';
+    return 'assets/img/xingtu_ali_wealth_badge-v2.png';
+  }
 
   void _push(Widget page) =>
       Navigator.of(context).push(AppPageRoute(builder: (_) => page));
@@ -86,8 +92,8 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
       listenable: store,
       builder: (context, _) {
         _k = MediaQuery.sizeOf(context).width / _designW;
-        // 原版灰区顶 = 185dp（设计稿 555px @3x）
-        final grayTop = _s(185);
+        // 原版灰区顶 = 156dp（原版截图实测 420px / 1080 * 402）
+        final grayTop = _s(150.4);
         return SizedBox.expand(
           child: Stack(
             fit: StackFit.expand,
@@ -139,7 +145,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
 
   /// 右上图标：客服 + 设置，图标中心 84dp，边长 19.7dp
   Widget _titleRow() {
-    final centerY = _s(84);
+    final centerY = _s(48);
     final size = _s(19.7);
     return SizedBox(
       height: centerY + size / 2,
@@ -150,7 +156,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
             top: centerY - size / 2,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => _push(const ZfbSettingPage(jumpType: 2)),
+              onTap: () => _push(const ZfbAlipaySettingsPage()),
               // 原版无版本切换按钮，长按设置图标切换新旧版
               onLongPress: () => store.setBlackMine(isNew: !store.blackIsNew),
               child: SizedBox(
@@ -191,63 +197,45 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           child: Stack(
             children: [
               Positioned(
-                left: _s(12.7),
-                top: _s(106),
+                left: _s(12.3),
+                top: _s(72.6),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(_s(10)),
+                  borderRadius: BorderRadius.circular(_s(7.5)),
                   child: store.blackMineHead.isEmpty
                       ? Image.asset(RImg.iconWechatDefaultHeadImage,
-                          width: _s(66.7), height: _s(66.7), fit: BoxFit.cover)
+                          width: _s(65.1), height: _s(65.1), fit: BoxFit.cover)
                       : avatarImage(store.blackMineHead,
-                          width: _s(66.7), height: _s(66.7)),
+                          width: _s(65.1), height: _s(65.1)),
                 ),
               ),
               Positioned(
-                left: _s(96.3),
-                top: _s(112),
+                left: _s(96),
+                top: _s(82),
                 child: Text(store.blackMineName,
                     style: TextStyle(
-                        fontSize: _s(16),
-                        fontWeight: FontWeight.bold,
+                        fontSize: _s(18.5),
+                        height: 1.0,
+                        fontWeight: FontWeight.w600,
                         color: Colors.white,
                         fontFamily: 'SourceHanSans')),
               ),
-              // 卡包胶囊 66.7×20.7
+              // 证件 / 银行卡 胶囊
               Positioned(
-                left: _s(98),
-                top: _s(140.3),
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => showAppToast(context, '卡包 暂未开放'),
-                  child: Container(
-                    height: _s(20.7),
-                    padding: EdgeInsets.symmetric(horizontal: _s(5.7)),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.16),
-                      borderRadius: BorderRadius.circular(_s(10.35)),
+                left: _s(96.5),
+                top: _s(107.5),
+                child: Row(
+                  children: [
+                    _mineHeaderPill(
+                      '证件',
+                      onTap: () => showAppToast(context, '证件 暂未开放'),
+                      withCardIcon: true,
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        ColorFiltered(
-                          colorFilter: ColorFilter.mode(
-                              Colors.white, BlendMode.srcIn),
-                          child: Image.asset(RImg.meCardbag,
-                              width: _s(12), height: _s(12),
-                              fit: BoxFit.contain),
-                        ),
-                        SizedBox(width: _s(4)),
-                        Text('卡包',
-                            style: TextStyle(
-                                fontSize: _s(12.5),
-                                color: Colors.white,
-                                fontFamily: 'SourceHanSans')),
-                        SizedBox(width: _s(3)),
-                        Image.asset(RImg.iconAlipayMineBackWhite,
-                            width: _s(5), height: _s(8.6), fit: BoxFit.contain),
-                      ],
+                    SizedBox(width: _s(11.5)),
+                    _mineHeaderPill(
+                      '银行卡',
+                      onTap: () => _push(const ZfbBankCardsPage()),
                     ),
-                  ),
+                  ],
                 ),
               ),
             ],
@@ -318,7 +306,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Image.asset(RImg.iconAlipayMineDocumentHolderBg1,
+                        Image.asset(RImg.meCardbag,
                             width: 9, height: 9, fit: BoxFit.contain),
                         const SizedBox(width: 2),
                         const Text('证件',
@@ -341,6 +329,56 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               child: Image.asset(RImg.iconAlipayMineBackWhite,
                   width: 6.76, height: 12.4, fit: BoxFit.contain),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _mineHeaderPill(String label,
+      {VoidCallback? onTap, bool withCardIcon = false}) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        height: _s(29.5),
+        padding: EdgeInsets.symmetric(horizontal: _s(7.5)),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Colors.white.withValues(alpha: 0.42),
+              Colors.white.withValues(alpha: 0.30),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(_s(15)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (withCardIcon) ...[
+              ColorFiltered(
+                colorFilter:
+                    const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                child: Image.asset(RImg.meCardbag,
+                    width: _s(14.8), height: _s(14.8), fit: BoxFit.contain),
+              ),
+              SizedBox(width: _s(5.2)),
+            ],
+            Text(label,
+                style: TextStyle(
+                    fontSize: _s(14),
+                    height: 1.0,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                    fontFamily: 'PingFangSC')),
+            SizedBox(width: _s(3)),
+            Image.asset(RImg.saiSetChevron,
+                width: _s(4),
+                height: _s(9),
+                fit: BoxFit.contain,
+                color: const Color(0xE6FFFFFF)),
           ],
         ),
       ),
@@ -422,7 +460,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               style: TextStyle(
                   fontSize: _s(18),
                   color: _cText,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: 'PingFangSC')),
           SizedBox(width: _s(4.3)),
           Image.asset(_wealthBadge,
               width: _s(68.7), height: _s(14.7), fit: BoxFit.fill),
@@ -431,7 +469,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               style: TextStyle(
                   fontSize: _s(16.5),
                   color: _cHint,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: 'PingFangSC')),
           SizedBox(width: _s(4)),
           Image.asset(RImg.iconAlipayMineBackBlack,
               width: _s(7.8), height: _s(13.4), fit: BoxFit.contain),
@@ -447,25 +485,29 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
       children: [
         SizedBox(
           height: _s(48.3),
-          child: Row(
-            children: [
-              SizedBox(width: _s(17)),
-              SizedBox(
-                width: _s(24),
-                height: _s(24),
-                child: Image.asset(RImg.meMerchant, fit: BoxFit.contain),
-              ),
-              SizedBox(width: _s(14.7)),
-              Text('商家服务',
-                  style: TextStyle(
-                      fontSize: _s(18),
-                      color: _cText,
-                      fontFamily: 'SourceHanSans')),
-              const Spacer(),
-              Image.asset(RImg.iconAlipayMineBackBlack,
-                  width: _s(7.8), height: _s(13.4), fit: BoxFit.contain),
-              SizedBox(width: _s(20)),
-            ],
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _push(const ZfbMerchantServicePage()),
+            child: Row(
+              children: [
+                SizedBox(width: _s(17)),
+                SizedBox(
+                  width: _s(24),
+                  height: _s(24),
+                  child: Image.asset(RImg.meMerchant, fit: BoxFit.contain),
+                ),
+                SizedBox(width: _s(14.7)),
+                Text('商家服务',
+                    style: TextStyle(
+                        fontSize: _s(18),
+                        color: _cText,
+                        fontFamily: 'PingFangSC')),
+                const Spacer(),
+                Image.asset(RImg.iconAlipayMineBackBlack,
+                    width: _s(7.8), height: _s(13.4), fit: BoxFit.contain),
+                SizedBox(width: _s(20)),
+              ],
+            ),
           ),
         ),
         Container(
@@ -476,10 +518,14 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           height: _s(87.3),
           child: Row(
             children: [
-              Expanded(child: _merchantCol('今日收款(元)', '0.00')),
+              Expanded(
+                  child: _merchantCol('今日收款(元)',
+                      (store.blackMerchantTodayFen / 100).toStringAsFixed(2))),
               Container(
                   width: 0.5, height: _s(22), color: const Color(0xFFF0F0F0)),
-              Expanded(child: _merchantCol('商家积分', '0')),
+              Expanded(
+                  child: _merchantCol(
+                      '商家积分', '${store.blackMerchantPoints}')),
             ],
           ),
         ),
@@ -497,14 +543,15 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                   fontSize: _s(16),
                   color: _cHint,
                   height: 1.15,
+                  fontWeight: FontWeight.w500,
                   fontFamily: 'SourceHanSans')),
           SizedBox(height: _s(9.3)),
           Text(value,
               style: TextStyle(
-                  fontSize: _s(16),
+                  fontSize: _s(17),
                   color: _cText,
                   height: 1.2,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: 'PingFangSC')),
         ],
       ),
     );
@@ -518,7 +565,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
       RImg.meYuebao,
       RImg.meHuabe,
     ];
-    const names = ['总资产', '余额', '余额宝', '花呗|信用购'];
+    const names = ['总资产', '余额', '余额宝', '花呗 | 信用购'];
     return Column(
       children: [
         for (var i = 0; i < names.length; i++)
@@ -605,7 +652,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
       () => _push(const ZfbAntCreditPayPage()),
       () => showAppToast(context, '余利宝 暂未开放'),
       () => showAppToast(context, '数字人民币 暂未开放'),
-      () => _push(const ZfbBankEditPage()),
+      () => _push(const ZfbBankCardsPage()),
       () => showAppToast(context, '我的信用卡 暂未开放'),
     ];
     final rowTaps2 = <VoidCallback>[
@@ -672,14 +719,14 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
       child: _iconGrid([
         _gridItem(RImg.meMayibao, '蚂蚁保',
             onTap: () => showAppToast(context, '蚂蚁保 暂未开放')),
-        _gridItem(RImg.meJiebe, '借呗|信用贷',
+        _gridItem(RImg.meJiebe, '借呗 | 信用贷',
             sub: '分期还款可用',
             onTap: () => _push(const ZfbBorrowMoneyPage())),
         _gridItem(RImg.meZimaxy, '芝麻信用',
             sub: '额度剩¥6000',
             onTap: () => _push(const ZfbZhimaCreditPage())),
         _gridItem(RImg.meYinhangka, '银行卡',
-            onTap: () => _push(const ZfbBankEditPage())),
+            onTap: () => _push(const ZfbBankCardsPage())),
         _gridItem(RImg.meYulibao, '余利宝',
             onTap: () => showAppToast(context, '余利宝 暂未开放')),
         _gridItem(RImg.meWangshangdai, '网商贷',
@@ -701,7 +748,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
       children: [
         for (var r = 0; r < rows; r++)
           SizedBox(
-            height: _s(70.5),
+            height: _s(72),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -722,7 +769,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
       {String? sub,
       Color? subColor,
       VoidCallback? onTap,
-      double iconSize = 25}) {
+      double iconSize = 28}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap ?? () => showAppToast(context, '$name 暂未开放'),
@@ -733,25 +780,25 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               width: _s(iconSize),
               height: _s(iconSize),
               child: Image.asset(icon, fit: BoxFit.contain)),
-          SizedBox(height: _s(5)),
+          SizedBox(height: _s(4.5)),
           Text(name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                  fontSize: _s(14.5),
+                  fontSize: _s(16),
                   color: _cText,
                   height: 1.2,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: 'PingFangSC')),
           if (sub != null) ...[
-            SizedBox(height: _s(1.5)),
+            SizedBox(height: _s(1)),
             Text(sub,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                    fontSize: _s(10.5),
+                    fontSize: _s(11.5),
                     color: subColor ?? const Color(0xFF569CFF),
                     height: 1.2,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: 'PingFangSC')),
           ],
         ],
       ),
@@ -1002,14 +1049,14 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               style: TextStyle(
                   fontSize: _s(18),
                   color: _cText,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: 'PingFangSC')),
           const Spacer(),
           if (hint != null)
             Text(hint,
                 style: TextStyle(
                     fontSize: _s(16.5),
                     color: hintColor ?? _cHint,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: 'PingFangSC')),
           SizedBox(width: _s(4)),
           Image.asset(RImg.iconAlipayMineBackBlack,
               width: _s(7.8), height: _s(13.4), fit: BoxFit.contain),

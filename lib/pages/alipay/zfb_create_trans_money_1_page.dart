@@ -34,6 +34,14 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
   bool _keyboardDismissed = false; // 键盘关闭后显示档位行+按钮
   bool _keyboardVisible = false;
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _showKeyboard();
+    });
+  }
+
   Contact get _display => _isMine ? ZfbData.self : widget.peer;
 
   /// 黑金版「我」的身份（对标聊天页 _meContact：成功页收款方=自己时用）
@@ -105,6 +113,7 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
             onDelete: _onDelete,
             doneText: '转账',
             doneColor: const Color(0xFF1678FF),
+            transferTip: true,
             requireContent: true,
             onSure: _trans,
             onDone: () => setState(() => _keyboardDismissed = true))

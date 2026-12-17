@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,6 +9,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../data/zfb_theme_store.dart';
 import '../../../res/app_transitions.dart';
+import '../../../res/motion.dart';
 import '../../../widgets/common/ui.dart';
 import '../zfb_fund_main_page.dart';
 import '../zfb_yuebao_page.dart';
@@ -44,6 +46,66 @@ int? parseFen(String s) {
 
 int? parseTz0(String s) => parseFen(s);
 
+/// 理财页财富卡底缘剪辑：顶部圆角 + 底边「左平 → 曲线 → 右平」，
+/// 坐标取自原版星图 1080px 截图（卡区宽 1000 / 高 254 物理像素），
+/// 全部按占宽/占高比换算，任意分辨率下比例一致。
+class _CurvedCardClipper extends CustomClipper<Path> {
+  /// 左平直段结束处（占卡宽比），原版 480/1000。
+  final double flatLeftFrac;
+
+  /// 曲线结束、右平直段开始处（占卡宽比），原版 660/1000。
+  final double curveEndFrac;
+
+  /// 左平直段底边 y（占卡高比），原版 152/254。
+  final double bottomLeftFrac;
+
+  /// 顶部圆角半径（占卡宽比），原版 13/1000。
+  final double topRadiusFrac;
+
+  const _CurvedCardClipper({
+    this.flatLeftFrac = 0.47,
+    this.curveEndFrac = 0.585,
+    this.bottomLeftFrac = 152 / 254,
+    this.topRadiusFrac = 13 / 1000,
+  });
+
+  @override
+  Path getClip(Size size) {
+    final w = size.width;
+    final h = size.height;
+    final r = w * topRadiusFrac;
+    final blX = w * flatLeftFrac;
+    final blY = h * bottomLeftFrac;
+    final ceX = w * curveEndFrac;
+    return Path()
+      ..moveTo(r, 0)
+      ..lineTo(w - r, 0)
+      ..quadraticBezierTo(w, 0, w, r)
+      ..lineTo(w, h)
+      ..lineTo(ceX, h)
+      // 右底 → 左底的平滑曲线（右低左高，左侧露出白色 tab 条）
+      ..cubicTo(
+        ceX,
+        (h + blY) / 2,
+        blX + w * 0.05,
+        blY,
+        blX,
+        blY,
+      )
+      ..lineTo(0, blY)
+      ..lineTo(0, r)
+      ..quadraticBezierTo(0, 0, r, 0)
+      ..close();
+  }
+
+  @override
+  bool shouldReclip(_CurvedCardClipper old) =>
+      old.flatLeftFrac != flatLeftFrac ||
+      old.curveEndFrac != curveEndFrac ||
+      old.bottomLeftFrac != bottomLeftFrac ||
+      old.topRadiusFrac != topRadiusFrac;
+}
+
 /// 新版星图理财页，所有坐标以原版 1206px 截图为基准。
 class ZfbBlackLicaiPage extends StatefulWidget {
   const ZfbBlackLicaiPage({super.key});
@@ -53,11 +115,9 @@ class ZfbBlackLicaiPage extends StatefulWidget {
 }
 
 class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
-  static const _hints = ['重仓星图科技的基金'];
+  static const _hints = ['重仓星图科技的基金', '猪肉产业基金', 'CPO 基金'];
   final _s = ZfbThemeStore.instance;
 
-  Timer? _hintTimer;
-  int _hintIndex = 0;
   bool _expanded = false;
   bool _hidden = false;
   bool _rewardVisible = true;
@@ -66,25 +126,19 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   bool _memberVisible = true;
   double _fontScale = 1.0;
   int _expiryDays = 0;
-  String _hintText = _hints[0];
+  String? _editedHint;
   File? _communityImage;
 
-  @override
-  void initState() {
-    super.initState();
-    _hintTimer = Timer.periodic(const Duration(seconds: 2), (_) {
-      if (mounted)
-        setState(() => _hintIndex = (_hintIndex + 1) % _hints.length);
-    });
+  String get _hintText {
+    final edited = _editedHint;
+    if (edited != null) return edited;
+    return switch (_s.blackLevel) {
+      1 => _hints[2],
+      0 || 3 || 5 => _hints[1],
+      _ => _hints[0],
+    };
   }
 
-  @override
-  void dispose() {
-    _hintTimer?.cancel();
-    super.dispose();
-  }
-
-  bool get _isBlue => _s.blackLevel == 2 || _s.blackLevel == 4;
   bool get _isDark => _s.blackLevel >= 5;
 
   @override
@@ -143,7 +197,8 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   ],
               };
               return Container(
-                color: const Color(0xFFF1F2F6),
+                color:
+                    lv >= 5 ? const Color(0xFFFBFBFD) : const Color(0xFFF1F2F6),
                 child: SingleChildScrollView(
                   physics: const ClampingScrollPhysics(),
                   child: Column(
@@ -180,63 +235,52 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   }
 
   Widget _searchBar(double u) {
+    final lv = _s.blackLevel;
+    if (lv == 6) return _s2SearchBar(u);
+    if (lv == 4) return _blueSearchBar(u);
+    final showHot = lv == 0 || lv == 1 || lv == 3 || lv == 5;
+    // 本方法坐标直接取自原版 1080px 截图（d 换算为 1206 基准设计单位）。
+    double d(double px) => px * (1206 / 1080) * u;
     return SizedBox(
-      height: 120 * u,
+      height: d(127),
       child: Stack(
         children: [
           Positioned(
-            left: 30 * u,
-            top: 44 * u,
+            left: d(35),
+            top: d(32),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => showAppToast(context, '开发中'),
               child: Image.asset(_wa('assistant2.png'),
-                  width: 44 * u, height: 52 * u),
+                  width: d(89), height: d(98)),
             ),
           ),
           Positioned(
-            left: 103 * u,
-            right: 96 * u,
-            top: 46 * u,
-            height: 61 * u,
+            left: d(158),
+            right: d(148),
+            top: d(34),
+            height: d(94),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => showAppToast(context, '开发中'),
               child: Container(
+                padding: EdgeInsets.only(left: d(38), right: d(26)),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(31 * u),
+                  borderRadius: BorderRadius.circular(d(49)),
                 ),
-                child: Stack(
+                child: Row(
                   children: [
-                    Positioned(
-                      left: 14 * u,
-                      top: 0,
-                      bottom: 0,
-                      child: Center(
-                        child: Container(
-                          width: 44 * u,
-                          height: 32 * u,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFF4E33),
-                            borderRadius: BorderRadius.circular(6 * u),
-                          ),
-                          child: Text('热',
-                              style: TextStyle(
-                                  fontSize: 20 * u,
-                                  height: 1.0,
-                                  color: Colors.white)),
-                        ),
-                      ),
+                    ColorFiltered(
+                      colorFilter: const ColorFilter.mode(
+                          Color(0xFF9B9B9B), BlendMode.srcIn),
+                      child: Image.asset(_wa('search-original.png'),
+                          width: d(46), height: d(46)),
                     ),
-                    Positioned(
-                      left: 70 * u,
-                      right: 80 * u,
-                      top: 0,
-                      bottom: 0,
+                    SizedBox(width: d(18)),
+                    Expanded(
                       child: Align(
-                        alignment: Alignment.centerLeft,
+                        alignment: const Alignment(-1.0, 0.25),
                         child: AnimatedSwitcher(
                           duration: const Duration(milliseconds: 320),
                           transitionBuilder: (child, animation) =>
@@ -251,8 +295,9 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                             ),
                           ),
                           child: Row(
-                            key: ValueKey(_hintIndex),
+                            key: ValueKey(_hintText),
                             mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Flexible(
                                 child: Text(
@@ -260,36 +305,161 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                      fontSize: 26 * u,
-                                      color: const Color(0xFF2B2B2B)),
+                                      fontSize: d(49),
+                                      height: 1.0,
+                                      color: const Color(0xFF1F1F1F)),
                                 ),
                               ),
+                              if (showHot)
+                                Padding(
+                                  padding:
+                                      EdgeInsets.only(left: d(8), top: d(4)),
+                                  child: Text('热',
+                                      style: TextStyle(
+                                          fontSize: d(30),
+                                          height: 1.0,
+                                          color: const Color(0xFFFF3B30))),
+                                ),
                             ],
                           ),
                         ),
                       ),
                     ),
-                    Positioned(
-                      right: 22 * u,
-                      top: 0,
-                      bottom: 0,
-                      child: Center(
-                        child: Image.asset(_wa('search-original.png'),
-                            width: 38 * u, height: 38 * u),
-                      ),
-                    ),
+                    Container(
+                        width: d(1.6),
+                        height: d(62),
+                        color: const Color(0xFFCFC5BA)),
+                    SizedBox(width: d(28)),
+                    Text('搜索',
+                        style: TextStyle(
+                            fontSize: d(52),
+                            height: 1.0,
+                            color: const Color(0xFF9C9288))),
                   ],
                 ),
               ),
             ),
           ),
           Positioned(
-            right: 24 * u,
-            top: 48 * u,
+            right: d(lv == 5 ? 38 : 37),
+            top: d(lv == 5 ? 54 : 55),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _showWalletSettings,
-              child: _WalletYenIcon(size: 44 * u, color: _searchIconColor),
+              child: lv == 5
+                  ? Image.asset(_wa('wallet-s1-gold.png'),
+                      width: d(44), height: d(53))
+                  : _WalletYenIcon(size: d(45), color: _searchIconColor),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _blueSearchBar(double u) {
+    double d(double px) => px * (1206 / 1080) * u;
+    return SizedBox(
+      height: d(127),
+      child: Stack(
+        children: [
+          Positioned(
+            left: d(35),
+            top: d(32),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showAppToast(context, '开发中'),
+              child: Image.asset(_wa('fb-assistant-v3.png'),
+                  width: d(89), height: d(98)),
+            ),
+          ),
+          Positioned(
+            left: d(158),
+            top: d(17),
+            width: d(555),
+            height: d(85),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(d(12)),
+              ),
+              child: Stack(
+                children: [
+                  Positioned(
+                    left: d(2),
+                    top: d(20),
+                    width: d(52),
+                    height: d(56),
+                    child: Container(
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFF0F0),
+                        borderRadius: BorderRadius.circular(d(8)),
+                      ),
+                      child: Text('热',
+                          style: TextStyle(
+                              fontSize: d(30),
+                              height: 1.0,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFFFF3B30))),
+                    ),
+                  ),
+                  Positioned(
+                    left: d(68),
+                    right: d(14),
+                    top: 0,
+                    bottom: 0,
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Transform.translate(
+                        offset: Offset(0, d(6)),
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 320),
+                          layoutBuilder: (currentChild, previousChildren) =>
+                              Stack(
+                            alignment: Alignment.centerLeft,
+                            children: <Widget>[
+                              ...previousChildren,
+                              if (currentChild != null) currentChild,
+                            ],
+                          ),
+                          child: Text(
+                            _hintText,
+                            key: ValueKey(_hintText),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                fontSize: d(38),
+                                height: 1.0,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFF1F1F1F)),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            right: d(135),
+            top: d(46),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showAppToast(context, '开发中'),
+              child: Image.asset(_wa('fb-search.png'),
+                  width: d(64), height: d(64)),
+            ),
+          ),
+          Positioned(
+            right: d(38),
+            top: d(28),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _showWalletSettings,
+              child: Image.asset(_wa('fb-wallet.png'),
+                  width: d(74), height: d(74)),
             ),
           ),
         ],
@@ -305,13 +475,16 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
       };
 
   Widget _assetSummary(double u) {
+    if (_s.blackLevel == 6) return _s2AssetSummary(u);
     final lv = _s.blackLevel;
+    // 坐标取自原版 1080px 截图。
+    double d(double px) => px * (1206 / 1080) * u;
     final label = switch (lv) {
       4 => const Color(0xFFE4F0FF),
       2 => const Color(0xFF45566F),
       5 => const Color(0xFFD7C4AF),
       6 => const Color(0xFFC9B7A6),
-      _ => const Color(0xFF8B8989),
+      _ => const Color(0xFF6E645C),
     };
     final value = switch (lv) {
       4 => Colors.white,
@@ -330,54 +503,75 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
         ? fenComma(_s.blackMoneyTotal)
         : _s.blackMoneyTotalText;
     return SizedBox(
-      height: (lv == 4 ? 149 : 172) * u,
+      height: d(265),
       child: Stack(
         children: [
+          if (lv == 1)
+            Positioned(
+              left: d(612),
+              top: d(18),
+              child: Container(
+                height: d(44),
+                padding: EdgeInsets.symmetric(horizontal: d(16)),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF4333C),
+                  borderRadius: BorderRadius.circular(d(8)),
+                ),
+                child: Text('今日部分更新',
+                    style: TextStyle(
+                        fontSize: d(27), height: 1.0, color: Colors.white)),
+              ),
+            ),
           Positioned(
-            left: 24 * u,
-            top: 17 * u,
+            left: d(28),
+            top: d(56),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: _showTotalActions,
-                  child: Text('总资产(元)',
-                      style: TextStyle(fontSize: 24 * u, color: label)),
+                  child: Text(lv == 4 ? '总资产（元）' : '总资产(元)',
+                      style: TextStyle(fontSize: d(37), color: label)),
                 ),
-                SizedBox(width: 9 * u),
+                SizedBox(width: d(16)),
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => setState(() => _hidden = !_hidden),
                   child: SizedBox(
-                    width: 42 * u,
-                    height: 42 * u,
+                    width: d(56),
+                    height: d(56),
                     child: Center(
                       child: _HeaderEyeIcon(
-                          width: 34 * u,
+                          width: d(50),
                           off: _hidden,
                           dark: _isDark,
-                          blue: _isBlue),
+                          blue: lv == 4),
                     ),
                   ),
                 ),
-                SizedBox(width: 12 * u),
+                SizedBox(width: d(34)),
                 Container(
-                  height: 42 * u,
-                  padding: EdgeInsets.only(left: 12 * u, right: 14 * u),
+                  height: d(lv == 5 ? 44 : 40),
+                  padding: EdgeInsets.only(left: d(22), right: d(18)),
                   decoration: BoxDecoration(
                     color: capsule,
-                    borderRadius: BorderRadius.circular(21 * u),
+                    borderRadius: BorderRadius.circular(d(20)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      _HeaderShieldIcon(
-                          size: 22 * u, dark: _isDark, blue: _isBlue),
-                      SizedBox(width: 8 * u),
+                      if (lv == 5)
+                        Image.asset(_wa('shield.png'),
+                            width: d(40), height: d(40))
+                      else
+                        _HeaderShieldIcon(
+                            size: d(20), dark: _isDark, blue: lv == 4),
+                      SizedBox(width: d(8)),
                       Text('免费升级保障',
                           style: TextStyle(
-                              fontSize: 21 * u,
+                              fontSize: d(lv == 5 ? 26 : 24),
                               color: _isDark
                                   ? label
                                   : (lv == 4
@@ -390,9 +584,9 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             ),
           ),
           Positioned(
-            left: 880 * u,
-            top: 25 * u,
-            width: 200 * u,
+            left: d(632),
+            top: d(60),
+            width: d(170),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => _editNumber(
@@ -402,65 +596,62 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               ),
               child: Center(
                 child: Text('昨日收益',
-                    style: TextStyle(fontSize: 24 * u, color: label)),
+                    style: TextStyle(fontSize: d(40), color: label)),
               ),
             ),
           ),
           Positioned(
-            left: 1042 * u,
-            top: 25 * u,
-            width: 160 * u,
+            left: d(870),
+            top: d(60),
+            width: d(190),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _editFamily,
               child: Center(
                 child: Text('家庭保障',
-                    style: TextStyle(fontSize: 24 * u, color: label)),
+                    style: TextStyle(fontSize: d(40), color: label)),
               ),
             ),
           ),
-          if (lv == 4)
-            Positioned(
-              left: 905 * u,
-              top: 16 * u,
-              child: Container(
-                  width: 1.2 * u,
-                  height: 116 * u,
-                  color: Colors.white.withValues(alpha: 0.28)),
-            ),
           Positioned(
-            left: 22 * u,
-            top: 70 * u,
-            right: 500 * u,
-            height: 66 * u,
+            left: d(760),
+            top: d(52),
+            child: Container(
+                width: d(1.6),
+                height: d(160),
+                color: label.withValues(alpha: 0.28)),
+          ),
+          Positioned(
+            left: d(lv == 4 ? 45 : (lv == 5 ? 33 : 30)),
+            top: d(lv == 4 ? 103 : 119.5),
+            width: d(500),
+            height: d(100),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _showTotalActions,
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    _hidden ? '****' : total,
-                    style: TextStyle(
-                      fontSize: (_hidden ? 38 : 51) * u,
-                      height: 1.05,
-                      color: value,
-                      fontFamily: 'AlipayNumber',
-                      fontWeight: FontWeight.w500,
-                      letterSpacing: _hidden ? 12 * u : 0,
-                    ),
+                child: Text(
+                  _hidden ? '****' : total,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: (_hidden ? d(62) : d(lv == 4 ? 84 : 75.5)),
+                    height: 1.1,
+                    color: value,
+                    fontFamily: 'AlipayNumber',
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: _hidden ? d(14) : (lv == 4 ? d(3) : 0),
                   ),
                 ),
               ),
             ),
           ),
           Positioned(
-            left: 880 * u,
-            width: 200 * u,
-            top: 80 * u,
-            height: 60 * u,
+            left: d(lv == 4 ? 616 : 560),
+            width: d(245),
+            top: d(lv == 4 ? 105 : 130),
+            height: d(96),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => _editNumber(
@@ -476,11 +667,11 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                         ? '****'
                         : '${_s.blackEarn >= 0 ? '+' : ''}${fenTz0(_s.blackEarn)}',
                     style: TextStyle(
-                      fontSize: (_hidden ? 40 : 46) * u,
+                      fontSize: (_hidden ? d(62) : d(74)),
                       height: 1.05,
                       color: value,
                       fontFamily: 'AlipayNumber',
-                      letterSpacing: _hidden ? 8 * u : 0,
+                      letterSpacing: _hidden ? d(10) : 0,
                     ),
                   ),
                 ),
@@ -488,10 +679,10 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             ),
           ),
           Positioned(
-            left: 1042 * u,
-            width: 160 * u,
-            top: 80 * u,
-            height: 60 * u,
+            left: d(lv == 4 ? 915 : 908),
+            width: d(138),
+            top: d(lv == 4 ? 105 : 130),
+            height: d(96),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _editFamily,
@@ -499,9 +690,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 child: _hidden
                     ? Text('****',
                         style: TextStyle(
-                            fontSize: 44 * u,
-                            color: value,
-                            letterSpacing: 6 * u))
+                            fontSize: d(70), color: value, letterSpacing: d(8)))
                     : Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -510,14 +699,14 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                           Text(
                             '${_s.blackFamilyNum}',
                             style: TextStyle(
-                                fontSize: 46 * u,
+                                fontSize: d(74),
                                 height: 1.05,
                                 color: value,
                                 fontFamily: 'AlipayNumber'),
                           ),
-                          SizedBox(width: 4 * u),
+                          SizedBox(width: d(6)),
                           Text('份',
-                              style: TextStyle(fontSize: 22 * u, color: value)),
+                              style: TextStyle(fontSize: d(32), color: value)),
                         ],
                       ),
               ),
@@ -526,20 +715,23 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           Positioned(
             left: 0,
             right: 0,
-            top: 118 * u,
+            top: d(223),
             child: Center(
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => setState(() => _expanded = !_expanded),
                 child: Container(
-                  width: 120 * u,
-                  height: 50 * u,
+                  width: d(160),
+                  height: d(48),
                   alignment: Alignment.center,
-                  child: AnimatedRotation(
-                    turns: _expanded ? 0.5 : 0,
-                    duration: const Duration(milliseconds: 220),
-                    child: Icon(Icons.expand_more, size: 40 * u, color: label),
-                  ),
+                  child: lv >= 4
+                      ? AnimatedRotation(
+                          turns: _expanded ? 0.5 : 0,
+                          duration: const Duration(milliseconds: 220),
+                          child: Icon(Icons.expand_more,
+                              size: d(50), color: label),
+                        )
+                      : const SizedBox.shrink(),
                 ),
               ),
             ),
@@ -550,6 +742,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   }
 
   Widget _expandableAssets(double u) {
+    final s2 = _s.blackLevel == 6;
     final label = _isDark ? const Color(0xFFEBD5BD) : const Color(0xFF3F3530);
     final value = _isDark ? const Color(0xFFB8A999) : const Color(0xFF81766F);
     return AnimatedSize(
@@ -557,14 +750,14 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
       curve: Curves.easeInOut,
       alignment: Alignment.topCenter,
       child: SizedBox(
-        height: (_expanded ? 954 : 0) * u,
+        height: (_expanded ? (s2 ? 863 : 954) : 0) * u,
         child: Stack(
           clipBehavior: Clip.hardEdge,
           children: [
             if (_expanded) ...[
               _assetRow(
                 u,
-                12,
+                s2 ? -14 : 12,
                 _MoneyCellData(
                     '余额',
                     fenComma(_s.blackBalance),
@@ -584,7 +777,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               ),
               _assetRow(
                 u,
-                114,
+                s2 ? 88 : 114,
                 _MoneyCellData(
                   '定期',
                   fenComma(_s.blackDingQi),
@@ -616,7 +809,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               ),
               _assetRow(
                 u,
-                215,
+                s2 ? 189 : 215,
                 _MoneyCellData(
                   '黄金',
                   fenComma(_s.blackGold),
@@ -646,31 +839,32 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 label,
                 value,
               ),
-              Positioned(
-                left: 13 * u,
-                right: 13 * u,
-                top: 316 * u,
-                height: 87 * u,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => showAppToast(context, '开发中'),
-                  child: Row(
-                    children: [
-                      SizedBox(width: 22 * u),
-                      Text('更多资产服务',
-                          style: TextStyle(fontSize: 37 * u, color: label)),
-                      SizedBox(width: 24 * u),
-                      Text('去看看',
-                          style: TextStyle(fontSize: 35 * u, color: value)),
-                    ],
+              if (!s2)
+                Positioned(
+                  left: 13 * u,
+                  right: 13 * u,
+                  top: 316 * u,
+                  height: 87 * u,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => showAppToast(context, '开发中'),
+                    child: Row(
+                      children: [
+                        SizedBox(width: 22 * u),
+                        Text('更多资产服务',
+                            style: TextStyle(fontSize: 37 * u, color: label)),
+                        SizedBox(width: 24 * u),
+                        Text('去看看',
+                            style: TextStyle(fontSize: 35 * u, color: value)),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              _sectionLabel(u, 425, '我的保障资产', value),
+              _sectionLabel(u, s2 ? 305 : 425, '我的保障资产', value),
               Positioned(
                 left: 13 * u,
                 right: 13 * u,
-                top: 509 * u,
+                top: (s2 ? 389 : 509) * u,
                 height: 106 * u,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
@@ -687,10 +881,10 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   ),
                 ),
               ),
-              _sectionLabel(u, 637, '我的额度', value),
+              _sectionLabel(u, s2 ? 517 : 637, '我的额度', value),
               _creditRow(
                   u,
-                  721,
+                  s2 ? 601 : 721,
                   '花呗',
                   '可用${fenComma(_s.blackHuaBei)}',
                   '借呗',
@@ -707,7 +901,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                       onSaved: (v) => _s.setBlackLicai(jieBei: v))),
               _creditRow(
                   u,
-                  823,
+                  s2 ? 703 : 823,
                   '备用金',
                   '可用${_credit(_s.blackBeiYongJin)}',
                   '网商贷',
@@ -863,10 +1057,14 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
 
   Widget _memberCard(double u) {
     final lv = _s.blackLevel;
+    double d(double px) => px * (1206 / 1080) * u;
     final dark = lv >= 5;
     final cream = dark ? const Color(0xFFE2CBA8) : const Color(0xFFFBF0DC);
-    final cardH = switch (lv) { 5 => 141.0, 6 => 175.0, _ => 122.0 };
-    final badgeName = lv >= 5 ? '财富黑曜卡' : '财富黑卡';
+    final cardH = switch (lv) {
+      5 => d(213),
+      6 => 297.0 * u,
+      _ => d(183),
+    };
     final badgeText = switch (lv) {
       1 => 'V1先享版',
       2 => 'V2',
@@ -876,29 +1074,30 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
       _ => 'V1',
     };
     final lightBox = switch (lv) {
-      2 => const Color(0xFFDDE2F5),
-      5 || 6 => const Color(0xFFE4D3AC),
-      3 => const Color(0xFFF8EAC1),
-      _ => const Color(0xFFF3DCB4),
+      2 => const Color(0xFFDCE4F2),
+      3 => const Color(0xFFF3E3BB),
+      _ => const Color(0xFFE2BA8E),
     };
     final cardColors = switch (lv) {
       2 => const [
-          Color(0xFF2B335D),
-          Color(0xFF444E8D),
-          Color(0xFF626EA9),
-          Color(0xFF828DC0)
+          Color(0xFF272F6A),
+          Color(0xFF38427F),
+          Color(0xFF4C5799),
+          Color(0xFF6470AB),
+          Color(0xFF828CBD)
         ],
       3 => const [
-          Color(0xFF876632),
-          Color(0xFFCFA047),
-          Color(0xFFE5BF62),
-          Color(0xFFF0D37C)
+          Color(0xFFB27D2C),
+          Color(0xFFBE8B36),
+          Color(0xFFD0A044),
+          Color(0xFFE5BD5C),
+          Color(0xFFF2D57B)
         ],
       5 => const [
-          Color(0xFF2A2320),
-          Color(0xFF15100F),
-          Color(0xFF1D1A1A),
-          Color(0xFF221E1D)
+          Color(0xFF060608),
+          Color(0xFF0E0F14),
+          Color(0xFF181920),
+          Color(0xFF24252E)
         ],
       6 => const [
           Color(0xFF1A1918),
@@ -907,33 +1106,80 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           Color(0xFF232325)
         ],
       _ => const [
-          Color(0xFF774A2E),
-          Color(0xFFB47741),
-          Color(0xFFCD985D),
-          Color(0xFFE0B579)
+          Color(0xFF8E4F22),
+          Color(0xFFA46130),
+          Color(0xFFBF8348),
+          Color(0xFFD7A568),
+          Color(0xFFDFB478)
         ],
     };
-    const cardStops = [0.0, 0.34, 0.66, 1.0];
+    final cardStops = cardColors.length == 5
+        ? const [0.0, 0.26, 0.5, 0.74, 1.0]
+        : const [0.0, 0.34, 0.66, 1.0];
     final expiry = _expiryDays > 0 ? _expiryDays : (lv == 1 ? 23 : 14);
     final card = Container(
-      height: cardH * u,
-      margin: EdgeInsets.symmetric(horizontal: 21 * u),
+      height: cardH,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(14 * u)),
-        gradient: LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: cardColors,
-          stops: cardStops,
-        ),
+        // 原版 S1 卡为四角 20px 圆角矩形 + 整圈浅金描边（实测 #EEE3C5，2px）。
+        borderRadius: lv == 5
+            ? BorderRadius.circular(d(20))
+            : BorderRadius.vertical(
+                top: Radius.circular((lv == 6 ? 38 : 13) * (1206 / 1080) * u)),
+        border: lv == 6
+            ? Border.all(color: const Color(0xFF8F7A55), width: 1.2 * u)
+            : (lv == 5
+                ? Border.all(color: const Color(0xFFEEE3C5), width: d(2))
+                : null),
+        image: lv == 6
+            ? DecorationImage(
+                image: AssetImage(_wa('s2-reflection.png')),
+                fit: BoxFit.cover,
+              )
+            : (lv == 5
+                // 原版卡面切图：冷黑对角渐变 + 右上细斜纹，直接复用它保证像素一致。
+                ? DecorationImage(
+                    image: AssetImage(_wa('card-bg.jpg')),
+                    fit: BoxFit.cover,
+                    alignment: Alignment.topLeft,
+                  )
+                : null),
+        gradient: (lv == 6 || lv == 5)
+            ? null
+            : LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                colors: cardColors,
+                stops: cardStops,
+              ),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(14 * u)),
+        borderRadius: lv == 5
+            ? BorderRadius.circular(d(20))
+            : BorderRadius.vertical(
+                top: Radius.circular((lv == 6 ? 38 : 13) * (1206 / 1080) * u)),
         child: Stack(
           children: [
+            // 原版 S1 卡面下半部比切图更暗（实测 y650 #121317 vs 切图 #232429），
+            // 叠一层向下加深的黑罩把它压回原版亮度曲线。
+            if (lv == 5)
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        Colors.black.withValues(alpha: 0.5),
+                      ],
+                      stops: const [0.35, 1.0],
+                    ),
+                  ),
+                ),
+              ),
             Positioned.fill(
               child: Opacity(
-                opacity: dark ? 0.18 : 0.30,
+                opacity: lv == 6 ? 0.03 : (dark ? 0.08 : 0.06),
                 child: Image.asset(
                   _wa('card-noise.png'),
                   repeat: ImageRepeat.repeat,
@@ -942,149 +1188,273 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 ),
               ),
             ),
+            if (lv != 6 && lv == 2)
+              Positioned.fill(
+                child: Opacity(
+                  opacity: 0.05,
+                  child: Image.asset(
+                    _wa('v2-bg.jpg'),
+                    fit: BoxFit.cover,
+                    colorBlendMode: BlendMode.softLight,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            // 玻璃高光：按原版采样分解为三层 ——
+            // 1) 全宽顶部微亮带（整条顶边 +10，向下约 33px 衰减）；
+            // 2) 左上角矩形强光斑（约 80×28，+50，右/下边缘软过渡）；
+            // 3) 55% 宽度处窄反光条（约 x570-640，+31，向下 26px 衰减）。
+            // 仅作用于纯渐变卡（V1先享/V1/V2/V3）。
+            if (lv != 5 && lv != 6)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                const Color(0xFFFFF2DF).withValues(alpha: 0.09),
+                                const Color(0xFFFFF2DF).withValues(alpha: 0.09),
+                                Colors.transparent,
+                              ],
+                              stops: const [0.0, 0.0, 0.18],
+                            ),
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        left: 0,
+                        top: 0,
+                        width: d(80),
+                        height: d(28),
+                        child: ImageFiltered(
+                          imageFilter: ui.ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+                          child: ShaderMask(
+                            blendMode: BlendMode.dstIn,
+                            shaderCallback: (rect) => const LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.white,
+                                Colors.white,
+                                Colors.transparent
+                              ],
+                              stops: [0.0, 0.75, 1.0],
+                            ).createShader(rect),
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                // 楔形斜渐变：下边界实测为直线 y + 0.3x = 27
+                                //（x60 亮到 y21、x90 到 y9、x120 到 y1），
+                                // 故 alpha 沿法向 (0.3,1) 衰减。
+                                gradient: LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: const Alignment(-0.79, 1.0),
+                                  colors: [
+                                    const Color(0xFFFFEFD6).withValues(alpha: 0.30),
+                                    const Color(0xFFFFEFD6).withValues(alpha: 0.30),
+                                    Colors.transparent,
+                                  ],
+                                  stops: const [0.0, 0.88, 0.96],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        left: d(505),
+                        top: 0,
+                        width: d(120),
+                        height: d(26),
+                        child: ImageFiltered(
+                          imageFilter: ui.ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+                          child: ShaderMask(
+                            blendMode: BlendMode.dstIn,
+                            shaderCallback: (rect) => const LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.white,
+                                Colors.white,
+                                Colors.transparent
+                              ],
+                              stops: [0.0, 0.55, 1.0],
+                            ).createShader(rect),
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.centerLeft,
+                                  end: Alignment.centerRight,
+                                  colors: [
+                                    Colors.transparent,
+                                    const Color(0xFFFFEFD6).withValues(alpha: 0.27),
+                                    const Color(0xFFFFEFD6).withValues(alpha: 0.27),
+                                    Colors.transparent,
+                                  ],
+                                  stops: const [0.0, 0.16, 0.78, 1.0],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             Positioned(
-              left: 18 * u,
-              top: 17 * u,
-              height: 34 * u,
+              left: (lv == 6 ? 22 * u : (lv >= 5 ? 20 * u : 25 * u)),
+              top: (lv == 6 ? 32 * u : (lv == 5 ? 20 * u : d(31))),
+              height: (lv == 6 ? 56 * u : (lv >= 5 ? 40 * u : 36 * u)),
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: _showLevelMenu,
+                onTap: lv == 6 ? null : _showLevelMenu,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (lv == 0 || lv == 1 || lv == 2 || lv == 3)
-                      Image.asset(
-                          _wa('badge-v${lv == 0 || lv == 1 ? 1 : lv}.png'),
-                          height: 34 * u,
-                          fit: BoxFit.contain)
-                    else ...[
-                      Container(
-                        height: 34 * u,
-                        padding: EdgeInsets.only(left: 10 * u, right: 10 * u),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF252A31),
-                          borderRadius: BorderRadius.horizontal(
-                              left: Radius.circular(7 * u)),
-                        ),
-                        child: Text(badgeName,
-                            style: TextStyle(
-                                fontSize: 22 * u,
-                                height: 1.0,
-                                color: const Color(0xFFF6F1E8),
-                                letterSpacing: 0.5 * u)),
+                    Container(
+                      height: (lv == 6 ? 56 * u : (lv >= 5 ? 40 * u : 36 * u)),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: lv == 6 ? 8 * u : (lv >= 5 ? 7 * u : 10 * u)),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: lv == 6
+                            ? const Color(0xFF141416)
+                            : (lv == 5
+                                ? const Color(0xFF111214)
+                                : const Color(0xFF252A31)),
+                        border: lv >= 5
+                            ? Border.all(
+                                color: lv == 6
+                                    ? const Color(0xFFB7A47E)
+                                    : const Color(0xFFC9B78F),
+                                width: 1.0 * u)
+                            : null,
+                        borderRadius: BorderRadius.horizontal(
+                            left: Radius.circular(lv >= 5 ? 5 * u : 6 * u)),
                       ),
-                      Container(
-                        height: 34 * u,
-                        padding: EdgeInsets.symmetric(horizontal: 10 * u),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: lightBox,
-                          borderRadius: BorderRadius.horizontal(
-                              right: Radius.circular(7 * u)),
-                        ),
-                        child: Text(badgeText,
-                            style: TextStyle(
-                                fontSize: 20 * u,
-                                height: 1.0,
-                                fontWeight: FontWeight.w500,
-                                color: const Color(0xFF2A2622))),
+                      child: lv >= 5
+                          ? Text('财富黑耀卡',
+                              style: TextStyle(
+                                  fontSize: (lv == 6 ? 30 : 24) * u,
+                                  height: 1.0,
+                                  fontWeight: FontWeight.w500,
+                                  fontFamily: 'SourceHanSans',
+                                  color: const Color(0xFFE9CEA2),
+                                  letterSpacing: lv == 6 ? 0 : 0.5 * u))
+                          : Image.asset(_wa('heika_text.png'),
+                              height: 20 * u, fit: BoxFit.contain),
+                    ),
+                    Container(
+                      height: (lv == 6 ? 56 * u : (lv >= 5 ? 40 * u : 36 * u)),
+                      width: (lv == 1
+                          ? 90 * u
+                          : (lv == 6
+                              ? 78 * u
+                              : (lv >= 5 ? 47 * u : 40 * u))),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: lv >= 5 ? null : lightBox,
+                        gradient: lv >= 5
+                            ? LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: lv == 6
+                                    ? const [
+                                        Color(0xFFFFFFFF),
+                                        Color(0xFFC9C9CE)
+                                      ]
+                                    : const [
+                                        Color(0xFFF7F7F7),
+                                        Color(0xFF9C9CA0)
+                                      ],
+                              )
+                            : null,
+                        borderRadius: BorderRadius.horizontal(
+                            right: Radius.circular(lv >= 5 ? 5 * u : 6 * u)),
                       ),
-                    ],
-                    if (lv == 1)
-                      Container(
-                        height: 34 * u,
-                        padding: EdgeInsets.symmetric(horizontal: 8 * u),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: lightBox,
-                          borderRadius: BorderRadius.horizontal(
-                              right: Radius.circular(7 * u)),
-                        ),
-                        child: Text('先享版',
-                            style: TextStyle(
-                                fontSize: 20 * u,
-                                height: 1.0,
-                                fontWeight: FontWeight.w500,
-                                color: const Color(0xFF2A2622))),
-                      ),
+                      child: Text(badgeText,
+                          style: TextStyle(
+                              fontSize: (lv == 1
+                                      ? 17
+                                      : (lv == 6 ? 36 : (lv >= 5 ? 27 : 18))) *
+                                  u,
+                              height: 1.0,
+                              fontWeight: FontWeight.w600,
+                              fontFamily: 'SourceHanSans',
+                              color: const Color(0xFF26262A))),
+                    ),
                   ],
                 ),
               ),
             ),
             if (lv == 1 || lv == 3)
               Positioned(
-                left: 19 * u,
-                top: 62 * u,
+                left: d(30),
+                top: d(103),
                 child: Text('$expiry天后过期',
                     style: TextStyle(
-                        fontSize: 24 * u,
+                        fontSize: d(30),
                         height: 1.0,
                         color: lv == 3
                             ? const Color(0xFFFDF3DC)
-                            : const Color(0xFFF7E3C6))),
-              ),
-            if (lv == 5)
-              Positioned(
-                right: 34 * u,
-                bottom: 56 * u,
-                child: Row(
-                  children: [
-                    Text('尊享礼遇250000元/年',
-                        style: TextStyle(
-                            fontSize: 20 * u,
-                            color: const Color(0xFFE3CB9F))),
-                    SizedBox(width: 6 * u),
-                    Text('›',
-                        style: TextStyle(
-                            fontSize: 24 * u, color: const Color(0xFFCFB489))),
-                  ],
-                ),
+                            : const Color(0xFFFFF6EA))),
               ),
             if (lv == 6)
               Positioned(
                 left: 0,
                 right: 0,
-                top: 34 * u,
+                top: 79 * u,
                 child: Column(
                   children: [
-                    Text('黑 耀 ✦ 挚 友',
+                    Text('黑 耀 ✤ 挚 友',
                         style: TextStyle(
-                            fontSize: 30 * u,
+                            fontSize: 44 * u,
                             height: 1.0,
-                            letterSpacing: 2 * u,
+                            letterSpacing: 10 * u,
                             color: const Color(0xFFE7D3B4))),
-                    SizedBox(height: 10 * u),
-                    Text(_s.blackLicaiName,
-                        style: TextStyle(
-                            fontSize: 40 * u,
-                            height: 1.0,
-                            fontFamily: 'Sacramento',
-                            color: const Color(0xFFEADBC2))),
+                    SizedBox(height: 30 * u),
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _editName,
+                      child: Text(_s.blackLicaiName,
+                          style: TextStyle(
+                              fontSize: 80 * u,
+                              height: 1.0,
+                              fontFamily: 'Sacramento',
+                              color: const Color(0xFFEADBC2))),
+                    ),
                   ],
                 ),
               ),
             if (lv == 6)
               Positioned(
-                right: 22 * u,
+                right: 90 * u,
                 top: 0,
                 bottom: 0,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: _editName,
+                  onTap: null,
                   child: Center(
                     child: Text('›',
                         style: TextStyle(
-                            fontSize: 26 * u, color: const Color(0xFFCFB489))),
+                            fontSize: 84 * u, color: const Color(0xFFCFB489))),
                   ),
                 ),
               ),
             if (lv != 6)
               Positioned(
-                right: 30 * u,
-                top: lv == 5 ? 10 * u : 0,
+                right: lv == 5 ? d(14) : d(39),
+                top: lv == 5 ? d(24) : 0,
                 bottom: lv == 5 ? null : 0,
-                child: GestureDetector(
+                child: Transform.translate(
+                  // 实测原版持卡人行比卡片垂直中心低约 11px。
+                  offset: Offset(0, lv == 5 ? 0 : d(11)),
+                  child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: _editName,
                   child: Row(
@@ -1092,41 +1462,66 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Transform.translate(
-                        offset: Offset(0, 6 * u),
-                        child: Text('持卡人',
-                            style: TextStyle(
-                                fontSize: 20 * u,
-                                height: 1.0,
-                                color: Colors.white.withValues(alpha: 0.86))),
+                        offset: Offset(0, d(8)),
+                        child: lv == 5
+                            ? Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: d(10), vertical: d(3)),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF85827E),
+                                  borderRadius: BorderRadius.circular(d(8)),
+                                ),
+                                child: Text('持卡人',
+                                    style: TextStyle(
+                                        fontSize: d(30),
+                                        height: 1.0,
+                                        color: const Color(0xFF111111))),
+                              )
+                            : Text('持卡人',
+                                style: TextStyle(
+                                    fontSize: d(36),
+                                    height: 1.0,
+                                    color:
+                                        Colors.white.withValues(alpha: 0.9))),
                       ),
-                      SizedBox(width: 6 * u),
+                      SizedBox(width: d(8)),
                       Transform.translate(
-                        offset: Offset(0, 4 * u),
+                        offset: Offset(0, d(2)),
                         child: ConstrainedBox(
-                          constraints: BoxConstraints(maxWidth: 260 * u),
+                          constraints: BoxConstraints(
+                              maxWidth: lv == 5 ? d(300) : d(360)),
                           child: Text(
                             _s.blackLicaiName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                                fontSize: 46 * u,
+                                fontSize: lv == 5 ? d(52) : d(64),
                                 height: 1.0,
-                                color: const Color(0xFFFFFBF2),
+                                color: lv == 5
+                                    ? const Color(0xFFE9CBB3)
+                                    : const Color(0xFFFFFBF2),
                                 fontFamily: 'Sacramento',
                                 shadows: [
                                   Shadow(
-                                      color:
-                                          Colors.white.withValues(alpha: 0.45),
+                                      color: lv == 5
+                                          ? const Color(0xFFE9CBB3)
+                                              .withValues(alpha: 0.5)
+                                          : Colors.white
+                                              .withValues(alpha: 0.45),
                                       blurRadius: 2 * u),
                                 ]),
                           ),
                         ),
                       ),
-                      SizedBox(width: 10 * u),
-                      Text('›',
-                          style: TextStyle(fontSize: 26 * u, color: cream)),
+                      SizedBox(width: d(12)),
+                      Opacity(
+                        opacity: lv == 5 ? 0 : 1,
+                        child: Text('›',
+                            style: TextStyle(fontSize: d(44), color: cream)),
+                      ),
                     ],
                   ),
+                ),
                 ),
               ),
           ],
@@ -1134,61 +1529,131 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
       ),
     );
     if (lv == 5) {
+      // 原版 S1 实测（1080px 屏，卡顶 y=464）：
+      // 卡片 x=12..1068，右下四角 20px 圆角 + 整圈 2px 浅金描边；
+      // 左下 tab 容器 x=0..509，顶 y=585（卡内 121），左上圆角 45 / 右上圆角 28；
+      // 「市场」为纯白高亮块 x=0..264，「服务」为浅灰底 x=264..509；
+      // 「尊享礼遇250000元/年 ›」印在卡片深色区（白块右侧）。
+      final tabTop = d(121);
+      final tabH = cardH - tabTop;
       return SizedBox(
-        height: cardH * u,
+        height: cardH,
         child: Stack(
+          clipBehavior: Clip.none,
           children: [
+            // 1) 深色卡：完整圆角矩形（金边 + 原版卡面切图）
             Positioned(
-                left: 0, right: 0, top: 0, height: cardH * u, child: card),
+              left: d(12),
+              right: d(12),
+              top: 0,
+              height: cardH,
+              child: card,
+            ),
+            // 2) 左下 tab 容器：浅灰底，左上大圆角、右上小圆角
             Positioned(
               left: 0,
-              right: 0,
-              bottom: 0,
-              height: 43 * u,
+              top: tabTop,
+              width: d(493),
+              height: tabH,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF1F1F3),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(d(45)),
+                    topRight: Radius.circular(d(28)),
+                  ),
+                ),
+              ),
+            ),
+            // 3) 「市场」选中态：纯白高亮块
+            Positioned(
+              left: 0,
+              top: tabTop,
+              width: d(264),
+              height: tabH,
               child: Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius:
-                      BorderRadius.only(topRight: Radius.circular(200 * u)),
-                ),
-                padding: EdgeInsets.only(left: 34 * u, bottom: 2 * u),
-                child: Align(
-                  alignment: Alignment.bottomLeft,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      SizedBox(
-                        width: 88 * u,
-                        child: Center(
-                          child: Text('市场',
-                              style: TextStyle(
-                                  fontSize: 26 * u,
-                                  height: 1.0,
-                                  fontWeight: FontWeight.w600,
-                                  color: const Color(0xFF2E2A28))),
-                        ),
-                      ),
-                      Text('服务',
-                          style: TextStyle(
-                              fontSize: 24 * u,
-                              height: 1.0,
-                              color: const Color(0xFF8E8E93))),
-                    ],
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(d(45)),
+                    topRight: Radius.circular(d(28)),
                   ),
                 ),
+              ),
+            ),
+            // 4) 市场 / 服务 文字（同字号，市场深棕、服务浅灰）
+            Positioned(
+              left: d(92),
+              top: d(150),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('市场',
+                      style: TextStyle(
+                          fontSize: d(43),
+                          height: 1.0,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF6E523E))),
+                  SizedBox(width: d(184)),
+                  Text('服务',
+                      style: TextStyle(
+                          fontSize: d(43),
+                          height: 1.0,
+                          color: const Color(0xFF9A9A9E))),
+                ],
+              ),
+            ),
+            // 5) 尊享礼遇（卡片深色区内、与 tab 同高）
+            Positioned(
+              right: d(75),
+              top: d(155),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text('尊享礼遇250000元/年',
+                      style: TextStyle(
+                          fontSize: d(37),
+                          height: 1.0,
+                          color: const Color(0xFFE9C5A7))),
+                  SizedBox(width: d(8)),
+                  Text('›',
+                      style: TextStyle(
+                          fontSize: d(30),
+                          height: 1.0,
+                          color: const Color(0xFFCFB489))),
+                ],
               ),
             ),
           ],
         ),
       );
     }
-    return card;
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: lv == 6 ? d(25) : d(40)),
+      child: card,
+    );
   }
 
   Widget _lowerContent(double u) {
     final lv = _s.blackLevel;
+    if (lv == 6) return _s2Content(u);
     return Container(
-      color: const Color(0xFFF1F2F6),
+      // 原版下半页是自上而下由近白过渡到浅灰的渐变（实测 #FDFDFE→#F0F2F7），
+      // 这样才能让理财师/指数/基金的白卡显出层次。
+      decoration: lv >= 5
+          ? const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xFFFDFDFE),
+                  Color(0xFFF0F2F7),
+                  Color(0xFFF1F3F7)
+                ],
+                stops: [0.0, 0.35, 1.0],
+              ),
+            )
+          : const BoxDecoration(color: Color(0xFFEFF1F6)),
       child: Column(
         children: [
           if (lv == 4) ...[
@@ -1198,6 +1663,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             _pickPair(u),
             _blueIndexStrip(u),
             _etfHotPair(u),
+            _blueBottomTabs(u),
             SizedBox(height: 190 * u),
           ] else ...[
             _serviceBlock(u),
@@ -1210,25 +1676,834 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               ),
             if (lv == 3) _diamondBanner(u),
             _marketCard(u),
-            if (lv == 1) ...[
-              _hotspotCard(u),
-              _fundPair(u, rankSub: '行业均衡TOP'),
-            ],
+            if (lv == 1) _hotspotCard(u),
             if (lv == 2) ...[
               _fundPair(u, rankSub: '行业均衡TOP'),
             ],
             if (lv == 3) _fundPair(u, rankSub: '行业均衡TOP'),
             if (lv == 0) ...[
               _strategyCard(u),
-              _community(u),
             ],
             if (lv >= 5) ...[
               _bigFundCard(u),
               _fundTipBar(u),
+              // 原版 S1 基金上报条到底部四卡之间留白约 248px，补足差值
+              if (lv == 5) SizedBox(height: 29 * u),
               _strategyCard(u),
             ],
             SizedBox(height: 190 * u),
           ],
+        ],
+      ),
+    );
+  }
+
+  // ---------------- S2 黑耀专用布局（坐标取自 1206px 原版截图） ----------------
+
+  Widget _s2SearchBar(double u) {
+    return SizedBox(
+      height: 171 * u,
+      child: Stack(
+        children: [
+          Positioned(
+            left: 38 * u,
+            top: 49 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showAppToast(context, '开发中'),
+              child: Image.asset(_wa('assistant2.png'),
+                  width: 94 * u, height: 94 * u),
+            ),
+          ),
+          Positioned(
+            left: 178 * u,
+            right: 163 * u,
+            top: 39 * u,
+            height: 105 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showAppToast(context, '开发中'),
+              child: Container(
+                padding: EdgeInsets.only(left: 44 * u, right: 50 * u),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(53 * u),
+                ),
+                child: Row(
+                  children: [
+                    Image.asset('assets/img/icon_search_ali.png',
+                        width: 48 * u, height: 48 * u),
+                    SizedBox(width: 18 * u),
+                    Expanded(
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 300),
+                        transitionBuilder: (child, animation) => FadeTransition(
+                          opacity: animation,
+                          child: SlideTransition(
+                            position: Tween<Offset>(
+                              begin: const Offset(0, 0.3),
+                              end: Offset.zero,
+                            ).animate(animation),
+                            child: child,
+                          ),
+                        ),
+                        child: Row(
+                          key: ValueKey(_hintText),
+                          children: [
+                            Flexible(
+                              child: Text(
+                                _hintText,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                    fontSize: 52 * u,
+                                    height: 1.0,
+                                    color: const Color(0xFF111111)),
+                              ),
+                            ),
+                            if (_hintText != _hints[0])
+                              Padding(
+                                padding: EdgeInsets.only(left: 12 * u),
+                                child: Text('热',
+                                    style: TextStyle(
+                                        fontSize: 26 * u,
+                                        height: 1.0,
+                                        color: const Color(0xFFFF4E33))),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Container(
+                        width: 1.4 * u,
+                        height: 56 * u,
+                        color: const Color(0xFFD8D8D8)),
+                    SizedBox(width: 24 * u),
+                    Text('搜索',
+                        style: TextStyle(
+                            fontSize: 52 * u,
+                            height: 1.0,
+                            color: const Color(0xFF8A7B6D))),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            right: 42 * u,
+            top: 61 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _showWalletSettings,
+              child: _WalletYenIcon(
+                  size: 44 * (1206 / 1080) * u, color: const Color(0xFFEED9BC)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _s2AssetSummary(double u) {
+    const labelColor = Color(0xFFC2AC91);
+    const valueColor = Color(0xFFF4DDB7);
+    final total = _s.blackMoneyTotalText.isEmpty
+        ? fenComma(_s.blackMoneyTotal)
+        : _s.blackMoneyTotalText;
+    return SizedBox(
+      height: (_expanded ? 237 : 261) * u,
+      child: Stack(
+        children: [
+          Positioned(
+            left: 38 * u,
+            top: 40 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _showTotalActions,
+              child: Text('总资产(元)',
+                  style: TextStyle(
+                      fontSize: 38 * u, height: 1.0, color: labelColor)),
+            ),
+          ),
+          Positioned(
+            left: 222 * u,
+            top: 28 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => setState(() => _hidden = !_hidden),
+              child: SizedBox(
+                width: 72 * u,
+                height: 66 * u,
+                child: Center(
+                  child: _HeaderEyeIcon(
+                      width: 64 * u, off: _hidden, dark: true, blue: false),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 326 * u,
+            top: 34 * u,
+            height: 56 * u,
+            child: Container(
+              padding: EdgeInsets.only(left: 14 * u, right: 14 * u),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.0),
+                borderRadius: BorderRadius.circular(28 * u),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ColorFiltered(
+                    colorFilter: const ColorFilter.mode(
+                        Color(0xFFE1C28E), BlendMode.srcIn),
+                    child: _HeaderShieldIcon(
+                        size: 48 * u, dark: true, blue: false),
+                  ),
+                  SizedBox(width: 10 * u),
+                  Text('免费升级保障',
+                      style: TextStyle(
+                          fontSize: 38 * u, height: 1.0, color: labelColor)),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            right: 318 * u,
+            top: 40 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _editNumber(
+                title: '修改昨日收益',
+                value: _s.blackEarn,
+                onSaved: (v) => _s.setBlackLicai(earn: v),
+              ),
+              child: Text('昨日收益',
+                  style: TextStyle(fontSize: 38 * u, color: labelColor)),
+            ),
+          ),
+          Positioned(
+            right: 39 * u,
+            top: 40 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _editFamily,
+              child: Text('家庭保障',
+                  style: TextStyle(fontSize: 38 * u, color: labelColor)),
+            ),
+          ),
+          Positioned(
+            left: 944 * u,
+            top: 4 * u,
+            child: Container(
+                width: 1.6 * u,
+                height: 180 * u,
+                color: Colors.white.withValues(alpha: 0.22)),
+          ),
+          Positioned(
+            left: 38 * u,
+            top: 119 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _showTotalActions,
+              child: Text(
+                _hidden ? '****' : total,
+                style: TextStyle(
+                  fontSize: (_hidden ? 68 : 84) * u,
+                  height: 1.0,
+                  color: valueColor,
+                  fontFamily: 'AlipayNumber',
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: _hidden ? 14 * u : 0,
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            right: 320 * u,
+            top: 121 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _editNumber(
+                title: '修改昨日收益',
+                value: _s.blackEarn,
+                onSaved: (v) => _s.setBlackLicai(earn: v),
+              ),
+              child: Text(
+                _hidden
+                    ? '****'
+                    : '${_s.blackEarn >= 0 ? '+' : ''}${fenTz0(_s.blackEarn)}',
+                style: TextStyle(
+                  fontSize: (_hidden ? 68 : 74) * u,
+                  height: 1.0,
+                  color: valueColor,
+                  fontFamily: 'AlipayNumber',
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: _hidden ? 14 * u : 0,
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            right: 39 * u,
+            top: 121 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _editFamily,
+              child: _hidden
+                  ? Text('****',
+                      style: TextStyle(
+                          fontSize: 62 * u,
+                          color: valueColor,
+                          letterSpacing: 10 * u))
+                  : Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Text('${_s.blackFamilyNum}',
+                            style: TextStyle(
+                                fontSize: 76 * u,
+                                height: 1.0,
+                                color: valueColor,
+                                fontFamily: 'AlipayNumber',
+                                fontWeight: FontWeight.w500)),
+                        SizedBox(width: 6 * u),
+                        Text('份',
+                            style:
+                                TextStyle(fontSize: 34 * u, color: valueColor)),
+                      ],
+                    ),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: (_expanded ? 183 : 207) * u,
+            child: Center(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => setState(() => _expanded = !_expanded),
+                child: SizedBox(
+                  width: 140 * u,
+                  height: 56 * u,
+                  child: Center(
+                    child: AnimatedRotation(
+                      turns: _expanded ? 0.5 : 0,
+                      duration: const Duration(milliseconds: 220),
+                      child: Icon(Icons.expand_more,
+                          size: 56 * u, color: const Color(0xFF8C7B69)),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _s2Content(double u) {
+    return Container(
+      color: const Color(0xFF09092A),
+      child: ClipRRect(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(40 * u)),
+        child: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFFFCFCFD),
+                Color(0xFFF7F8FA),
+                Color(0xFFEFF1F6),
+                Color(0xFFEFF1F6)
+              ],
+              stops: [0.0, 0.16, 0.48, 1.0],
+            ),
+          ),
+          child: Column(
+            children: [
+              SizedBox(height: 36 * u),
+              _s2ServiceGrid(u),
+              SizedBox(height: 38 * u),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 57 * u,
+                    height: 9 * u,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF9A7A66),
+                      borderRadius: BorderRadius.circular(4.5 * u),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 39 * u),
+              _s2ServiceRow(u),
+              SizedBox(height: 56 * u),
+              _s2AdvisorCard(u),
+              SizedBox(height: 49 * u),
+              _s2IndexCard(u),
+              SizedBox(height: 26 * u),
+              _s2FundCard(u),
+              SizedBox(height: 42 * u),
+              _s2BottomCards(u),
+              SizedBox(height: 76 * u),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _s2ServiceGrid(double u) {
+    const items = [
+      ('yuebao', '余额宝'),
+      ('wenjianlc', '稳健理财'),
+      ('jijin', '基金'),
+      ('gaoduanlc', '高端理财'),
+      ('huangjin', '黄金'),
+    ];
+    return SizedBox(
+      height: 196 * u,
+      child: Row(
+        children: [
+          for (final item in items)
+            Expanded(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _openService(item.$2),
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: 98 * u,
+                      child: Center(
+                        child: Transform.translate(
+                          offset: Offset(0, 2 * u),
+                          child: _gridIcon(item.$1, 6, 182 * u),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 57 * u),
+                    Text(item.$2,
+                        style: TextStyle(
+                            fontSize: 41 * u,
+                            height: 1.0,
+                            fontWeight: FontWeight.w500,
+                            color: const Color(0xFF181818),
+                            fontFamily: 'SourceHanSans')),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _s2ServiceRow(double u) {
+    const items = [
+      ('s2-service-calendar.png', '服务日历'),
+      ('s2-service-xin.png', '鑫服务'),
+      ('s2-service-v.png', '黑卡V中心'),
+      ('s2-service-gift.png', '邀请有礼'),
+    ];
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 45 * u),
+      child: Row(
+        children: [
+          for (var i = 0; i < items.length; i++) ...[
+            if (i > 0) SizedBox(width: 21 * u),
+            Expanded(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showAppToast(context, '开发中'),
+                child: Container(
+                  height: 172 * u,
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0xFFFFFFFF), Color(0xFFFAFAFC)],
+                    ),
+                    borderRadius: BorderRadius.circular(24 * u),
+                    boxShadow: [
+                      BoxShadow(
+                          color: const Color(0x08000000),
+                          blurRadius: 6 * u,
+                          offset: Offset(0, 2 * u)),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(24 * u),
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          left: 20 * u,
+                          top: 45 * u,
+                          child: Text(items[i].$2,
+                              style: TextStyle(
+                                  fontSize: 35 * u,
+                                  height: 1.0,
+                                  fontWeight: FontWeight.w500,
+                                  color: const Color(0xFF222222),
+                                  fontFamily: 'SourceHanSans')),
+                        ),
+                        Positioned(
+                          right: 0,
+                          bottom: 0,
+                          child: Image.asset(_wa(items[i].$1),
+                              width: 120 * u,
+                              height: 120 * u,
+                              fit: BoxFit.contain),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _s2AdvisorCard(double u) {
+    return Container(
+      height: 188 * u,
+      margin: EdgeInsets.symmetric(horizontal: 36 * u),
+      decoration: BoxDecoration(
+          color: Colors.white, borderRadius: BorderRadius.circular(24 * u)),
+      child: Stack(
+        children: [
+          Positioned(
+            left: 34 * u,
+            top: 12 * u,
+            child: Container(
+              width: 136 * u,
+              height: 136 * u,
+              padding: EdgeInsets.all(3 * u),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color(0xFFCBA269),
+              ),
+              child: ClipOval(
+                child: Image.asset(_wa('advisor-s2.png'),
+                    width: 130 * u, height: 130 * u, fit: BoxFit.cover),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 60 * u,
+            top: 112 * u,
+            child: Container(
+              width: 104 * u,
+              height: 44 * u,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: const Color(0xFF00B578),
+                borderRadius: BorderRadius.circular(22 * u),
+              ),
+              child: Text('在线',
+                  style: TextStyle(
+                      fontSize: 28 * u, height: 1.0, color: Colors.white)),
+            ),
+          ),
+          Positioned(
+            left: 214 * u,
+            top: 42 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showAppToast(context, '开发中'),
+              child: Text('王少杰',
+                  style: TextStyle(
+                      fontSize: 46 * u,
+                      height: 1.0,
+                      fontWeight: FontWeight.w500,
+                      color: const Color(0xFF181818))),
+            ),
+          ),
+          Positioned(
+            left: 214 * u,
+            top: 112 * u,
+            child: Text('黑曜理财师',
+                style: TextStyle(
+                    fontSize: 34 * u,
+                    height: 1.0,
+                    color: const Color(0xFF8A8A8E))),
+          ),
+          Positioned(
+            right: 180 * u,
+            top: 62 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showAppToast(context, '开发中'),
+              child:
+                  Image.asset(_wa('chat.png'), width: 84 * u, height: 82 * u),
+            ),
+          ),
+          Positioned(
+            right: 180 * u,
+            top: 27 * u,
+            child: Container(
+              width: 46 * u,
+              height: 46 * u,
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                  color: Color(0xFFF2473F), shape: BoxShape.circle),
+              child: Text('3',
+                  style: TextStyle(fontSize: 24 * u, color: Colors.white)),
+            ),
+          ),
+          Positioned(
+            right: 70 * u,
+            top: 64 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showAppToast(context, '开发中'),
+              child:
+                  Image.asset(_wa('call.png'), width: 78 * u, height: 74 * u),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _s2IndexCard(double u) {
+    const names = ['上证指数', '深证成指', '创业板指'];
+    const values = ['2961.18', '11790.95', '2768.62'];
+    const changes = ['+0.74%', '-0.92%', '-0.22%'];
+    const colors = [Color(0xFF0E9F7E), Color(0xFF0E9F7E), Color(0xFF0E9F7E)];
+    return Container(
+      height: 188 * u,
+      margin: EdgeInsets.symmetric(horizontal: 43 * u),
+      padding: EdgeInsets.fromLTRB(30 * u, 52 * u, 24 * u, 0),
+      decoration: BoxDecoration(
+          color: Colors.white, borderRadius: BorderRadius.circular(24 * u)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < 3; i++)
+            Expanded(
+              flex: i == 0 ? 107 : (i == 1 ? 101 : 100),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => showAppToast(context, '开发中'),
+                    child: Text('${names[i]} ›',
+                        style: TextStyle(
+                            fontSize: 42 * u,
+                            height: 1.0,
+                            fontWeight: FontWeight.w500,
+                            color: const Color(0xFF242424))),
+                  ),
+                  SizedBox(height: 32 * u),
+                  Row(
+                    children: [
+                      Flexible(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => _editIndex(i, true),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(values[i],
+                                style: TextStyle(
+                                    fontSize: 50 * u,
+                                    height: 1.0,
+                                    color: colors[i],
+                                    fontFamily: 'AlipayNumber',
+                                    fontWeight: FontWeight.w500)),
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 50 * u),
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _editIndex(i, false),
+                        child: Text(changes[i],
+                            style:
+                                TextStyle(fontSize: 28 * u, color: colors[i])),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _s2FundCard(double u) {
+    return Container(
+      height: 426 * u,
+      margin: EdgeInsets.symmetric(horizontal: 43 * u),
+      padding: EdgeInsets.fromLTRB(30 * u, 58 * u, 30 * u, 0),
+      decoration: BoxDecoration(
+          color: Colors.white, borderRadius: BorderRadius.circular(24 * u)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('基金\n自选',
+                  style: TextStyle(
+                      fontSize: 46 * u,
+                      height: 1.35,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF202020))),
+              SizedBox(width: 44 * u),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('星图汇聚MTT50E...',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            fontSize: 42 * u,
+                            height: 1.0,
+                            fontWeight: FontWeight.w400,
+                            color: const Color(0xFF202020))),
+                    SizedBox(height: 14 * u),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 10 * u, vertical: 5 * u),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFF3E6),
+                        borderRadius: BorderRadius.circular(6 * u),
+                      ),
+                      child: Text('超10万人自选 牛年绩优基',
+                          style: TextStyle(
+                              fontSize: 28 * u,
+                              height: 1.0,
+                              color: const Color(0xFFB58C71))),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(width: 12 * u),
+              Padding(
+                padding: EdgeInsets.only(top: 2 * u, right: 48 * u),
+                child: Text('详情',
+                    style: TextStyle(
+                        fontSize: 30 * u,
+                        height: 1.0,
+                        color: const Color(0xFF5B7BA6))),
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text('+5.70%',
+                      style: TextStyle(
+                          fontSize: 52 * u,
+                          height: 1.0,
+                          fontWeight: FontWeight.w500,
+                          color: const Color(0xFFE85B68))),
+                  SizedBox(height: 8 * u),
+                  Text('近6个月涨跌幅',
+                      style: TextStyle(
+                          fontSize: 26 * u,
+                          height: 1.0,
+                          color: const Color(0xFF9A928D))),
+                ],
+              ),
+            ],
+          ),
+          SizedBox(height: 26 * u),
+          Container(
+            height: 169 * u,
+            padding: EdgeInsets.fromLTRB(33 * u, 26 * u, 24 * u, 18 * u),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF4F5F7),
+              borderRadius: BorderRadius.circular(16 * u),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClipOval(
+                  child: Image.asset(_wa('advisor-s2.png'),
+                      width: 48 * u, height: 48 * u, fit: BoxFit.cover),
+                ),
+                SizedBox(width: 14 * u),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('本基金连年正收益，投资体验不错',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: 36 * u,
+                              height: 1.0,
+                              fontWeight: FontWeight.w500,
+                              color: const Color(0xFF202020))),
+                      SizedBox(height: 42 * u),
+                      Text('连续3年取得正收益，产品都有什么亮点？',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: 30 * u,
+                              height: 1.0,
+                              color: const Color(0xFF9A9A9E))),
+                    ],
+                  ),
+                ),
+                SizedBox(width: 10 * u),
+                Text('去了解 ›',
+                    style: TextStyle(
+                        fontSize: 28 * u, color: const Color(0xFF5B7BA6))),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _s2BottomCards(double u) {
+    const titles = ['配底仓', '抓机会', '诊持仓', '盘友圈'];
+    const subs = ['追求稳健', '看行情机会', '看理财建议', '小理蚁聊聊'];
+    return Container(
+      height: 190 * u,
+      margin: EdgeInsets.symmetric(horizontal: 44 * u),
+      decoration: BoxDecoration(
+          color: Colors.white, borderRadius: BorderRadius.circular(20 * u)),
+      child: Row(
+        children: [
+          for (var i = 0; i < 4; i++)
+            Expanded(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showAppToast(context, '开发中'),
+                child: Column(
+                  children: [
+                    SizedBox(height: 56 * u),
+                    Text(titles[i],
+                        style: TextStyle(
+                            fontSize: 42 * u,
+                            height: 1.0,
+                            fontWeight: FontWeight.w600,
+                            color: const Color(0xFF393432))),
+                    SizedBox(height: 21 * u),
+                    Text(subs[i],
+                        style: TextStyle(
+                            fontSize: 26 * u,
+                            height: 1.0,
+                            color: const Color(0xFF9A928D))),
+                  ],
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -1246,49 +2521,55 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   };
 
   /// 宫格几何，全部按 1206px 原版实测。
-  ({double icon, double gap, double font, double rowGap, double padTop, double padBottom})
-      _gridMetrics(int lv) => switch (lv) {
-            4 => (
-                icon: 52.0,
-                gap: 22.0,
-                font: 26.0,
-                rowGap: 31.0,
-                padTop: 24.0,
-                padBottom: 22.0
-              ),
-            2 => (
-                icon: 52.0,
-                gap: 27.0,
-                font: 25.0,
-                rowGap: 26.0,
-                padTop: 25.0,
-                padBottom: 22.0
-              ),
-            5 => (
-                icon: 55.0,
-                gap: 27.0,
-                font: 25.0,
-                rowGap: 22.0,
-                padTop: 25.0,
-                padBottom: 24.0
-              ),
-            6 => (
-                icon: 56.0,
-                gap: 26.0,
-                font: 25.0,
-                rowGap: 22.0,
-                padTop: 18.0,
-                padBottom: 16.0
-              ),
-            _ => (
-                icon: 54.0,
-                gap: 27.0,
-                font: 25.0,
-                rowGap: 22.0,
-                padTop: 24.0,
-                padBottom: 24.0
-              ),
-          };
+  ({
+    double icon,
+    double gap,
+    double font,
+    double rowGap,
+    double padTop,
+    double padBottom
+  }) _gridMetrics(int lv) => switch (lv) {
+        4 => (
+            icon: 92.0,
+            gap: 30.0,
+            font: 56.0,
+            rowGap: 50.0,
+            padTop: 63.0,
+            padBottom: 22.0
+          ),
+        2 => (
+            icon: 100.0,
+            gap: 27.0,
+            font: 38.0,
+            rowGap: 25.0,
+            padTop: 26.0,
+            padBottom: 33.0
+          ),
+        5 => (
+            icon: 100.0,
+            gap: 8.0,
+            font: 49.0,
+            rowGap: 52.0,
+            padTop: 0.0,
+            padBottom: 47.0
+          ),
+        6 => (
+            icon: 56.0,
+            gap: 26.0,
+            font: 25.0,
+            rowGap: 22.0,
+            padTop: 18.0,
+            padBottom: 16.0
+          ),
+        _ => (
+            icon: 100.0,
+            gap: 27.0,
+            font: 38.0,
+            rowGap: 25.0,
+            padTop: 26.0,
+            padBottom: 33.0
+          ),
+      };
 
   /// 按目标色给资源图统一换色，保留原图明暗层次（亮度映射，alpha 不变）。
   Widget _tint(Widget child, Color c, {double gain = 1.92}) {
@@ -1304,66 +2585,160 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
     );
   }
 
-  /// 宫格图标全部取自资源包，不重绘：
-  /// 普通蓝色=fb 亮蓝套；黑卡各档=heika 高清立体套按档调色；S2=黑金。
+  /// 色相旋转(约200°) + 饱和度1.7 的合成矩阵：铜色立体图标 → 亮蓝，alpha 原样保留。
+  static const List<double> _v2BlueMatrix = <double>[
+    -0.9205, 2.2727, -0.3524, 0, 0, //
+    0.4703, 0.1781, 0.3518, 0, 0, //
+    1.0111, 1.4413, -1.4523, 0, 0, //
+    0, 0, 0, 1, 0, //
+  ];
+
+  /// 宫格图标全部取自资源包：V2 通过保 alpha 矩阵转蓝；
+  /// S2 使用原版设计稿的黑金切图，其余黑卡档使用资源包立体套。
   Widget _gridIcon(String name, int lv, double size) {
-    Widget img(String file) =>
-        Image.asset(_wa(file), width: size, height: size, fit: BoxFit.contain);
+    Widget img(String file, [double factor = 1.0]) => Image.asset(_wa(file),
+        width: size * factor, height: size * factor, fit: BoxFit.contain);
     if (lv == 4) {
       final fb =
           _fbIconNames.contains(name) ? 'fb-$name.png' : 'blue-vivid-$name.png';
       return img(fb);
     }
-    final tint = switch (lv) {
-      2 => const Color(0xFF445CA3),
-      3 => const Color(0xFFC89765),
-      5 => const Color(0xFFB87A63),
-      _ => const Color(0xFF8B695C),
-    };
-    if (name == 'zhishu') return _tint(img('grid-zhishu.png'), tint);
-    if (name == 'yanglao') return _tint(img('fb-yanglao.png'), tint);
-    if (name == 'jinjielc') return _tint(img('heika-jinjielc.png'), tint);
-    if (name == 'bangnitou') return _tint(img('hk-quanqiutz.png'), tint);
-    return _tint(img('hk-$name.png'), tint);
-  }
-
-  /// S2 黑金效果：近黑底 + 由黑到金的竖向渐变叠色。
-  Widget _blackGold(Widget child) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        ColorFiltered(
-          colorFilter:
-              const ColorFilter.mode(Color(0xFF17141A), BlendMode.srcIn),
-          child: child,
-        ),
-        Opacity(
-          opacity: 0.72,
-          child: ShaderMask(
-            blendMode: BlendMode.srcIn,
-            shaderCallback: (rect) => const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0xFF17141A), Color(0xFF3A2C1E), Color(0xFFDDB47F)],
-              stops: [0.0, 0.45, 1.0],
-            ).createShader(rect),
-            child: child,
+    if (lv == 6) return img('s2-$name.png');
+    if (lv == 5) {
+      final k = size / 160;
+      if (name == 'zhishu') {
+        return Transform.translate(
+          offset: Offset(0, -3 * k),
+          child: Transform.scale(
+            scaleY: 0.975,
+            child: ColorFiltered(
+              colorFilter:
+                  const ColorFilter.mode(Color(0xFFA1816E), BlendMode.srcIn),
+              child: img('grid-zhishu.png', 0.62),
+            ),
           ),
-        ),
-      ],
-    );
+        );
+      }
+      if (name == 'gupiao') {
+        return Transform.translate(
+          offset: Offset(0, -1 * k),
+          child: Transform.scale(
+            scaleY: 1.02,
+            child: ColorFiltered(
+              colorFilter:
+                  const ColorFilter.mode(Color(0xFF9C7563), BlendMode.srcIn),
+              child: img('icon-gupiao.png', 0.655),
+            ),
+          ),
+        );
+      }
+      if (name == 'baoxian') {
+        return Transform.translate(
+          offset: Offset(3 * k, 1 * k),
+          child: Transform.scale(
+            scaleY: 1.0,
+            child: ColorFiltered(
+              colorFilter:
+                  const ColorFilter.mode(Color(0xFF9C7563), BlendMode.srcIn),
+              child: img('insurance-s1-clean.png', 0.73),
+            ),
+          ),
+        );
+      }
+      if (name == 'jijin') {
+        return Transform.translate(
+          offset: Offset(3 * k, -0.5 * k),
+          child: Transform.scale(
+            scaleX: 1.075,
+            child: img('fortune-jijin.png', 0.655),
+          ),
+        );
+      }
+      final factor = switch (name) {
+        'yuebao' => 0.67,
+        'wenjianlc' => 0.70,
+        'huangjin' => 0.675,
+        'dingqi' => 0.685,
+        'gaoduanlc' => 0.665,
+        'gengduo' => 0.695,
+        _ => 0.69,
+      };
+      final offsetY = switch (name) {
+        'huangjin' => -1.0,
+        'dingqi' => -1.0,
+        'gaoduanlc' => -3.0,
+        _ => 0.0,
+      };
+      return Transform.translate(
+        offset: Offset(0, offsetY * k),
+        child: img('fortune-$name.png', factor),
+      );
+    }
+    String file;
+    double factor = 1.0;
+    switch (name) {
+      case 'gupiao':
+        file = 'icon-gupiao.png';
+        factor = 0.88;
+        break;
+      case 'baoxian':
+        final icon = img('icon-baoxian-alpha.png', 1.05);
+        return Transform.translate(
+          offset: Offset(size * 0.036, 0),
+          child: lv == 2
+              ? ColorFiltered(
+                  colorFilter: const ColorFilter.matrix(_v2BlueMatrix),
+                  child: icon,
+                )
+              : icon,
+        );
+      case 'bangnitou':
+        file = 'icon-bangnitou.png';
+        factor = 0.92;
+        break;
+      case 'zhishu':
+        file = 'grid-zhishu.png';
+        factor = 0.86;
+        break;
+      case 'yanglao':
+        file = 'yanglao-v3.png';
+        factor = 1.0;
+        break;
+      case 'jinjielc':
+        file = 'heika-jinjielc.png';
+        break;
+      default:
+        file = 'hk-$name.png';
+    }
+    final base = img(file, factor);
+    // V2 蓝卡：原版是把同一套立体图标整体色相旋转到蓝色（保留白镂空与明暗）。
+    // 用色相旋转矩阵而不是 BlendMode.color —— 后者会把透明区域涂成不透明色块。
+    if (lv == 2) {
+      return ColorFiltered(
+        colorFilter: const ColorFilter.matrix(_v2BlueMatrix),
+        child: base,
+      );
+    }
+    // 指数+：V1先享为铜色，S1 使用独立样式。
+    if (name == 'zhishu' && lv < 5) {
+      return ColorFiltered(
+        colorFilter: const ColorFilter.mode(Color(0xFF9C7347), BlendMode.srcIn),
+        child: base,
+      );
+    }
+    return base;
   }
 
   Widget _serviceBlock(double u) {
     final lv = _s.blackLevel;
-    return Container(
-      color: Colors.white,
-      child: Column(
-        children: [
-          _serviceGrid(u),
-          if (lv == 6) _subServiceRow(u) else _smallServices(u),
-        ],
-      ),
+    return Column(
+      children: [
+        Container(
+          color: lv >= 5 ? Colors.transparent : Colors.white,
+          child: _serviceGrid(u),
+        ),
+        if (lv == 6) _subServiceRow(u) else if (lv != 5) _smallServices(u),
+      ],
     );
   }
 
@@ -1457,20 +2832,21 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
     };
 
     final g = _gridMetrics(lv);
-    final hk = lv != 4; // 高清立体套自带约 13% 透明留白
-    final iconBox = hk ? g.icon * 1.39 : g.icon;
-    final trim = hk ? g.icon * 0.19 : 0.0;
-    final labelGap = g.gap - trim;
-    final labelFont = g.font;
-    final rowGap = g.rowGap - trim;
+    // k：把 1206 基准设计值换算成 1080 截图实测像素（蓝档保持原基准不动）。
+    final k = lv == 4 ? u : u * (1206 / 1080);
+    final iconBox =
+        (lv == 4 ? g.icon : (lv == 5 ? g.icon * 1.6 : g.icon * 1.12)) * k;
+    final labelGap = lv == 4 ? g.gap * u : (lv == 5 ? 4.0 * k : g.gap * k);
+    final labelFont = lv == 5 ? 38.0 : g.font;
+    final rowGap = (lv == 4 ? g.rowGap : (lv == 5 ? 0.0 : g.rowGap)) * k;
 
-    Widget iconFor(String name) => _gridIcon(name, lv, iconBox * u);
+    Widget iconFor(String name) => _gridIcon(name, lv, iconBox);
 
     Widget cell(int index) {
       final (icon, label) = items[index];
       final iconWidget = iconFor(icon);
       return SizedBox(
-        width: 236 * u,
+        width: (lv == 4 ? 200.0 : 206.4) * k,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => _openService(label),
@@ -1478,19 +2854,19 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               SizedBox(
-                height: iconBox * u,
+                height: iconBox,
                 child: Stack(
                   clipBehavior: Clip.none,
                   alignment: Alignment.center,
                   children: [
-                    if (lv == 6) _blackGold(iconWidget) else iconWidget,
+                    iconWidget,
                     if (tags.containsKey(label))
                       Positioned(
                         top: -8 * u,
                         right: 52 * u,
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                              horizontal: 6 * u, vertical: 2 * u),
+                              horizontal: 8 * u, vertical: 2 * u),
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
                               begin: Alignment.centerLeft,
@@ -1501,7 +2877,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                           ),
                           child: Text(tags[label]!,
                               style: TextStyle(
-                                  fontSize: 18 * u,
+                                  fontSize: 20 * u,
                                   height: 1.15,
                                   color: Colors.white)),
                         ),
@@ -1509,14 +2885,18 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   ],
                 ),
               ),
-              SizedBox(height: labelGap * u),
-              Text(label,
-                  style: TextStyle(
-                      fontSize: labelFont * u,
-                      height: 1.1,
-                      color: lv >= 5
-                          ? const Color(0xFF2E2A28)
-                          : const Color(0xFF3F3A37))),
+              SizedBox(height: labelGap),
+              Transform.translate(
+                offset: Offset(0, lv == 5 ? ((index < 5 ? 2 : 1) * k) : 0),
+                child: Text(label,
+                    style: TextStyle(
+                        fontSize: labelFont * k,
+                        height: 1.1,
+                        fontWeight: FontWeight.w500,
+                        color: lv >= 5
+                            ? const Color(0xFF2E2A28)
+                            : const Color(0xFF3B322C))),
+              ),
             ],
           ),
         ),
@@ -1524,8 +2904,8 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
     }
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-          10 * u, (g.padTop - trim) * u, 10 * u, g.padBottom * u),
+      padding: EdgeInsets.fromLTRB(lv == 5 ? 26 * u : 24 * k, g.padTop * k,
+          lv == 5 ? 26 * u : 24 * k, g.padBottom * k),
       child: Column(
         children: [
           Row(
@@ -1534,7 +2914,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             ],
           ),
           if (items.length > 5) ...[
-            SizedBox(height: rowGap * u),
+            SizedBox(height: rowGap),
             Row(
               children: [
                 for (var i = 5; i < 10 && i < items.length; i++) cell(i),
@@ -1547,28 +2927,42 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   }
 
   Widget _smallServices(double u) {
+    // v：1 单位 = 1 个 1080 截图物理像素（原版实测：图标 46、文字 46、行高 130）。
+    final v = u * (1206 / 1080);
     final items = [
       ('service-calendar.png', '服务日历'),
       ('service-xin.png', '鑫服务'),
       ('service-compare.png', '产品对比'),
       ('service-private.png', '私享会'),
-      ('service-gift.png', '邀请有礼'),
     ];
-    return SizedBox(
-      height: 108 * u,
+    final lv = _s.blackLevel;
+    final background = switch (lv) {
+      2 => const [Color(0xFFF3F4F8), Color(0xFFEFF1F6)],
+      1 => const [Color(0xFFF8F9FB), Color(0xFFF4F5F9)],
+      _ => const [Color(0xFFF7F8FB), Color(0xFFF1F3F7)],
+    };
+    return Container(
+      height: 175 * v,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: background,
+        ),
+      ),
       child: Stack(
         children: [
           Positioned(
-            left: 26 * u,
-            right: 26 * u,
-            top: 8 * u,
-            child: Container(height: 1 * u, color: const Color(0xFFE1E4E9)),
+            left: 26 * v,
+            right: 26 * v,
+            top: 8 * v,
+            child: Container(height: 1 * v, color: const Color(0xFFE1E4E9)),
           ),
           Positioned(
-            left: 30 * u,
+            left: 56 * v,
             right: 0,
-            top: 26 * u,
-            height: 56 * u,
+            top: 28 * v,
+            height: 78 * v,
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               physics: const ClampingScrollPhysics(),
@@ -1576,12 +2970,12 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 children: [
                   for (var i = 0; i < items.length; i++) ...[
                     if (i > 0) ...[
-                      SizedBox(width: 16 * u),
+                      SizedBox(width: 16 * v),
                       Container(
-                          width: 1 * u,
-                          height: 22 * u,
+                          width: 1 * v,
+                          height: 34 * v,
                           color: const Color(0xFFDCD5CF)),
-                      SizedBox(width: 16 * u),
+                      SizedBox(width: (i == 2 ? 70 : 37) * v),
                     ],
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
@@ -1589,26 +2983,29 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                       child: Row(
                         children: [
                           Image.asset(_wa(items[i].$1),
-                              width: 44 * u, height: 44 * u),
-                          SizedBox(width: 4 * u),
+                              width: 40 * v,
+                              height: 40 * v,
+                              fit: BoxFit.contain),
+                          SizedBox(width: 18 * v),
                           Text(items[i].$2,
                               style: TextStyle(
-                                  fontSize: 22 * u,
-                                  color: const Color(0xFF5A4F47))),
+                                  fontSize: 36 * v,
+                                  height: 1.0,
+                                  color: const Color(0xFF66686B))),
                         ],
                       ),
                     ),
                   ],
-                  SizedBox(width: 24 * u),
+                  SizedBox(width: 24 * v),
                 ],
               ),
             ),
           ),
           Positioned(
-            left: 592 * u,
-            bottom: 12 * u,
+            left: 592 * v,
+            bottom: 61 * v,
             child: Container(
-                width: 16 * u, height: 4 * u, color: const Color(0xFF8E7D73)),
+                width: 20 * v, height: 4 * v, color: const Color(0xFF8E7D73)),
           ),
         ],
       ),
@@ -1616,6 +3013,8 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   }
 
   Widget _advisorCard(double u) {
+    // 统一换算成 1080 截图物理像素（原版实测比 1206 基准大约 11.7%）。
+    u = u * (1206 / 1080);
     final lv = _s.blackLevel;
     final named = lv == 2 || lv >= 5;
     final name = switch (lv) {
@@ -1623,45 +3022,63 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
       5 || 6 => '王少杰',
       _ => '财富黑卡理财师',
     };
-    final badge = lv == 2 ? '13' : '9';
+    final badge = '3';
     return Container(
-      height: 102 * u,
-      margin: EdgeInsets.fromLTRB(24 * u, 0, 24 * u, 0),
+      height: (lv == 5 ? 172 : (lv == 2 ? 178 : (lv == 3 ? 200 : 198))) * u,
+      margin: EdgeInsets.fromLTRB(
+          (lv >= 5 ? 40 : 32) * u, 0, (lv >= 5 ? 40 : 32) * u, 0),
       decoration: BoxDecoration(
-          color: Colors.white, borderRadius: BorderRadius.circular(14 * u)),
+          color: Colors.white, borderRadius: BorderRadius.circular(18 * u)),
       child: Stack(
         children: [
           Positioned(
-            left: 16 * u,
-            top: 6 * u,
-            child: ClipOval(
-                child: Image.asset(_wa('advisor-group.png'),
-                    width: 90 * u, height: 90 * u)),
+            left: (lv == 5 ? 18 : 32) * u,
+            top: 14 * u,
+            child: Container(
+              width: (lv == 5 ? 126 : 122) * u,
+              height: (lv == 5 ? 126 : 122) * u,
+              padding: EdgeInsets.all(lv == 2 ? 3 * u : 0),
+              decoration: lv == 2
+                  ? const BoxDecoration(
+                      shape: BoxShape.circle, color: Color(0xFFCBA269))
+                  : null,
+              child: ClipOval(
+                child: Image.asset(
+                  _wa(lv == 5
+                      ? 'advisor-s1.png'
+                      : (named ? 'advisor-s2.png' : 'advisor-group.png')),
+                  width: (lv == 5 ? 126 : 122) * u,
+                  height: (lv == 5 ? 126 : 122) * u,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
           ),
           if (named)
             Positioned(
-              left: 22 * u,
-              top: 76 * u,
+              left: (lv == 5 ? 34 : 54) * u,
+              top: (lv == 5 ? 96 : 112) * u,
               child: Container(
-                height: 22 * u,
-                padding: EdgeInsets.symmetric(horizontal: 7 * u),
+                height: (lv == 5 ? 46 : 52) * u,
+                padding:
+                    EdgeInsets.symmetric(horizontal: (lv == 5 ? 14 : 16) * u),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: const Color(0xFF2ECC71),
-                  borderRadius: BorderRadius.circular(11 * u),
+                  borderRadius: BorderRadius.circular((lv == 5 ? 23 : 26) * u),
                 ),
                 child: Text('在线',
                     style: TextStyle(
-                        fontSize: 15 * u,
+                        fontSize: (lv == 5 ? 32 : 32) * u,
                         height: 1.0,
                         color: Colors.white)),
               ),
             ),
           Positioned(
-            left: 124 * u,
-            top: 0,
-            bottom: 0,
-            right: 150 * u,
+            left: (lv == 5 ? 181 : (lv == 2 ? 190 : 200)) * u,
+            top: (lv == 5 ? 35 : (lv == 2 ? 41 : 0)) * u,
+            bottom: (lv == 5 || lv == 2) ? null : 0,
+            right: 190 * u,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => showAppToast(context, '开发中'),
@@ -1674,22 +3091,20 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                     if (named)
                       Text(name,
                           style: TextStyle(
-                              fontSize: 30 * u,
+                              fontSize: (lv == 5 ? 44 : 44) * u,
                               height: 1.2,
                               fontWeight: FontWeight.w600,
                               color: const Color(0xFF302B29))),
-                    Text(
-                        named
-                            ? (lv >= 5 ? '黑曜理财师' : '财富黑卡理财师')
-                            : name,
+                    if (lv == 5) SizedBox(height: 16 * u),
+                    Text(named ? (lv >= 5 ? '黑曜理财师' : '财富黑卡理财师') : name,
                         style: TextStyle(
-                            fontSize: named ? 20 * u : 30 * u,
+                            fontSize: named ? (lv == 5 ? 32 : 26) * u : 42 * u,
                             height: 1.2,
                             fontWeight:
                                 named ? FontWeight.w400 : FontWeight.w600,
                             color: named
                                 ? (lv >= 5
-                                    ? const Color(0xFFB07A4A)
+                                    ? const Color(0xFF9A928D)
                                     : const Color(0xFF9A928D))
                                 : const Color(0xFF302B29))),
                   ],
@@ -1699,44 +3114,44 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           ),
           if (named)
             Positioned(
-              right: 104 * u,
-              top: 26 * u,
+              right: (lv >= 5 ? 26 : 34) * u,
+              top: 56 * u,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => showAppToast(context, '开发中'),
-                child: Image.asset(_wa('call.png'),
-                    width: 52 * u, height: 52 * u),
+                child:
+                    Image.asset(_wa('call.png'), width: 64 * u, height: 64 * u),
               ),
             ),
           Positioned(
-            right: 20 * u,
-            top: 26 * u,
+            right: (named ? (lv >= 5 ? 134 : 142) : 64) * u,
+            top: 56 * u,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => showAppToast(context, '开发中'),
               child: SizedBox(
-                width: 60 * u,
-                height: 60 * u,
+                width: 84 * u,
+                height: 84 * u,
                 child: Stack(
                   children: [
                     Positioned(
                       left: 0,
                       bottom: 0,
                       child: Image.asset(_wa('chat.png'),
-                          width: 56 * u, height: 54 * u),
+                          width: 78 * u, height: 74 * u),
                     ),
                     Positioned(
                       right: 0,
                       top: 0,
                       child: Container(
-                        width: 30 * u,
-                        height: 30 * u,
+                        width: 40 * u,
+                        height: 40 * u,
                         alignment: Alignment.center,
                         decoration: const BoxDecoration(
                             color: Color(0xFFE8503F), shape: BoxShape.circle),
                         child: Text(badge,
                             style: TextStyle(
-                                fontSize: 16 * u, color: Colors.white)),
+                                fontSize: 22 * u, color: Colors.white)),
                       ),
                     ),
                   ],
@@ -1750,16 +3165,17 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   }
 
   Widget _rewardStrip(double u) {
+    u = u * (1206 / 1080);
     return Container(
-      height: 76 * u,
-      margin: EdgeInsets.fromLTRB(24 * u, 11 * u, 24 * u, 0),
+      height: 140 * u,
+      margin: EdgeInsets.fromLTRB(32 * u, 28 * u, 32 * u, 0),
       decoration: BoxDecoration(
-          color: Colors.white, borderRadius: BorderRadius.circular(14 * u)),
+          color: Colors.white, borderRadius: BorderRadius.circular(18 * u)),
       child: Row(
         children: [
-          SizedBox(width: 16 * u),
-          Image.asset(_wa('reward2.png'), width: 26 * u, height: 36 * u),
-          SizedBox(width: 10 * u),
+          SizedBox(width: 34 * u),
+          Image.asset(_wa('reward2.png'), width: 40 * u, height: 56 * u),
+          SizedBox(width: 14 * u),
           Expanded(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -1769,7 +3185,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style:
-                    TextStyle(fontSize: 23 * u, color: const Color(0xFF5E534C)),
+                    TextStyle(fontSize: 32 * u, color: const Color(0xFF5E534C)),
               ),
             ),
           ),
@@ -1777,43 +3193,39 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             behavior: HitTestBehavior.opaque,
             onTap: () => showAppToast(context, '开发中'),
             child: Container(
-              width: 124 * u,
-              height: 46 * u,
+              width: 170 * u,
+              height: 64 * u,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 border:
-                    Border.all(color: const Color(0xFFD8D1CC), width: 1 * u),
-                borderRadius: BorderRadius.circular(23 * u),
+                    Border.all(color: const Color(0xFFD8D1CC), width: 1.5 * u),
+                borderRadius: BorderRadius.circular(32 * u),
               ),
               child: Text('去领取',
                   style: TextStyle(
-                      fontSize: 22 * u,
+                      fontSize: 30 * u,
                       fontWeight: FontWeight.w600,
                       color: const Color(0xFF2F2A26))),
             ),
           ),
-          SizedBox(width: 14 * u),
+          SizedBox(width: 20 * u),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => setState(() => _rewardVisible = false),
             child:
-                Icon(Icons.close, size: 22 * u, color: const Color(0xFF393431)),
+                Icon(Icons.close, size: 30 * u, color: const Color(0xFF393431)),
           ),
-          SizedBox(width: 16 * u),
+          SizedBox(width: 30 * u),
         ],
       ),
     );
   }
 
   Widget _marketCard(double u) {
+    u = u * (1206 / 1080);
     final lv = _s.blackLevel;
-    final names = lv >= 5
-        ? ['上证指数', '深证成指', '创业板指']
-        : ['上证指数', '道琼斯', '纳斯达克'];
-    final hot = switch (lv) {
-      1 => '央企两万亿投向六张网',
-      _ => '突破2900点！或迎反转好时机',
-    };
+    final names = lv >= 5 ? ['上证指数', '深证成指', '创业板指'] : ['上证指数', '道琼斯', '纳斯达克'];
+    final hot = '突破2900点！或迎反转好时机';
     final values = lv >= 5
         ? const ['2961.18', '11790.95', '2768.62']
         : [_s.blackIdxVal1, _s.blackIdxVal2, _s.blackIdxVal3];
@@ -1823,19 +3235,28 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
     final colors = lv >= 5
         ? const [Color(0xFFDF5C70), Color(0xFF219D7B), Color(0xFF219D7B)]
         : const [Color(0xFF219D7B), Color(0xFF219D7B), Color(0xFFDF5C70)];
-    final hasHot = lv < 5;
+    final hasHot = lv < 5 && lv != 1;
     return Container(
-      height: (hasHot ? 158 : 118) * u,
+      height: (hasHot ? 259 : (lv >= 5 ? 174 : 194)) * u,
       margin: EdgeInsets.fromLTRB(
-          24 * u, hasHot ? 11 * u : 31 * u, 24 * u, 0),
-      padding: EdgeInsets.fromLTRB(24 * u, 20 * u, 24 * u, 0),
+          (lv >= 5 ? 40 : 32) * u,
+          lv < 5
+              ? (lv == 1 ? 42 : (lv == 2 ? 41 : (lv == 3 ? 46 : 42))) * u
+              : 40 * u,
+          (lv >= 5 ? 40 : 32) * u,
+          0),
+      padding: EdgeInsets.fromLTRB(
+          (lv >= 5 ? 22 : 30) * u,
+          (lv == 1 ? 30 : (lv == 5 ? 47 : (hasHot ? 44 : 24))) * u,
+          (lv >= 5 ? 22 : 30) * u,
+          0),
       decoration: BoxDecoration(
-          color: Colors.white, borderRadius: BorderRadius.circular(14 * u)),
+          color: Colors.white, borderRadius: BorderRadius.circular(18 * u)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            height: (hasHot ? 88 : 84) * u,
+            height: (hasHot ? 126 : 118) * u,
             child: Row(
               children: [
                 for (var i = 0; i < 3; i++)
@@ -1848,11 +3269,12 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                           onTap: () => showAppToast(context, '开发中'),
                           child: Text('${names[i]} ›',
                               style: TextStyle(
-                                  fontSize: 26 * u,
+                                  fontSize: 38 * u,
                                   height: 1.1,
+                                  fontWeight: FontWeight.w500,
                                   color: const Color(0xFF403A37))),
                         ),
-                        SizedBox(height: 10 * u),
+                        SizedBox(height: 12 * u),
                         Row(
                           children: [
                             Flexible(
@@ -1864,20 +3286,20 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                                   alignment: Alignment.centerLeft,
                                   child: Text(values[i],
                                       style: TextStyle(
-                                          fontSize: 36 * u,
+                                          fontSize: 40 * u,
                                           height: 1.1,
                                           color: colors[i],
                                           fontFamily: 'AlipayNumber')),
                                 ),
                               ),
                             ),
-                            SizedBox(width: 14 * u),
+                            SizedBox(width: 12 * u),
                             GestureDetector(
                               behavior: HitTestBehavior.opaque,
                               onTap: () => _editIndex(i, false),
                               child: Text(changes[i],
                                   style: TextStyle(
-                                      fontSize: 20 * u, color: colors[i])),
+                                      fontSize: 24 * u, color: colors[i])),
                             ),
                           ],
                         ),
@@ -1889,36 +3311,36 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           ),
           if (hasHot) ...[
             Container(height: 1 * u, color: const Color(0xFFEFF1F5)),
-            SizedBox(height: 6 * u),
+            SizedBox(height: 10 * u),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => showAppToast(context, '开发中'),
               child: Row(
                 children: [
                   Container(
-                    height: 32 * u,
-                    padding: EdgeInsets.symmetric(horizontal: 8 * u),
+                    height: 44 * u,
+                    padding: EdgeInsets.symmetric(horizontal: 10 * u),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: const Color(0xFF806452),
-                      borderRadius: BorderRadius.circular(6 * u),
+                      borderRadius: BorderRadius.circular(7 * u),
                     ),
                     child: Text('每日热评',
                         style:
-                            TextStyle(fontSize: 17 * u, color: Colors.white)),
+                            TextStyle(fontSize: 22 * u, color: Colors.white)),
                   ),
-                  SizedBox(width: 10 * u),
+                  SizedBox(width: 14 * u),
                   Expanded(
                     child: Text(
                       hot,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                          fontSize: 20 * u, color: const Color(0xFF554B46)),
+                          fontSize: 26 * u, color: const Color(0xFF554B46)),
                     ),
                   ),
                   Image.asset(_wa('chevron-navy.png'),
-                      width: 14 * u, height: 18 * u),
+                      width: 20 * u, height: 26 * u),
                 ],
               ),
             ),
@@ -1929,14 +3351,19 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   }
 
   Widget _strategyCard(double u) {
+    u = u * (1206 / 1080);
     final titles = ['配底仓', '抓机会', '诊持仓', '盘友圈'];
     final subtitles = ['追求稳健', '看行情机会', '看理财建议', '小理蚁聊聊'];
     return Container(
-      height: 84 * u,
-      margin: EdgeInsets.fromLTRB(24 * u, 11 * u, 24 * u, 0),
+      height: (_s.blackLevel == 0 ? 180 : 202) * u,
+      margin: EdgeInsets.fromLTRB(
+          (_s.blackLevel >= 5 ? 40 : 32) * u,
+          (_s.blackLevel == 0 ? 33 : 18) * u,
+          (_s.blackLevel >= 5 ? 40 : 32) * u,
+          0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14 * u),
+        borderRadius: BorderRadius.circular(18 * u),
       ),
       child: Row(
         children: [
@@ -1947,12 +3374,12 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   Positioned(
                     left: 0,
                     right: 0,
-                    top: 16 * u,
+                    top: 30 * u,
                     child: Center(
                       child: Text(
                         titles[i],
                         style: TextStyle(
-                          fontSize: 26 * u,
+                          fontSize: (_s.blackLevel == 0 ? 42 : 38) * u,
                           fontWeight: FontWeight.w600,
                           color: const Color(0xFF393432),
                         ),
@@ -1962,12 +3389,12 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   Positioned(
                     left: 0,
                     right: 0,
-                    top: 50 * u,
+                    top: 102 * u,
                     child: Center(
                       child: Text(
                         subtitles[i],
                         style: TextStyle(
-                          fontSize: 18 * u,
+                          fontSize: 26 * u,
                           color: const Color(0xFF9A928D),
                         ),
                       ),
@@ -2063,17 +3490,17 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
 
   Widget _welfareBar(double u) {
     return Container(
-      height: 70 * u,
-      margin: EdgeInsets.only(left: 17 * u, right: 17 * u),
+      height: 96 * u,
+      margin: EdgeInsets.zero,
       decoration: BoxDecoration(
         color: const Color(0xFF0A62EC),
-        borderRadius: BorderRadius.circular(10 * u),
+        borderRadius: BorderRadius.circular(22 * u),
       ),
       child: Row(
         children: [
-          SizedBox(width: 22 * u),
+          SizedBox(width: 28 * u),
           Image.asset(_wa('benefit-title.png'),
-              width: 150 * u, height: 44 * u, fit: BoxFit.contain),
+              width: 180 * u, height: 58 * u, fit: BoxFit.contain),
           const Spacer(),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -2082,14 +3509,14 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               children: [
                 Text('本月专属福利，攒米兑好礼',
                     style: TextStyle(
-                        fontSize: 24 * u, color: const Color(0xFFFFE08A))),
+                        fontSize: 30 * u, color: const Color(0xFFFFE08A))),
                 SizedBox(width: 4 * u),
                 Icon(Icons.chevron_right,
-                    size: 26 * u, color: const Color(0xFFFFE08A)),
+                    size: 32 * u, color: const Color(0xFFFFE08A)),
               ],
             ),
           ),
-          SizedBox(width: 18 * u),
+          SizedBox(width: 22 * u),
         ],
       ),
     );
@@ -2125,20 +3552,20 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   alignment: Alignment.center,
                   children: [
                     _gridIcon(icon, 4, g.icon * u),
-                    if (label == '黄金')
+                    if (label == '更多')
                       Positioned(
-                        top: -10 * u,
-                        right: 0,
+                        top: -28 * u,
+                        right: 4 * u,
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                              horizontal: 6 * u, vertical: 2 * u),
+                              horizontal: 8 * u, vertical: 3 * u),
                           decoration: BoxDecoration(
                             color: const Color(0xFFE8503F),
-                            borderRadius: BorderRadius.circular(5 * u),
+                            borderRadius: BorderRadius.circular(6 * u),
                           ),
-                          child: Text('有惊喜',
+                          child: Text('保玻璃',
                               style: TextStyle(
-                                  fontSize: 18 * u,
+                                  fontSize: 20 * u,
                                   height: 1.1,
                                   color: Colors.white)),
                         ),
@@ -2159,8 +3586,8 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
     }
 
     return Container(
-      padding: EdgeInsets.fromLTRB(
-          10 * u, g.padTop * u, 10 * u, g.padBottom * u),
+      padding:
+          EdgeInsets.fromLTRB(10 * u, g.padTop * u, 10 * u, g.padBottom * u),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
@@ -2180,367 +3607,317 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   }
 
   Widget _sevenDayBanner(double u) {
+    u = u * (1206 / 1179);
     return Container(
-      margin: EdgeInsets.fromLTRB(13 * u, 12 * u, 13 * u, 0),
+      height: 392 * u,
+      margin: EdgeInsets.fromLTRB(20 * u, 38 * u, 20 * u, 0),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFFFECEE), Color(0xFFFFF8F8)],
+          colors: [Color(0xFFFFE9ED), Color(0xFFFFF9FA)],
         ),
-        borderRadius: BorderRadius.circular(18 * u),
+        borderRadius: BorderRadius.circular(30 * u),
       ),
-      child: Column(
+      child: Stack(
         children: [
-          SizedBox(height: 16 * u),
-          Stack(
-            children: [
-              Center(
-                child: Container(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 14 * u, vertical: 4 * u),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                        colors: [Color(0xFFFFD9E0), Color(0xFFFFEFF2)]),
-                    borderRadius: BorderRadius.circular(16 * u),
-                  ),
-                  child: Text('稳健理财',
-                      style: TextStyle(
-                          fontSize: 22 * u,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFFE8503F))),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 7 * u,
+            child: Center(
+              child: Container(
+                padding:
+                    EdgeInsets.symmetric(horizontal: 24 * u, vertical: 5 * u),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFDDE3),
+                  borderRadius: BorderRadius.circular(24 * u),
                 ),
-              ),
-              Positioned(
-                right: 20 * u,
-                top: 16 * u,
-                child: Icon(Icons.close,
-                    size: 28 * u, color: const Color(0xFF8C8681)),
-              ),
-            ],
-          ),
-          SizedBox(height: 14 * u),
-          Text('7日理财好品，兼具灵活与收益',
-              style: TextStyle(
-                  fontSize: 40 * u,
-                  height: 1.1,
-                  fontWeight: FontWeight.w600,
-                  color: const Color(0xFF2E2A28))),
-          SizedBox(height: 14 * u),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (final t in ['超短期', '收益升级', '灵活取用']) ...[
-                Text(t,
+                child: Text('稳健理财',
                     style: TextStyle(
-                        fontSize: 26 * u, color: const Color(0xFFE8503F))),
-                SizedBox(width: 30 * u),
-              ],
-            ],
-          ),
-          SizedBox(height: 18 * u),
-          Container(
-            height: 72 * u,
-            margin: EdgeInsets.symmetric(horizontal: 86 * u),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                  colors: [Color(0xFF1677FF), Color(0xFF3E8BFF)]),
-              borderRadius: BorderRadius.circular(36 * u),
+                        fontSize: 37 * u,
+                        height: 1.0,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFFE8503F))),
+              ),
             ),
-            child: Text('去看看',
-                style: TextStyle(
-                    fontSize: 30 * u,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white)),
           ),
-          SizedBox(height: 20 * u),
+          Positioned(
+            right: 78 * u,
+            top: 58 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showAppToast(context, '开发中'),
+              child: Icon(Icons.close,
+                  size: 42 * u, color: const Color(0xFF8C8681)),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 89 * u,
+            child: Center(
+              child: Text('7日理财好品，兼具灵活与收益',
+                  maxLines: 1,
+                  softWrap: false,
+                  style: TextStyle(
+                      fontSize: 69 * u,
+                      height: 1.0,
+                      letterSpacing: 0.15 * u,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF171717))),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 183 * u,
+            child: Transform.translate(
+              offset: Offset(-3 * u, 0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (final (i, t) in ['超短期', '收益升级', '灵活取用'].indexed) ...[
+                    if (i > 0) SizedBox(width: 69 * u),
+                    Text(t,
+                        style: TextStyle(
+                            fontSize: 36 * u,
+                            height: 1.0,
+                            color: const Color(0xFFC95667))),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            left: 224 * u,
+            right: 224 * u,
+            top: 247 * u,
+            height: 95 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showAppToast(context, '开发中'),
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                      colors: [Color(0xFF1677FF), Color(0xFF3E8BFF)]),
+                  borderRadius: BorderRadius.circular(49 * u),
+                ),
+                child: Text('去看看',
+                    style: TextStyle(
+                        fontSize: 44 * u,
+                        height: 1.0,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white)),
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
 
   Widget _pickPair(double u) {
+    u = u * (1206 / 1179);
     return Padding(
-      padding: EdgeInsets.fromLTRB(13 * u, 12 * u, 13 * u, 0),
+      padding: EdgeInsets.fromLTRB(22 * u, 14 * u, 22 * u, 0),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Container(
-              height: 274 * u,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(18 * u),
-              ),
-              child: Stack(
-                children: [
-                  Positioned(
-                    right: 0,
-                    top: 0,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 14 * u, vertical: 6 * u),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFEAF2FF),
-                        borderRadius: BorderRadius.only(
-                            bottomLeft: Radius.circular(16 * u),
-                            topRight: Radius.circular(18 * u)),
-                      ),
-                      child: Text('基金自选',
-                          style: TextStyle(
-                              fontSize: 26 * u,
-                              fontWeight: FontWeight.w600,
-                              color: const Color(0xFF1677FF))),
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(18 * u, 34 * u, 18 * u, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('泰康安益纯债债券A',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                                fontSize: 27 * u,
-                                fontWeight: FontWeight.w500,
-                                color: const Color(0xFF2E2A28))),
-                        SizedBox(height: 8 * u),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Text('+2.84%',
-                                style: TextStyle(
-                                    fontSize: 32 * u,
-                                    height: 1.1,
-                                    fontWeight: FontWeight.w600,
-                                    color: const Color(0xFFE8503F))),
-                            SizedBox(width: 8 * u),
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 6 * u, vertical: 1 * u),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFEAF2FF),
-                                borderRadius: BorderRadius.circular(4 * u),
-                              ),
-                              child: Text('超30万人关注',
-                                  style: TextStyle(
-                                      fontSize: 16 * u,
-                                      color: const Color(0xFF1677FF))),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 6 * u),
-                        Text('近一年净值增长',
-                            style: TextStyle(
-                                fontSize: 20 * u,
-                                color: const Color(0xFF9AA3AE))),
-                        SizedBox(height: 8 * u),
-                        Container(
-                          width: 104 * u,
-                          height: 40 * u,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF1677FF),
-                            borderRadius: BorderRadius.circular(20 * u),
-                          ),
-                          child: Text('加自选',
-                              style: TextStyle(
-                                  fontSize: 20 * u, color: Colors.white)),
-                        ),
-                        SizedBox(height: 6 * u),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: Image.asset(_wa('fund-spark.png'),
-                              width: 150 * u, height: 58 * u,
-                              fit: BoxFit.contain),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          SizedBox(width: 18 * u),
-          Expanded(
-            child: Container(
-              height: 274 * u,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(18 * u),
-              ),
-              child: Stack(
-                children: [
-                  Positioned(
-                    right: 0,
-                    top: 0,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 14 * u, vertical: 6 * u),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFEAF2FF),
-                        borderRadius: BorderRadius.only(
-                            bottomLeft: Radius.circular(16 * u),
-                            topRight: Radius.circular(18 * u)),
-                      ),
-                      child: Text('股票自选',
-                          style: TextStyle(
-                              fontSize: 26 * u,
-                              fontWeight: FontWeight.w600,
-                              color: const Color(0xFF1677FF))),
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(18 * u, 34 * u, 18 * u, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Text('江苏金租',
-                                style: TextStyle(
-                                    fontSize: 27 * u,
-                                    fontWeight: FontWeight.w500,
-                                    color: const Color(0xFF2E2A28))),
-                            SizedBox(width: 8 * u),
-                            Text('+2.77 %',
-                                style: TextStyle(
-                                    fontSize: 24 * u,
-                                    fontWeight: FontWeight.w600,
-                                    color: const Color(0xFFE8503F))),
-                          ],
-                        ),
-                        SizedBox(height: 8 * u),
-                        Text('创历史新高',
-                            style: TextStyle(
-                                fontSize: 32 * u,
-                                height: 1.1,
-                                fontWeight: FontWeight.w600,
-                                color: const Color(0xFF2E2A28))),
-                        SizedBox(height: 6 * u),
-                        Text('最高价7.88',
-                            style: TextStyle(
-                                fontSize: 20 * u,
-                                color: const Color(0xFF9AA3AE))),
-                        SizedBox(height: 8 * u),
-                        Row(
-                          children: [
-                            Container(
-                              width: 104 * u,
-                              height: 40 * u,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: const Color(0xFF1677FF),
-                                borderRadius: BorderRadius.circular(20 * u),
-                              ),
-                              child: Text('加自选',
-                                  style: TextStyle(
-                                      fontSize: 20 * u, color: Colors.white)),
-                            ),
-                            const Spacer(),
-                            _candles(u),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          Expanded(child: _bluePickCard(u, false)),
+          SizedBox(width: 28 * u),
+          Expanded(child: _bluePickCard(u, true)),
         ],
       ),
     );
   }
 
-  Widget _candles(double u) {
-    const heights = [46.0, 78.0, 62.0, 96.0];
-    const greens = [true, false, true, false];
-    return SizedBox(
-      height: 110 * u,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
+  Widget _bluePickCard(double u, bool stock) {
+    return Container(
+      height: 460 * u,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(28 * u),
+      ),
+      child: Stack(
         children: [
-          for (var i = 0; i < heights.length; i++) ...[
-            Container(
-              width: 26 * u,
-              height: heights[i] * u,
-              decoration: BoxDecoration(
-                color: greens[i]
-                    ? const Color(0xFF12A47A)
-                    : const Color(0xFFE8503F),
-                borderRadius: BorderRadius.circular(3 * u),
+          Positioned(
+            right: 24 * u,
+            top: 30 * u,
+            child: Text(stock ? '股票自选' : '基金自选',
+                style: TextStyle(
+                    fontSize: 34 * u,
+                    height: 1.0,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF1677FF))),
+          ),
+          if (stock) ...[
+            Positioned(
+              left: 17 * u,
+              top: 68 * u,
+              child: Row(
+                children: [
+                  Text('江苏金租',
+                      style: TextStyle(
+                          fontSize: 44 * u,
+                          height: 1.0,
+                          fontWeight: FontWeight.w400,
+                          color: const Color(0xFF202124))),
+                  SizedBox(width: 16 * u),
+                  Text('+2.77 %',
+                      style: TextStyle(
+                          fontSize: 38 * u,
+                          height: 1.0,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFFE8506B))),
+                ],
               ),
             ),
-            if (i != heights.length - 1) SizedBox(width: 10 * u),
+            Positioned(
+              left: 17 * u,
+              top: 140 * u,
+              child: Text('创历史新高',
+                  style: TextStyle(
+                      fontSize: 50 * u,
+                      height: 1.0,
+                      fontWeight: FontWeight.w500,
+                      color: const Color(0xFF202124))),
+            ),
+          ] else ...[
+            Positioned(
+              left: 41 * u,
+              top: 67 * u,
+              child: Text('泰康安益纯债债券A',
+                  style: TextStyle(
+                      fontSize: 44 * u,
+                      height: 1.0,
+                      fontWeight: FontWeight.w400,
+                      color: const Color(0xFF202124))),
+            ),
+            Positioned(
+              left: 40 * u,
+              top: 133 * u,
+              child: Row(
+                children: [
+                  Text('+2.84%',
+                      style: TextStyle(
+                          fontSize: 55 * u,
+                          height: 1.0,
+                          fontFamily: 'AlipayNumber',
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFFE8506B))),
+                  SizedBox(width: 18 * u),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                        horizontal: 10 * u, vertical: 3 * u),
+                    color: const Color(0xFFEAF2FF),
+                    child: Text('超30万人关注',
+                        style: TextStyle(
+                            fontSize: 28 * u,
+                            height: 1.0,
+                            color: const Color(0xFF1677FF))),
+                  ),
+                ],
+              ),
+            ),
           ],
+          Positioned(
+            left: (stock ? 28 : 42) * u,
+            top: 238 * u,
+            child: Text(stock ? '最高价7.88' : '近一年净值增长',
+                style: TextStyle(
+                    fontSize: 42 * u,
+                    height: 1.0,
+                    color: const Color(0xFF9299A3))),
+          ),
+          Positioned(
+            left: (stock ? 28 : 42) * u,
+            bottom: 63 * u,
+            child: Container(
+              width: 166 * u,
+              height: 76 * u,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: const Color(0xFF1677FF),
+                borderRadius: BorderRadius.circular(33 * u),
+              ),
+              child: Text('加自选',
+                  style: TextStyle(
+                      fontSize: 36 * u, height: 1.0, color: Colors.white)),
+            ),
+          ),
+          Positioned(
+            right: (stock ? 8 : 20) * u,
+            bottom: 20 * u,
+            child: Image.asset(
+              _wa(stock ? 'blue-stock-candles.png' : 'blue-fund-chart.png'),
+              width: (stock ? 230 : 255) * u,
+              height: (stock ? 190 : 160) * u,
+              fit: BoxFit.contain,
+            ),
+          ),
         ],
       ),
     );
   }
 
   Widget _blueIndexStrip(double u) {
-    final names = ['道琼斯', '纳斯达克', '标普500'];
-    final values = ['52347.55', '25136.27', '7561.67'];
-    final changes = ['+0.10%', '-0.91%', '-0.40%'];
-    final colors = [
-      const Color(0xFFE8503F),
-      const Color(0xFF12A47A),
-      const Color(0xFF12A47A),
+    u = u * (1206 / 1179);
+    const names = ['道琼斯', '纳斯达克', '标普500'];
+    const values = ['52347.55', '25136.27', '7561.67'];
+    const changes = ['+0.10%', '-0.91%', '-0.40%'];
+    const colors = [
+      Color(0xFFD85C70),
+      Color(0xFF42A39B),
+      Color(0xFF42A39B),
     ];
     return Container(
-      height: 118 * u,
-      margin: EdgeInsets.fromLTRB(13 * u, 24 * u, 13 * u, 0),
-      padding: EdgeInsets.symmetric(horizontal: 24 * u),
+      height: 190 * u,
+      margin: EdgeInsets.fromLTRB(22 * u, 20 * u, 22 * u, 0),
+      padding: EdgeInsets.fromLTRB(82 * u, 40 * u, 20 * u, 0),
       decoration: BoxDecoration(
-        color: const Color(0xFFE9F1FC),
-        borderRadius: BorderRadius.circular(16 * u),
+        color: const Color(0xFFEAF4FD),
+        borderRadius: BorderRadius.circular(28 * u),
       ),
       child: Row(
         children: [
           for (var i = 0; i < 3; i++)
             Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text('${names[i]} ',
-                          style: TextStyle(
-                              fontSize: 30 * u,
-                              color: const Color(0xFF4A5568))),
-                      Text('›',
-                          style: TextStyle(
-                              fontSize: 26 * u,
-                              color: const Color(0xFF9AA3AE))),
-                    ],
-                  ),
-                  SizedBox(height: 8 * u),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Flexible(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: Text(values[i],
-                              style: TextStyle(
-                                  fontSize: 30 * u,
-                                  height: 1.1,
-                                  fontFamily: 'AlipayNumber',
-                                  color: colors[i])),
+              child: Padding(
+                padding: EdgeInsets.only(left: i == 2 ? 12 * u : 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('${names[i]} ›',
+                        style: TextStyle(
+                            fontSize: 42 * u,
+                            height: 1.0,
+                            color: const Color(0xFF42464D))),
+                    SizedBox(height: 14 * u),
+                    Row(
+                      children: [
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(values[i],
+                                style: TextStyle(
+                                    fontSize: 46 * u,
+                                    height: 1.0,
+                                    fontFamily: 'AlipayNumber',
+                                    color: colors[i])),
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 10 * u),
-                      Text(changes[i],
-                          style:
-                              TextStyle(fontSize: 20 * u, color: colors[i])),
-                    ],
-                  ),
-                ],
+                        SizedBox(width: 12 * u),
+                        Text(changes[i],
+                            style: TextStyle(
+                                fontSize: 28 * u,
+                                height: 1.0,
+                                color: colors[i])),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
         ],
@@ -2549,183 +3926,244 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   }
 
   Widget _etfHotPair(double u) {
+    u = u * (1206 / 1179);
     return Padding(
-      padding: EdgeInsets.fromLTRB(13 * u, 24 * u, 13 * u, 0),
+      padding: EdgeInsets.fromLTRB(62 * u, 20 * u, 62 * u, 0),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Container(
-              height: 366 * u,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(18 * u),
-              ),
-              padding: EdgeInsets.fromLTRB(18 * u, 16 * u, 18 * u, 0),
+          Expanded(flex: 41, child: _blueEtfCard(u)),
+          SizedBox(width: 26 * u),
+          Expanded(flex: 59, child: _blueHotCard(u)),
+        ],
+      ),
+    );
+  }
+
+  Widget _blueEtfCard(double u) {
+    const items = [
+      ('1', '科创半导...ETF', '-2.62 %'),
+      ('2', '通信ET...ETF', '-5.64 %'),
+      ('3', '半导体设...ETF', '-2.06 %'),
+    ];
+    return Container(
+      height: 640 * u,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(28 * u),
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            left: 36 * u,
+            top: 26 * u,
+            child: RichText(
+              text: TextSpan(children: [
+                TextSpan(
+                    text: '热',
+                    style: TextStyle(
+                        fontSize: 48 * u,
+                        height: 1.0,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFFD85068))),
+                TextSpan(
+                    text: '门ETF',
+                    style: TextStyle(
+                        fontSize: 48 * u,
+                        height: 1.0,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF202124))),
+              ]),
+            ),
+          ),
+          for (var i = 0; i < items.length; i++) ...[
+            Positioned(
+              left: 34 * u,
+              top: (120 + i * 140) * u,
+              child: Text(items[i].$1,
+                  style: TextStyle(
+                      fontSize: 78 * u,
+                      height: 1.0,
+                      fontWeight: FontWeight.w700,
+                      fontStyle: FontStyle.italic,
+                      color: i == 0
+                          ? const Color(0xFFE96B7B)
+                          : const Color(0xFFF3C1C6))),
+            ),
+            Positioned(
+              left: 140 * u,
+              top: (118 + i * 140) * u,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  RichText(
-                    text: TextSpan(children: [
-                      TextSpan(
-                          text: '热',
-                          style: TextStyle(
-                              fontSize: 30 * u,
-                              fontWeight: FontWeight.w700,
-                              color: const Color(0xFFE8503F))),
-                      TextSpan(
-                          text: '门ETF',
-                          style: TextStyle(
-                              fontSize: 30 * u,
-                              fontWeight: FontWeight.w700,
-                              color: const Color(0xFF2E2A28))),
-                    ]),
-                  ),
-                  SizedBox(height: 12 * u),
-                  for (final item in const [
-                    ('1', '科创半导...ETF', '-2.62 %'),
-                    ('2', '通信ET...ETF', '-5.64 %'),
-                    ('3', '半导体设...ETF', '-2.06 %'),
-                  ]) ...[
-                    Row(
-                      children: [
-                        Text(item.$1,
-                            style: TextStyle(
-                                fontSize: 34 * u,
-                                height: 1.0,
-                                fontWeight: FontWeight.w700,
-                                fontStyle: FontStyle.italic,
-                                color: const Color(0xFFFFC2C8))),
-                        SizedBox(width: 10 * u),
-                        Expanded(
-                          child: Text(item.$2,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                  fontSize: 24 * u,
-                                  color: const Color(0xFF2E2A28))),
-                        ),
-                        Text(item.$3,
-                            style: TextStyle(
-                                fontSize: 22 * u,
-                                color: const Color(0xFF12A47A))),
-                      ],
-                    ),
-                    SizedBox(height: 18 * u),
-                  ],
-                  const Spacer(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      for (var i = 0; i < 3; i++)
-                        Container(
-                          width: i == 0 ? 26 * u : 8 * u,
-                          height: 8 * u,
-                          margin: EdgeInsets.symmetric(horizontal: 4 * u),
-                          decoration: BoxDecoration(
-                            color: i == 0
-                                ? const Color(0xFF1677FF)
-                                : const Color(0xFFD7DEE8),
-                            borderRadius: BorderRadius.circular(4 * u),
-                          ),
-                        ),
-                    ],
-                  ),
-                  SizedBox(height: 18 * u),
+                  Text(items[i].$2,
+                      style: TextStyle(
+                          fontSize: 42 * u,
+                          height: 1.0,
+                          color: const Color(0xFF303238))),
+                  SizedBox(height: 22 * u),
+                  Text(items[i].$3,
+                      style: TextStyle(
+                          fontSize: 42 * u,
+                          height: 1.0,
+                          color: const Color(0xFF42A39B))),
                 ],
               ),
             ),
-          ),
-          SizedBox(width: 18 * u),
-          Expanded(
-            child: Container(
-              height: 366 * u,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(18 * u),
-              ),
-              padding: EdgeInsets.fromLTRB(24 * u, 24 * u, 24 * u, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  RichText(
-                    text: TextSpan(children: [
-                      TextSpan(
-                          text: '投什么',
-                          style: TextStyle(
-                              fontSize: 34 * u,
-                              fontWeight: FontWeight.w700,
-                              color: const Color(0xFF2E2A28))),
-                      TextSpan(
-                          text: '·今日风口',
-                          style: TextStyle(
-                              fontSize: 34 * u,
-                              color: const Color(0xFF2E2A28))),
-                    ]),
-                  ),
-                  SizedBox(height: 18 * u),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('石油石化',
-                              style: TextStyle(
-                                  fontSize: 42 * u,
-                                  height: 1.1,
-                                  fontWeight: FontWeight.w600,
-                                  color: const Color(0xFF2E2A28))),
-                          SizedBox(height: 8 * u),
-                          Text('+1.94 %',
-                              style: TextStyle(
-                                  fontSize: 38 * u,
-                                  height: 1.1,
-                                  fontWeight: FontWeight.w600,
-                                  color: const Color(0xFFE8503F))),
-                        ],
-                      ),
-                      const Spacer(),
-                      Image.asset(_wa('fund-spark.png'),
-                          width: 150 * u, height: 76 * u, fit: BoxFit.contain),
-                    ],
-                  ),
-                  SizedBox(height: 16 * u),
+          ],
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 24 * u,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < 3; i++)
                   Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.fromLTRB(16 * u, 16 * u, 16 * u, 16 * u),
+                    width: i == 0 ? 42 * u : 12 * u,
+                    height: 10 * u,
+                    margin: EdgeInsets.symmetric(horizontal: 5 * u),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF5FF),
-                      borderRadius: BorderRadius.circular(12 * u),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(Icons.diamond,
-                                size: 26 * u, color: const Color(0xFF1677FF)),
-                            SizedBox(width: 6 * u),
-                            Text('石油石化大涨',
-                                style: TextStyle(
-                                    fontSize: 28 * u,
-                                    fontWeight: FontWeight.w600,
-                                    color: const Color(0xFF2E2A28))),
-                          ],
-                        ),
-                        SizedBox(height: 8 * u),
-                        Text('中东局势波谲云诡，国际油价维持高位',
-                            style: TextStyle(
-                                fontSize: 26 * u,
-                                height: 1.35,
-                                color: const Color(0xFF6B7684))),
-                      ],
+                      color: i == 0
+                          ? const Color(0xFF1677FF)
+                          : const Color(0xFFD7DEE8),
+                      borderRadius: BorderRadius.circular(5 * u),
                     ),
                   ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _blueHotCard(double u) {
+    return Container(
+      height: 640 * u,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(28 * u),
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            left: 36 * u,
+            top: 28 * u,
+            child: Text('投什么·今日风口',
+                style: TextStyle(
+                    fontSize: 48 * u,
+                    height: 1.0,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF202124))),
+          ),
+          Positioned(
+            left: 36 * u,
+            top: 136 * u,
+            child: Text('石油石化',
+                style: TextStyle(
+                    fontSize: 64 * u,
+                    height: 1.0,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF202124))),
+          ),
+          Positioned(
+            left: 36 * u,
+            top: 224 * u,
+            child: Text('+1.94 %',
+                style: TextStyle(
+                    fontSize: 58 * u,
+                    height: 1.0,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFFE8506B))),
+          ),
+          Positioned(
+            right: 20 * u,
+            top: 130 * u,
+            child: Image.asset(_wa('blue-oil-chart.png'),
+                width: 260 * u, height: 190 * u, fit: BoxFit.contain),
+          ),
+          Positioned(
+            left: 36 * u,
+            right: 36 * u,
+            bottom: 64 * u,
+            height: 250 * u,
+            child: Container(
+              padding: EdgeInsets.fromLTRB(28 * u, 28 * u, 28 * u, 0),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF1F5FA),
+                borderRadius: BorderRadius.circular(18 * u),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Image.asset(_wa('blue-hot-diamond.png'),
+                          width: 48 * u, height: 48 * u, fit: BoxFit.contain),
+                      SizedBox(width: 12 * u),
+                      Text('石油石化大涨',
+                          style: TextStyle(
+                              fontSize: 42 * u,
+                              height: 1.0,
+                              fontWeight: FontWeight.w600,
+                              color: const Color(0xFF303238))),
+                    ],
+                  ),
+                  SizedBox(height: 24 * u),
+                  Text('中东局势波谲云诡，国际油价维持高位',
+                      style: TextStyle(
+                          fontSize: 36 * u,
+                          height: 1.45,
+                          color: const Color(0xFF6B7684))),
                 ],
               ),
             ),
           ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 24 * u,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < 3; i++)
+                  Container(
+                    width: i == 0 ? 42 * u : 12 * u,
+                    height: 10 * u,
+                    margin: EdgeInsets.symmetric(horizontal: 5 * u),
+                    decoration: BoxDecoration(
+                      color: i == 0
+                          ? const Color(0xFF1677FF)
+                          : const Color(0xFFD7DEE8),
+                      borderRadius: BorderRadius.circular(5 * u),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _blueBottomTabs(double u) {
+    u = u * (1206 / 1179);
+    return SizedBox(
+      height: 180 * u,
+      child: Row(
+        children: [
+          for (final item in const ['理财好品', '理财服务', '盘友圈'])
+            Expanded(
+              child: Center(
+                child: Text(item,
+                    style: TextStyle(
+                        fontSize: 44 * u,
+                        height: 1.0,
+                        fontWeight:
+                            item == '盘友圈' ? FontWeight.w700 : FontWeight.w500,
+                        color: const Color(0xFF24262B))),
+              ),
+            ),
         ],
       ),
     );
@@ -2734,176 +4172,200 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   // ---------------- 黑卡各等级专用板块 ----------------
 
   Widget _hotspotCard(double u) {
+    u = u * (1206 / 1080);
     return Container(
-      margin: EdgeInsets.fromLTRB(35 * u, 26 * u, 35 * u, 0),
-      height: 300 * u,
+      margin: EdgeInsets.fromLTRB(44 * u, 26 * u, 44 * u, 0),
+      height: 640 * u,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22 * u),
+        borderRadius: BorderRadius.circular(24 * u),
       ),
-      padding: EdgeInsets.fromLTRB(28 * u, 24 * u, 28 * u, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: EdgeInsets.fromLTRB(34 * u, 30 * u, 34 * u, 0),
+      child: Stack(
         children: [
-          Row(
-            children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 10 * u, vertical: 3 * u),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE8503F),
-                  borderRadius: BorderRadius.circular(6 * u),
-                ),
-                child: Text('热点',
-                    style: TextStyle(fontSize: 22 * u, color: Colors.white)),
+          Positioned(
+            right: 0,
+            top: 0,
+            child: Opacity(
+              opacity: 0.82,
+              child: Image.asset(
+                _wa('hotspot-newspaper-alpha.png'),
+                width: 210 * u,
+                height: 225 * u,
+                fit: BoxFit.cover,
               ),
-              SizedBox(width: 12 * u),
-              Text('2026年9月30日更新',
-                  style: TextStyle(
-                      fontSize: 22 * u, color: const Color(0xFF9A928D))),
-            ],
+            ),
           ),
-          SizedBox(height: 14 * u),
-          Text('国庆长假，投资何去何从？',
-              style: TextStyle(
-                  fontSize: 40 * u,
-                  height: 1.1,
-                  fontWeight: FontWeight.w600,
-                  color: const Color(0xFF2E2A28))),
-          SizedBox(height: 12 * u),
-          Text('国庆长假前A股成交额创一年多新低，机构复盘建议“持股过节”。同时，债券基金假期计息，在长假前的交易时段买入可享假期收益。',
-              style: TextStyle(
-                  fontSize: 26 * u,
-                  height: 1.4,
-                  color: const Color(0xFF6B625C))),
-          const Spacer(),
-          Row(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('影响维度：',
-                  style: TextStyle(
-                      fontSize: 24 * u, color: const Color(0xFF9A928D))),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 10 * u, vertical: 2 * u),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFF1EA),
-                  borderRadius: BorderRadius.circular(4 * u),
-                ),
-                child: Text('国内市场',
-                    style: TextStyle(
-                        fontSize: 22 * u, color: const Color(0xFFE8503F))),
+              Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                        horizontal: 12 * u, vertical: 4 * u),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF806452),
+                      borderRadius: BorderRadius.circular(7 * u),
+                    ),
+                    child: Text('热评',
+                        style:
+                            TextStyle(fontSize: 28 * u, color: Colors.white)),
+                  ),
+                  SizedBox(width: 14 * u),
+                  Text('2026年9月30日更新',
+                      style: TextStyle(
+                          fontSize: 28 * u, color: const Color(0xFF9A928D))),
+                ],
               ),
+              SizedBox(height: 20 * u),
+              Text('国庆长假，投资何去何从？',
+                  style: TextStyle(
+                      fontSize: 54 * u,
+                      height: 1.1,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF2E2A28))),
+              SizedBox(height: 18 * u),
+              Text(
+                  '国庆长假前A股成交额创一年多新低，机构复盘建议“持股过节”。同时，债券基金假期计息，在长假前的交易时段买入可享假期收益。',
+                  style: TextStyle(
+                      fontSize: 34 * u,
+                      height: 1.4,
+                      color: const Color(0xFF6B625C))),
               const Spacer(),
-              Container(
-                height: 52 * u,
-                padding: EdgeInsets.symmetric(horizontal: 22 * u),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF7A5B45),
-                  borderRadius: BorderRadius.circular(26 * u),
-                ),
-                child: Text('查看报告',
-                    style: TextStyle(fontSize: 26 * u, color: Colors.white)),
+              Row(
+                children: [
+                  Text('影响维度：',
+                      style: TextStyle(
+                          fontSize: 30 * u, color: const Color(0xFF9A928D))),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                        horizontal: 12 * u, vertical: 3 * u),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF1EA),
+                      borderRadius: BorderRadius.circular(5 * u),
+                    ),
+                    child: Text('国内市场',
+                        style: TextStyle(
+                            fontSize: 28 * u, color: const Color(0xFFE8503F))),
+                  ),
+                  const Spacer(),
+                  Container(
+                    height: 68 * u,
+                    padding: EdgeInsets.symmetric(horizontal: 28 * u),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF7A5B45),
+                      borderRadius: BorderRadius.circular(34 * u),
+                    ),
+                    child: Text('查看报告',
+                        style:
+                            TextStyle(fontSize: 32 * u, color: Colors.white)),
+                  ),
+                ],
               ),
+              SizedBox(height: 26 * u),
             ],
           ),
-          SizedBox(height: 20 * u),
         ],
       ),
     );
   }
 
   Widget _fundPair(double u, {required String rankSub}) {
+    u = u * (1206 / 1080);
     return Padding(
-      padding: EdgeInsets.fromLTRB(24 * u, 11 * u, 24 * u, 0),
+      padding: EdgeInsets.fromLTRB(32 * u, 18 * u, 32 * u, 0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
             child: Container(
-              height: 226 * u,
-              padding: EdgeInsets.fromLTRB(24 * u, 22 * u, 24 * u, 0),
+              height: 345 * u,
+              padding: EdgeInsets.fromLTRB(35 * u, 35 * u, 35 * u, 0),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(22 * u),
+                borderRadius: BorderRadius.circular(20 * u),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('基金自选',
                       style: TextStyle(
-                          fontSize: 32 * u,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 46 * u,
+                          fontWeight: FontWeight.w700,
                           color: const Color(0xFF2E2A28))),
-                  SizedBox(height: 12 * u),
+                  SizedBox(height: 16 * u),
                   Text('示例沪深300ETF联接...',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                          fontSize: 26 * u, color: const Color(0xFF6B625C))),
-                  SizedBox(height: 10 * u),
+                          fontSize: 32 * u, color: const Color(0xFF6B625C))),
+                  SizedBox(height: 14 * u),
                   Row(
                     children: [
                       Text('-0.81%',
                           style: TextStyle(
-                              fontSize: 40 * u,
+                              fontSize: 50 * u,
                               height: 1.1,
                               fontWeight: FontWeight.w600,
                               color: const Color(0xFF12A47A))),
-                      SizedBox(width: 10 * u),
+                      SizedBox(width: 12 * u),
                       Container(
                         padding: EdgeInsets.symmetric(
-                            horizontal: 8 * u, vertical: 2 * u),
+                            horizontal: 10 * u, vertical: 3 * u),
                         decoration: BoxDecoration(
                           color: const Color(0xFFEFF5EC),
-                          borderRadius: BorderRadius.circular(4 * u),
+                          borderRadius: BorderRadius.circular(5 * u),
                         ),
                         child: Text('稳健优选',
                             style: TextStyle(
-                                fontSize: 20 * u,
+                                fontSize: 24 * u,
                                 color: const Color(0xFF5C8F4A))),
                       ),
                     ],
                   ),
-                  SizedBox(height: 8 * u),
+                  SizedBox(height: 12 * u),
                   Text('近6月',
                       style: TextStyle(
-                          fontSize: 22 * u, color: const Color(0xFF9A928D))),
+                          fontSize: 28 * u, color: const Color(0xFF9A928D))),
                 ],
               ),
             ),
           ),
-          SizedBox(width: 18 * u),
+          SizedBox(width: 24 * u),
           Expanded(
             child: Container(
-              height: 226 * u,
-              padding: EdgeInsets.fromLTRB(24 * u, 22 * u, 24 * u, 0),
+              height: 345 * u,
+              padding: EdgeInsets.fromLTRB(35 * u, 35 * u, 35 * u, 0),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(22 * u),
+                borderRadius: BorderRadius.circular(20 * u),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(_s.blackLevel == 3 ? '领航清单' : '基金排行',
                       style: TextStyle(
-                          fontSize: 32 * u,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 46 * u,
+                          fontWeight: FontWeight.w700,
                           color: const Color(0xFF2E2A28))),
-                  SizedBox(height: 12 * u),
+                  SizedBox(height: 16 * u),
                   Text(rankSub,
                       style: TextStyle(
-                          fontSize: 22 * u, color: const Color(0xFF9A928D))),
-                  SizedBox(height: 14 * u),
+                          fontSize: 28 * u, color: const Color(0xFF9A928D))),
+                  SizedBox(height: 20 * u),
                   Text('1. 精选基金...+89.07%',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                          fontSize: 26 * u, color: const Color(0xFFE8503F))),
-                  SizedBox(height: 10 * u),
+                          fontSize: 32 * u, color: const Color(0xFFE8503F))),
+                  SizedBox(height: 14 * u),
                   Text('2. 精选基金...+88.69%',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                          fontSize: 26 * u, color: const Color(0xFFE8503F))),
+                          fontSize: 32 * u, color: const Color(0xFFE8503F))),
                 ],
               ),
             ),
@@ -2917,14 +4379,18 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
     final lv = _s.blackLevel;
     final name = lv == 6 ? '星图汇景MTT50E...' : '星图中证半导体产...';
     final pct = lv == 6 ? '+5.70%' : '+83.73%';
-    final sub = lv == 6 ? '超10万人自选 年度绿优基' : '本基金超60万人浏览 高性价比';
+    final sub = lv == 6
+        ? '超10万人自选 年度绿优基'
+        : (lv == 5 ? '本周超60万人浏览  高性价比' : '本基金超60万人浏览 高性价比');
     return Container(
-      margin: EdgeInsets.fromLTRB(35 * u, 26 * u, 35 * u, 0),
-      height: 830 * u,
-      padding: EdgeInsets.fromLTRB(28 * u, 26 * u, 28 * u, 0),
+      margin: EdgeInsets.fromLTRB(44 * u, (lv == 5 ? 20 : 26) * u, 44 * u, 0),
+      height: (lv == 6 ? 830 : (lv == 5 ? 218 : 320)) * u,
+      padding: EdgeInsets.fromLTRB(30 * u, 12 * u, (lv == 5 ? 36 : 30) * u, 0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24 * u),
+        borderRadius: lv == 5
+            ? BorderRadius.vertical(top: Radius.circular(24 * u))
+            : BorderRadius.circular(24 * u),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2932,32 +4398,50 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('基金\n自选',
-                  style: TextStyle(
-                      fontSize: 36 * u,
-                      height: 1.3,
-                      fontWeight: FontWeight.w600,
-                      color: const Color(0xFF2E2A28))),
-              SizedBox(width: 24 * u),
+              Transform.translate(
+                offset: Offset(0, lv == 5 ? 27 * u : 0),
+                child: Text('基金\n自选',
+                    style: TextStyle(
+                        fontSize: 36 * u,
+                        height: lv == 5 ? 1.95 : 1.3,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF2E2A28))),
+              ),
+              SizedBox(width: (lv == 5 ? 66 : 24) * u),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            fontSize: 34 * u,
-                            fontWeight: FontWeight.w500,
-                            color: const Color(0xFF2E2A28))),
-                    SizedBox(height: 10 * u),
-                    Text(sub,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            fontSize: 24 * u,
-                            color: const Color(0xFF9A928D))),
-                  ],
+                child: Transform.translate(
+                  offset: Offset(0, lv == 5 ? 33 * u : 0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: (lv == 5 ? 38 : 34) * u,
+                              fontWeight: FontWeight.w500,
+                              color: const Color(0xFF2E2A28))),
+                      SizedBox(height: 10 * u),
+                      Container(
+                        padding: lv == 5
+                            ? EdgeInsets.symmetric(
+                                horizontal: 8 * u, vertical: 4 * u)
+                            : EdgeInsets.zero,
+                        decoration: lv == 5
+                            ? BoxDecoration(
+                                color: const Color(0xFFF6F0E8),
+                                borderRadius: BorderRadius.circular(5 * u),
+                              )
+                            : null,
+                        child: Text(sub,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                fontSize: (lv == 5 ? 26 : 24) * u,
+                                color: const Color(0xFF9A928D))),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               Column(
@@ -2965,15 +4449,19 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 children: [
                   Text('详情',
                       style: TextStyle(
-                          fontSize: 26 * u, color: const Color(0xFF1677FF))),
-                  SizedBox(height: 8 * u),
+                          fontSize: 26 * u,
+                          color: lv == 5
+                              ? const Color(0xFF9A928D)
+                              : const Color(0xFF1677FF))),
+                  SizedBox(height: (lv == 5 ? 9 : 2) * u),
                   Text(pct,
                       style: TextStyle(
-                          fontSize: 44 * u,
+                          fontSize: (lv == 5 ? 48 : 44) * u,
                           height: 1.1,
-                          fontWeight: FontWeight.w600,
+                          fontWeight:
+                              lv == 5 ? FontWeight.w500 : FontWeight.w600,
                           color: const Color(0xFFE8503F))),
-                  SizedBox(height: 6 * u),
+                  SizedBox(height: 1 * u),
                   Text('近6个月涨跌幅',
                       style: TextStyle(
                           fontSize: 22 * u, color: const Color(0xFF9A928D))),
@@ -2981,15 +4469,17 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               ),
             ],
           ),
-          SizedBox(height: 30 * u),
-          Container(height: 1 * u, color: const Color(0xFFEFF1F5)),
-          const Spacer(),
-          Align(
-            alignment: Alignment.center,
-            child: Image.asset(_wa('fund-logo.png'),
-                width: 240 * u, height: 60 * u, fit: BoxFit.contain),
-          ),
-          SizedBox(height: 40 * u),
+          if (lv != 5) ...[
+            SizedBox(height: 30 * u),
+            Container(height: 1 * u, color: const Color(0xFFEFF1F5)),
+            const Spacer(),
+            Align(
+              alignment: Alignment.center,
+              child: Image.asset(_wa('fund-logo.png'),
+                  width: 240 * u, height: 60 * u, fit: BoxFit.contain),
+            ),
+            SizedBox(height: 40 * u),
+          ],
         ],
       ),
     );
@@ -2997,12 +4487,72 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
 
   Widget _fundTipBar(double u) {
     final lv = _s.blackLevel;
+    if (lv == 5) {
+      return Container(
+        height: 222 * u,
+        margin: EdgeInsets.fromLTRB(44 * u, 0, 44 * u, 0),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(24 * u)),
+        ),
+        child: Container(
+          height: 167 * u,
+          margin: EdgeInsets.symmetric(horizontal: 11 * u),
+          padding: EdgeInsets.fromLTRB(45 * u, 24 * u, 42 * u, 0),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF4F6F9),
+            borderRadius: BorderRadius.circular(16 * u),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ClipOval(
+                    child: Image.asset(_wa('advisor-s1.png'),
+                        width: 40 * u, height: 40 * u, fit: BoxFit.cover),
+                  ),
+                  SizedBox(width: 32 * u),
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(top: 4 * u),
+                      child: Text('基金上报盘面新变化，投资体验不错',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: 37 * u,
+                              letterSpacing: -0.7 * u,
+                              fontWeight: FontWeight.w600,
+                              color: const Color(0xFF9F5458))),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(top: 16 * u),
+                    child: Text('去了解 ›',
+                        style: TextStyle(
+                            fontSize: 26 * u, color: const Color(0xFF8A9BA8))),
+                  ),
+                ],
+              ),
+              SizedBox(height: 12 * u),
+              Text('市场认可度进一步提高，基金有什么亮点？',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                      fontSize: 36 * u, color: const Color(0xFF9A928D))),
+            ],
+          ),
+        ),
+      );
+    }
     return Container(
-      margin: EdgeInsets.fromLTRB(35 * u, 24 * u, 35 * u, 0),
-      padding: EdgeInsets.fromLTRB(24 * u, 20 * u, 24 * u, 20 * u),
+      margin: EdgeInsets.fromLTRB(44 * u, 24 * u, 44 * u, 0),
+      padding: EdgeInsets.fromLTRB(28 * u, 24 * u, 28 * u, 24 * u),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18 * u),
+        // 原版 S1「基金上报」直接印在页面浅灰底上，没有白色卡片
+        color: lv == 5 ? Colors.transparent : Colors.white,
+        borderRadius: BorderRadius.circular(20 * u),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -3019,17 +4569,11 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                    lv == 6
-                        ? '本基金连年正收益，投资体验不错'
-                        : '基金上报提振市场变化，投资体验不错',
+                Text(lv == 6 ? '本基金连年正收益，投资体验不错' : '基金上报提振市场变化，投资体验不错',
                     style: TextStyle(
                         fontSize: 28 * u, color: const Color(0xFF2E2A28))),
                 SizedBox(height: 8 * u),
-                Text(
-                    lv == 6
-                        ? '连续3年取得正收益，产品都有什么亮点？'
-                        : '市场认可度进一步提高，基金有什么亮点？',
+                Text(lv == 6 ? '连续3年取得正收益，产品都有什么亮点？' : '市场认可度进一步提高，基金有什么亮点？',
                     style: TextStyle(
                         fontSize: 24 * u, color: const Color(0xFF9A928D))),
               ],
@@ -3123,93 +4667,22 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   }
 
   Widget _diamondBanner(double u) {
+    u = u * (1206 / 1080);
     return Container(
-      margin: EdgeInsets.fromLTRB(13 * u, 26 * u, 13 * u, 0),
+      margin: EdgeInsets.fromLTRB(32 * u, 26 * u, 32 * u, 0),
       height: 246 * u,
-      decoration: BoxDecoration(
+      child: ClipRRect(
         borderRadius: BorderRadius.circular(20 * u),
-        gradient: const LinearGradient(
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-            colors: [Color(0xFF5C2E14), Color(0xFF9A5622), Color(0xFFC68A46)]),
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            left: 30 * u,
-            top: 26 * u,
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 12 * u, vertical: 4 * u),
-              decoration: BoxDecoration(
-                border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.55), width: 1.2 * u),
-                borderRadius: BorderRadius.circular(6 * u),
-              ),
-              child: Text('黑卡V钻礼遇',
-                  style: TextStyle(fontSize: 22 * u, color: Colors.white)),
-            ),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => showAppToast(context, '开发中'),
+          child: Image.asset(
+            _wa('v3-gift-banner.png'),
+            width: double.infinity,
+            height: 246 * u,
+            fit: BoxFit.cover,
           ),
-          Positioned(
-            left: 30 * u,
-            top: 84 * u,
-            child: Text('定制资产计划书领999V钻',
-                style: TextStyle(
-                    fontSize: 44 * u,
-                    height: 1.1,
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFFFFF3E2))),
-          ),
-          Positioned(
-            left: 30 * u,
-            top: 148 * u,
-            child: Row(
-              children: [
-                Text('可兑话费红包等好礼',
-                    style: TextStyle(
-                        fontSize: 26 * u,
-                        color: const Color(0xFFF4DCBE))),
-                SizedBox(width: 24 * u),
-                Container(
-                  height: 52 * u,
-                  padding: EdgeInsets.symmetric(horizontal: 26 * u),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF3A1C0A),
-                    borderRadius: BorderRadius.circular(26 * u),
-                  ),
-                  child: Text('去看看',
-                      style: TextStyle(fontSize: 26 * u, color: Colors.white)),
-                ),
-              ],
-            ),
-          ),
-          Positioned(
-            left: 30 * u,
-            bottom: 18 * u,
-            child: Row(
-              children: [
-                for (var i = 0; i < 3; i++)
-                  Container(
-                    width: i == 0 ? 26 * u : 8 * u,
-                    height: 8 * u,
-                    margin: EdgeInsets.only(right: 6 * u),
-                    decoration: BoxDecoration(
-                      color: i == 0
-                          ? const Color(0xFF6FA8FF)
-                          : Colors.white.withValues(alpha: 0.45),
-                      borderRadius: BorderRadius.circular(4 * u),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          Positioned(
-            right: 24 * u,
-            bottom: 24 * u,
-            child: Image.asset(_wa('reward2.png'),
-                width: 120 * u, height: 140 * u, fit: BoxFit.contain),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -3459,6 +4932,8 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
         );
       },
     );
+    // showAppDialog 在退场动画开始时返回，输入框在动画期间仍会重建。
+    await Future<void>.delayed(M.dialog);
     controller.dispose();
     return result;
   }
@@ -3602,7 +5077,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           subtitle: '请输入搜索框提示文字',
           initial: _hintText,
         );
-        if (result != null) setState(() => _hintText = result);
+        if (result != null) setState(() => _editedHint = result);
       case 'advisor':
         setState(() => _advisorVisible = !_advisorVisible);
       case 'member':
@@ -3762,7 +5237,7 @@ class _HeaderShieldIcon extends StatelessWidget {
   }
 }
 
-/// 搜索框右侧的“钱包 / ¥”图标，直接使用资源包内的原版 SVG。
+/// 搜索框右侧的“钱包 / ¥”图标，使用资源包内的透明原版切图。
 class _WalletYenIcon extends StatelessWidget {
   final double size;
   final Color color;
@@ -3771,12 +5246,14 @@ class _WalletYenIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SvgPicture.asset(
-      _wa('fortune-header-wallet.svg'),
-      width: size,
-      height: size,
+    return ColorFiltered(
       colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+      child: Image.asset(
+        _wa('wallet-s1-gold.png'),
+        width: size,
+        height: size * (51 / 44),
+        fit: BoxFit.fill,
+      ),
     );
   }
 }
-

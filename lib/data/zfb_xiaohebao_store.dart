@@ -64,7 +64,8 @@ class ZfbXiaohebaoStore extends ChangeNotifier {
   final Random _rnd = Random();
 
   String _randBg() => kHebaoBgOptions[_rnd.nextInt(kHebaoBgOptions.length)];
-  String _randAvatar() => kHebaoAvatarOptions[_rnd.nextInt(kHebaoAvatarOptions.length)];
+  String _randAvatar() =>
+      kHebaoAvatarOptions[_rnd.nextInt(kHebaoAvatarOptions.length)];
 
   /// 预设 3 个荷包（对标 APK 默认数据）
   final List<Hebao> list = [
@@ -122,6 +123,13 @@ class ZfbXiaohebaoStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// 修改标题前的 emoji
+  void setEmoji(int index, String emoji) {
+    if (index < 0 || index >= list.length) return;
+    list[index].emoji = emoji.trim().isEmpty ? list[index].emoji : emoji.trim();
+    notifyListeners();
+  }
+
   /// 删除此荷包
   void removeAt(int index) {
     if (index < 0 || index >= list.length) return;
@@ -171,6 +179,14 @@ class ZfbXiaohebaoStore extends ChangeNotifier {
     if (index < 0 || index >= list.length) return;
     if (list[index].avatars.isEmpty) return;
     list[index].avatars.removeAt(0);
+    notifyListeners();
+  }
+
+  /// 删除指定位置的成员头像
+  void removeAvatarAt(int index, int slot) {
+    if (index < 0 || index >= list.length) return;
+    if (slot < 0 || slot >= list[index].avatars.length) return;
+    list[index].avatars.removeAt(slot);
     notifyListeners();
   }
 

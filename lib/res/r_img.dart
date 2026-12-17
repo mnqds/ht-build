@@ -1120,7 +1120,11 @@ class RImg {
   static const String iconAlipayTransMoneyBgMyself = 'assets/img/icon_alipay_trans_money_bg_myself.png';
   static const String iconAlipayTransMoneyBgMyself2Bg = 'assets/img/icon_alipay_trans_money_bg_myself_2_bg.png';
   static const String iconAlipayTransMoneyBgOpponent = 'assets/img/icon_alipay_trans_money_bg_opponent.png';
+
+  /// 对标原版重绘的转账整卡背景：¥ 圆环图标移到 28..124（原素材偏右约 20px 且略扁）
+  static const String iconAlipayTransMoneyBgFixed = 'assets/img/icon_alipay_trans_money_bg_fixed.png';
   static const String iconAlipayTransMoneyBgOpponent2Bg = 'assets/img/icon_alipay_trans_money_bg_opponent_2_bg.png';
+
   /// 转账气泡左侧圆形¥图标（从原背景图裁出，用于 iOS 小尺寸卡片）
   static const String alipayTransIosIcon = 'assets/img/alipay_trans_ios_icon.png';
   static const String iconAlipayTransMoneyBottom = 'assets/img/icon_alipay_trans_money_bottom.png';
@@ -2457,6 +2461,21 @@ class RImg {
   static const String XingtuAliMoreHuiyuan = 'assets/img/xingtu_ali_more_huiyuan.png';
   static const String XingtuAliMoreJiaoguan = 'assets/img/xingtu_ali_more_jiaoguan.png';
   static const String XingtuAliMoreJiebei = 'assets/img/xingtu_ali_more_jiebei.png';
+  static const String XingtuAliMoreJindou = 'assets/img/xingtu_ali_more_jindou.png';
+  static const String XingtuAliMoreLicai = 'assets/img/xingtu_ali_more_licai.png';
+  static const String XingtuAliGridGengduo = 'assets/img/xingtu_ali_grid_gengduo.png';
+  static const String XingtuAliGridHuangjin = 'assets/img/xingtu_ali_grid_huangjin.png';
+  static const String XingtuAliGridMayibao = 'assets/img/xingtu_ali_grid_mayibao.png';
+  static const String XingtuAliGridTaobaosg = 'assets/img/xingtu_ali_grid_taobaosg.png';
+  static const String XingtuAliGridJiebei = 'assets/img/xingtu_ali_grid_jiebei.png';
+  static const String XingtuAliGridShenghuojf = 'assets/img/xingtu_ali_grid_shenghuojf.png';
+  static const String XingtuAliGridShoujiyyt = 'assets/img/xingtu_ali_grid_shoujiyyt.png';
+  static const String XingtuAliGridXinyongka = 'assets/img/xingtu_ali_grid_xinyongka.png';
+  static const String XingtuAliGridSenlin = 'assets/img/xingtu_ali_grid_senlin.png';
+  static const String XingtuAliGridMiaosha = 'assets/img/xingtu_ali_grid_miaosha.png';
+  static const String XingtuAliGridZhuanzhang = 'assets/img/xingtu_ali_grid_zhuanzhang.png';
+  static const String XingtuAliGridCainiao = 'assets/img/xingtu_ali_grid_cainiao.png';
+  static const String XingtuAliGridBaba = 'assets/img/xingtu_ali_grid_baba.png';
   static const String XingtuAliMoreJijin = 'assets/img/xingtu_ali_more_jijin.png';
   static const String XingtuAliMoreJingxi = 'assets/img/xingtu_ali_more_jingxi.png';
   static const String XingtuAliMoreJiuye = 'assets/img/xingtu_ali_more_jiuye.png';
@@ -2929,5 +2948,155 @@ class RImg {
   static const String AliPayCodeInstalment = 'assets/img/ali_paycode_instalment.png';
   static const String AliPayCodeTransfer = 'assets/img/ali_paycode_transfer.png';
   static const String AliPayCodeArrow = 'assets/img/ali_paycode_arrow.png';
+  static const String AliPayCodeHeader = 'assets/img/ali_paycode_header.jpg';
+  static const String AliPayCodeBarcode = 'assets/img/ali_paycode_barcode.png';
+  static const String AliPayCodeQrcode = 'assets/img/ali_paycode_qrcode.png';
+  static const String AliPayCodeQrLogo = 'assets/img/ali_paycode_qr_logo.png';
+  static const String AliPayCodeMerchant = 'assets/img/ali_paycode_merchant.png';
+  static const String AliPayCodeMethodArrow = 'assets/img/ali_paycode_method_arrow.png';
+  static const String AliPayCodeMethodYuebao = 'assets/img/ali_paycode_method_yuebao.png';
+  static const String AliPayCodeMethodHuabei = 'assets/img/ali_paycode_method_huabei.png';
+  static const String AliPayCodeMethodBalance = 'assets/img/ali_paycode_method_balance.png';
+  static const String AliPayCodeMethodHuabeiFq = 'assets/img/ali_paycode_method_huabei_fq.png';
+  static const String AliPayCodeMethodComm = 'assets/img/ali_paycode_method_comm.png';
+  static const String AliPayCodeMethodIcbc = 'assets/img/ali_paycode_method_icbc.png';
+  static const String AliPayCodePromo = 'assets/img/ali_paycode_promo.png';
 
+  // ── 商家服务页（ali-receipts 资源包）──
+  static const String receiptsActivityTab = 'assets/img/receipts_activity_tab.png';
+  static const String receiptsAvatarEmpty = 'assets/img/receipts_avatar_empty.png';
+  static const String receiptsChevronUp = 'assets/img/receipts_chevron_up.png';
+  static const String receiptsCoin1 = 'assets/img/receipts_coin_1.png';
+  static const String receiptsCoin30 = 'assets/img/receipts_coin_30.png';
+  static const String receiptsCoinGift = 'assets/img/receipts_coin_gift.png';
+  static const String receiptsCoinGray = 'assets/img/receipts_coin_gray.png';
+  static const String receiptsEditPen = 'assets/img/receipts_edit_pen.png';
+  static const String receiptsGear = 'assets/img/receipts_gear.png';
+  static const String receiptsListCart = 'assets/img/receipts_list_cart.png';
+  static const String receiptsListGift = 'assets/img/receipts_list_gift.png';
+  static const String receiptsListHuabei = 'assets/img/receipts_list_huabei.png';
+  static const String receiptsListMember = 'assets/img/receipts_list_member.png';
+  static const String receiptsListOrders = 'assets/img/receipts_list_orders.png';
+  static const String receiptsListOrderAssistant = 'assets/img/receipts_list_order_assistant.png';
+  static const String receiptsListQr = 'assets/img/receipts_list_qr.png';
+  static const String receiptsListRecharge = 'assets/img/receipts_list_recharge.png';
+  static const String receiptsListScan = 'assets/img/receipts_list_scan.png';
+  static const String receiptsListTouch = 'assets/img/receipts_list_touch.png';
+  static const String receiptsScan = 'assets/img/receipts_scan.png';
+  static const String receiptsServiceAvatar = 'assets/img/receipts_service_avatar.png';
+  static const String receiptsShieldBadge = 'assets/img/receipts_shield_badge.png';
+  static const String receiptsSpeaker = 'assets/img/receipts_speaker.png';
+  static const String receiptsSvcHuabei = 'assets/img/receipts_svc_huabei.png';
+  static const String receiptsSvcLoan = 'assets/img/receipts_svc_loan.png';
+  static const String receiptsSvcOrders = 'assets/img/receipts_svc_orders.png';
+  static const String receiptsSvcQr = 'assets/img/receipts_svc_qr.png';
+  static const String receiptsSvcShop = 'assets/img/receipts_svc_shop.png';
+  static const String receiptsSvcTools = 'assets/img/receipts_svc_tools.png';
+  static const String rrEmpty = 'assets/img/rr_empty.png';
+  static const String rrChipCoin = 'assets/img/rr_chip_coin.png';
+  static const String rrPointsCoin = 'assets/img/rr_points_coin.png';
+  static const String rrPerk = 'assets/img/rr_perk.png';
+  static const String rrChevronBlue = 'assets/img/rr_chevron_blue.png';
+  static const String rrAvatarFriend = 'assets/img/rr_avatar_friend.jpg';
+  static const String rrAvatarNan = 'assets/img/rr_avatar_nan.png';
+  static const String mbAnquan = 'assets/img/mb_anquan.png';
+  static const String mbEye = 'assets/img/mb_eye.png';
+  static const String mbZhuanzhang = 'assets/img/mb_zhuanzhang.png';
+  static const String mbYinhangka = 'assets/img/mb_yinhangka.png';
+  static const String mbQinqingka = 'assets/img/mb_qinqingka.png';
+  static const String mbXiaohebao = 'assets/img/mb_xiaohebao.png';
+  static const String mbMianfei = 'assets/img/mb_mianfei.png';
+  static const String mbHongbao = 'assets/img/mb_hongbao.png';
+  static const String mbDuokacz = 'assets/img/mb_duokacz.png';
+  static const String mbArrowBlue = 'assets/img/mb_arrow_blue.png';
+
+  // ── 借呗（原版 ali-jiebei 素材）──
+  static const String aliJiebeiBackDark = 'assets/img/ali_jiebei_back_dark.png';
+  static const String aliJiebeiKefuDark = 'assets/img/ali_jiebei_kefu_dark.png';
+  static const String aliJiebeiYonghuDark = 'assets/img/ali_jiebei_yonghu_dark.png';
+  static const String aliJiebeiKefu = 'assets/img/ali_jiebei_kefu.png';
+  static const String aliJiebeiYonghu = 'assets/img/ali_jiebei_yonghu.png';
+  static const String aliJiebeiInfoSvg = 'assets/img/ali_jiebei_info.svg';
+  static const String aliJiebeiArrowRightSvg = 'assets/img/ali_jiebei_arrow_right.svg';
+  static const String aliJiebeiFooter = 'assets/img/ali_jiebei_footer.jpg';
+  static const String aliJiebeiWeikaitong = 'assets/img/ali_jiebei_weikaitong.jpg';
+
+  // ── 手机营业厅（原版 ali-mobilehall 素材）──
+  static const String aliMobilehallBack = 'assets/img/ali_mobilehall_back.png';
+  static const String aliMobilehallTagDrop =
+      'assets/img/ali_mobilehall_tag_drop.png';
+  static const String aliMobilehallCapMore =
+      'assets/img/ali_mobilehall_cap_more.png';
+  static const String aliMobilehallCapClose =
+      'assets/img/ali_mobilehall_cap_close.png';
+  static const String aliMobilehallUnicom =
+      'assets/img/ali_mobilehall_unicom.png';
+  static const String aliMobilehallContact =
+      'assets/img/ali_mobilehall_contact.png';
+  static const String aliMobilehallRedpacket =
+      'assets/img/ali_mobilehall_redpacket.png';
+  static const String aliMobilehallRpArrow =
+      'assets/img/ali_mobilehall_rp_arrow.png';
+  static const String aliMobilehallAutoIcon =
+      'assets/img/ali_mobilehall_auto_icon.png';
+  static const String aliMobilehallAutoArrow =
+      'assets/img/ali_mobilehall_auto_arrow.png';
+  static const String aliMobilehallCoin = 'assets/img/ali_mobilehall_coin.png';
+  static const String aliMobilehallSignCoin =
+      'assets/img/ali_mobilehall_sign_coin.png';
+  static const String aliMobilehallRedBadge =
+      'assets/img/ali_mobilehall_red_badge.png';
+  static const String aliMobilehallDuckFloat =
+      'assets/img/ali_mobilehall_duck_float.png';
+  static const String aliMobilehallDuckSmall =
+      'assets/img/ali_mobilehall_duck_small.png';
+  static const String aliMobilehallNavCharge =
+      'assets/img/ali_mobilehall_nav_charge.png';
+  static const String aliMobilehallNavHall =
+      'assets/img/ali_mobilehall_nav_hall.png';
+  static const String aliMobilehallNavMe =
+      'assets/img/ali_mobilehall_nav_me.png';
+
+  // ── 我的信用卡（原版 ali-credit-card 素材）──
+  static const String aliCreditBack = 'assets/img/ali_credit_back.png';
+  static const String aliCreditCardArrow =
+      'assets/img/ali_credit_card_arrow.png';
+  static const String aliCreditCardMenu = 'assets/img/ali_credit_card_menu.png';
+  static const String aliCreditChevron = 'assets/img/ali_credit_chevron.png';
+  static const String aliCreditClose = 'assets/img/ali_credit_close.png';
+  static const String aliCreditIconConsume =
+      'assets/img/ali_credit_icon_consume.png';
+  static const String aliCreditIconLoan = 'assets/img/ali_credit_icon_loan.png';
+  static const String aliCreditIconMore = 'assets/img/ali_credit_icon_more.png';
+  static const String aliCreditIconPoints =
+      'assets/img/ali_credit_icon_points.png';
+  static const String aliCreditIconPrivilege =
+      'assets/img/ali_credit_icon_privilege.png';
+  static const String aliCreditIconRecords =
+      'assets/img/ali_credit_icon_records.png';
+  static const String aliCreditLucky = 'assets/img/ali_credit_lucky.png';
+  static const String aliCreditMore = 'assets/img/ali_credit_more.png';
+  static const String aliCreditStripArrow =
+      'assets/img/ali_credit_strip_arrow.png';
+  static const String aliCreditAmountArrow =
+      'assets/img/ali_credit_amount_arrow.png';
+  static const String aliCreditWmCcb = 'assets/img/ali_credit_wm_ccb.png';
+  static const String aliCreditWmCitic = 'assets/img/ali_credit_wm_citic.png';
+  static const String aliCreditWmSpdb = 'assets/img/ali_credit_wm_spdb.png';
+
+  // ── 转账（原版 ali-transfer 素材）──
+  static const String aliTrShield = 'assets/img/ali_tr_shield.png';
+  static const String aliTrRecord = 'assets/img/ali_tr_record.png';
+  static const String aliTrToolSchedule = 'assets/img/ali_tr_tool_schedule.png';
+  static const String aliTrToolMulti = 'assets/img/ali_tr_tool_multi.png';
+  static const String aliTrToolAa = 'assets/img/ali_tr_tool_aa.png';
+  static const String aliTrQinqingka = 'assets/img/ali_tr_qinqingka.png';
+  static const String aliTrPocket = 'assets/img/ali_tr_pocket.png';
+  static const String aliTrToAccount = 'assets/img/ali_tr_toaccount.png';
+  static const String aliTrToCard = 'assets/img/ali_tr_tocard.png';
+  static const String aliTrQrCode = 'assets/img/ali_tr_qrcode.png';
+  static const String aliTrChannels = 'assets/img/ali_tr_channels.png';
+  static const String aliTrEye = 'assets/img/ali_tr_eye.png';
+  static const String aliTrMagnifier = 'assets/img/ali_tr_magnifier.png';
+  static const String aliTrAvatar = 'assets/img/ali_tr_avatar.png';
 }

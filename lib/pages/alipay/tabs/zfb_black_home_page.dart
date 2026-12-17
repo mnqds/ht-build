@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,15 +7,22 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../data/zfb_theme_store.dart';
 import '../../../res/r_img.dart';
 import '../../../widgets/common/ui.dart';
+import '../zfb_black_service_msg_page.dart';
 import '../zfb_cainiao_page.dart';
 import '../zfb_chuxing_page.dart';
 import '../zfb_kabao_page.dart';
 import '../zfb_pay_code_page.dart';
 import '../zfb_scan_page.dart';
+import '../zfb_scale.dart';
 import '../zfb_shouji_chongzhi_page.dart';
 import '../zfb_shenghuo_jf_page.dart';
 import '../zfb_yibao_page.dart';
 import '../zfb_gengduo_page.dart';
+import '../zfb_merchant_transfer_page.dart';
+import '../zfb_credit_loan_page.dart';
+import '../zfb_mobile_hall_page.dart';
+import '../zfb_credit_card_page.dart';
+import '../zfb_transfer_page.dart';
 
 /// 新版星图小支首页。所有位置均以原版 1206px 截图实测值换算。
 class ZfbBlackHomePage extends StatefulWidget {
@@ -383,128 +390,112 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
   }
 
   Widget _appsAndCommon(double u) {
+    // 原版实测（1080px）：网格 x[32..1048] y[453..864]，格子 203.2x205.5；
+    // 常用白卡 x[33..1046] y[902..1251]，格子 190x165；图标 ink 90 / 常用 86
     const apps = [
-      (RImg.xingtuAliHomeShoujicz, '手机充值'),
-      (RImg.xingtuAliHomeShenghuojf, '生活缴费'),
-      (RImg.xingtuAliHomeZhuanzhang, '转账'),
-      (RImg.xingtuAliHomeWodekd, '我的快递'),
-      (RImg.xingtuAliHomeYuebao, '余额宝'),
-      (RImg.xingtuAliHomeTaopiaopiao, '淘票票'),
-      (RImg.xingtuAliHomeCainiao, '菜鸟'),
-      (RImg.xingtuAliHomeYibao, '医保'),
-      (RImg.xingtuAliHomeGupiao, '股票'),
-      (RImg.xingtuAliHomeGengduo, '更多'),
+      (RImg.XingtuAliGridJiebei, '借呗'),
+      (RImg.XingtuAliGridShenghuojf, '生活缴费'),
+      (RImg.XingtuAliGridShoujiyyt, '手机营业厅'),
+      (RImg.XingtuAliGridXinyongka, '我的信用卡'),
+      (RImg.XingtuAliGridSenlin, '蚂蚁森林'),
+      (RImg.XingtuAliGridMiaosha, '天天秒杀'),
+      (RImg.XingtuAliGridZhuanzhang, '转账'),
+      (RImg.XingtuAliGridCainiao, '菜鸟'),
+      (RImg.XingtuAliGridBaba, '芭芭农场'),
+      (RImg.XingtuAliGridGengduo, '更多'),
     ];
-    return SizedBox(
-      // 原 APK：应用网格 452 + 白卡（顶部留 37 + 374）= 32+452+411 = 895，白卡底边 y=1354
-      height: 895 * u,
-      child: Column(
-        children: [
-          SizedBox(height: 32 * u),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 26 * u),
-            child: SizedBox(
-              height: 452 * u,
-              child: Column(
-                children: [
-                  _appRow(apps.sublist(0, 5), u),
-                  _appRow(apps.sublist(5), u),
-                ],
-              ),
-            ),
+    const commons = [
+      (RImg.XingtuAliGridMayibao, '蚂蚁保'),
+      (RImg.XingtuAliMoreLicai, '理财直播'),
+      (RImg.XingtuAliGridHuangjin, '黄金'),
+      (RImg.XingtuAliGridTaobaosg, '淘宝闪购'),
+      (RImg.XingtuAliMoreJindou, '金豆夺宝'),
+    ];
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(height: 39 * u),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 36 * u),
+          child: Column(
+            children: [
+              _appRow(apps.sublist(0, 5), u),
+              _appRow(apps.sublist(5), u),
+            ],
           ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 23.6 * u),
-            // 原 APK：白卡 y[980..1354]、左 24 / 右 1181；常用徽标 y[979..1039] 贴着白卡左上角；
-            // 图标行 y[1076..1299]。故白底从 +37 开始，内容仍从 0 开始。
-            child: SizedBox(
-              height: 411 * u,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    top: 37 * u,
-                    bottom: 0,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius:
-                            BorderRadius.vertical(top: Radius.circular(20 * u)),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    top: 0,
-                    child: Column(
+        ),
+        SizedBox(height: 42 * u),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 37 * u),
+          child: Container(
+            padding: EdgeInsets.only(top: 36 * u, bottom: 56 * u),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(31 * u),
+            ),
+            child: Column(
+              children: [
+                // 「常用」胶囊 + 「全部 ›」
+                SizedBox(
+                  height: 59 * u,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 36 * u),
+                    child: Row(
                       children: [
-                        SizedBox(
-                          height: 133 * u,
-                          child: Stack(
-                            children: [
-                              Positioned(
-                                left: 0,
-                                top: 36 * u,
-                                child: Image.asset(
-                                  RImg.xingtuAliCommonLabel,
-                                  width: 120 * u,
-                                  height: 60 * u,
-                                  fit: BoxFit.fill,
-                                ),
-                              ),
-                              Positioned(
-                                right: 6 * u,
-                                top: 47 * u,
-                                child: GestureDetector(
-                                  behavior: HitTestBehavior.opaque,
-                                  onTap: () {},
-                                  child: Row(
-                                    children: [
-                                      Text(
-                                        '全部',
-                                        style: TextStyle(
-                                          fontSize: 46 * u,
-                                          color: const Color(0xFF666666),
-                                          fontFamily: 'SourceHanSans',
-                                        ),
-                                      ),
-                                      Icon(Icons.chevron_right,
-                                          size: 48 * u,
-                                          color: const Color(0xFF999999)),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
+                        Container(
+                          width: 105 * u,
+                          height: 59 * u,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFD9EAFD),
+                            borderRadius: BorderRadius.circular(11 * u),
+                          ),
+                          child: Text(
+                            '常用',
+                            style: TextStyle(
+                              fontSize: 32 * u,
+                              height: 1,
+                              color: const Color(0xFF4E8FD0),
+                              fontFamily: 'SourceHanSans',
+                            ),
                           ),
                         ),
-                        SizedBox(
-                          // 原 APK 常用图标行节点 h=223（y[1076..1299]）
-                          height: 223 * u,
-                          child: _appRow(
-                            const [
-                              (RImg.xingtuAliCommonTaopiaopiao, '淘票票'),
-                              (RImg.xingtuAliHomeMayisl, '蚂蚁森林'),
-                              (RImg.xingtuAliCommonShoujicz, '手机充值'),
-                              (RImg.xingtuAliCommonWodekd, '我的快递'),
-                              (RImg.xingtuAliCommonShenghuojf, '生活缴费'),
+                        const Spacer(),
+                        GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () {},
+                          child: Row(
+                            children: [
+                              Text(
+                                '全部',
+                                style: TextStyle(
+                                  fontSize: 36 * u,
+                                  height: 1.2,
+                                  color: const Color(0xFF888888),
+                                  fontFamily: 'SourceHanSans',
+                                ),
+                              ),
+                              SizedBox(width: 5 * u),
+                              Icon(Icons.chevron_right,
+                                  size: 26 * u,
+                                  color: const Color(0xFF999999)),
                             ],
-                            u,
-                            common: true,
                           ),
                         ),
                       ],
                     ),
                   ),
-                ],
-              ),
+                ),
+                SizedBox(height: 56 * u),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 36 * u),
+                  child: _appRow(commons, u, common: true),
+                ),
+              ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -546,18 +537,38 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
         break;
       case '更多':
       case '全部':
+      case '淘宝闪购':
+      case '金豆夺宝':
         Navigator.of(context)
             .push(AppPageRoute(builder: (_) => const ZfbGengduoPage()));
+        break;
+      case '转账':
+        Navigator.of(context).push(
+            AppPageRoute(builder: (_) => const ZfbTransferPage()));
+        break;
+      case '借呗':
+        Navigator.of(context).push(
+            AppPageRoute(builder: (_) => const ZfbCreditLoanPage()));
+        break;
+      case '手机营业厅':
+        Navigator.of(context).push(
+            AppPageRoute(builder: (_) => const ZfbMobileHallPage()));
+        break;
+      case '我的信用卡':
+        Navigator.of(context).push(
+            AppPageRoute(builder: (_) => const ZfbCreditCardPage()));
         break;
       default:
         break;
     }
   }
 
+  /// 应用/常用格子：原版网格 203.2x205.5（图标 ink 90、标签 32u #555），
+  /// 常用行 190x165（图标 ink 86）
   Widget _appRow(List<(String, String)> items, double u,
       {bool common = false}) {
     return SizedBox(
-      height: (common ? 223 : 226) * u,
+      height: (common ? 184 : 229) * u,
       child: Row(
         children: [
           for (final item in items)
@@ -565,23 +576,42 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => _openApp(item.$2),
-                child: Column(
-                  children: [
-                    SizedBox(height: (common ? 0 : 12) * u),
-                    _appIcon(item.$1, u),
-                    // 原版常用：图标与文字间距 26px（文字带顶部 y=1250），应用网格保持 7px
-                    SizedBox(height: (common ? 26 : 7) * u),
-                    Text(
-                      item.$2,
-                      maxLines: 1,
-                      style: TextStyle(
-                        fontSize: 43 * u,
-                        height: common ? 1.2 : 1.25,
-                        color: const Color(0xFF202124),
-                        fontFamily: 'SourceHanSans',
+                child: Padding(
+                  padding: EdgeInsets.only(top: (common ? 0 : 26) * u),
+                  child: Column(
+                    mainAxisAlignment: common
+                        ? MainAxisAlignment.center
+                        : MainAxisAlignment.start,
+                    children: [
+                      // 原版 144px 素材 ink 占 126px，绘制盒 115u/112u → ink 90/86
+                      SizedBox(
+                        width: (common ? 104 : 108) * u,
+                        height: (common ? 104 : 108) * u,
+                        child: OverflowBox(
+                          maxWidth: (common ? 112 : 115) * u,
+                          maxHeight: (common ? 112 : 115) * u,
+                          child: Image.asset(
+                            item.$1,
+                            width: (common ? 112 : 115) * u,
+                            height: (common ? 112 : 115) * u,
+                            fit: BoxFit.fill,
+                          ),
+                        ),
                       ),
-                    ),
-                  ],
+                      SizedBox(height: (common ? 38 : 34) * u),
+                      Text(
+                        item.$2,
+                        maxLines: 1,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 34 * u,
+                          height: 1.2,
+                          color: const Color(0xFF555555),
+                          fontFamily: 'SourceHanSans',
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -590,122 +620,151 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
     );
   }
 
-  Widget _appIcon(String asset, double u) {
-    return Image.asset(asset,
-        width: 144 * u, height: 144 * u, fit: BoxFit.fill);
-  }
+  /// 原版正文用 Source Han Sans Bold，工程只有 Regular/Medium，
+  /// 用 4 向 0.5px 同色投影补足笔画厚度（原版竖干 4~5px，Medium 只有 3~4px）
+  List<Shadow> _boldInk(Color c) => [
+        Shadow(color: c, offset: const Offset(0.5, 0)),
+        Shadow(color: c, offset: const Offset(-0.5, 0)),
+        Shadow(color: c, offset: const Offset(0, 0.5)),
+        Shadow(color: c, offset: const Offset(0, -0.5)),
+      ];
 
+  /// 最近消息：数值按原版 1080px 截图实测（1du ≈ 0.8955px）
+  /// 卡片 x[22..1058] y[1305..1626]，圆角 28px，内边距左右 31px
   Widget _recentMessages(double u) {
-    return Container(
-      height: 372 * u,
-      margin: EdgeInsets.fromLTRB(22 * u, 24 * u, 22 * u, 0),
-      padding: EdgeInsets.symmetric(horizontal: 35 * u),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20 * u),
-      ),
-      child: Column(
+    final count = _store.blackRecentCount.trim();
+    void openMessages() => Navigator.of(context).push(
+          ZfbSlideRoute(builder: (_) => const ZfbBlackServiceMsgPage()),
+        );
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onLongPress: _editRecentMessages,
+      child: Container(
+        margin: EdgeInsets.fromLTRB(24 * u, 60 * u, 24 * u, 0),
+        padding: EdgeInsets.only(
+          top: 33 * u,
+          bottom: 38 * u,
+          left: 35 * u,
+          right: 35 * u,
+        ),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(31 * u),
+        ),
+        child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // 头部：文字 ink 高 39px，字距 40.5px
           SizedBox(
-            height: 130 * u,
+            height: 54 * u,
             child: Row(
               children: [
-                Transform.translate(
-                  offset: Offset(0, 12 * u),
-                  child: Transform.scale(
-                    scaleY: 0.94,
-                    child: Text(
-                      '最近消息',
-                      style: TextStyle(
-                        fontSize: 45 * u,
-                        color: const Color(0xFF666666),
-                        fontFamily: 'SourceHanSans',
-                      ),
-                    ),
+                Text(
+                  '最近消息',
+                  style: TextStyle(
+                    fontSize: 41 * u,
+                    height: 1.2,
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFF333333),
+                    fontFamily: 'SourceHanSans',
                   ),
                 ),
                 const Spacer(),
-                Transform.translate(
-                  offset: Offset(0, 2 * u),
-                  child: Text(
-                    '2条新消息',
+                if (count.isNotEmpty) ...[
+                  Text(
+                    '$count条新消息',
                     style: TextStyle(
-                      fontSize: 34 * u,
+                      fontSize: 41 * u,
+                      height: 1.2,
                       color: const Color(0xFF999999),
                       fontFamily: 'SourceHanSans',
                     ),
                   ),
-                ),
-                SizedBox(width: 12 * u),
-                Container(
-                  width: 14 * u,
-                  height: 14 * u,
-                  decoration: const BoxDecoration(
-                      color: Color(0xFFFA3A3A), shape: BoxShape.circle),
-                ),
-                SizedBox(width: 14 * u),
+                  SizedBox(width: 11 * u),
+                  Container(
+                    width: 13 * u,
+                    height: 13 * u,
+                    decoration: const BoxDecoration(
+                        color: Color(0xFFFA3A3A), shape: BoxShape.circle),
+                  ),
+                  SizedBox(width: 13 * u),
+                ],
+                // 原版箭头 ink 12x22px，线宽 2.5px，颜色 #CCCCCC，右缘距卡片 31px
                 Transform.translate(
-                  offset: Offset(0, 4 * u),
-                  child: Icon(Icons.chevron_right,
-                      size: 43 * u, color: const Color(0xFFB9B9B9)),
+                  offset: Offset(0, -4 * u),
+                  child: _MsgChevron(u: u),
                 ),
               ],
             ),
           ),
+          SizedBox(height: 32 * u),
+          // 第一行：图标 32px 圆点在 40px 槽位内居中，行高 115du
           GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () {},
+            onTap: openMessages,
             child: SizedBox(
-              height: 150 * u,
+              height: 115 * u,
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Image.asset(RImg.xingtuAliMsgZhima,
-                      width: 72 * u, height: 72 * u),
-                  SizedBox(width: 18 * u),
+                  SizedBox(
+                    width: 44 * u,
+                    height: 54 * u,
+                    child: OverflowBox(
+                      maxWidth: 60 * u,
+                      maxHeight: 60 * u,
+                      child: Image.asset(RImg.xingtuAliMsgZhima,
+                          width: 45 * u, height: 45 * u),
+                    ),
+                  ),
+                  SizedBox(width: 24 * u),
                   Expanded(
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           _store.blackRecentName,
                           maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          softWrap: false,
+                          overflow: TextOverflow.clip,
                           style: TextStyle(
-                            fontSize: 47 * u,
+                            fontSize: 43 * u,
                             height: 1.2,
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xFF333333),
+                            color: const Color(0xFF222222),
                             fontFamily: 'SourceHanSans',
                           ),
                         ),
-                        SizedBox(height: 10 * u),
+                        SizedBox(height: 7 * u),
                         Text(
                           _store.blackRecentSummary,
                           maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          softWrap: false,
+                          overflow: TextOverflow.clip,
                           style: TextStyle(
-                            fontSize: 40 * u,
+                            fontSize: 44 * u,
                             height: 1.2,
-                            color: const Color(0xFF888888),
+                            fontWeight: FontWeight.w400,
+                            color: const Color(0xFF333333),
                             fontFamily: 'SourceHanSans',
                           ),
                         ),
                       ],
                     ),
                   ),
-                  SizedBox(width: 15 * u),
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Padding(
-                      padding: EdgeInsets.only(bottom: 35 * u),
-                      child: Text(
-                        _store.blackRecentTime,
-                        style: TextStyle(
-                          fontSize: 34 * u,
-                          color: const Color(0xFFB5B5B5),
-                          fontFamily: 'SourceHanSans',
-                        ),
+                  SizedBox(width: 32 * u),
+                  // 时间与第二行文字行盒对齐（61du 处起）
+                  Padding(
+                    padding: EdgeInsets.only(top: 61 * u),
+                    child: Text(
+                      _store.blackRecentTime,
+                      style: TextStyle(
+                        fontSize: 34 * u,
+                        height: 1.2,
+                        fontWeight: FontWeight.w400,
+                        color: const Color(0xFFAAAAAA),
+                        fontFamily: 'SourceHanSans',
                       ),
                     ),
                   ),
@@ -713,43 +772,59 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
               ),
             ),
           ),
-          SizedBox(
-            height: 65 * u,
-            child: Row(
-              children: [
-                Image.asset(RImg.xingtuAliMsgChangkan,
-                    width: 72 * u, height: 72 * u),
-                SizedBox(width: 18 * u),
-                Text(
-                  _store.blackRecentSecondText,
-                  style: TextStyle(
-                    fontSize: 43 * u,
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFF333333),
-                    fontFamily: 'SourceHanSans',
+          SizedBox(height: 35 * u),
+          // 第二行：1条常看 | 需关注
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: openMessages,
+            child: SizedBox(
+              height: 54 * u,
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 44 * u,
+                    child: OverflowBox(
+                      maxWidth: 60 * u,
+                      maxHeight: 60 * u,
+                      child: Image.asset(RImg.xingtuAliMsgChangkan,
+                          width: 45 * u, height: 45 * u),
+                    ),
                   ),
-                ),
-                if (_store.blackRecentSecondLabel.isNotEmpty) ...[
-                  Container(
-                    width: 2 * u,
-                    height: 31 * u,
-                    margin: EdgeInsets.symmetric(horizontal: 22 * u),
-                    color: const Color(0xFFDDDDDD),
-                  ),
+                  SizedBox(width: 24 * u),
                   Text(
-                    _store.blackRecentSecondLabel,
+                    _store.blackRecentSecondText,
                     style: TextStyle(
-                      fontSize: 43 * u,
+                      fontSize: 44 * u,
+                      height: 1.2,
                       fontWeight: FontWeight.w600,
                       color: const Color(0xFF333333),
                       fontFamily: 'SourceHanSans',
                     ),
                   ),
+                  if (_store.blackRecentSecondLabel.isNotEmpty) ...[
+                    Container(
+                      width: 2.2 * u,
+                      height: 33 * u,
+                      margin: EdgeInsets.symmetric(horizontal: 26 * u),
+                      color: const Color(0xFF333333),
+                    ),
+                    Text(
+                      _store.blackRecentSecondLabel,
+                      style: TextStyle(
+                        fontSize: 44 * u,
+                        height: 1.2,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF333333),
+                        fontFamily: 'SourceHanSans',
+                      ),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ],
+        ),
       ),
     );
   }
@@ -1102,7 +1177,7 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
       barrierDismissible: true,
       barrierLabel: '关闭',
       barrierColor: const Color(0x78000000),
-      transitionDuration: const Duration(milliseconds: 120),
+      transitionDuration: const Duration(milliseconds: 200),
       pageBuilder: (dialogContext, _, __) {
         final u = MediaQuery.sizeOf(dialogContext).width / 1206;
         return Align(
@@ -1169,8 +1244,20 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
           ),
         );
       },
-      transitionBuilder: (_, animation, __, child) =>
-          FadeTransition(opacity: animation, child: child),
+      transitionBuilder: (_, animation, __, child) {
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+          reverseCurve: Curves.easeInCubic,
+        );
+        return FadeTransition(
+          opacity: curved,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.86, end: 1).animate(curved),
+            child: child,
+          ),
+        );
+      },
     );
   }
 
@@ -1397,4 +1484,42 @@ class _EditField {
   final String value;
   final String hint;
   final bool number;
+}
+
+/// 最近消息右侧箭头：ink 12x22px，线宽 2.5px，颜色 #CCCCCC
+class _MsgChevron extends StatelessWidget {
+  const _MsgChevron({required this.u});
+
+  final double u;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 13 * u,
+      height: 24 * u,
+      child: CustomPaint(painter: const _MsgChevronPainter()),
+    );
+  }
+}
+
+class _MsgChevronPainter extends CustomPainter {
+  const _MsgChevronPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final stroke = size.width * 0.215;
+    final paint = Paint()
+      ..color = const Color(0xFFCCCCCC)
+      ..strokeWidth = stroke
+      ..strokeJoin = StrokeJoin.miter
+      ..style = PaintingStyle.stroke;
+    final path = Path()
+      ..moveTo(stroke * 0.45, stroke * 0.45)
+      ..lineTo(size.width - stroke * 0.6, size.height / 2)
+      ..lineTo(stroke * 0.45, size.height - stroke * 0.45);
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

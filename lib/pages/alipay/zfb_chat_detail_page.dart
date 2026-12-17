@@ -389,7 +389,8 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 Offstage(
                     offstage: _keyboardUp || _panel != _Panel.none,
                     child: _blackQuickChips()),
-              if (Platform.isIOS || kIosPreview)
+              // 黑金版已有 _blackQuickChips，iOS 条不再叠加，否则出现两行重复短语
+              if ((Platform.isIOS || kIosPreview) && !widget.black)
                 Offstage(
                     offstage: _keyboardUp || _panel != _Panel.none,
                     child: _quickPhraseBar()),
@@ -483,8 +484,8 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                           fontSize: 17,
-                          color: Color(0xFF333333),
-                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF111111),
+                          fontWeight: FontWeight.w600,
                           fontFamily: 'SourceHanSans')),
                 ),
               ),
@@ -911,6 +912,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
   /// 转账气泡（item_zfb_chat_detail_trans_money_left/right.xml）
   /// 卡尺寸：恢复之前大小再小一点（0.6453w×0.95≈0.613w，内部偏移等比）
   Widget _transferBubble(ChatMessage m, bool self) {
+    // 用半角「¥」：全角￥在系统中文字体里带尾随空隙，会出现「￥ 100.00」的缝
     final money = '¥${_tz0Amount(m.amount)}';
     final sub = _transSubText(m, self);
     final cw = MediaQuery.of(context).size.width * 0.6434;
@@ -986,71 +988,38 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
         ),
       );
     } else {
-      // 原 APK 整卡背景（图标、圆角、底部转账条均来自原图，不再自行拼绘）
-      // 原版实测（1080px）：整卡 699×230px=233×76.7dp，
-      // 主橙区 #FF9F17 占 165px，底部条为白色 30% 叠加（实测 rgb(254,188,92)）占 64px；
-      // 金额字号≈15sp（文字 bbox 162×33px），左偏移 141px=0.2017 卡宽；
-      // 副标题字号≈12sp（bbox 167×33px），左偏移同为 141px，颜色 #FFEBCE。
-      final cardW = MediaQuery.of(context).size.width * 0.6472;
-      final cardH = cardW * 0.3290;
-      final textLeft = cardW * 0.2017;
-      final selfImageH = cardH * 774 / 400;
+      // 原 APK 整卡背景（图标、圆角、底部转账条、支 logo 均来自原图）
+      // 原版实测（1080px）：整卡 699×230px，宽高比 3.04，与素材同构（不再叠加自己侧
+      // 的 myself_2_bg，否则会出现重影圆环与右侧多余箭头）；
+      // 金额 15sp 白字（ink 高 29px），ink 左 0.193 卡宽、ink 顶 0.182 卡高；
+      // 副标题 13sp #FFEBCE，ink 顶 0.295 卡高。
+      // 原版金额用系统字体（Roboto）13sp：ink 高 25px、数字圆润；副标题 12sp 思源
+      final cardW = MediaQuery.of(context).size.width * 0.6473;
+      final cardH = cardW * 0.329;
+      final textLeft = cardW * 0.198;
       card = SizedBox(
         width: cardW,
         height: cardH,
         child: Stack(
           children: [
             Positioned.fill(
-              child: self
-                  ? ClipRect(
-                      child: Stack(
-                        children: [
-                          Positioned.fill(
-                            child: OverflowBox(
-                              alignment: Alignment.topCenter,
-                              minWidth: cardW,
-                              maxWidth: cardW,
-                              minHeight: selfImageH,
-                              maxHeight: selfImageH,
-                              child: Image.asset(
-                                RImg.iconAlipayTransMoneyBgMyself2Bg,
-                                width: cardW,
-                                height: selfImageH,
-                                fit: BoxFit.fill,
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            left: 0,
-                            top: 0,
-                            bottom: 0,
-                            right: cardW * 0.025,
-                            child: Image.asset(
-                              RImg.iconAlipayTransMoneyBgOpponent,
-                              fit: BoxFit.fill,
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                  : Image.asset(
-                      RImg.iconAlipayTransMoneyBgOpponent,
-                      fit: BoxFit.fill,
-                    ),
+              child: Image.asset(RImg.iconAlipayTransMoneyBgFixed,
+                  fit: BoxFit.fill),
             ),
             Positioned(
               left: textLeft,
-              top: cardH * 0.161,
+              top: cardH * 0.175,
               child: Text(money,
                   style: const TextStyle(
-                      fontSize: 15,
+                      fontSize: 13,
                       height: 1.0,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: 'Roboto',
+                      fontWeight: FontWeight.w400)),
             ),
             Positioned(
               left: textLeft,
-              top: cardH * 0.415,
+              top: cardH * 0.373,
               child: Text(sub,
                   style: TextStyle(
                       fontSize: 12,
@@ -1100,19 +1069,16 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
   }
 
   /// 支付宝聊天红包：原版为**竖向整卡**（不是横条）。
-  /// 原版实测（1080px 截图）：卡 458×771px = 152.7×257dp，卡宽=屏宽×0.4241；
-  /// 顶部封面 rp-cover-classic 占 555px（含圆角），
-  /// 底部 rp-cover-bottom（米色波浪 + 開 按钮）占 294px，
-  /// 最底部「红包」条 62px=20.7dp，祝福语白字 14sp 居中（字 bbox 158×37px）。
+  /// 原版实测（1080px 截图）：卡 458×775px（宽高比 1.692），与素材
+  /// icon_alipay_red_package_bg2（564×957，含開按钮与底部「红包」条）同构；
+  /// 整卡叠约 50% 白色蒙层（实测 #F8A89D ≈ 素材 #F4523E 与白 5:5），
+  /// 祝福语白字 13sp 居中，ink 底约在 0.888 卡高。
   Widget _redPacketBubble(ChatMessage m) {
     final w = MediaQuery.of(context).size.width * 0.4241;
-    final h = w * 771 / 458;
-    final coverH = h * (555 / 771);
-    final bottomH = h * (294 / 771);
-    final footerH = h * (62 / 771);
-    final opened = m.redState != RedPacketState.unopened;
+    final h = w * 1.692;
+    final radius = BorderRadius.circular(w * 0.017);
     final greeting = m.redPacketGreeting == null || m.redPacketGreeting!.isEmpty
-        ? '恭喜发财，大吉大利'
+        ? '恭喜发财'
         : m.redPacketGreeting!;
     return GestureDetector(
       onTap: () => _onRedPacketTap(m),
@@ -1121,35 +1087,30 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
         height: h,
         child: Stack(
           children: [
-            // 顶部封面（原版插画图，铺满上部并裁切）
-            Positioned(
-              left: 0,
-              right: 0,
-              top: 0,
-              height: coverH,
+            // 整卡素材（封面、開按钮、底部红包条均来自原图）
+            Positioned.fill(
               child: ClipRRect(
-                borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(w * 0.026)),
-                child: Image.asset(RImg.aliRpCoverClassic,
-                    fit: BoxFit.cover, alignment: Alignment.topCenter),
+                borderRadius: radius,
+                child: Image.asset(RImg.iconAlipayRedPackageBg2,
+                    fit: BoxFit.fill),
               ),
             ),
-            // 底部米色波浪 + 「開」圆形按钮（原版整图）
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: bottomH,
-              child: Image.asset(RImg.aliRpCoverBottom,
-                  fit: BoxFit.fill, alignment: Alignment.topCenter),
+            // 原版整卡 50% 白色蒙层（封面因此变淡粉）
+            Positioned.fill(
+              child: IgnorePointer(
+                child: Container(
+                  decoration: BoxDecoration(
+                      color: const Color(0x80FFFFFF), borderRadius: radius),
+                ),
+              ),
             ),
-            // 祝福语：原版居中白字，距卡片底部 0.1062 卡高
+            // 祝福语：原版白字居中，ink 底距卡底 0.112 卡高
             Positioned(
               left: 0,
               right: 0,
-              bottom: h * 0.1062,
+              bottom: h * 0.104,
               child: Center(
-                child: Text(opened ? '已领取' : greeting,
+                child: Text(greeting,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -1157,35 +1118,6 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                         height: 1.2,
                         color: Colors.white,
                         fontFamily: 'SourceHanSans')),
-              ),
-            ),
-            // 底部「红包」条（半透明覆盖 + 原版小图标）
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: footerH,
-              child: Container(
-                decoration: const BoxDecoration(
-                  border: Border(
-                      top: BorderSide(color: Color(0x33FFFFFF), width: 0.5)),
-                ),
-                padding: EdgeInsets.only(left: w * 0.055),
-                child: Row(
-                  children: [
-                    Image.asset(RImg.aliRpFooterIcon,
-                        width: footerH * 0.62,
-                        height: footerH * 0.65,
-                        fit: BoxFit.contain),
-                    SizedBox(width: w * 0.022),
-                    Text('红包',
-                        style: TextStyle(
-                            fontSize: 11,
-                            height: 1.0,
-                            color: const Color(0xFFFFE1DA),
-                            fontFamily: 'SourceHanSans')),
-                  ],
-                ),
               ),
             ),
           ],

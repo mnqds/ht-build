@@ -24,6 +24,15 @@ dependencies:
   record: ^6.2.1
   audioplayers: ^6.6.0
   flutter_svg: ^2.5.1
+  camera: ^0.12.2
+
+dependency_overrides:
+  # 调试阶段把 jni 插件指向项目内本地副本：
+  # 原 pub 缓存版本的 .cxx 写在 AppData\Local\Pub\Cache 下，多 ABI 并发配置 CMake
+  # 时共享目录里的 hash_key.txt 会被并发读写，间歇性“拒绝访问”导致构建失败。
+  # 本地副本写在项目内（权限正常、已排除 Defender），且只构建 x86_64。
+  jni:
+    path: local_pkgs/jni
 
 dev_dependencies:
   flutter_test:
