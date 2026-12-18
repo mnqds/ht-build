@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 
 import '../../data/zfb_bill_store.dart';
 import '../../data/zfb_theme_store.dart';
+import '../../widgets/common/ui.dart';
+import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_bill_detail_page.dart';
 import 'zfb_bill_edit_page.dart';
 import 'zfb_scale.dart';
@@ -28,13 +30,14 @@ class _Tx {
 }
 
 class _MonthGroup {
+  final String key;
   final String month;
   final String expense;
   final String income;
   final String saved;
   final List<_Tx> rows;
   const _MonthGroup(
-      this.month, this.expense, this.income, this.saved, this.rows);
+      this.key, this.month, this.expense, this.income, this.saved, this.rows);
 }
 
 // 原版 9 月统计还包含未在列表中展开的历史收入；保留基数，修改时照常累加差额。
@@ -107,11 +110,16 @@ List<_MonthGroup> _buildBillGroups() {
     income += _incomeOffsetFen[entry.key] ?? 0;
     final first = DateTime.fromMillisecondsSinceEpoch(
         entry.value.first.value.transferTime);
+    final store = ZfbBillStore.instance;
+    final expOv = store.monthExpense[entry.key];
+    final incOv = store.monthIncome[entry.key];
+    final savedOv = store.monthSaved[entry.key] ?? 0;
     result.add(_MonthGroup(
+      entry.key,
       '${first.year}年${first.month}月',
-      ZfbThemeStore.fmtMoney(expense),
-      ZfbThemeStore.fmtMoney(income),
-      '0.00',
+      ZfbThemeStore.fmtMoney(expOv ?? expense),
+      ZfbThemeStore.fmtMoney(incOv ?? income),
+      ZfbThemeStore.fmtMoney(savedOv),
       rows,
     ));
   }
@@ -152,6 +160,12 @@ class ZfbBillListPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final w = MediaQuery.sizeOf(context).width;
     double D(num v) => v * w / 1080;
+    // 安全区高于模拟器状态栏(24dp)时，顶部固定头部整体下移（1080 设计像素）
+    final extraTop = ((MediaQuery.paddingOf(context).top - 24.0) * 1080 / w)
+        .clamp(0.0, 999.0);
+    // 底部安全区（iOS 横条）抬高悬浮胶囊，避免贴住 Home Indicator
+    final safeBottomPx =
+        (MediaQuery.paddingOf(context).bottom * 1080 / w).clamp(0.0, 999.0);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
@@ -168,7 +182,7 @@ class ZfbBillListPage extends StatelessWidget {
             Positioned(
               left: 0,
               right: 0,
-              top: D(370),
+              top: D(370 + extraTop),
               bottom: 0,
               child: ListenableBuilder(
                 listenable: ZfbBillStore.instance,
@@ -182,7 +196,7 @@ class ZfbBillListPage extends StatelessWidget {
                           pinned: true,
                           delegate: _MonthHeaderDelegate(
                             extent: D(135),
-                            child: _monthHeader(D, groups[i]),
+                            child: _monthHeader(context, D, groups[i]),
                           ),
                         ),
                         SliverToBoxAdapter(child: _card(context, D, groups[i])),
@@ -221,13 +235,16 @@ class ZfbBillListPage extends StatelessWidget {
               left: 0,
               right: 0,
               top: 0,
-              height: D(308),
-              child: _header(context, D),
+              height: D(308 + extraTop),
+              child: Padding(
+                padding: EdgeInsets.only(top: D(extraTop)),
+                child: _header(context, D),
+              ),
             ),
             // 底部「列表 | 分析」浮动胶囊
             Positioned(
               left: D(250),
-              top: D(2172),
+              top: D(2172 - safeBottomPx),
               width: D(582),
               height: D(148),
               child: _tabCapsule(context, D),
@@ -445,7 +462,63 @@ class ZfbBillListPage extends StatelessWidget {
   }
 
   // ------------------------------------------------------- 月份分组（头部+卡片）
-  Widget _monthHeader(double Function(double) d, _MonthGroup g) {
+  static int? _parseFen(String s) {
+    final t = s.trim();
+    if (t.isEmpty) return null;
+    final v = double.tryParse(t.replaceAll(',', ''));
+    if (v == null || !v.isFinite || v < 0) return null;
+    return (v * 100).round();
+  }
+
+  Future<void> _editMonthStat(BuildContext context, String monthKey,
+      String label, int? overrideFen) async {
+    final monthNo = monthKey.split('-').last;
+    final isExpense = label == '支出';
+    final initial =
+        overrideFen == null ? '' : (overrideFen / 100).toStringAsFixed(2);
+    final r = await showZfbEditDialog(
+      context,
+      title: isExpense ? '修改$monthNo月支出' : '修改$monthNo月收入',
+      hint: '留空则按账单自动统计',
+      initial: initial,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      confirmValidator: (t) {
+        final s = t.trim();
+        if (s.isEmpty) return true;
+        return _parseFen(s) != null;
+      },
+    );
+    if (r == null) return;
+    final fen = _parseFen(r);
+    if (isExpense) {
+      ZfbBillStore.instance.setMonthExpense(monthKey, fen);
+    } else {
+      ZfbBillStore.instance.setMonthIncome(monthKey, fen);
+    }
+  }
+
+  Future<void> _editMonthSaved(
+      BuildContext context, String monthKey, int curFen) async {
+    final initial = curFen == 0 ? '' : (curFen / 100).toStringAsFixed(2);
+    final r = await showZfbEditDialog(
+      context,
+      title: '修改本月已省',
+      hint: '例如 12.50，留空为 0.00',
+      initial: initial,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      confirmValidator: (t) {
+        final s = t.trim();
+        if (s.isEmpty) return true;
+        return _parseFen(s) != null;
+      },
+    );
+    if (r == null) return;
+    ZfbBillStore.instance.setMonthSaved(monthKey, _parseFen(r) ?? 0);
+  }
+
+  Widget _monthHeader(
+      BuildContext context, double Function(double) d, _MonthGroup g) {
+    final store = ZfbBillStore.instance;
     return ColoredBox(
       color: _pageBg,
       child: SizedBox(
@@ -458,9 +531,15 @@ class ZfbBillListPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  _statLine(d, '支出', g.expense),
+                  _statLine(context, d, '支出', g.expense,
+                      monthKey: g.key,
+                      overrideFen: store.monthExpense[g.key]),
                   SizedBox(height: d(7)),
-                  _statLine(d, '收入', g.income, saved: g.saved),
+                  _statLine(context, d, '收入', g.income,
+                      saved: g.saved,
+                      savedFen: store.monthSaved[g.key] ?? 0,
+                      monthKey: g.key,
+                      overrideFen: store.monthIncome[g.key]),
                 ],
               ),
             ),
@@ -511,60 +590,87 @@ class ZfbBillListPage extends StatelessWidget {
     );
   }
 
-  Widget _statLine(double Function(double) d, String label, String value,
-      {String? saved}) {
+  Widget _statLine(
+    BuildContext context,
+    double Function(double) d,
+    String label,
+    String value, {
+    String? saved,
+    int savedFen = 0,
+    required String monthKey,
+    int? overrideFen,
+  }) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: d(38),
-            height: 1,
-            color: const Color(0xFF8F8F8F),
-            fontFamily: 'SourceHanSans',
-          ),
-        ),
-        SizedBox(width: d(7)),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: d(38),
-            height: 1,
-            color: const Color(0xFF333333),
-            fontWeight: FontWeight.w600,
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () =>
+              _editMonthStat(context, monthKey, label, overrideFen),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: d(38),
+                  height: 1,
+                  color: const Color(0xFF8F8F8F),
+                  fontFamily: 'SourceHanSans',
+                ),
+              ),
+              SizedBox(width: d(7)),
+              Text(
+                value,
+                style: TextStyle(
+                  fontSize: d(38),
+                  height: 1,
+                  color: const Color(0xFF333333),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
           ),
         ),
         if (saved != null) ...[
           SizedBox(width: d(20)),
-          Text(
-            '省',
-            style: TextStyle(
-              fontSize: d(38),
-              height: 1,
-              color: const Color(0xFF8F8F8F),
-              fontFamily: 'SourceHanSans',
-            ),
-          ),
-          SizedBox(width: d(4)),
-          Text(
-            saved,
-            style: TextStyle(
-              fontSize: d(38),
-              height: 1,
-              color: const Color(0xFFF63C4A),
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          SizedBox(width: d(6)),
-          Transform.flip(
-            flipX: true,
-            child: CustomPaint(
-              size: Size(d(14), d(24)),
-              painter: _ChevronPainter(
-                color: const Color(0xFF9A9A9A),
-                stroke: d(3.4),
-              ),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _editMonthSaved(context, monthKey, savedFen),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '省',
+                  style: TextStyle(
+                    fontSize: d(38),
+                    height: 1,
+                    color: const Color(0xFF8F8F8F),
+                    fontFamily: 'SourceHanSans',
+                  ),
+                ),
+                SizedBox(width: d(4)),
+                Text(
+                  saved,
+                  style: TextStyle(
+                    fontSize: d(38),
+                    height: 1,
+                    color: const Color(0xFFF63C4A),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                SizedBox(width: d(6)),
+                Transform.flip(
+                  flipX: true,
+                  child: CustomPaint(
+                    size: Size(d(14), d(24)),
+                    painter: _ChevronPainter(
+                      color: const Color(0xFF9A9A9A),
+                      stroke: d(3.4),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -955,6 +1061,7 @@ class _AnalysisData {
   final int lastWeekTotal;
   final int yearTotal;
   final int prevMonthTotal;
+  final int? countOverride;
 
   _AnalysisData({
     required this.period,
@@ -970,6 +1077,7 @@ class _AnalysisData {
     required this.lastWeekTotal,
     required this.yearTotal,
     required this.prevMonthTotal,
+    this.countOverride,
   });
 
   // 本月小结图表：8 月~12 月五个月均值
@@ -1077,6 +1185,18 @@ class _AnalysisData {
         _AnalysisCategory(e.key, e.value, catCount[e.key] ?? 0),
     ]..sort((a, b) => b.money.compareTo(a.money));
 
+    // 人工改数：账单页与分析页共用的月度金额/笔数覆盖
+    final st = ZfbBillStore.instance;
+    final ovMap = income ? st.monthIncome : st.monthExpense;
+    for (int m = 1; m <= 12; m++) {
+      final v = ovMap['2026-$m'];
+      if (v != null) monthly[m - 1] = v;
+    }
+    if (!income) {
+      final pv = st.monthExpense['2026-11'];
+      if (pv != null) prevMonthTotal = pv;
+    }
+
     final yearTotal = monthly.fold<int>(0, (a, b) => a + b);
     final total = switch (period) {
       0 => weekDays.fold<int>(0, (a, b) => a + b),
@@ -1098,6 +1218,7 @@ class _AnalysisData {
       lastWeekTotal: lastWeekTotal,
       yearTotal: yearTotal,
       prevMonthTotal: prevMonthTotal,
+      countOverride: period == 1 ? st.monthCount['2026-12'] : null,
     );
   }
 }
@@ -1247,6 +1368,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
   bool _catExpanded = false;
   bool _calExpanded = false;
   bool _compareOn = false;
+  bool _noticeHidden = false; // 月度支出顶部“投资理财不计入统计”提示卡
   int? _selectedMonth; // 年度对比选中月份（1~12）
 
   // 周度无真实数据时的示例排行（原版支持点击修改名称/分类/金额/日期）
@@ -1605,6 +1727,120 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
     } else {
       _scrollToKey(_monthSavingKey);
     }
+  }
+
+  /// 分析页「点击修改 / 查看统计设置」底部操作表（原版：修改支出金额 / 修改账单笔数 / 取消）
+  Future<void> _showAnalysisEditSheet() async {
+    final u = MediaQuery.sizeOf(context).width / 1080.0;
+    double d(double v) => v * u;
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      isScrollControlled: true,
+      barrierColor: Colors.black.withValues(alpha: 0.45),
+      builder: (ctx) {
+        Widget item(String text, VoidCallback onTap) => GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: Container(
+                height: d(152),
+                alignment: Alignment.center,
+                color: Colors.white,
+                child: Text(text,
+                    style: TextStyle(
+                        fontSize: d(48),
+                        height: 1.0,
+                        color: const Color(0xFF1A1A1A),
+                        fontFamily: 'SourceHanSans')),
+              ),
+            );
+        return SafeArea(
+          top: false,
+          child: Container(
+            color: const Color(0xFFF5F5F5),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ClipRRect(
+                  borderRadius:
+                      BorderRadius.vertical(top: Radius.circular(d(30))),
+                  child: Column(
+                    children: [
+                      item('修改支出金额', () {
+                        Navigator.pop(ctx);
+                        _editAnalysisAmount();
+                      }),
+                      Container(
+                          height: d(1.5), color: const Color(0xFFE5E5E5)),
+                      item('修改账单笔数', () {
+                        Navigator.pop(ctx);
+                        _editAnalysisCount();
+                      }),
+                    ],
+                  ),
+                ),
+                SizedBox(height: d(22)),
+                item('取消', () => Navigator.pop(ctx)),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _editAnalysisAmount() async {
+    final data = _AnalysisData.fromStore(1, _income);
+    final r = await showZfbEditDialog(
+      context,
+      title: _income ? '修改收入金额' : '修改支出金额',
+      initial: ZfbThemeStore.fmtMoney(data.total).replaceAll(',', ''),
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      confirmValidator: (t) => ZfbBillListPage._parseFen(t) != null,
+    );
+    if (r == null) return;
+    final fen = ZfbBillListPage._parseFen(r);
+    if (fen == null) return;
+    if (_income) {
+      ZfbBillStore.instance.setMonthIncome('2026-12', fen);
+    } else {
+      ZfbBillStore.instance.setMonthExpense('2026-12', fen);
+    }
+  }
+
+  Future<void> _editAnalysisCount() async {
+    final data = _AnalysisData.fromStore(1, false);
+    final cur = data.countOverride ?? data.count;
+    final r = await showZfbEditDialog(
+      context,
+      title: '修改账单笔数',
+      initial: '$cur',
+      keyboardType: TextInputType.number,
+      confirmValidator: (t) {
+        final v = int.tryParse(t.trim());
+        return v != null && v >= 0;
+      },
+    );
+    if (r == null) return;
+    final v = int.tryParse(r.trim());
+    if (v == null) return;
+    ZfbBillStore.instance.setMonthCount('2026-12', v);
+  }
+
+  Future<void> _editMonthBudget() async {
+    final store = ZfbBillStore.instance;
+    final r = await showZfbEditDialog(
+      context,
+      title: '修改每月预算',
+      initial: (store.monthBudgetFen / 100).toStringAsFixed(2),
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      confirmValidator: (t) => ZfbBillListPage._parseFen(t) != null,
+    );
+    if (r == null) return;
+    final fen = ZfbBillListPage._parseFen(r);
+    if (fen == null) return;
+    store.setMonthBudget(fen);
   }
 
   @override
@@ -2132,17 +2368,25 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
               top: D(141),
               width: D(520),
               height: D(84),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _period == 1
+                    ? () {
+                        _editAnalysisAmount();
+                      }
+                    : null,
+                child: Align(
                   alignment: Alignment.centerLeft,
-                  child: txt(
-                    '¥${fmt(data.total)}',
-                    D(72),
-                    const Color(0xFF171717),
-                    weight: FontWeight.w600,
-                    family: 'AlipayNumber',
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: txt(
+                      '¥${fmt(data.total)}',
+                      D(72),
+                      const Color(0xFF171717),
+                      weight: FontWeight.w600,
+                      family: 'AlipayNumber',
+                    ),
                   ),
                 ),
               ),
@@ -2150,10 +2394,14 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
             Positioned(
               left: D(43),
               top: D(247),
-              child: txt(
-                '共${data.count}笔  查看统计设置 ›',
-                D(30),
-                blue ? const Color(0xFF6B7C8E) : const Color(0xFF91887F),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _showAnalysisEditSheet,
+                child: txt(
+                  '共${data.countOverride ?? data.count}笔  查看统计设置 ›',
+                  D(30),
+                  blue ? const Color(0xFF6B7C8E) : const Color(0xFF91887F),
+                ),
               ),
             ),
           ],
@@ -2396,9 +2644,24 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                               ? '• 本月目前支出有所减少，对比上月同期减少了 ${fmt(-diff)} 元，'
                               : '• 本月目前支出与上月同期持平，',
                     ),
-                    const TextSpan(
-                      text: '设置每月预算',
-                      style: TextStyle(color: Color(0xFF1677FF)),
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.baseline,
+                      baseline: TextBaseline.alphabetic,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: _editMonthBudget,
+                        child: Text(
+                          '设置每月预算',
+                          style: TextStyle(
+                            fontSize: D(32),
+                            height: 1.95,
+                            color: const Color(0xFF1677FF),
+                            fontFamily: 'SourceHanSans',
+                            fontWeight: FontWeight.w500,
+                            decoration: TextDecoration.none,
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -3642,6 +3905,83 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
             child: child,
           );
 
+      // 原版实测：白卡 726..884、左右各留 36、上方小三角指向横幅；
+      // 第一行黑体提示 + 第二行蓝色“点击修改”，右上 X 可关闭。
+      Widget investNotice() => Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned(
+                left: D(88),
+                top: -D(15),
+                child: CustomPaint(
+                  size: Size(D(38), D(15)),
+                  painter: _NoticeArrowPainter(),
+                ),
+              ),
+              Container(
+                height: D(158),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(D(16)),
+                ),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      left: D(36),
+                      top: D(41),
+                      right: D(80),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '有投资理财交易默认不计入收支统计。如需加入统计，请',
+                            maxLines: 1,
+                            softWrap: false,
+                            overflow: TextOverflow.visible,
+                            style: TextStyle(
+                              fontSize: D(36),
+                              height: 1.0,
+                              fontWeight: FontWeight.w600,
+                              color: const Color(0xFF111111),
+                              fontFamily: 'SourceHanSans',
+                              decoration: TextDecoration.none,
+                            ),
+                          ),
+                          SizedBox(height: D(14)),
+                          GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: _showAnalysisEditSheet,
+                            child: Text(
+                              '点击修改',
+                              style: TextStyle(
+                                fontSize: D(36),
+                                height: 1.0,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFF1677FF),
+                                fontFamily: 'SourceHanSans',
+                                decoration: TextDecoration.none,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Positioned(
+                      right: D(124),
+                      top: D(39),
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => setState(() => _noticeHidden = true),
+                        child: Icon(Icons.close,
+                            size: D(34), color: const Color(0xFF9A9A9A)),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+
       if (_period == 0) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -3666,7 +4006,13 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             analysisBanner(data),
-            gap(28),
+            if (_noticeHidden)
+              gap(28)
+            else ...[
+              gap(40),
+              section(investNotice()),
+              gap(33),
+            ],
             subTabs(apk: true),
             gap(9),
             section(monthSummary(data)),
@@ -3889,4 +4235,20 @@ class _CitySkylinePainter extends CustomPainter {
   @override
   bool shouldRepaint(_CitySkylinePainter old) =>
       old.color != color || old.unit != unit;
+}
+
+/// 账单分析页提示卡顶部白色小三角（指向横幅）。
+class _NoticeArrowPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Path()
+      ..moveTo(size.width / 2, 0)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(p, Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

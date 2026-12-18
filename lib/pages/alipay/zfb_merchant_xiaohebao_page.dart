@@ -179,7 +179,7 @@ class _ZfbMerchantXiaohebaoPageState extends State<ZfbMerchantXiaohebaoPage> {
 
   Future<void> _create() async {
     final name =
-        await showWxEditTextDialog(context, title: '新建荷包', hint: '给荷包起个名字');
+        await showZfbEditDialog(context, title: '新建荷包', hint: '给荷包起个名字');
     if (name == null) return;
     ZfbXiaohebaoStore.instance.addHebao(name);
   }
@@ -350,7 +350,7 @@ class _ZfbMerchantXiaohebaoPageState extends State<ZfbMerchantXiaohebaoPage> {
 
   Future<void> _editName(int index) async {
     final h = ZfbXiaohebaoStore.instance.list[index];
-    final name = await showWxEditTextDialog(context,
+    final name = await showZfbEditDialog(context,
         title: '修改荷包名称', hint: '给荷包起个名字', initial: h.name);
     if (name == null) return;
     ZfbXiaohebaoStore.instance.rename(index, name);
@@ -358,7 +358,7 @@ class _ZfbMerchantXiaohebaoPageState extends State<ZfbMerchantXiaohebaoPage> {
 
   Future<void> _editEmoji(int index) async {
     final h = ZfbXiaohebaoStore.instance.list[index];
-    final e = await showWxEditTextDialog(context,
+    final e = await showZfbEditDialog(context,
         title: '修改图标', hint: '输入一个 emoji', initial: h.emoji);
     if (e == null) return;
     ZfbXiaohebaoStore.instance.setEmoji(index, e);

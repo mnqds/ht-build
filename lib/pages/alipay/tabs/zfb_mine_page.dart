@@ -14,6 +14,7 @@ import '../zfb_total_assets_new_page.dart';
 import '../zfb_vip_grade_page.dart';
 import '../zfb_yuebao_page.dart';
 import '../zfb_zhima_credit_page.dart';
+import 'zfb_black_licai_page.dart' show showZfbBlackLevelMenu;
 import 'zfb_black_mine_page.dart' show showZfbUserInfoDialog;
 import 'zfb_mine_sections.dart';
 
@@ -89,7 +90,8 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
             // NestedScrollView（marginBottom 59 + fillViewport）
             Positioned.fill(
               child: Padding(
-                padding: const EdgeInsets.only(bottom: 59),
+                padding: EdgeInsets.only(
+                    bottom: 59 + MediaQuery.paddingOf(context).bottom),
                 child: LayoutBuilder(
                   builder: (ctx, cons) {
                     final topH = MediaQuery.of(ctx).padding.top + 34 +
@@ -391,6 +393,7 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () => _push(const ZfbVipGradePage()),
+      onLongPress: () => showZfbBlackLevelMenu(context),
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,

@@ -9,7 +9,7 @@ import '../../data/zfb_theme_store.dart';
 import '../../res/colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
-import '../../widgets/common/wx_edit_dialog.dart' show showWxEditTextDialog;
+import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'tabs/zfb_black_home_page.dart';
 import 'tabs/zfb_black_licai_page.dart';
 import 'tabs/zfb_black_messages_page.dart';
@@ -35,6 +35,9 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
     super.initState();
     _index = widget.initialIndex;
     _page = PageController(initialPage: widget.initialIndex);
+    // iOS 底栏消息角标依赖未读会话；若持久化无数据则先写入默认会话
+    final msgStore = ZfbBlackMsgStore.instance;
+    if (!msgStore.seeded) msgStore.seedIfNeeded();
   }
 
   @override
@@ -184,7 +187,10 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
   }
 
   Widget _latestBlackBottomBar() {
-    final u = MediaQuery.sizeOf(context).width / 1206;
+    // 原版实测（1080x2344，1dp=3px）：白色底栏高 52.7dp、5 等分列，
+    // 无 AI 头像/胶囊边框/消息角标；首页选中时仅显示 40.3dp 的支付宝圆标（无文字），
+    // 其余 tab 选中时图标放大 1.15 倍且文字变金色。
+    final k = MediaQuery.sizeOf(context).width / 360;
     const labels = ['首页', '理财', '视频', '消息', '我的'];
     const icons = [
       RImg.xingtuAliBlackTabHome,
@@ -193,32 +199,203 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
       RImg.xingtuAliBlackTabMessage,
       RImg.xingtuAliBlackTabMe,
     ];
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 8),
-      child: SizedBox(
-        height: 190 * u,
-        child: Stack(
-          clipBehavior: Clip.none,
+    // iOS：悬浮毛玻璃胶囊底栏（左右留 23dp、底边留 21dp、高 48.7dp、圆角 24.35dp）
+    if (isIOS) {
+      return _latestBlackBottomBarIos(k, labels, icons);
+    }
+    final safeBottom = MediaQuery.paddingOf(context).bottom;
+    return Container(
+      color: Colors.white,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            height: 52.67 * k,
+            child: Row(
+              children: [
+                for (var i = 0; i < 5; i++)
+                  Expanded(
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        if (i == 2) return;
+                        _switchTab(i);
+                      },
+                      child: i == 0 && _index == 0
+                          ? Stack(
+                              children: [
+                                Positioned(
+                                  left: 0,
+                                  right: 0,
+                                  top: 5.85 * k,
+                                  child: Center(
+                                    child: Image.asset(
+                                      icons[0],
+                                      width: 40.3 * k,
+                                      height: 40.3 * k,
+                                      fit: BoxFit.contain,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            )
+                          : _latestBlackTab(i, labels[i], icons[i], k),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          // iOS 异形屏底部横条安全区：白底延伸，内容不贴底
+          if (safeBottom > 0) SizedBox(height: safeBottom),
+        ],
+      ),
+    );
+  }
+
+  /// iOS 悬浮胶囊底栏：毛玻璃 + 悬浮圆角。
+  /// 选中态（按原版录屏逐帧实测）：
+  /// - 所有选中项背后都有一枚 60.3×42.1dp 的半透明灰胶囊阴影（黑 13%）；
+  /// - 首页选中：40.3dp 支付宝圆标居中且不显示文字；
+  /// - 其余 tab 选中：图标放大 1.24 倍（约 26dp 墨迹）+ 文字变金棕色，
+  ///   未选中首页显示小号圆标 + 「首页」文字；
+  /// - 消息 tab 右上角 15.6dp 红色未读角标。
+  Widget _latestBlackBottomBarIos(
+      double k, List<String> labels, List<String> icons) {
+    const iconDp = [20.7, 21.0, 20.9, 21.0, 20.6];
+    final radius = 24.35 * k;
+    final unread = ZfbBlackMsgStore.instance.tabUnread;
+    Widget selectedShadow() => Positioned(
+          left: 0,
+          right: 0,
+          top: 3.3 * k,
+          child: Center(
+            child: Container(
+              width: 60.3 * k,
+              height: 42.1 * k,
+              decoration: BoxDecoration(
+                // 原版为藏青色柔光阴影（实测叠在白底上约 RGB 216,220,226）
+                color: const Color(0x21002048),
+                borderRadius: BorderRadius.circular(21.05 * k),
+              ),
+            ),
+          ),
+        );
+    Widget tab(int i) {
+      final selected = _index == i;
+      if (i == 0 && selected) {
+        return Stack(
           children: [
+            selectedShadow(),
             Positioned(
-              left: 205 * u,
-              right: 6 * u,
-              bottom: 8 * u,
-              height: 160 * u,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  border:
-                      Border.all(color: const Color(0xFFD9DEE7), width: 2 * u),
-                  borderRadius: BorderRadius.circular(80 * u),
+              left: 0,
+              right: 0,
+              top: 4.2 * k,
+              child: Center(
+                child: Image.asset(
+                  icons[0],
+                  width: 40.3 * k,
+                  height: 40.3 * k,
+                  fit: BoxFit.contain,
                 ),
               ),
             ),
+          ],
+        );
+      }
+      final size = iconDp[i] * k;
+      final showBadge = i == 3 && unread > 0;
+      return Stack(
+        children: [
+          if (selected) selectedShadow(),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 18.4 * k - size / 2,
+            child: Center(
+              child: Transform.scale(
+                scale: selected ? 1.24 : 1.0,
+                child: Image.asset(icons[i],
+                    width: size, height: size, fit: BoxFit.contain),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 29.6 * k,
+            child: Text(
+              labels[i],
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 10 * k,
+                height: 1.0,
+                color: selected
+                    ? const Color(0xFF9C7B62)
+                    : const Color(0xFF253350),
+                fontFamily: 'SourceHanSans',
+              ),
+            ),
+          ),
+          if (showBadge)
             Positioned(
-              left: 220 * u,
-              right: 24 * u,
-              bottom: 8 * u,
-              height: 160 * u,
+              top: 4.7 * k,
+              right: (unread > 9 ? 9.0 : 14.3) * k,
+              child: Container(
+                constraints: BoxConstraints(
+                    minWidth: 16.0 * k, minHeight: 16.0 * k),
+                padding: EdgeInsets.symmetric(horizontal: 3 * k),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFF3B30),
+                  borderRadius: BorderRadius.circular(8.0 * k),
+                ),
+                child: Text(
+                  unread > 99 ? '99+' : '$unread',
+                  style: TextStyle(
+                    fontSize: 10 * k,
+                    height: 1.0,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                    fontFamily: 'SourceHanSans',
+                  ),
+                ),
+              ),
+            ),
+        ],
+      );
+    }
+
+    return Padding(
+      padding: EdgeInsets.only(
+          left: 23 * k, right: 23 * k, bottom: 21 * k),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(radius),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.10),
+              blurRadius: 18 * k,
+              offset: Offset(0, 6 * k),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(radius),
+          child: BackdropFilter(
+            filter: ui.ImageFilter.blur(sigmaX: 22 * k, sigmaY: 22 * k),
+            child: Container(
+              height: 48.7 * k,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(radius),
+                gradient: const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xD6FFFFFF), Color(0xBDFFFFFF)],
+                ),
+                border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.65),
+                    width: 0.8 * k),
+              ),
               child: Row(
                 children: [
                   for (var i = 0; i < 5; i++)
@@ -229,74 +406,52 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
                           if (i == 2) return;
                           _switchTab(i);
                         },
-                        child: _latestBlackTab(
-                          labels[i],
-                          icons[i],
-                          u,
-                        ),
+                        child: tab(i),
                       ),
                     ),
                 ],
               ),
             ),
-            Positioned(
-              left: 22 * u,
-              bottom: 5 * u,
-              width: 195 * u,
-              height: 166 * u,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () {},
-                child: Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 6 * u, vertical: 5 * u),
-                  child: Image.asset(RImg.xingtuAliAi, fit: BoxFit.contain),
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _latestBlackTab(String label, String asset, double u) {
-    return Transform.translate(
-      offset: Offset(0, 2 * u),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+  Widget _latestBlackTab(int i, String label, String asset, double k) {
+    // 每个图标资源自带透明留白不同，按原版实测墨迹尺寸换算各自绘制尺寸
+    const iconDp = [20.9, 21.5, 20.4, 22.2, 25.4];
+    final selected = _index == i;
+    final size = iconDp[i] * k;
+    return SizedBox(
+      height: 52.67 * k,
+      child: Stack(
         children: [
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Image.asset(asset,
-                  width: 67 * u, height: 67 * u, fit: BoxFit.contain),
-              if (label == '消息')
-                Positioned(
-                  right: -12 * u,
-                  top: -8 * u,
-                  child: Container(
-                    width: 34 * u,
-                    height: 34 * u,
-                    alignment: Alignment.center,
-                    decoration: const BoxDecoration(
-                        color: Color(0xFFF4333C), shape: BoxShape.circle),
-                    child: Text('1',
-                        style:
-                            TextStyle(fontSize: 22 * u, color: Colors.white)),
-                  ),
-                ),
-            ],
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 19.83 * k - size / 2,
+            child: Center(
+              child: Transform.scale(
+                scale: selected ? 1.15 : 1.0,
+                child: Image.asset(asset,
+                    width: size, height: size, fit: BoxFit.contain),
+              ),
+            ),
           ),
-          SizedBox(height: 15 * u),
-          Transform.translate(
-            offset: Offset(0, 4 * u),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 33.8 * k,
             child: Text(
               label,
+              textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 30 * u,
-                height: 1.15,
-                color: const Color(0xFF273653),
+                fontSize: 10 * k,
+                height: 1.0,
+                color: selected
+                    ? const Color(0xFFA88070)
+                    : const Color(0xFF284060),
                 fontFamily: 'SourceHanSans',
               ),
             ),
@@ -641,7 +796,7 @@ class _ZfbLicaiPageState extends State<_ZfbLicaiPage> {
 
   // ---- 编辑弹窗（对标 EditNameDialog：设置金额/设置收益/设置家庭保障份数）----
   Future<void> _editTotal() async {
-    final r = await showWxEditTextDialog(
+    final r = await showZfbEditDialog(
       context,
       title: '设置金额',
       hint: '请输入金额',
@@ -657,7 +812,7 @@ class _ZfbLicaiPageState extends State<_ZfbLicaiPage> {
   }
 
   Future<void> _editEarn() async {
-    final r = await showWxEditTextDialog(
+    final r = await showZfbEditDialog(
       context,
       title: '设置收益',
       hint: '请输入收益',
@@ -673,7 +828,7 @@ class _ZfbLicaiPageState extends State<_ZfbLicaiPage> {
   }
 
   Future<void> _editFamily() async {
-    final r = await showWxEditTextDialog(
+    final r = await showZfbEditDialog(
       context,
       title: '设置家庭保障份数',
       hint: '请输入家庭保障份数',
@@ -706,7 +861,7 @@ class _ZfbLicaiPageState extends State<_ZfbLicaiPage> {
       [_s.blackIdxChg1, _s.blackIdxChg2, _s.blackIdxChg3][i];
 
   Future<void> _editIdx(int i) async {
-    final v = await showWxEditTextDialog(
+    final v = await showZfbEditDialog(
       context,
       title: '设置${_idxNames[i]}数值',
       hint: '请输入数值',
@@ -715,7 +870,7 @@ class _ZfbLicaiPageState extends State<_ZfbLicaiPage> {
       emptyToast: '文本不能为空',
     );
     if (v == null || !mounted) return;
-    final c = await showWxEditTextDialog(
+    final c = await showZfbEditDialog(
       context,
       title: '设置${_idxNames[i]}涨跌幅',
       hint: '如 +0.05%',

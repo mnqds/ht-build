@@ -761,7 +761,7 @@ class _ZfbMerchantTransferPageState extends State<ZfbMerchantTransferPage> {
 
   Future<void> _editDate(int index) async {
     final r = ZfbTransferStore.instance.records[index];
-    final s = await showWxEditTextDialog(
+    final s = await showZfbEditDialog(
       context,
       title: '修改转账日期',
       hint: '2026-12-11',
@@ -778,7 +778,7 @@ class _ZfbMerchantTransferPageState extends State<ZfbMerchantTransferPage> {
 
   Future<void> _editReceiver(int index) async {
     final r = ZfbTransferStore.instance.records[index];
-    final s = await showWxEditTextDialog(
+    final s = await showZfbEditDialog(
       context,
       title: '修改收款方',
       hint: '请输入收款方',
@@ -790,7 +790,7 @@ class _ZfbMerchantTransferPageState extends State<ZfbMerchantTransferPage> {
 
   Future<void> _editNote(int index) async {
     final r = ZfbTransferStore.instance.records[index];
-    final s = await showWxEditTextDialog(
+    final s = await showZfbEditDialog(
       context,
       title: '给TA备注',
       hint: '写点什么',
@@ -853,7 +853,7 @@ class _ZfbMerchantTransferPageState extends State<ZfbMerchantTransferPage> {
   }
 
   Future<void> _addRecord() async {
-    final name = await showWxEditTextDialog(
+    final name = await showZfbEditDialog(
       context,
       title: '添加转账记录',
       hint: '请输入收款方',

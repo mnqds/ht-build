@@ -40,6 +40,9 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
     final u = width / 360;
     final wealthU = width / 1206;
     double P(double v) => v * u / 3;
+    // 异形屏安全区高于模拟器状态栏(24dp)时，顶部内容整体下移差额
+    final extraTop =
+        (MediaQuery.paddingOf(context).top - 24.0).clamp(0.0, 999.0);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
@@ -57,14 +60,23 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
               padding: EdgeInsets.zero,
               child: SizedBox(
                 width: double.infinity,
-                height: P(2344),
+                height: P(2344) + extraTop,
                 child: Stack(
                   children: [
-                    _navBar(context, P),
-                    if (_showCode)
-                      ..._shownContent(context, P)
-                    else
-                      ..._hiddenContent(context, P, wealthU),
+                    Positioned.fill(
+                      child: Padding(
+                        padding: EdgeInsets.only(top: extraTop),
+                        child: Stack(
+                          children: [
+                            _navBar(context, P),
+                            if (_showCode)
+                              ..._shownContent(context, P)
+                            else
+                              ..._hiddenContent(context, P, wealthU),
+                          ],
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),

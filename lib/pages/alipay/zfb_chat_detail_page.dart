@@ -1095,15 +1095,16 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                     fit: BoxFit.fill),
               ),
             ),
-            // 原版整卡 50% 白色蒙层（封面因此变淡粉）
-            Positioned.fill(
-              child: IgnorePointer(
-                child: Container(
-                  decoration: BoxDecoration(
-                      color: const Color(0x80FFFFFF), borderRadius: radius),
+            // 原版：红包未领取时保持原本的鲜红色；只有对方领取（opened）后才叠 50% 白色蒙层变淡粉
+            if (m.redState == RedPacketState.opened)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: Container(
+                    decoration: BoxDecoration(
+                        color: const Color(0x80FFFFFF), borderRadius: radius),
+                  ),
                 ),
               ),
-            ),
             // 祝福语：原版白字居中，ink 底距卡底 0.112 卡高
             Positioned(
               left: 0,
@@ -1332,7 +1333,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
   void _editMessage(ChatMessage m) {
     switch (m.type) {
       case MsgType.text:
-        showWxEditTextDialog(context,
+        showZfbEditDialog(context,
                 title: '修改内容', hint: '', appendColon: false, initial: m.text)
             .then((v) {
           if (v == null || v.trim().isEmpty) return;

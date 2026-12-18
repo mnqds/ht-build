@@ -16,6 +16,7 @@ import '../zfb_total_assets_new_page.dart';
 import '../zfb_vip_grade_page.dart';
 import '../zfb_yuebao_page.dart';
 import '../zfb_zhima_credit_page.dart';
+import 'zfb_black_licai_page.dart' show showZfbBlackLevelMenu;
 import '../../../res/app_transitions.dart';
 
 /// 设计稿基准宽度（1206px @3x = 402dp），页面内所有尺寸均按 402dp 等比缩放
@@ -75,11 +76,12 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
     return '188******88';
   }
 
-  /// 会员行角标：随财富黑卡等级切换（V1/V1先享→V1，V3→V3，V2及S1/S2/蓝→V2）
+  /// 会员行角标：随财富黑卡等级切换（原版实测：V1先享版→成长版，V1→V1，V3→V3，V2及S1/S2→V2）
   String get _wealthBadge {
     final lv = store.blackLevel;
+    if (lv == 1) return 'assets/img/xingtu_ali_wealth_badge-v0.png';
     if (lv == 3) return 'assets/img/xingtu_ali_wealth_badge-v3.png';
-    if (lv == 0 || lv == 1) return 'assets/img/xingtu_ali_wealth_badge-v1.png';
+    if (lv == 0) return 'assets/img/xingtu_ali_wealth_badge-v1.png';
     return 'assets/img/xingtu_ali_wealth_badge-v2.png';
   }
 
@@ -92,6 +94,9 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
       listenable: store,
       builder: (context, _) {
         _k = MediaQuery.sizeOf(context).width / _designW;
+        // 异形屏/刘海屏安全区比模拟器状态栏(24dp)更高，内容整体下移差额
+        final extraTop =
+            (MediaQuery.paddingOf(context).top - 24.0).clamp(0.0, 999.0);
         // 原版灰区顶 = 156dp（原版截图实测 420px / 1080 * 402）
         final grayTop = _s(150.4);
         return SizedBox.expand(
@@ -114,9 +119,9 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                 ),
               ),
               // 用户区固定在背景上，灰区上滑到 106dp 后停住并覆盖用户区
-              _userBlock(),
+              _userBlock(extraTop),
               Positioned(
-                top: grayTop - _headerShift,
+                top: grayTop + extraTop - _headerShift,
                 left: 0,
                 right: 0,
                 bottom: 0,
@@ -127,7 +132,9 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     color: _cGray,
                     child: SingleChildScrollView(
                       controller: _scroll,
-                      padding: EdgeInsets.only(bottom: _s(20) + 59),
+                      padding: EdgeInsets.only(
+                          bottom:
+                              _s(20) + 59 + MediaQuery.paddingOf(context).bottom),
                       physics: const ClampingScrollPhysics(),
                       child: _graySection(),
                     ),
@@ -135,7 +142,8 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                 ),
               ),
               // 悬浮图标行（客服 / 设置，无「返回旧版」胶囊）
-              Positioned(top: 0, left: 0, right: 0, child: _titleRow()),
+              Positioned(
+                  top: extraTop, left: 0, right: 0, child: _titleRow()),
           ],
           ),
         );
@@ -182,12 +190,12 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
   }
 
   /// 点击用户区 → 用户信息编辑弹窗
-  Widget _userBlock() {
+  Widget _userBlock(double extraTop) {
     final grayTop = _s(185);
     if (store.blackIsNew) {
       // 新版：头像 66.7dp@(12.7,106) + 昵称 + 「卡包 ›」胶囊
       return Positioned(
-        top: 0,
+        top: extraTop,
         left: 0,
         right: 0,
         height: grayTop,
@@ -245,7 +253,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
     }
     // 旧版：头像 + 昵称 + 手机号 / 证件 胶囊 + 右箭头
     return Positioned(
-      top: 0,
+      top: extraTop,
       left: 0,
       right: 0,
       height: grayTop,
@@ -395,6 +403,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => _push(const ZfbVipGradePage()),
+            onLongPress: () => showZfbBlackLevelMenu(context),
             child: _vipRow(),
           ),
         ),

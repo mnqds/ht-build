@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/zfb_theme_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
-import '../../widgets/common/wx_edit_dialog.dart' show showWxEditTextDialog;
+import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
 
@@ -28,6 +28,8 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
 
   @override
   Widget build(BuildContext context) {
+    final extraTop =
+        (MediaQuery.paddingOf(context).top - 24.0).clamp(0.0, 999.0);
     return ListenableBuilder(
       listenable: ZfbThemeStore.instance,
       builder: (context, _) {
@@ -40,7 +42,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
               body: SingleChildScrollView(
                 child: SizedBox(
                   width: 360,
-                  height: 781.333,
+                  height: 781.333 + extraTop,
                   child: Stack(
                     children: [
                       Positioned(
@@ -67,13 +69,13 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                           ),
                         ),
                       ),
-                      _buildHeader(context, s),
-                      _buildMainCard(context, s),
-                      _buildFinanceCard(),
+                      _buildHeader(context, s, extraTop),
+                      _buildMainCard(context, s, extraTop),
+                      _buildFinanceCard(extraTop),
                       Positioned(
                         left: 0,
                         right: 0,
-                        top: 741.833,
+                        top: 741.833 + extraTop,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -107,12 +109,12 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
     );
   }
 
-  Widget _buildHeader(BuildContext context, ZfbThemeStore s) {
+  Widget _buildHeader(BuildContext context, ZfbThemeStore s, double extraTop) {
     return Stack(
       children: [
         Positioned(
           left: 0,
-          top: 24,
+          top: 24 + extraTop,
           width: 48.667,
           height: 41.333,
           child: GestureDetector(
@@ -129,7 +131,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
         ),
         Positioned(
           left: 154.667,
-          top: 32.667,
+          top: 32.667 + extraTop,
           width: 50.667,
           height: 18,
           child: Image.asset('$_assets/title.png', fit: BoxFit.fill),
@@ -137,13 +139,13 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
         Positioned(
           left: 90,
           right: 90,
-          top: 54,
+          top: 54 + extraTop,
           height: 22.667,
           child: Center(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () async {
-                final r = await showWxEditTextDialog(
+                final r = await showZfbEditDialog(
                   context,
                   title: '七日年化',
                   initial: s.yuebaoRate,
@@ -178,17 +180,17 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
         ),
         Positioned(
           left: 281.667,
-          top: 30,
+          top: 30 + extraTop,
           width: 26,
           height: 26,
           child: Image.asset('$_assets/pifu.png', fit: BoxFit.contain),
         ),
-        const Positioned(
+        Positioned(
           left: 315,
-          top: 24,
+          top: 24 + extraTop,
           width: 45,
           height: 41.333,
-          child: Center(
+          child: const Center(
             child: Icon(Icons.more_horiz, size: 22, color: Colors.white),
           ),
         ),
@@ -196,14 +198,14 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
     );
   }
 
-  Widget _buildMainCard(BuildContext context, ZfbThemeStore s) {
+  Widget _buildMainCard(BuildContext context, ZfbThemeStore s, double extraTop) {
     final total = _hidden ? '******' : ZfbThemeStore.fmtMoney(s.blackMoneyTotal);
     final available = _hidden
         ? '******'
         : ZfbThemeStore.fmtMoney(s.blackMoneyTotal).replaceAll(',', '');
     return Positioned(
       left: 13.333,
-      top: 90.667,
+      top: 90.667 + extraTop,
       width: 333.333,
       height: 457,
       child: Container(
@@ -648,10 +650,10 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
     );
   }
 
-  Widget _buildFinanceCard() {
+  Widget _buildFinanceCard(double extraTop) {
     return Positioned(
       left: 13.333,
-      top: 560,
+      top: 560 + extraTop,
       width: 333.333,
       height: 171.333,
       child: Container(

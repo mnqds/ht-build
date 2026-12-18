@@ -606,9 +606,13 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
 
   Widget _header(BuildContext context, double u, double statusTop) {
     double d(double v) => v * u;
-    final innerH = 191.0 - statusTop;
+    // 模拟器状态栏 72px（24dp）；异形屏安全区更高时头部整体增高，不挤压标题栏
+    const baseStatusTop = 72.0;
+    const barH = 191.0 - baseStatusTop; // 119px（含上边距 7 + 标题栏 112）
+    final extraTop =
+        (statusTop - baseStatusTop).clamp(0.0, double.infinity).toDouble();
     return Container(
-      height: d(191),
+      height: d(191.0 + extraTop),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -620,7 +624,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
       child: Padding(
         padding: EdgeInsets.only(top: d(7)),
         child: SizedBox(
-        height: d(innerH - 5),
+        height: d(barH - 7),
         child: Stack(
           children: [
             Positioned(

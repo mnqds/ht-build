@@ -75,7 +75,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
         });
       } else if (i == 1) {
         // 批量添加朋友：EditNameDialog「批量好友个数:」（type=1 数字键盘）
-        showWxEditTextDialog(context,
+        showZfbEditDialog(context,
                 title: '批量好友个数:',
                 hint: '请输入好友个数',
                 appendColon: false,

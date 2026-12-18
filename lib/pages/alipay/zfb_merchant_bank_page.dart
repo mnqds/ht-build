@@ -935,7 +935,7 @@ class _ZfbMerchantBankPageState extends State<ZfbMerchantBankPage> {
   }
 
   Future<void> _editPromoBank() async {
-    final s = await showWxEditTextDialog(
+    final s = await showZfbEditDialog(
       context,
       title: '修改银行',
       hint: '请输入银行名称',
@@ -946,7 +946,7 @@ class _ZfbMerchantBankPageState extends State<ZfbMerchantBankPage> {
   }
 
   Future<void> _editPromoCondition() async {
-    final s = await showWxEditTextDialog(
+    final s = await showZfbEditDialog(
       context,
       title: '修改使用条件',
       hint: '如 满1.0元可享',
@@ -957,7 +957,7 @@ class _ZfbMerchantBankPageState extends State<ZfbMerchantBankPage> {
   }
 
   Future<void> _editNotice1Text() async {
-    final s = await showWxEditTextDialog(
+    final s = await showZfbEditDialog(
       context,
       title: '修改通知内容',
       hint: '请输入内容',
@@ -968,7 +968,7 @@ class _ZfbMerchantBankPageState extends State<ZfbMerchantBankPage> {
   }
 
   Future<void> _editNotice1Tail() async {
-    final s = await showWxEditTextDialog(
+    final s = await showZfbEditDialog(
       context,
       title: '修改日期',
       hint: '如 11-01',
@@ -979,7 +979,7 @@ class _ZfbMerchantBankPageState extends State<ZfbMerchantBankPage> {
   }
 
   Future<void> _editNotice2() async {
-    final s = await showWxEditTextDialog(
+    final s = await showZfbEditDialog(
       context,
       title: '修改通知内容',
       hint: '请输入内容',
@@ -1023,7 +1023,7 @@ class _ZfbMerchantBankPageState extends State<ZfbMerchantBankPage> {
         : field == 'type'
             ? '修改卡类型'
             : '修改尾号';
-    final v = await showWxEditTextDialog(
+    final v = await showZfbEditDialog(
       context,
       title: title,
       hint: '请输入',

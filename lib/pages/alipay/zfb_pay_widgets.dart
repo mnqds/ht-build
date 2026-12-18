@@ -5,7 +5,7 @@ import '../../data/zfb_theme_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart' show avatarImage, AppPageRoute;
 import '../../widgets/common/wx_dialogs.dart' show showWxBottomMenu;
-import '../../widgets/common/wx_edit_dialog.dart' show showWxEditTextDialog;
+import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_bank_edit_page.dart';
 import '../../res/app_transitions.dart';
 
@@ -958,43 +958,46 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
           ] else ...[
             // 原IPA：卡区底→密码框顶 58pt
             SizedBox(height: widget.android ? 19 : 58),
-            // 6 格密码框：原版实测每格 62×50dp、紧贴无间距，整行圆角 8，
-            // 当前格 1pt 蓝边，已输入显示实心黑点
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (var i = 0; i < 6; i++)
-                    Container(
-                      width: 62,
-                      height: 50,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        border: Border(
-                          right: i == 5
-                              ? BorderSide.none
-                              : const BorderSide(
-                                  color: Color(0xFFEDEDED), width: 0.5),
+            // 6 格密码框：原版样式紧贴无间距，整行圆角 8；按屏宽自适应避免窄屏溢出
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < 6; i++)
+                      Expanded(
+                        child: Container(
+                          height: 50,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            border: Border(
+                              right: i == 5
+                                  ? BorderSide.none
+                                  : const BorderSide(
+                                      color: Color(0xFFEDEDED), width: 0.5),
+                            ),
+                          ),
+                          foregroundDecoration: i == _pwd.length
+                              ? BoxDecoration(
+                                  border: Border.all(color: _blue, width: 1),
+                                  borderRadius: BorderRadius.circular(4),
+                                )
+                              : null,
+                          child: i < _pwd.length
+                              ? Container(
+                                  width: 10,
+                                  height: 10,
+                                  decoration: const BoxDecoration(
+                                      color: Colors.black,
+                                      shape: BoxShape.circle),
+                                )
+                              : null,
                         ),
                       ),
-                      foregroundDecoration: i == _pwd.length
-                          ? BoxDecoration(
-                              border: Border.all(color: _blue, width: 1),
-                              borderRadius: BorderRadius.circular(4),
-                            )
-                          : null,
-                      child: i < _pwd.length
-                          ? Container(
-                              width: 10,
-                              height: 10,
-                              decoration: const BoxDecoration(
-                                  color: Colors.black, shape: BoxShape.circle),
-                            )
-                          : null,
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
             SizedBox(height: widget.android ? 16 : 30),
@@ -1526,7 +1529,7 @@ Future<void> showZfbMoneyEdit(
   required String hint,
   required ValueChanged<int> onSure, // 分
 }) async {
-  final r = await showWxEditTextDialog(
+  final r = await showZfbEditDialog(
     context,
     title: title,
     hint: hint,
@@ -1558,7 +1561,7 @@ Future<void> showZfbIntEdit(
   required String hint,
   required ValueChanged<int> onSure,
 }) async {
-  final r = await showWxEditTextDialog(
+  final r = await showZfbEditDialog(
     context,
     title: title,
     hint: hint,

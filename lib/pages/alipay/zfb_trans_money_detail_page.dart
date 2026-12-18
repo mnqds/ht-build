@@ -601,7 +601,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
           apply('$bank储蓄卡($num)');
         });
       } else if (i == 3) {
-        showWxEditTextDialog(context,
+        showZfbEditDialog(context,
                 title: '付款方式',
                 hint: '请输入自定义付款方式',
                 initial: _payMethod,
@@ -616,7 +616,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
 
   /// EditNameDialog type0「备注」
   void _editNote() {
-    showWxEditTextDialog(context,
+    showZfbEditDialog(context,
             title: '备注', hint: '请输入备注', initial: _note, appendColon: false)
         .then((v) {
       if (v == null) return;
@@ -627,7 +627,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
 
   /// EditNameDialog type1 数字键盘「订单号」
   void _editOrderNo() {
-    showWxEditTextDialog(context,
+    showZfbEditDialog(context,
             title: '订单号',
             hint: '请输入订单号',
             initial: _orderNo,

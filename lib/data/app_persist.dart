@@ -38,6 +38,7 @@ class AppPersist {
   static const _kMoments = 'persist_moments_v1';
   static const _kBillStats = 'persist_bill_stats_v1';
   static const _kZfbBills = 'persist_zfb_bills_v1';
+  static const _kZfbBillMonthStats = 'persist_zfb_bill_month_stats_v1';
   static const _kZfbTransfer = 'persist_zfb_transfer_v1';
   static const _kZfbBank = 'persist_zfb_bank_v1';
   static const _kZfbServiceMsg = 'persist_zfb_service_msg_v1';
@@ -684,18 +685,69 @@ class AppPersist {
         },
     ];
     (await _sp).setString(_kZfbBills, jsonEncode(arr));
+    await saveZfbBillMonthStats();
+  }
+
+  Future<void> saveZfbBillMonthStats() async {
+    final st = ZfbBillStore.instance;
+    (await _sp).setString(
+        _kZfbBillMonthStats,
+        jsonEncode({
+          'expense': st.monthExpense,
+          'income': st.monthIncome,
+          'saved': st.monthSaved,
+          'count': st.monthCount,
+          'budget': st.monthBudgetFen,
+        }));
+  }
+
+  Future<void> loadZfbBillMonthStats() async {
+    final s = (await _sp).getString(_kZfbBillMonthStats);
+    if (s == null || s.isEmpty) return;
+    try {
+      final m = jsonDecode(s);
+      if (m is! Map) return;
+      final st = ZfbBillStore.instance;
+      void fill(Map<String, int> dst, dynamic src) {
+        dst.clear();
+        if (src is Map) {
+          src.forEach((k, v) {
+            if (v is int) dst['$k'] = v;
+          });
+        }
+      }
+
+      fill(st.monthExpense, m['expense']);
+      fill(st.monthIncome, m['income']);
+      fill(st.monthSaved, m['saved']);
+      fill(st.monthCount, m['count']);
+      st.monthBudgetFen = m['budget'] is int ? m['budget'] as int : 0;
+      st.notifyListeners();
+    } catch (_) {}
   }
 
   Future<void> loadZfbBills() async {
+    await loadZfbBillMonthStats();
     final s = (await _sp).getString(_kZfbBills);
     final st = ZfbBillStore.instance;
     if (s == null || s.isEmpty) {
       // 首次启动：播种原版默认余额明细（可编辑、持久化）
+      st.bills.clear();
       st.seedDefault();
+      await saveZfbBills();
+      st.notifyListeners();
       return;
     }
     try {
       final arr = jsonDecode(s) as List;
+      if (arr.isEmpty) {
+        // 本地数据被重置成空数组时同样恢复默认账单，避免账单页空白
+        st.bills.clear();
+        st.seedDefault();
+        await saveZfbBills();
+        st.notifyListeners();
+        return;
+      }
       st.persistLoading = true;
       st.bills.clear();
       for (final e in arr) {

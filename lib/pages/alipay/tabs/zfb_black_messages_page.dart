@@ -452,6 +452,10 @@ class ZfbBlackRecommend {
   bool hideMyMoments;
   bool hideHerMoments;
   bool blocked;
+  // 「更多资料」页展示字段
+  String realName;
+  String region;
+  String signature;
   ZfbBlackRecommend({
     required this.name,
     this.remark,
@@ -468,6 +472,9 @@ class ZfbBlackRecommend {
     this.hideMyMoments = false,
     this.hideHerMoments = false,
     this.blocked = false,
+    this.realName = '赵小思',
+    this.region = '广东 深圳',
+    this.signature = '热爱生活~',
   });
 }
 
@@ -662,7 +669,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
 
   /// 正常版 EditNameDialog「未读个数: 」：写该会话未读并同步 tab 未读
   void _setUnread(ZfbBlackSession s) {
-    showWxEditTextDialog(context,
+    showZfbEditDialog(context,
         title: '未读个数',
         hint: '请输入未读个数',
         emptyToast: '文本不能为空',
@@ -1554,7 +1561,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
             onSave: _saveSingle);
         break;
       case 1: // 批量创建单聊
-        showWxEditTextDialog(context,
+        showZfbEditDialog(context,
             title: '批量创建单聊',
             hint: '请输入单聊个数',
             appendColon: false,
@@ -1569,7 +1576,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
         });
         break;
       case 2: // 红点数设置（黑金仅写 no1.d.i；正常版额外随机分配到各会话）
-        showWxEditTextDialog(context,
+        showZfbEditDialog(context,
             title: '设置消息未读个数',
             hint: '请输入消息未读个数',
             appendColon: false,
@@ -1834,7 +1841,8 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
         // NestedScrollView（marginBottom 50，fillViewport，蓝底）
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.only(bottom: 50),
+            padding: EdgeInsets.only(
+                bottom: 50 + MediaQuery.paddingOf(context).bottom),
             child: Container(
               color: _blue,
               child: LayoutBuilder(
@@ -3189,18 +3197,19 @@ double _blackTopInset(BuildContext context) {
   return v < 26.9 ? 26.9 : v;
 }
 
-/// 资料相关子页头部：白底 98.3dp（含状态栏），返回箭头/标题 ink 中心 77dp
+/// 资料相关子页头部：白底约 67.3dp（含状态栏，原版实测 202px），
+/// 返回箭头/标题 ink 中心约 46dp（原版标题加粗）
 Widget _blackPageHeader(BuildContext context, String title,
     {bool center = false}) {
   final padTop = _blackTopInset(context);
   return Container(
-    height: padTop + 71.4,
+    height: padTop + 40.4,
     color: Colors.white,
     child: Stack(
       children: [
         Positioned(
           left: 12.5,
-          top: padTop + 38.2,
+          top: padTop + 6.6,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => Navigator.pop(context),
@@ -3210,7 +3219,7 @@ Widget _blackPageHeader(BuildContext context, String title,
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Icon(Icons.arrow_back_ios_new,
-                    size: 20, color: Color(0xFF333333)),
+                    size: 20, color: Color(0xFF1A1A1A)),
               ),
             ),
           ),
@@ -3218,15 +3227,16 @@ Widget _blackPageHeader(BuildContext context, String title,
         Positioned(
           left: center ? 0 : 42.1,
           right: center ? 0 : null,
-          top: padTop + 38.2,
+          top: padTop + 6.6,
           height: 24,
           child: Align(
             alignment: center ? Alignment.center : Alignment.centerLeft,
             child: Text(title,
                 style: const TextStyle(
-                    fontSize: 17.5,
+                    fontSize: 19,
                     height: 1.0,
-                    color: Color(0xFF333333),
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF1A1A1A),
                     fontFamily: 'SourceHanSans')),
           ),
         ),
@@ -3308,7 +3318,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
             // 姓名（ink 中心 134.6dp），有备注优先显示备注
             Positioned(
               left: 90.5,
-              top: 95.4,
+              top: 98.2,
               height: 16,
               child: Align(
                 alignment: Alignment.centerLeft,
@@ -3324,7 +3334,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
             // 支付宝账户（ink 中心 177dp）
             Positioned(
               left: 19.4,
-              top: 137.8,
+              top: 140.3,
               height: 16,
               child: Align(
                 alignment: Alignment.centerLeft,
@@ -3339,7 +3349,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
             // 真实姓名 + 性别 + 已认证（ink 中心 191.4dp）
             Positioned(
               left: 19.4,
-              top: 152.2,
+              top: 158.2,
               height: 16,
               child: Row(
                 children: [
@@ -3352,30 +3362,20 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                   if (r.certText.isNotEmpty) ...[
                     const SizedBox(width: 6.5),
                     Container(
-                      height: 13.1,
-                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                      height: 14.3,
+                      padding: const EdgeInsets.symmetric(horizontal: 4.3),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF7E7E8),
-                        borderRadius: BorderRadius.circular(6.6),
+                        color: const Color(0xFFE6F2FF),
+                        borderRadius: BorderRadius.circular(7.15),
                       ),
-                      child: Row(
-                        children: [
-                          Text(r.sex == 1 ? '♀' : '♂',
-                              style: const TextStyle(
-                                  fontSize: 10,
-                                  height: 1.0,
-                                  color: Color(0xFFE8453C),
-                                  fontFamily: 'SourceHanSans')),
-                          const SizedBox(width: 2.5),
-                          Text(r.certText,
-                              style: const TextStyle(
-                                  fontSize: 10.5,
-                                  height: 1.0,
-                                  color: Color(0xFFE8453C),
-                                  fontFamily: 'SourceHanSans')),
-                        ],
-                      ),
+                      child: Text(r.certText,
+                          style: const TextStyle(
+                              fontSize: 10,
+                              height: 1.0,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF1677FF),
+                              fontFamily: 'SourceHanSans')),
                     ),
                   ],
                 ],
@@ -4244,14 +4244,12 @@ class _ZfbBlackMoreInfoPage extends StatelessWidget {
           const SizedBox(height: 7.2),
           _group([
             _kv('支付宝账户', r.alipayAccount),
-            _kv('个性签名', ''),
+            _kv('个性签名', r.signature),
             _realNameRow(),
           ]),
           const SizedBox(height: 7.8),
           _group([
-            _kv('地区', '北京 上海'),
-            _kv('性别', r.sex == 1 ? '女' : '男'),
-            _kv('手机号', r.alipayAccount),
+            _kv('地区', r.region),
           ]),
         ],
       ),
@@ -4265,14 +4263,14 @@ class _ZfbBlackMoreInfoPage extends StatelessWidget {
             for (var i = 0; i < rows.length; i++) ...[
               if (i > 0)
                 const SizedBox(
-                    height: 0.6, child: ColoredBox(color: Color(0xFFEFEFEF))),
+                    height: 0.6, child: ColoredBox(color: Color(0xFFF3F3F3))),
               rows[i],
             ],
           ],
         ),
       );
 
-  /// 键值行：高 39.7dp，键 15.7dp #333 / 值 15.5dp #888
+  /// 键值行：高 39.7dp，键 17.3dp #1A1A1A / 值 15.5dp #888
   Widget _kv(String k, String v) => SizedBox(
         height: 39.7,
         child: Padding(
@@ -4281,9 +4279,9 @@ class _ZfbBlackMoreInfoPage extends StatelessWidget {
             children: [
               Text(k,
                   style: const TextStyle(
-                      fontSize: 15.7,
+                      fontSize: 17.3,
                       height: 1.0,
-                      color: Color(0xFF333333),
+                      color: Color(0xFF1A1A1A),
                       fontFamily: 'SourceHanSans')),
               const Spacer(),
               Text(v,
@@ -4297,7 +4295,7 @@ class _ZfbBlackMoreInfoPage extends StatelessWidget {
         ),
       );
 
-  /// 真实姓名行：模拟器 + ♀ + 「已认证」浅蓝标签
+  /// 真实姓名行：真实姓名 + 性别图标 + 「已认证」浅蓝胶囊（原版实测 173×43px）
   Widget _realNameRow() {
     final female = recommend.sex == 1;
     return SizedBox(
@@ -4308,40 +4306,45 @@ class _ZfbBlackMoreInfoPage extends StatelessWidget {
           children: [
             const Text('真实姓名',
                 style: TextStyle(
-                    fontSize: 15.7,
+                    fontSize: 17.3,
                     height: 1.0,
-                    color: Color(0xFF333333),
+                    color: Color(0xFF1A1A1A),
                     fontFamily: 'SourceHanSans')),
             const Spacer(),
-            const Text('模拟器',
-                style: TextStyle(
+            Text(recommend.realName,
+                style: const TextStyle(
                     fontSize: 15.5,
                     height: 1.0,
                     color: Color(0xFF888888),
                     fontFamily: 'SourceHanSans')),
-            const SizedBox(width: 6),
+            const SizedBox(width: 7),
             Container(
               height: 14.3,
-              padding: const EdgeInsets.symmetric(horizontal: 5.5),
+              padding: const EdgeInsets.symmetric(horizontal: 3.5),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: const Color(0xFFECF4FF),
-                borderRadius: BorderRadius.circular(7.2),
+                color: const Color(0xFFEDF4FF),
+                borderRadius: BorderRadius.circular(7.15),
               ),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(female ? '♀' : '♂',
-                      style: const TextStyle(
-                          fontSize: 10,
+                      style: TextStyle(
+                          fontSize: 11,
                           height: 1.0,
-                          color: Color(0xFF333333),
+                          fontWeight: FontWeight.w900,
+                          color: female
+                              ? const Color(0xFFC22BFF)
+                              : const Color(0xFF2B7BFF),
                           fontFamily: 'SourceHanSans')),
-                  const SizedBox(width: 2.5),
+                  const SizedBox(width: 2.2),
                   Text(recommend.certText,
                       style: const TextStyle(
                           fontSize: 12.5,
                           height: 1.0,
-                          color: Color(0xFF333333),
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF1A1A1A),
                           fontFamily: 'SourceHanSans')),
                 ],
               ),
@@ -4370,13 +4373,18 @@ class _ZfbBlackMomentsPage extends StatelessWidget {
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.article_outlined,
-                  size: 80, color: const Color(0xFFD0D0D0)),
-              const SizedBox(height: 16),
+              // 原版实测：60dp 圆角方框 + 三条横杠（前两条长、第三条短），灰色 #C8C8C8
+              const SizedBox(
+                width: 60,
+                height: 60,
+                child: CustomPaint(painter: _MomentsDocPainter()),
+              ),
+              const SizedBox(height: 29.5),
               const Text('暂无动态',
                   style: TextStyle(
-                      fontSize: 14,
-                      color: Color(0xFF999999),
+                      fontSize: 15.5,
+                      height: 1.0,
+                      color: Color(0xFF8E8E8E),
                       fontFamily: 'SourceHanSans')),
             ],
           ),
@@ -4385,6 +4393,41 @@ class _ZfbBlackMomentsPage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 原版「暂无动态」图标：圆角方框（线宽 6dp）+ 三条圆角横杠
+class _MomentsDocPainter extends CustomPainter {
+  const _MomentsDocPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.width / 60.0;
+    const grey = Color(0xFFC8C8C8);
+    final stroke = Paint()
+      ..color = grey
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 6 * s
+      ..strokeJoin = StrokeJoin.round;
+    final rect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(3 * s, 3 * s, 54 * s, 54 * s),
+      Radius.circular(9 * s),
+    );
+    canvas.drawRRect(rect, stroke);
+
+    final bar = Paint()
+      ..color = grey
+      ..style = PaintingStyle.fill;
+    RRect b(double x, double y, double w) => RRect.fromRectAndRadius(
+          Rect.fromLTWH(x * s, y * s, w * s, 5.4 * s),
+          Radius.circular(2 * s),
+        );
+    canvas.drawRRect(b(13, 17.5, 34.5), bar);
+    canvas.drawRRect(b(13, 30.8, 34.5), bar);
+    canvas.drawRRect(b(13, 44.0, 23.5), bar);
+  }
+
+  @override
+  bool shouldRepaint(_MomentsDocPainter oldDelegate) => false;
 }
 
 /// 资金往来记录（原版「转账记录」页）

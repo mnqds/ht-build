@@ -133,7 +133,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
     final edited = _editedHint;
     if (edited != null) return edited;
     return switch (_s.blackLevel) {
-      1 => _hints[2],
+      1 || 6 => _hints[2],
       0 || 3 || 5 => _hints[1],
       _ => _hints[0],
     };
@@ -1074,9 +1074,9 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
       _ => 'V1',
     };
     final lightBox = switch (lv) {
-      2 => const Color(0xFFDCE4F2),
-      3 => const Color(0xFFF3E3BB),
-      _ => const Color(0xFFE2BA8E),
+      2 => const Color(0xFFD7DFF4),
+      3 => const Color(0xFFE8C66D),
+      _ => const Color(0xFFE3BB8F),
     };
     final cardColors = switch (lv) {
       2 => const [
@@ -1307,60 +1307,48 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 ),
               ),
             Positioned(
-              left: (lv == 6 ? 22 * u : (lv >= 5 ? 20 * u : 25 * u)),
-              top: (lv == 6 ? 32 * u : (lv == 5 ? 20 * u : d(31))),
-              height: (lv == 6 ? 56 * u : (lv >= 5 ? 40 * u : 36 * u)),
+              left: (lv == 6 ? 22 * u : (lv >= 5 ? 20 * u : 22 * u)),
+              top: (lv == 6 ? 32 * u : (lv == 5 ? 20 * u : d(26))),
+              height: (lv == 6 ? 56 * u : (lv >= 5 ? 40 * u : 61 * u)),
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: lv == 6 ? null : _showLevelMenu,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      height: (lv == 6 ? 56 * u : (lv >= 5 ? 40 * u : 36 * u)),
-                      padding: EdgeInsets.symmetric(
-                          horizontal: lv == 6 ? 8 * u : (lv >= 5 ? 7 * u : 10 * u)),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: lv == 6
-                            ? const Color(0xFF141416)
-                            : (lv == 5
-                                ? const Color(0xFF111214)
-                                : const Color(0xFF252A31)),
-                        border: lv >= 5
-                            ? Border.all(
-                                color: lv == 6
-                                    ? const Color(0xFFB7A47E)
-                                    : const Color(0xFFC9B78F),
-                                width: 1.0 * u)
-                            : null,
-                        borderRadius: BorderRadius.horizontal(
-                            left: Radius.circular(lv >= 5 ? 5 * u : 6 * u)),
-                      ),
-                      child: lv >= 5
-                          ? Text('财富黑耀卡',
-                              style: TextStyle(
-                                  fontSize: (lv == 6 ? 30 : 24) * u,
-                                  height: 1.0,
-                                  fontWeight: FontWeight.w500,
-                                  fontFamily: 'SourceHanSans',
-                                  color: const Color(0xFFE9CEA2),
-                                  letterSpacing: lv == 6 ? 0 : 0.5 * u))
-                          : Image.asset(_wa('heika_text.png'),
-                              height: 20 * u, fit: BoxFit.contain),
-                    ),
-                    Container(
-                      height: (lv == 6 ? 56 * u : (lv >= 5 ? 40 * u : 36 * u)),
-                      width: (lv == 1
-                          ? 90 * u
-                          : (lv == 6
-                              ? 78 * u
-                              : (lv >= 5 ? 47 * u : 40 * u))),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: lv >= 5 ? null : lightBox,
-                        gradient: lv >= 5
-                            ? LinearGradient(
+                onTap: _showLevelMenu,
+                child: lv >= 5
+                    ? Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            height: lv == 6 ? 56 * u : 40 * u,
+                            padding: EdgeInsets.symmetric(
+                                horizontal: lv == 6 ? 8 * u : 7 * u),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: lv == 6
+                                  ? const Color(0xFF141416)
+                                  : const Color(0xFF111214),
+                              border: Border.all(
+                                  color: lv == 6
+                                      ? const Color(0xFFB7A47E)
+                                      : const Color(0xFFC9B78F),
+                                  width: 1.0 * u),
+                              borderRadius: BorderRadius.horizontal(
+                                  left: Radius.circular(5 * u)),
+                            ),
+                            child: Text('财富黑耀卡',
+                                style: TextStyle(
+                                    fontSize: (lv == 6 ? 30 : 24) * u,
+                                    height: 1.0,
+                                    fontWeight: FontWeight.w500,
+                                    fontFamily: 'SourceHanSans',
+                                    color: const Color(0xFFE9CEA2),
+                                    letterSpacing: lv == 6 ? 0 : 0.5 * u)),
+                          ),
+                          Container(
+                            height: lv == 6 ? 56 * u : 40 * u,
+                            width: lv == 6 ? 78 * u : 47 * u,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
                                 colors: lv == 6
@@ -1372,24 +1360,55 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                                         Color(0xFFF7F7F7),
                                         Color(0xFF9C9CA0)
                                       ],
-                              )
-                            : null,
-                        borderRadius: BorderRadius.horizontal(
-                            right: Radius.circular(lv >= 5 ? 5 * u : 6 * u)),
+                              ),
+                              borderRadius: BorderRadius.horizontal(
+                                  right: Radius.circular(5 * u)),
+                            ),
+                            child: Text(badgeText,
+                                style: TextStyle(
+                                    fontSize: (lv == 6 ? 36 : 27) * u,
+                                    height: 1.0,
+                                    fontWeight: FontWeight.w600,
+                                    fontFamily: 'SourceHanSans',
+                                    color: const Color(0xFF26262A))),
+                          ),
+                        ],
+                      )
+                    // 原版 V1/V1先享/V2/V3：深灰(150×55px)「财富黑卡」+ 浅色等级块
+                    : ClipRRect(
+                        borderRadius: BorderRadius.circular(10 * u),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 167 * u,
+                              height: 61 * u,
+                              alignment: Alignment.center,
+                              color: const Color(0xFF252A31),
+                              child: Text('财富黑卡',
+                                  style: TextStyle(
+                                      fontSize: 33 * u,
+                                      height: 1.0,
+                                      fontWeight: FontWeight.w600,
+                                      fontFamily: 'SourceHanSans',
+                                      color: Colors.white)),
+                            ),
+                            Container(
+                              width: (lv == 1 ? 156 : 67) * u,
+                              height: 61 * u,
+                              alignment: Alignment.center,
+                              color: lightBox,
+                              child: Text(badgeText,
+                                  style: TextStyle(
+                                      fontSize: 33 * u,
+                                      height: 1.0,
+                                      fontWeight: FontWeight.w600,
+                                      fontFamily: 'SourceHanSans',
+                                      color: const Color(0xFF1F1B16))),
+                            ),
+                          ],
+                        ),
                       ),
-                      child: Text(badgeText,
-                          style: TextStyle(
-                              fontSize: (lv == 1
-                                      ? 17
-                                      : (lv == 6 ? 36 : (lv >= 5 ? 27 : 18))) *
-                                  u,
-                              height: 1.0,
-                              fontWeight: FontWeight.w600,
-                              fontFamily: 'SourceHanSans',
-                              color: const Color(0xFF26262A))),
-                    ),
-                  ],
-                ),
               ),
             ),
             if (lv == 1 || lv == 3)
@@ -2027,16 +2046,22 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             children: [
               SizedBox(height: 36 * u),
               _s2ServiceGrid(u),
-              SizedBox(height: 38 * u),
+              SizedBox(height: 32 * u),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 57 * u,
-                    height: 9 * u,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF9A7A66),
-                      borderRadius: BorderRadius.circular(4.5 * u),
+                  // 原版实测：左 31 设计单位棕色 + 右 27 灰底的双色指示条
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(2.8 * u),
+                    child: SizedBox(
+                      width: 58 * u,
+                      height: 5.6 * u,
+                      child: Row(
+                        children: [
+                          Container(width: 31 * u, color: const Color(0xFFAF8A82)),
+                          Expanded(child: Container(color: const Color(0xFFE8E8E8))),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -2067,39 +2092,49 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
       ('gaoduanlc', '高端理财'),
       ('huangjin', '黄金'),
     ];
+    // 原版实测（1080 截图）：左右各留 25 设计单位，5 列等分；图标墨迹宽 80~85px，
+    // 较旧值放大 1.26 倍；标签 892..926。
     return SizedBox(
-      height: 196 * u,
-      child: Row(
-        children: [
-          for (final item in items)
-            Expanded(
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => _openService(item.$2),
-                child: Column(
-                  children: [
-                    SizedBox(
-                      height: 98 * u,
-                      child: Center(
-                        child: Transform.translate(
-                          offset: Offset(0, 2 * u),
-                          child: _gridIcon(item.$1, 6, 182 * u),
+      height: 204 * u,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 25 * u),
+        child: Row(
+          children: [
+            for (final item in items)
+              Expanded(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _openService(item.$2),
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: 98 * u,
+                        child: Center(
+                          // 图标框大于行高，OverflowBox 解除父级 98*u 的高度约束
+                          child: OverflowBox(
+                            maxWidth: 122 * u,
+                            maxHeight: 122 * u,
+                            child: Transform.translate(
+                              offset: Offset(0, 9 * u),
+                              child: _gridIcon(item.$1, 6, 122 * u),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                    SizedBox(height: 57 * u),
-                    Text(item.$2,
-                        style: TextStyle(
-                            fontSize: 41 * u,
-                            height: 1.0,
-                            fontWeight: FontWeight.w500,
-                            color: const Color(0xFF181818),
-                            fontFamily: 'SourceHanSans')),
-                  ],
+                      SizedBox(height: 54.2 * u),
+                      Text(item.$2,
+                          style: TextStyle(
+                              fontSize: 42.5 * u,
+                              height: 1.0,
+                              fontWeight: FontWeight.w500,
+                              color: const Color(0xFF181818),
+                              fontFamily: 'SourceHanSans')),
+                    ],
+                  ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -5086,7 +5121,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   }
 
   Widget _sheetAction(double u, String text, VoidCallback onTap,
-      {String? subtitle, double height = 110}) {
+      {String? subtitle, double height = 110, double fontSize = 39}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -5099,7 +5134,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           children: [
             Text(text,
                 style: TextStyle(
-                    fontSize: 39 * u, color: const Color(0xFF383331))),
+                    fontSize: fontSize * u, color: const Color(0xFF383331))),
             if (subtitle != null) ...[
               SizedBox(height: 5 * u),
               Text(subtitle,
@@ -5112,7 +5147,12 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
     );
   }
 
-  Future<void> _showLevelMenu() async {
+  Future<void> _showLevelMenu() => showZfbBlackLevelMenu(context);
+}
+
+/// 财富黑卡等级菜单（理财页徽章点击 / 我的页长按「支付宝会员」均可打开）
+Future<void> showZfbBlackLevelMenu(BuildContext context) async {
+    final _s = ZfbThemeStore.instance;
     final u = MediaQuery.sizeOf(context).width / 1206;
     final items = [
       ('普通蓝色主题', ''),
@@ -5126,10 +5166,12 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
     final levels = [4, 1, 0, 2, 3, 5, 6];
     final selected = await showAppSheet<int>(
       context: context,
+      isScrollControlled: true,
       useSafeArea: false,
       showDragHandle: false,
       barrierColor: const Color(0x66000000),
-      shape: const RoundedRectangleBorder(),
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(30 * u))),
       builder: (sheetContext) => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -5138,7 +5180,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               behavior: HitTestBehavior.opaque,
               onTap: () => Navigator.pop(sheetContext, i),
               child: Container(
-                height: (i == 0 ? 111 : 124) * u,
+                height: (i == 0 ? 188 : 214) * u,
                 width: double.infinity,
                 decoration: const BoxDecoration(
                   color: Colors.white,
@@ -5150,25 +5192,43 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   children: [
                     Text(items[i].$1,
                         style: TextStyle(
-                            fontSize: 39 * u, color: const Color(0xFF3B3532))),
+                            fontSize: 64 * u,
+                            fontWeight: FontWeight.w500,
+                            color: const Color(0xFF3B3532))),
                     if (items[i].$2.isNotEmpty) ...[
-                      SizedBox(height: 6 * u),
+                      SizedBox(height: 22 * u),
                       Text(items[i].$2,
                           style: TextStyle(
-                              fontSize: 23 * u,
+                              fontSize: 43 * u,
                               color: const Color(0xFF96908B))),
                     ],
                   ],
                 ),
               ),
             ),
-          Container(height: 16 * u, color: const Color(0xFFF5F5F5)),
-          _sheetAction(u, '取消', () => Navigator.pop(sheetContext), height: 110),
+          Container(height: 29 * u, color: const Color(0xFFF5F5F5)),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => Navigator.pop(sheetContext),
+            child: Container(
+              height: 190 * u,
+              width: double.infinity,
+              color: Colors.white,
+              alignment: Alignment.center,
+              child: Text('取消',
+                  style: TextStyle(
+                      fontSize: 64 * u, color: const Color(0xFF383331))),
+            ),
+          ),
         ],
       ),
     );
-    if (selected != null) _s.setBlackLicai(level: levels[selected]);
-  }
+    if (selected != null) {
+      final lv = levels[selected];
+      _s.setBlackLicai(level: lv);
+      // 原版「普通蓝色主题」= 普通支付宝蓝色主题；其余等级为财富黑卡黑金版。
+      _s.setBlack(lv != 4);
+    }
 }
 
 class _MoneyCellData {
