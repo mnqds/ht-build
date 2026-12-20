@@ -418,8 +418,8 @@ class _WxChangePageState extends State<WxChangePage> {
                       style: TextStyle(
                           fontSize: 16,
                           height: 1.2,
-                          fontWeight: FontWeight.w500,
-                          color: dc(0xFFFF9900),
+                          fontWeight: FontWeight.w400,
+                          color: dc(0xFFFFB900),
                           fontFamily: 'SourceHanSans')),
                 ),
                 const SizedBox(height: 207.3),

@@ -43,50 +43,29 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
 
   List<MomentItem> _defaultMoments() {
     final now = DateTime.now();
-    // 预置动态头像取自晒一晒随机头像库（对标原APK真实头像，非默认灰图标）
-    final avs = randomAvatars;
+    final p = WxProfileStore.instance;
     return [
       MomentItem(
         id: 'm_1',
-        name: '张伟',
-        avatar: avs[0],
-        text: '周末去爬了山，风景真好，推荐大家有空也去走走，放松一下心情。',
-        createdAt: now.subtract(const Duration(hours: 1)),
-        likes: ['李娜', '老王'],
-        comments: ['李娜：在哪啊，下次叫上我', '王总：注意安全'],
-      ),
-      MomentItem(
-        id: 'm_2',
-        name: '李娜',
-        avatar: avs[1],
-        text: '今天的晚霞太美了，分享给你们',
-        createdAt: now.subtract(const Duration(hours: 3)),
-        likes: ['林一', '张伟'],
-      ),
-      MomentItem(
-        id: 'm_3',
-        name: '王总',
-        avatar: avs[2],
-        text: 'Q3目标已完成，感谢大家这段时间的努力，月底团建！',
-        createdAt: DateTime(now.year, now.month, now.day - 1, 18, 42),
-        likes: ['张伟', '李娜', '老王'],
-        comments: ['张伟：谢谢王总！'],
-      ),
-      MomentItem(
-        id: 'm_4',
-        name: '老王',
-        avatar: avs[3],
-        text: '国庆有人回学校看看吗？毕业十年了。',
-        createdAt: now.subtract(const Duration(days: 6, hours: 2)),
-      ),
-      MomentItem(
-        id: 'm_5',
-        name: '妈妈',
-        avatar: avs[4],
-        text: '家里的桂花开了，满院子都是香味，等你回来看看。',
-        createdAt: now.subtract(const Duration(days: 7, hours: 3)),
-        likes: ['林一'],
-        comments: ['林一：好，过节我就回去'],
+        name: p.name.isEmpty ? '账号1' : p.name,
+        avatar: p.avatar,
+        text: '见过九宫格的朋友圈嘛\n点赞和评论都可随便编辑哦\n点击页面头部可批量添加朋友圈',
+        images: [
+          'assets/img/wx_moment_01.webp',
+          'assets/img/wx_moment_02.webp',
+          'assets/img/wx_moment_03.webp',
+          'assets/img/wx_moment_04.webp',
+          'assets/img/wx_moment_05.webp',
+          'assets/img/wx_moment_06.webp',
+          'assets/img/wx_moment_07.webp',
+          'assets/img/wx_moment_08.webp',
+          'assets/img/wx_moment_09.webp',
+        ],
+        createdAt: now.subtract(const Duration(days: 1)),
+        location: '广州市·广州塔',
+        likes: ['示例好友1', '示例好友2', '周一帆', '许星河', '苏晴', '顾夏', '叶子', '江南'],
+        comments: ['示例好友1：拍得真好', '娱乐神器：九宫格绝了'],
+        isMine: true,
       ),
     ];
   }
@@ -264,7 +243,8 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
               child: cover != null
                   ? Image.file(File(cover),
                       width: width, height: _coverH, fit: BoxFit.cover)
-                  : CustomPaint(painter: _CoverPainter()),
+                  : Image.asset(RImg.wxMomentsCoverPhoto,
+                      width: width, height: _coverH, fit: BoxFit.cover),
             ),
           ),
           // iv_icon：自己头像 55×55，marginTop205 / marginEnd15（叠出封面底部35）

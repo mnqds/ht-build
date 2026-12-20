@@ -120,11 +120,11 @@ class WxMessageItem extends StatelessWidget {
       children: [
         bubble,
         Positioned(
-          top: isSelf ? 13 : 12.7,
-          left: isSelf ? null : -2.5,
+          top: isSelf ? 13 : 12.0,
+          left: isSelf ? null : -5,
           right: isSelf ? -4.5 : null,
           child: CustomPaint(
-            size: Size(isSelf ? 5 : 3.5, isSelf ? 8.3 : 10),
+            size: Size(isSelf ? 5 : 5, isSelf ? 8.5 : 9.5),
             painter: _TrianglePainter(isSelf: isSelf, color: color),
           ),
         ),

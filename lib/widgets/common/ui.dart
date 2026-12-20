@@ -568,14 +568,14 @@ class ChatTimeTip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+      padding: const EdgeInsets.symmetric(vertical: 12.3, horizontal: 12),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
         child: Text(
           text,
           style: TextStyle(
-            color: dc(0xFF878889),
-            fontSize: 13,
+            color: dc(0xFF999999),
+            fontSize: 12.5,
             fontFamily: 'WeChatSans',
             fontFamilyFallback: ['SourceHanSans'],
           ),
@@ -597,7 +597,7 @@ class ChatSystemTip extends StatelessWidget {
     final isRedPacketClaim = text.contains('领取了你的红包');
     return Container(
       alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
+      padding: const EdgeInsets.only(top: 26, bottom: 8, left: 20, right: 20),
       child: isRedPacketClaim
           ? Row(
               mainAxisSize: MainAxisSize.min,
@@ -617,7 +617,7 @@ class ChatSystemTip extends StatelessWidget {
   /// 「红包」二字在未显式指定颜色时，统一渲染为橙色（#F5A623）。
   Widget _tipText() {
     final baseStyle = TextStyle(
-      color: dc(0xFFB2B2B2),
+      color: dc(0xFF999999),
       fontSize: 12,
       fontFamily: 'SourceHanSans',
     );

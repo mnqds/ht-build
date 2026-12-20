@@ -63,6 +63,16 @@ List<String> get addresses {
   return _addresses ?? [];
 }
 
+/// 备注库（原版随机填充的备注名，如：老爸）
+List<String>? _remarks;
+List<String> get remarks {
+  if (_remarks != null) return _remarks!;
+  rootBundle.loadString('assets/text/remark.txt').then((s) {
+    _remarks = s.split('\n').where((e) => e.trim().isNotEmpty).toList();
+  });
+  return _remarks ?? [];
+}
+
 /// 在 app 启动时预加载文本资源（main() 调用）
 void preloadTextAssets() {
   // 异步触发加载，不阻塞 UI
@@ -74,6 +84,9 @@ void preloadTextAssets() {
   });
   rootBundle.loadString('assets/text/address.txt').then((s) {
     _addresses = s.split('\n').where((e) => e.trim().isNotEmpty).toList();
+  });
+  rootBundle.loadString('assets/text/remark.txt').then((s) {
+    _remarks = s.split('\n').where((e) => e.trim().isNotEmpty).toList();
   });
 }
 

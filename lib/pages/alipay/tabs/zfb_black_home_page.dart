@@ -25,7 +25,7 @@ import '../zfb_credit_loan_page.dart';
 import '../zfb_mobile_hall_page.dart';
 import '../zfb_credit_card_page.dart';
 import '../zfb_font_size_page.dart';
-import '../zfb_transfer_page.dart';
+import '../zfb_merchant_transfer_page.dart';
 import 'zfb_black_messages_page.dart' show pushZfbBlackAddFriendPage;
 import 'zfb_black_licai_page.dart' show showZfbBlackLevelMenu;
 
@@ -572,7 +572,7 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
         break;
       case '转账':
         Navigator.of(context).push(
-            AppPageRoute(builder: (_) => const ZfbTransferPage()));
+            AppPageRoute(builder: (_) => const ZfbMerchantTransferPage()));
         break;
       case '借呗':
         Navigator.of(context).push(

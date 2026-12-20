@@ -557,6 +557,39 @@ class WxChatStore extends ChangeNotifier {
     if (c.isAdded && !_friends.any((f) => f.id == c.id)) {
       _friends.insert(0, c);
     }
+    // 原版：添加成功后自动建立会话，含好友打招呼消息 + 系统提示
+    if (c.isAdded && !_sessions.any((s) => s.contactId == c.id)) {
+      final sid = 'gen_add_single_${DateTime.now().millisecondsSinceEpoch}';
+      final note = c.applyNote ?? '';
+      final greeting = note.isNotEmpty ? note : '我是${c.name}';
+      final now = DateTime.now();
+      final tipText =
+          '${now.hour}:${now.minute.toString().padLeft(2, '0')}';
+      final msgs = <ChatMessage>[
+        ChatMessage(
+            id: '${sid}_t0', type: MsgType.timeTip, text: tipText),
+        ChatMessage(
+            id: '${sid}_m1',
+            senderId: c.id,
+            type: MsgType.text,
+            text: greeting),
+        ChatMessage(
+            id: '${sid}_m2',
+            type: MsgType.system,
+            text: '你已添加了${c.name}，以上是打招呼的消息。'),
+      ];
+      _sessions.insert(
+          0,
+          ChatSession(
+            id: sid,
+            contactId: c.id,
+            timeText: '刚刚',
+            messages: msgs,
+            lastDigest: greeting,
+            lastUpdate: DateTime.now(),
+          ));
+      _messages[sid] = msgs;
+    }
     notifyListeners();
   }
 

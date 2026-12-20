@@ -15,6 +15,8 @@ import '../wx_blacklist_page.dart';
 import '../wx_create_dialogs.dart';
 import '../wx_contacts_sub_pages.dart';
 import '../wx_friend_profile_page.dart';
+import '../wx_pay_qrcode_page.dart';
+import '../wx_pay_sub_pages.dart';
 import '../wx_search_page.dart';
 
 /// 通讯录（原版星图 MuMu 实测 2026-12-19，逐像素量取）：
@@ -575,10 +577,12 @@ class _WxContactsPageState extends State<WxContactsPage> {
                           _open(const WxAddFriendFormPage());
                         }),
                         row(RImg.wxPlusScan, '扫一扫', () {
-                          showAppToast(context, '扫一扫');
+                          Navigator.of(context).push(AppPageRoute(
+                              builder: (_) => const WxScanPage()));
                         }),
                         row(RImg.wxPlusPay, '收付款', () {
-                          showAppToast(context, '收付款');
+                          Navigator.of(context).push(AppPageRoute(
+                              builder: (_) => const WxPayQrcodePage()));
                         }),
                       ],
                     ),

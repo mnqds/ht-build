@@ -872,7 +872,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                           fontSize: 16.5,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           color: Color(0xFF111111),
                           fontFamily: 'SourceHanSans',
                           height: 1.15)),
@@ -916,8 +916,6 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
   Widget _buildAndroid(BuildContext context) {
     final methods = _methods();
     final visibleRows = _expanded ? methods.length : 1;
-    final bottomPad = MediaQuery.of(context).padding.bottom;
-    final padB = bottomPad > 0 ? bottomPad : 18.0;
     const lineCol = Color(0xFFE8ECF3);
 
     Widget cell({
@@ -928,7 +926,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
       VoidCallback? onTap,
     }) {
       final w = Container(
-        height: 45.25,
+        height: 48.67,
         width: double.infinity,
         alignment: Alignment.center,
         decoration: BoxDecoration(
@@ -958,7 +956,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
           child: Text(d,
               style: const TextStyle(
                   fontSize: 23,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w400,
                   color: Color(0xFF111111),
                   height: 1.0,
                   fontFamily: 'AlipayNumber')),
@@ -1043,8 +1041,8 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
               ],
             ),
           ),
-          const SizedBox(height: 16.6),
-          // 支付方式卡：白底 r11，高 204.7dp
+          const SizedBox(height: 14.9),
+          // 支付方式卡：白底 r11
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 13),
             padding: const EdgeInsets.only(top: 5.3),
@@ -1057,14 +1055,14 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                 for (var r = 0; r < visibleRows; r++)
                   _androidMethodRow(_expanded ? r : _method, methods),
                 Container(
-                  height: 33.3,
+                  height: 33.5,
                   alignment: Alignment.center,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => setState(() => _expanded = !_expanded),
                     child: SizedBox(
                       width: 44,
-                      height: 33.3,
+                      height: 33.5,
                       child: Center(
                         child: Transform.rotate(
                           angle: 3.14159 / 2,
@@ -1082,8 +1080,8 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
               ],
             ),
           ),
-          const SizedBox(height: 16.3),
-          // 6 个独立密码框：45.3dp 高、9.3dp 间距、r9、当前格深蓝描边
+          const SizedBox(height: 15.3),
+          // 6 个独立密码框：47dp 高、9.3dp 间距、r9、当前格深蓝描边
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 17),
             child: Row(
@@ -1092,7 +1090,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                   if (i > 0) const SizedBox(width: 9.3),
                   Expanded(
                     child: Container(
-                      height: 45.3,
+                      height: 47,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: const Color(0xFFFAFAFD),
@@ -1117,8 +1115,8 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
               ],
             ),
           ),
-          const SizedBox(height: 12),
-          // 数字键盘：3 列 × 4 行，行高 45.25dp，底部右格浅灰
+          const SizedBox(height: 15.3),
+          // 数字键盘：3 列 × 4 行，行高 48.67dp，末行贴屏幕底部，右格浅灰
           Row(children: [
             Expanded(child: digit('1')),
             Expanded(child: digit('2')),
@@ -1143,7 +1141,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                     child: const Text('0',
                         style: TextStyle(
                             fontSize: 23,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w400,
                             color: Color(0xFF111111),
                             height: 1.0,
                             fontFamily: 'AlipayNumber')))),
@@ -1153,11 +1151,10 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
               bottomLine: false,
               bg: const Color(0xFFE3E6F0),
               onTap: _delete,
-              child: Image.asset(RImg.iconAliKeyboardDelete,
-                  width: 25, height: 25, fit: BoxFit.contain),
+              child: Image.asset('assets/img/keypad_delete_outline.png',
+                  width: 23, height: 16.5, fit: BoxFit.contain),
             )),
           ]),
-          SizedBox(height: padB),
         ],
       ),
     );

@@ -1,6 +1,11 @@
 package com.simulator.social_simulator
 
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.ComponentName
+import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Build
@@ -21,6 +26,9 @@ import kotlin.system.exitProcess
 class MainActivity : FlutterFragmentActivity() {
     private val ICON_CHANNEL = "app_icon"
     private val LICENSE_CHANNEL = "license"
+    private val PAY_NOTIFY_CHANNEL = "pay_notify"
+    private val PAY_NOTIFY_ID = "sai-payment-sound"
+    private val PAY_NOTIFY_NOTI_ID = 341553579
 
     private val aliases = listOf(
         "AliasDefault",
@@ -51,6 +59,30 @@ class MainActivity : FlutterFragmentActivity() {
                 }
             }
 
+        // 模拟收款声音：到账通知（对标原版 channel=sai-payment-sound，标题/正文由 Dart 传入）
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, PAY_NOTIFY_CHANNEL)
+            .setMethodCallHandler { call, result ->
+                try {
+                    when (call.method) {
+                        "notify" -> {
+                            val title = call.argument<String>("title") ?: "微信"
+                            val text = call.argument<String>("text") ?: ""
+                            postPayNotify(title, text)
+                            result.success(true)
+                        }
+                        "cancel" -> {
+                            val nm = getSystemService(NotificationManager::class.java)
+                            nm.cancel(PAY_NOTIFY_NOTI_ID)
+                            result.success(true)
+                        }
+                        else -> result.notImplemented()
+                    }
+                } catch (t: Throwable) {
+                    Log.w("PayNotify", "channel error: ${t.message}")
+                    result.success(false)
+                }
+            }
+
         // 授权通道：设备 ID / 指纹原料 / 签名哈希 / 环境风险
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, LICENSE_CHANNEL)
             .setMethodCallHandler { call, result ->
@@ -74,6 +106,52 @@ class MainActivity : FlutterFragmentActivity() {
                     result.success(null)
                 }
             }
+    }
+
+    // ---------- 模拟收款到账通知 ----------
+    private fun postPayNotify(title: String, text: String) {
+        val nm = getSystemService(NotificationManager::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            var ch = nm.getNotificationChannel(PAY_NOTIFY_ID)
+            if (ch == null) {
+                ch = NotificationChannel(
+                    PAY_NOTIFY_ID, "模拟收款通知", NotificationManager.IMPORTANCE_HIGH
+                )
+                ch.description = "收款到账语音播报通知"
+                ch.enableVibration(true)
+                ch.enableLights(true)
+                nm.createNotificationChannel(ch)
+            }
+        }
+        val launch = (packageManager.getLaunchIntentForPackage(packageName)
+            ?: Intent(this, MainActivity::class.java)).apply {
+            addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        }
+        val pi = PendingIntent.getActivity(
+            this, 0, launch,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        // 原版到账通知图标：小图标为蓝底白色「星」圆标，大图标为原版星空「星」应用图标
+        // （不再用 applicationInfo.icon，避免桌面启动图标被拉伸出黑边）
+        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Notification.Builder(this, PAY_NOTIFY_ID)
+        } else {
+            @Suppress("DEPRECATION")
+            Notification.Builder(this)
+        }
+        builder.setSmallIcon(R.drawable.ic_stat_pay)
+            .setLargeIcon(android.graphics.BitmapFactory.decodeResource(resources, R.drawable.ic_stat_notify_large))
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(Notification.BigTextStyle().bigText(text))
+            .setAutoCancel(true)
+            .setCategory(Notification.CATEGORY_MESSAGE)
+            .setContentIntent(pi)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            @Suppress("DEPRECATION")
+            builder.setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL)
+        }
+        nm.notify(PAY_NOTIFY_NOTI_ID, builder.build())
     }
 
     // ---------- 复合指纹原料（哈希在 Dart 端完成） ----------

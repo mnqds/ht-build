@@ -24,11 +24,8 @@ TextStyle _cn(double size,
     double height = 1.2,
     FontWeight? weight,
     double? wght}) {
-  // 原版中文走系统默认字体（MuMu 为思源黑体 Noto Sans CJK）。
-  // 原版强调文字字重介于 Medium 与 Bold 之间：用 Medium + 微描边阴影补足，
-  // 普通文字由调用处显式指定 w400。
-  final emphasized = weight == null;
-  final fw = weight ?? FontWeight.w600;
+  // 原版中文走系统默认字体（MuMu 为思源黑体 Noto Sans CJK），普通文案为常规字重。
+  final fw = weight ?? FontWeight.w400;
   final wv = wght ?? fw.value.toDouble();
   return TextStyle(
     fontSize: size,
@@ -36,9 +33,6 @@ TextStyle _cn(double size,
     fontWeight: fw,
     fontVariations: [FontVariation('wght', wv)],
     color: dc(color),
-    shadows: emphasized
-        ? [Shadow(color: dc(color), blurRadius: 0.30)]
-        : null,
   );
 }
 
@@ -80,11 +74,14 @@ const List<_RwBank> _kRwBanks = [
   ),
 ];
 
-TextStyle _num(double size, {int color = _kText, double height = 1.0}) {
+TextStyle _num(double size,
+    {int color = _kText,
+    double height = 1.0,
+    FontWeight weight = FontWeight.w400}) {
   return TextStyle(
     fontSize: size,
     height: height,
-    fontWeight: FontWeight.w700,
+    fontWeight: weight,
     color: dc(color),
     fontFamily: 'WeChatSans',
   );
@@ -353,7 +350,8 @@ class _WxRwPageState extends State<_WxRwPage>
                                 child: Padding(
                                   padding: EdgeInsets.only(top: rc ? 3.4 : 2.7),
                                   child: Text(rc ? '充值' : '零钱提现',
-                                      style: _cn(rc ? 20.4 : 21.2)),
+                                      style: _cn(rc ? 20.4 : 21.2,
+                                          weight: FontWeight.w500)),
                                 ),
                               ),
                             ),
@@ -533,7 +531,7 @@ class _WxRwPageState extends State<_WxRwPage>
                 width: 21, height: 21, fit: BoxFit.contain),
             const SizedBox(width: 7.5),
             Text(_bank.pillLabel,
-                style: _cn(17.6, weight: FontWeight.w600, wght: 615)),
+                style: _cn(17.6, weight: FontWeight.w500)),
             const Spacer(),
             _ThinChevron(
                 width: 4.0,
@@ -561,7 +559,7 @@ class _WxRwPageState extends State<_WxRwPage>
         Positioned(
           left: 35.4,
           top: 20.1,
-          child: Text('到账银行卡', style: _cn(19)),
+          child: Text('到账银行卡', style: _cn(19, weight: FontWeight.w500)),
         ),
         Positioned(right: 27, top: 13.5, child: pill),
         Positioned(
@@ -610,7 +608,8 @@ class _WxRwPageState extends State<_WxRwPage>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('可前往充值到零钱通', style: _cn(18.8, height: 1.3)),
+            Text('可前往充值到零钱通',
+                style: _cn(18.8, height: 1.3, weight: FontWeight.w500)),
             const SizedBox(height: 7.4),
             Text('零钱通资金可以直接花，还能赚收益',
                 style: _cn(16.5, height: 1.3)),
@@ -772,11 +771,12 @@ class _WxRwPageState extends State<_WxRwPage>
             ),
             alignment: Alignment.center,
             child: label == 'del'
-                ? Image.asset(RImg.wxKeypadDelete,
-                    width: 20, height: 16, fit: BoxFit.fill)
+                ? Image.asset('assets/img/keypad_delete_outline.png',
+                    width: 22, height: 16.5, fit: BoxFit.contain)
                 : Transform.translate(
                     offset: _isRc ? const Offset(0, 1.3) : Offset.zero,
-                    child: Text(label, style: _num(digitSize)),
+                    child:
+                        Text(label, style: _num(digitSize, weight: FontWeight.w500)),
                   ),
           ),
         ),
@@ -916,7 +916,8 @@ class _PayPasswordPanelState extends State<_PayPasswordPanel> {
                 right: 0,
                 top: titleOffset - 11.2,
                 child: Center(
-                  child: Text(rc ? '零钱' : '提现', style: _cn(21.2)),
+                  child: Text(rc ? '零钱' : '提现',
+                      style: _cn(21.2, weight: FontWeight.w500)),
                 ),
               ),
               // 金额
@@ -1083,8 +1084,8 @@ class _PayPasswordPanelState extends State<_PayPasswordPanel> {
               child: Container(
                 color: dc(0xFFF0F0F0),
                 alignment: Alignment.center,
-                child: Image.asset(RImg.wxKeypadDelete,
-                    width: 20.5, height: 16.2, fit: BoxFit.fill),
+                child: Image.asset('assets/img/keypad_delete_outline.png',
+                    width: 22, height: 16.5, fit: BoxFit.contain),
               ),
             ),
           ]),

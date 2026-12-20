@@ -3214,6 +3214,8 @@ class RImg {
   static const String wxPcOnline = 'assets/img/wx_pc_online.png';
   static const String wxMeQrcode = 'assets/img/wx_me_qrcode.png';
   static const String wxMomentsIcon = 'assets/img/wx_moments_icon.png';
+  static const String wxMomentsCoverPhoto =
+      'assets/img/wx_moments_cover_photo.webp';
   static const String wxTabChats = 'assets/img/wx_tab_chats.png';
   static const String wxTabChatsOn = 'assets/img/wx_tab_chats_on.png';
   static const String wxTabContacts = 'assets/img/wx_tab_contacts.png';

@@ -46,6 +46,11 @@ flutter:
 
   assets:
     - assets/img/
+    - assets/audio/payment_sound/rate-0.5/
+    - assets/audio/payment_sound/rate-0.75/
+    - assets/audio/payment_sound/rate-1.0/
+    - assets/audio/payment_sound/rate-1.25/
+    - assets/audio/payment_sound/rate-1.5/
     - assets/img/ali_emoji/
     - assets/img/night/
     - assets/images/avatar/random/

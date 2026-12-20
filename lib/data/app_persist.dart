@@ -46,6 +46,7 @@ class AppPersist {
   static const _kDark = 'persist_dark_v1';
   static const _kZfbBlackMsg = 'persist_zfb_black_msg_v1';
   static const _kWxStickers = 'persist_wx_stickers_v1';
+  static const _kWxRefreshV4 = 'persist_wx_refresh_v4';
 
   SharedPreferences? _prefs;
   Future<SharedPreferences> get _sp async =>
@@ -217,6 +218,40 @@ class AppPersist {
     await loadZfbBlackMsg();
     await loadWxStickers();
     await loadDark();
+    await _refreshWxOnce();
+  }
+
+  /// 一次性校正：恢复微信登录态提示条与默认通讯录展示，并为空朋友圈补上原版示例动态。
+  Future<void> _refreshWxOnce() async {
+    final sp = await _sp;
+    if (sp.getBool(_kWxRefreshV4) ?? false) return;
+    final chat = WxChatStore.instance;
+    chat.persistLoading = true;
+    chat.loginState = 3;
+    chat.corpContactsVisible = false;
+    chat.persistLoading = false;
+    chat.notifyListeners();
+    final moments = WxMomentsStore.instance;
+    if (moments.moments.isEmpty) {
+      final p = WxProfileStore.instance;
+      moments.restoreFromPersist([
+        MomentItem(
+          id: 'm_1',
+          name: p.name.isEmpty ? '账号1' : p.name,
+          avatar: p.avatar,
+          text: '见过九宫格的朋友圈嘛\n点赞和评论都可随便编辑哦\n点击页面头部可批量添加朋友圈',
+          images: [for (var i = 1; i <= 9; i++) 'assets/img/wx_moment_0$i.webp'],
+          createdAt: DateTime.now().subtract(const Duration(days: 1)),
+          location: '广州市·广州塔',
+          likes: ['示例好友1', '示例好友2', '周一帆', '许星河', '苏晴', '顾夏', '叶子', '江南'],
+          comments: ['示例好友1：拍得真好', '娱乐神器：九宫格绝了'],
+          isMine: true,
+        ),
+      ], moments.coverPath);
+      await saveMoments();
+    }
+    await saveChat();
+    await sp.setBool(_kWxRefreshV4, true);
   }
 
   // ---------------- 深色模式 ----------------

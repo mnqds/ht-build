@@ -264,9 +264,9 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                   ],
                                 ),
                                 const SizedBox(height: 3),
-                                // 原版好友主页固定展示「昵称」行（无单独昵称时回落联系人名）
+                                // 原版好友主页固定展示「昵称」行（始终显示联系人昵称 name）
                                 Text(
-                                    '昵称：${(c.nickName?.isNotEmpty ?? false) ? c.nickName! : c.name}',
+                                    '昵称：${c.name}',
                                     style: TextStyle(
                                         fontSize: 15,
                                         height: 1.33,
@@ -482,7 +482,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                   child: Text(
                                       (c.videoAccountName?.isNotEmpty ?? false)
                                           ? c.videoAccountName!
-                                          : '视频号昵称',
+                                          : c.displayName,
                                       style: TextStyle(
                                           fontSize: 17,
                                           fontWeight: FontWeight.w500,

@@ -47,6 +47,7 @@ const OuterGrad kOuterGradCyan = OuterGrad(Color(0xFF45D8FF), Color(0xFF149CE4))
 const OuterGrad kOuterGradTeal = OuterGrad(Color(0xFF2ED3C6), Color(0xFF0E9E96));
 const OuterGrad kOuterGradIndigo = OuterGrad(Color(0xFF748BFF), Color(0xFF3D55E8));
 const OuterGrad kOuterGradAmber = OuterGrad(Color(0xFFFFC04D), Color(0xFFF78B1E));
+const OuterGrad kOuterGradPink = OuterGrad(Color(0xFFFF6CB5), Color(0xFFE8329A));
 
 /// 列表右侧小箭头。
 Widget outerChevron({double k = 1, Color color = const Color(0xFFB9C0CD)}) {
