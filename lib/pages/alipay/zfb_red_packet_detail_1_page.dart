@@ -109,21 +109,26 @@ class ZfbRedPacketDetail1Page extends StatelessWidget {
 
   /// rl_top 170dp：红包顶图138 + 状态栏遮罩27 + 返回条 + 发送者头像60（底部居中）
   Widget _top(BuildContext context) {
+    final extraTop = iosTopExtra(context);
     return SizedBox(
-      height: 170,
+      height: 170 + extraTop,
       child: Stack(
         children: [
           Image.asset(RImg.iconAliRedPackageTop,
-              width: double.infinity, height: 138, fit: BoxFit.fill),
-          Container(
-            width: double.infinity,
-            height: 27,
-            color: const Color(0x73000000),
+              width: double.infinity, height: 138 + extraTop, fit: BoxFit.fill),
+          Positioned(
+            top: extraTop,
+            left: 0,
+            right: 0,
+            child: Container(
+              height: 27,
+              color: const Color(0x73000000),
+            ),
           ),
           // img_back：全宽 29dp 返回条（原 Q 绑定区域，此处对标 iv_close 40×30 点击区）
           Positioned(
             left: 18,
-            top: 10 + 27,
+            top: extraTop + 10 + 27,
             right: 9,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,

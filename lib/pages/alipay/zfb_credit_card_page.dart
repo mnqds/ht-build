@@ -2,11 +2,113 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
+import '../../widgets/common/ui.dart';
 
 /// 黑金支付宝首页 → 我的信用卡
 /// 全部尺寸取自 MuMu 实跑原版 1080×2344 截图像素实测；P(v) 把 1080 基准像素换算到当前屏。
-class ZfbCreditCardPage extends StatelessWidget {
+class ZfbCreditCardPage extends StatefulWidget {
   const ZfbCreditCardPage({super.key});
+
+  @override
+  State<ZfbCreditCardPage> createState() => _ZfbCreditCardPageState();
+}
+
+class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
+  String _amount = '10233.21';
+  String _bill1 = '4441.40';
+  String _bill2 = '1965.66';
+  String _reduce = '6';
+  String _payBtn = '去还款';
+
+  Future<String?> _editText(String title, String value) {
+    final ctrl = TextEditingController(text: value);
+    return showDialog<String>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => Dialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        child: SizedBox(
+          width: 320,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 22),
+              Text(title,
+                  style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF111111),
+                      fontFamily: _font)),
+              const SizedBox(height: 18),
+              Container(
+                height: 44,
+                margin: const EdgeInsets.symmetric(horizontal: 20),
+                alignment: Alignment.centerLeft,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF5F5F5),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: TextField(
+                  controller: ctrl,
+                  autofocus: true,
+                  style: const TextStyle(
+                      fontSize: 16, color: Color(0xFF111111), fontFamily: _font),
+                  decoration:
+                      const InputDecoration(border: InputBorder.none, isCollapsed: true),
+                ),
+              ),
+              const SizedBox(height: 18),
+              Container(height: 0.6, color: const Color(0xFFEEEEEE)),
+              SizedBox(
+                height: 52,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => Navigator.pop(ctx),
+                        child: const Center(
+                          child: Text('取消',
+                              style: TextStyle(
+                                  fontSize: 17,
+                                  color: Color(0xFF111111),
+                                  fontFamily: _font)),
+                        ),
+                      ),
+                    ),
+                    Container(
+                        width: 0.6, height: 52, color: const Color(0xFFEEEEEE)),
+                    Expanded(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => Navigator.pop(ctx, ctrl.text.trim()),
+                        child: const Center(
+                          child: Text('确定',
+                              style: TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF1A4FA8),
+                                  fontFamily: _font)),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _editAndSave(String title, String cur, ValueChanged<String> save) async {
+    final v = await _editText(title, cur);
+    if (v != null && v.isNotEmpty && mounted) setState(() => save(v));
+  }
 
   static const Color _ink = Color(0xFF111111);
   static const Color _gray = Color(0xFF666666);
@@ -26,6 +128,7 @@ class ZfbCreditCardPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final u = MediaQuery.sizeOf(context).width / 360;
     double P(double v) => v * u / 3;
+    final extraTop = iosTopExtra(context);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
@@ -39,29 +142,48 @@ class ZfbCreditCardPage extends StatelessWidget {
           physics: const ClampingScrollPhysics(),
           child: SizedBox(
             width: double.infinity,
-            height: P(2545),
+            height: P(2545) + extraTop,
             child: Stack(
               children: [
-                Positioned.fill(child: _header(context, P)),
-                Positioned.fill(child: _cardRow(P)),
-                Positioned.fill(child: _midRow(P)),
-                _billCard(
-                  P,
-                  top: 1366,
-                  bank: '中国建设银行(8821)',
-                  suffix: ' 宝藏特权',
-                  amount: '4441.40',
-                  tag: '国家贴息',
-                  date: '10月24日还… | 已过还款日1…',
+                Positioned.fill(
+                  child: ColoredBox(color: const Color(0xFFEFF3F5)),
                 ),
-                _strip(P),
-                _billCard(
-                  P,
-                  top: 2033,
-                  bank: '中国建设银行(3305)',
-                  amount: '1965.66',
-                  tag: null,
-                  date: null,
+                Positioned.fill(
+                  top: extraTop,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    // 原版该页各入口点击统一 toast「模拟页面」
+                    onTap: () => showAppToast(context, '模拟页面'),
+                    child: Stack(
+                      children: [
+                        Positioned.fill(child: _header(context, P)),
+                        Positioned.fill(child: _cardRow(P)),
+                        Positioned.fill(child: _midRow(P)),
+                        _billCard(
+                          P,
+                          top: 1366,
+                          bank: '中国建设银行(8821)',
+                          suffix: ' 宝藏特权',
+                          amount: _bill1,
+                          tag: '国家贴息',
+                          date: '10月24日还… | 已过还款日1…',
+                          onAmountTap: () => _editAndSave('修改应还金额',
+                              _bill1, (v) => _bill1 = v),
+                        ),
+                        _strip(P),
+                        _billCard(
+                          P,
+                          top: 2033,
+                          bank: '中国建设银行(3305)',
+                          amount: _bill2,
+                          tag: null,
+                          date: null,
+                          onAmountTap: () => _editAndSave('修改应还金额',
+                              _bill2, (v) => _bill2 = v),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -185,14 +307,19 @@ class ZfbCreditCardPage extends StatelessWidget {
         Positioned(
           left: P(249),
           top: P(325),
-          child: Text(
-            '10233.21',
-            style: TextStyle(
-              color: _ink,
-              fontSize: P(128),
-              height: 1.0,
-              fontWeight: FontWeight.w600,
-              fontFamily: _numFont,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () =>
+                _editAndSave('修改应还金额', _amount, (v) => _amount = v),
+            child: Text(
+              _amount,
+              style: TextStyle(
+                color: _ink,
+                fontSize: P(128),
+                height: 1.0,
+                fontWeight: FontWeight.w600,
+                fontFamily: _numFont,
+              ),
             ),
           ),
         ),
@@ -409,23 +536,27 @@ class ZfbCreditCardPage extends StatelessWidget {
           child: Image.asset(RImg.aliCreditIconLoan, fit: BoxFit.contain),
         ),
         _cardTitle(P, 105, '借款'),
-        // 国家贴 标签
+        // 国家贴息 标签（原版宽度略窄，末字被裁切只露一半）
         Positioned(
-          left: P(200),
-          top: P(39),
-          width: P(112),
-          height: P(48),
+          left: P(202),
+          top: P(43),
+          width: P(110),
+          height: P(38),
           child: Container(
+            clipBehavior: Clip.hardEdge,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(P(24)),
+              borderRadius: BorderRadius.circular(P(8)),
               border: Border.all(color: _purple, width: P(2)),
             ),
             child: Text(
-              '国家贴',
+              '国家贴息',
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.clip,
               style: TextStyle(
                 color: _purple,
-                fontSize: P(30),
+                fontSize: P(28),
                 height: 1.0,
                 fontWeight: FontWeight.w500,
                 fontFamily: _font,
@@ -590,6 +721,7 @@ class ZfbCreditCardPage extends StatelessWidget {
     required String amount,
     String? tag,
     String? date,
+    VoidCallback? onAmountTap,
   }) {
     return Positioned(
       left: P(24),
@@ -669,14 +801,18 @@ class ZfbCreditCardPage extends StatelessWidget {
               Positioned(
                 left: P(69),
                 top: P(121),
-                child: Text(
-                  amount,
-                  style: TextStyle(
-                    color: _ink,
-                    fontSize: P(80),
-                    height: 1.0,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: _numFont,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: onAmountTap,
+                  child: Text(
+                    amount,
+                    style: TextStyle(
+                      color: _ink,
+                      fontSize: P(80),
+                      height: 1.0,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: _numFont,
+                    ),
                   ),
                 ),
               ),
@@ -704,21 +840,22 @@ class ZfbCreditCardPage extends StatelessWidget {
               ),
               if (tag != null)
                 Positioned(
-                  left: P(581),
-                  top: P(339),
-                  width: P(170),
-                  height: P(46),
+                  left: P(580),
+                  top: P(335),
+                  width: P(143),
+                  height: P(44),
                   child: Container(
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: _purple,
-                      borderRadius: BorderRadius.circular(P(23)),
+                      borderRadius: BorderRadius.circular(P(22)),
+                      border: Border.all(color: Colors.white, width: P(2.5)),
                     ),
                     child: Text(
                       tag,
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: P(41),
+                        fontSize: P(31),
                         height: 1.0,
                         fontWeight: FontWeight.w600,
                         fontFamily: _font,

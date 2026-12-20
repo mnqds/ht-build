@@ -348,7 +348,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                   color: widget.black
                       ? const Color(0xFFF6F6F6)
                       : const Color(0xFFEEEFF0)),
-              _titleBar(contact.name),
+              _titleBar(contact.displayName),
               if (!widget.black)
                 const SizedBox(
                     height: 1, child: ColoredBox(color: Color(0xFFBFC0C1))),
@@ -604,7 +604,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
         width: double.infinity,
         color: const Color(0xFFFFDA43),
         padding: const EdgeInsets.all(5),
-        child: Text('当前的角色是"${c.name}"，点击切换回自己。',
+        child: Text('当前的角色是"${c.displayName}"，点击切换回自己。',
             textAlign: TextAlign.center,
             style: const TextStyle(
                 fontSize: 15,
@@ -1095,6 +1095,19 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                     fit: BoxFit.fill),
               ),
             ),
+            // 自定义/内置封面：覆盖上半部分，保留原版開按钮与底部红包条
+            if (m.image != null && m.image!.isNotEmpty)
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                height: h * 0.64,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.vertical(top: radius.topLeft),
+                  child: avatarImage(m.image!,
+                      width: w, height: h * 0.64, fit: BoxFit.cover),
+                ),
+              ),
             // 原版：红包未领取时保持原本的鲜红色；只有对方领取（opened）后才叠 50% 白色蒙层变淡粉
             if (m.redState == RedPacketState.opened)
               Positioned.fill(
@@ -1254,8 +1267,8 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
       _add(_newMsg(
           type: MsgType.system,
           text: self
-              ? '你向${peer.name}支付${_fmtAmount(m.amount)}元 '
-              : '${peer.name}向你支付${_fmtAmount(m.amount)}元 ',
+              ? '你向${peer.displayName}支付${_fmtAmount(m.amount)}元 '
+              : '${peer.displayName}向你支付${_fmtAmount(m.amount)}元 ',
           linkTitle: '详情'));
     });
   }
@@ -1925,11 +1938,13 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
     final senderIsMe = res['senderIsMe'] as bool? ?? true;
     final amount = res['amount'] as String? ?? '';
     final desc = res['desc'] as String? ?? '';
+    final cover = res['cover'] as String? ?? '';
     _add(_newMsg(
       senderId: senderIsMe ? ZfbData.self.id : _peer.id,
       type: MsgType.redPacket,
       amount: amount,
       redPacketGreeting: desc,
+      image: cover.isEmpty ? null : cover,
     ));
   }
 
@@ -2018,7 +2033,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                                   color: Color(0xFF7A7A7A),
                                   fontFamily: 'SourceHanSans')),
                         ),
-                      for (var i = 0; i < items.length; i++)
+                      for (var i = 0; i < items.length; i++) ...[
                         GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () => Navigator.pop(ctx, i),
@@ -2049,6 +2064,9 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                             ),
                           ),
                         ),
+                        if (i < items.length - 1)
+                          Container(height: 0.6, color: const Color(0xFFEFEFEF)),
+                      ],
                       const SizedBox(height: 8),
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,
@@ -2077,15 +2095,16 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
 
   Future<void> _showChatActions() async {
     final i = await _chatSheet(
-      title: _peer.name,
+      title: _peer.displayName,
       items: const ['查看好友资料', '切换发送人', '修改时间', '排序聊天内容', '清空聊天记录'],
-      subs: {1: '当前: ${_peerRole ? _peer.name : '我'}'},
+      subs: {1: '当前: ${_peerRole ? _peer.displayName : '我'}'},
       red: {4},
     );
     if (i == null || !mounted) return;
     switch (i) {
       case 0:
         await pushZfbBlackFriendProfile(context, _peer);
+        if (mounted) setState(() {});
         break;
       case 1:
         await _showSwitchSender();
@@ -2107,7 +2126,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
 
   /// 切换发送人：我 / 对方
   Future<void> _showSwitchSender() async {
-    final i = await _chatSheet(items: ['我', _peer.name]);
+    final i = await _chatSheet(items: ['我', _peer.displayName]);
     if (i == null || !mounted) return;
     setState(() {
       _peerRole = i == 1;
@@ -2154,7 +2173,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
   String _sortLabel(ChatMessage m) {
     final who = m.senderId == null
         ? ''
-        : (m.senderId == _peer.id ? '${_peer.name}：' : '我：');
+        : (m.senderId == _peer.id ? '${_peer.displayName}：' : '我：');
     final body = m.type == MsgType.image
         ? '[图片]'
         : (m.type == MsgType.transfer

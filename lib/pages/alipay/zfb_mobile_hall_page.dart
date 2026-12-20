@@ -2,11 +2,22 @@
 import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
+import '../../widgets/common/ui.dart';
 
 /// 黑金支付宝首页 → 手机营业厅
 /// 全部尺寸取自 MuMu 实跑原版 1080×2344 截图像素实测，1u = 屏宽/360（3x 下 1u = 3px）。
-class ZfbMobileHallPage extends StatelessWidget {
+class ZfbMobileHallPage extends StatefulWidget {
   const ZfbMobileHallPage({super.key});
+
+  @override
+  State<ZfbMobileHallPage> createState() => _ZfbMobileHallPageState();
+}
+
+class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
+  String _operator = '天津联通';
+  String _phone = '138 0000 0000';
+  String _balance = '58.60';
+  late BuildContext _ctx;
 
   static const Color _blue = Color(0xFF1677FF);
   static const Color _red = Color(0xFFFB432F);
@@ -19,6 +30,7 @@ class ZfbMobileHallPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    _ctx = context;
     final u = MediaQuery.sizeOf(context).width / 360;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
@@ -65,6 +77,189 @@ class ZfbMobileHallPage extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<String?> _editText(String title, String value,
+      {String confirm = '确定'}) {
+    final ctrl = TextEditingController(text: value);
+    return showDialog<String>(
+      context: _ctx,
+      barrierDismissible: false,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setSt) {
+        return Dialog(
+          insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+          backgroundColor: Colors.white,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          child: SizedBox(
+            width: 320,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: 22),
+                Text(title,
+                    style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF111111),
+                        fontFamily: _font)),
+                const SizedBox(height: 18),
+                Container(
+                  height: 44,
+                  margin: const EdgeInsets.symmetric(horizontal: 20),
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF5F5F5),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: TextField(
+                    controller: ctrl,
+                    autofocus: true,
+                    style: const TextStyle(
+                        fontSize: 16,
+                        color: Color(0xFF111111),
+                        fontFamily: _font),
+                    decoration: const InputDecoration(
+                      border: InputBorder.none,
+                      isCollapsed: true,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Container(height: 0.6, color: const Color(0xFFEEEEEE)),
+                SizedBox(
+                  height: 52,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => Navigator.pop(ctx),
+                          child: const Center(
+                            child: Text('取消',
+                                style: TextStyle(
+                                    fontSize: 17,
+                                    color: Color(0xFF111111),
+                                    fontFamily: _font)),
+                          ),
+                        ),
+                      ),
+                      Container(
+                          width: 0.6,
+                          height: 52,
+                          color: const Color(0xFFEEEEEE)),
+                      Expanded(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => Navigator.pop(ctx, ctrl.text.trim()),
+                          child: Center(
+                            child: Text(confirm,
+                                style: const TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF1A4FA8),
+                                    fontFamily: _font)),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }),
+    );
+  }
+
+  Future<void> _editOperator() async {
+    final v = await _editText('修改运营商', _operator);
+    if (v != null && v.isNotEmpty && mounted)
+      setState(() => _operator = v);
+  }
+
+  Future<void> _editPhone() async {
+    final v = await _editText('修改手机号码', _phone);
+    if (v != null && v.isNotEmpty && mounted) setState(() => _phone = v);
+  }
+
+  Future<void> _showBalance() async {
+    var action = await showDialog<String>(
+      context: _ctx,
+      barrierDismissible: false,
+      builder: (ctx) => Dialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        child: SizedBox(
+          width: 320,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 22),
+              const Text('话费余额',
+                  style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF111111),
+                      fontFamily: _font)),
+              const SizedBox(height: 16),
+              Text('当前余额 ¥$_balance',
+                  style: const TextStyle(
+                      fontSize: 15,
+                      color: Color(0xFF666666),
+                      fontFamily: _font)),
+              const SizedBox(height: 18),
+              Container(height: 0.6, color: const Color(0xFFEEEEEE)),
+              SizedBox(
+                height: 52,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => Navigator.pop(ctx, 'close'),
+                        child: const Center(
+                          child: Text('关闭',
+                              style: TextStyle(
+                                  fontSize: 17,
+                                  color: Color(0xFF111111),
+                                  fontFamily: _font)),
+                        ),
+                      ),
+                    ),
+                    Container(
+                        width: 0.6,
+                        height: 52,
+                        color: const Color(0xFFEEEEEE)),
+                    Expanded(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => Navigator.pop(ctx, 'edit'),
+                        child: const Center(
+                          child: Text('修改',
+                              style: TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF1A4FA8),
+                                  fontFamily: _font)),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (action == 'edit' && mounted) {
+      final v = await _editText('修改话费余额', _balance);
+      if (v != null && v.isNotEmpty && mounted) setState(() => _balance = v);
+    }
   }
 
   // ================= 顶部标题栏 =================
@@ -197,14 +392,18 @@ class ZfbMobileHallPage extends StatelessWidget {
             Positioned(
               left: 11.3 * u,
               top: 16 * u,
-              child: Text(
-                '天津联通（本人）',
-                style: TextStyle(
-                  color: _gray,
-                  fontSize: 12.8 * u,
-                  height: 1.0,
-                  fontWeight: FontWeight.w500,
-                  fontFamily: _font,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _editOperator,
+                child: Text(
+                  '$_operator（本人）',
+                  style: TextStyle(
+                    color: _gray,
+                    fontSize: 12.8 * u,
+                    height: 1.0,
+                    fontWeight: FontWeight.w500,
+                    fontFamily: _font,
+                  ),
                 ),
               ),
             ),
@@ -212,14 +411,18 @@ class ZfbMobileHallPage extends StatelessWidget {
             Positioned(
               left: 10.3 * u,
               top: 41 * u,
-              child: Text(
-                '138 0000 0000',
-                style: TextStyle(
-                  color: _ink,
-                  fontSize: 29 * u,
-                  height: 1.0,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: 'AlipayNumber',
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _editPhone,
+                child: Text(
+                  _phone,
+                  style: TextStyle(
+                    color: _ink,
+                    fontSize: 29 * u,
+                    height: 1.0,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: 'AlipayNumber',
+                  ),
                 ),
               ),
             ),
@@ -238,20 +441,24 @@ class ZfbMobileHallPage extends StatelessWidget {
               top: 41.7 * u,
               width: 62 * u,
               height: 24.7 * u,
-              child: Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  border: Border.all(color: _blue, width: 0.7 * u),
-                  borderRadius: BorderRadius.circular(12.4 * u),
-                ),
-                child: Text(
-                  '查余额',
-                  style: TextStyle(
-                    color: _blue,
-                    fontSize: 15 * u,
-                    height: 1.0,
-                    fontWeight: FontWeight.w500,
-                    fontFamily: _font,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _showBalance,
+                child: Container(
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: _blue, width: 0.7 * u),
+                    borderRadius: BorderRadius.circular(12.4 * u),
+                  ),
+                  child: Text(
+                    '查余额',
+                    style: TextStyle(
+                      color: _blue,
+                      fontSize: 15 * u,
+                      height: 1.0,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: _font,
+                    ),
                   ),
                 ),
               ),
@@ -330,31 +537,12 @@ class ZfbMobileHallPage extends StatelessWidget {
               left: 133.3 * u,
               top: 126.3 * u,
               width: 69 * u,
-              child: Center(
-                child: Text(
-                  '充流量',
-                  style: TextStyle(
-                    color: _text,
-                    fontSize: 16 * u,
-                    height: 1.0,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: _font,
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              left: 248.5 * u,
-              top: 126.3 * u,
-              width: 69 * u,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset(RImg.aliMobilehallUnicom,
-                      width: 18 * u, height: 18 * u, fit: BoxFit.contain),
-                  SizedBox(width: 2.6 * u),
-                  Text(
-                    '营业厅',
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showAppToast(_ctx, '模拟页面'),
+                child: Center(
+                  child: Text(
+                    '充流量',
                     style: TextStyle(
                       color: _text,
                       fontSize: 16 * u,
@@ -363,7 +551,34 @@ class ZfbMobileHallPage extends StatelessWidget {
                       fontFamily: _font,
                     ),
                   ),
-                ],
+                ),
+              ),
+            ),
+            Positioned(
+              left: 248.5 * u,
+              top: 126.3 * u,
+              width: 69 * u,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showAppToast(_ctx, '模拟页面'),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset(RImg.aliMobilehallUnicom,
+                        width: 18 * u, height: 18 * u, fit: BoxFit.contain),
+                    SizedBox(width: 2.6 * u),
+                    Text(
+                      '营业厅',
+                      style: TextStyle(
+                        color: _text,
+                        fontSize: 16 * u,
+                        height: 1.0,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: _font,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
             // tab 下划线

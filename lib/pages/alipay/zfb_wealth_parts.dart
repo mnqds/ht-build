@@ -106,7 +106,7 @@ class ZfbWatermarks extends StatelessWidget {
                   borderRadius: BorderRadius.circular(P(50)),
                 ),
                 child: Text(
-                  '星图 · 模拟页面',
+                  '幻图模拟页面',
                   style: TextStyle(
                     fontSize: P(48),
                     height: 1.0,

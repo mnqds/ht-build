@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
+import '../../widgets/common/ui.dart';
 
 /// 黑金支付宝首页 → 手机充值子页面
 /// 原版实测: 深蓝底 rgb(12,29,68) + 白色状态栏横条 y90..y170
@@ -11,6 +12,7 @@ class ZfbShoujiChongzhiPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final u = MediaQuery.sizeOf(context).width / 1206;
+    final extraTop = iosTopExtra(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Color(0xFF0C1D44),
@@ -22,9 +24,13 @@ class ZfbShoujiChongzhiPage extends StatelessWidget {
         body: Stack(
           children: [
             // ======== 深蓝底 从 y0 开始 ========
-            Positioned(top: 0, left: 0, right: 0, height: 180 * u,
+            Positioned(top: 0, left: 0, right: 0, height: 180 * u + extraTop,
               child: Container(color: const Color(0xFF0C1D44))),
 
+            Positioned.fill(
+              top: extraTop,
+              child: Stack(
+                children: [
             // ======== 白色状态栏条 y90..y170 ========
             Positioned(top: 90 * u, left: 0, right: 0, height: 90 * u,
               child: Container(color: Colors.white)),
@@ -101,6 +107,10 @@ class ZfbShoujiChongzhiPage extends StatelessWidget {
                     Image.asset(RImg.AliMobileAutoArrow, width: 20 * u, height: 20 * u),
                   ],
                 ),
+              ),
+            ),
+
+                ],
               ),
             ),
 

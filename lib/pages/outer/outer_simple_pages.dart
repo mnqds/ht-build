@@ -36,11 +36,12 @@ class OuterAboutPage extends StatelessWidget {
           Center(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: Image.asset(RImg.saiAppLogo, width: 44, height: 44),
+              child: Image.asset('assets/img/huantu_logo.png',
+                  width: 44, height: 44),
             ),
           ),
           const SizedBox(height: 8),
-          const Text('星图 3.6.11',
+          const Text('幻图 1.0.0',
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontSize: 13,

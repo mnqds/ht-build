@@ -114,24 +114,192 @@ Future<void> pushZfbBlackChatDetail(BuildContext context, ZfbBlackSession s) {
   ));
 }
 
+/// 推荐/资料对象的展示名：备注优先
+String zfbBlackRecName(ZfbBlackRecommend r) {
+  final m = r.remark?.trim() ?? '';
+  return m.isEmpty ? r.name : m;
+}
+
+bool _isZfbSystemContact(Contact c) =>
+    c.id == 'zfb_black_box' ||
+    c.id == 'zfb_black_follow' ||
+    c.id == 'zfb_black_life' ||
+    c.id == 'zfb_black_ent';
+
+/// 按 id / 名字在所有数据源里定位联系人
+Contact? zfbBlackFindContact(ZfbBlackRecommend r) {
+  final st = ZfbBlackMsgStore.instance;
+  final names = <String>{r.name, zfbBlackRecName(r)};
+  if (r.contactId != null) {
+    for (final f in st.friends) {
+      if (f.id == r.contactId) return f;
+    }
+    for (final s in st.sessions) {
+      if (s.contact.id == r.contactId) return s.contact;
+    }
+    for (final c in ZfbData.runtimeContacts) {
+      if (c.id == r.contactId) return c;
+    }
+  }
+  for (final f in st.friends) {
+    if (names.contains(f.name) || names.contains(f.displayName)) return f;
+  }
+  for (final s in st.sessions) {
+    if (_isZfbSystemContact(s.contact)) continue;
+    if (names.contains(s.contact.name) ||
+        names.contains(s.contact.displayName)) {
+      return s.contact;
+    }
+  }
+  for (final c in ZfbData.runtimeContacts) {
+    if (names.contains(c.name) || names.contains(c.displayName)) return c;
+  }
+  return null;
+}
+
+/// 把资料页/列表里的改名、备注、头像同步到会话列表、聊天页、通讯录与推荐列表
+void zfbBlackSyncProfileEdit(
+  ZfbBlackRecommend r, {
+  required Set<String> oldNames,
+  String? newName,
+  String? newRemark,
+  bool clearRemark = false,
+  String? newAvatar,
+}) {
+  final st = ZfbBlackMsgStore.instance;
+  final ids = <String>{};
+  if (r.contactId != null) ids.add(r.contactId!);
+  final targetNames = <String>{
+    ...oldNames,
+    r.name,
+    zfbBlackRecName(r),
+    if (newName != null) newName,
+  };
+  bool match(Contact c) {
+    if (ids.contains(c.id)) return true;
+    if (_isZfbSystemContact(c)) return false;
+    if (c.id.startsWith('zfb_black_rec_')) return false;
+    return targetNames.contains(c.name) || targetNames.contains(c.displayName);
+  }
+
+  Contact patch(Contact c) {
+    if (!match(c)) return c;
+    ids.add(c.id);
+    final remarkTrim = newRemark?.trim();
+    final shouldClear =
+        clearRemark || (remarkTrim != null && remarkTrim.isEmpty);
+    return c.copyWith(
+      name: newName ?? c.name,
+      avatar: newAvatar ?? c.avatar,
+      nickName: (remarkTrim != null && remarkTrim.isNotEmpty)
+          ? remarkTrim
+          : null,
+      clearNickName: shouldClear,
+    );
+  }
+
+  for (var i = 0; i < st.friends.length; i++) {
+    st.friends[i] = patch(st.friends[i]);
+  }
+  for (var i = 0; i < st.sessions.length; i++) {
+    final s = st.sessions[i];
+    final p = patch(s.contact);
+    if (!identical(p, s.contact)) s.contact = p;
+  }
+  for (var i = 0; i < ZfbData.runtimeContacts.length; i++) {
+    ZfbData.runtimeContacts[i] = patch(ZfbData.runtimeContacts[i]);
+  }
+  for (final o in st.recommends) {
+    if (identical(o, r)) continue;
+    final hit = (o.contactId != null && ids.contains(o.contactId)) ||
+        targetNames.contains(o.name) ||
+        targetNames.contains(zfbBlackRecName(o));
+    if (!hit) continue;
+    if (newName != null) o.name = newName;
+    if (newAvatar != null) o.avatar = newAvatar;
+    if (clearRemark) {
+      o.remark = null;
+    } else if (newRemark != null) {
+      final t = newRemark.trim();
+      o.remark = t.isEmpty ? null : t;
+    }
+    if (o.contactId == null && ids.isNotEmpty) o.contactId = ids.first;
+  }
+  if (r.contactId == null && ids.isNotEmpty) r.contactId = ids.first;
+  AppPersist.instance.saveZfbBlackMsgSoon();
+  AppPersist.instance.saveZfbDataSoon();
+}
+
+/// 编辑好友备注（同步到所有页面）
+Future<bool> zfbBlackEditFriendRemark(
+    BuildContext context, ZfbBlackRecommend r) async {
+  final v = await _blackRemarkDialog(context, zfbBlackRecName(r));
+  if (v == null || !context.mounted) return false;
+  final trimmed = v.trim();
+  final oldNames = <String>{r.name, zfbBlackRecName(r)};
+  r.remark = trimmed.isEmpty ? null : trimmed;
+  zfbBlackSyncProfileEdit(
+    r,
+    oldNames: oldNames,
+    newRemark: trimmed,
+    clearRemark: trimmed.isEmpty,
+  );
+  showAppToast(context, '已保存');
+  return true;
+}
+
+/// 会话菜单/资料页改名：同步写回好友、运行时联系人、会话引用与推荐条目
+void zfbBlackSyncContactRename(Contact base, String newName) {
+  final st = ZfbBlackMsgStore.instance;
+  final oldNames = <String>{base.name, base.displayName};
+  Contact patch(Contact c) =>
+      c.id == base.id ? c.copyWith(name: newName) : c;
+  for (var i = 0; i < st.friends.length; i++) {
+    st.friends[i] = patch(st.friends[i]);
+  }
+  for (var i = 0; i < st.sessions.length; i++) {
+    final s = st.sessions[i];
+    final p = patch(s.contact);
+    if (!identical(p, s.contact)) s.contact = p;
+  }
+  for (var i = 0; i < ZfbData.runtimeContacts.length; i++) {
+    ZfbData.runtimeContacts[i] = patch(ZfbData.runtimeContacts[i]);
+  }
+  for (final r in st.recommends) {
+    if (r.contactId == base.id ||
+        oldNames.contains(r.name) ||
+        oldNames.contains(zfbBlackRecName(r))) {
+      r.name = newName;
+      r.contactId ??= base.id;
+    }
+  }
+  AppPersist.instance.saveZfbBlackMsgSoon();
+  AppPersist.instance.saveZfbDataSoon();
+}
+
 /// 聊天页「查看好友资料」→ 好友资料页
 Future<void> pushZfbBlackFriendProfile(BuildContext context, Contact c,
     {bool certified = true}) {
   // 复用「可能认识的人」里同名条目，保留性别/认证/开关等状态
   ZfbBlackRecommend? rec;
   for (final it in ZfbBlackMsgStore.instance.recommends) {
-    if (it.name == c.displayName) {
+    if (it.contactId == c.id ||
+        it.name == c.name ||
+        zfbBlackRecName(it) == c.displayName) {
       rec = it;
       break;
     }
   }
   final recommend = rec ??
       ZfbBlackRecommend(
-        name: c.displayName,
+        name: c.name,
+        remark: c.nickName,
+        contactId: c.id,
         avatar: c.avatar,
         certified: certified,
         sex: c.sex,
       );
+  recommend.contactId ??= c.id;
   return Navigator.of(context).push(AppPageRoute(
     builder: (_) => _ZfbBlackProfilePage(recommend: recommend),
   ));
@@ -438,6 +606,7 @@ class ZfbBlackSession {
 class ZfbBlackRecommend {
   String name;
   String? remark; // 好友备注（空则显示 name）
+  String? contactId; // 关联的 Contact.id（用于备注/改名同步）
   String avatar;
   String alipayAccount; // 支付宝账号（原版资料页展示完整手机号）
   String desc; // 说明文字（默认「最近收过款」）
@@ -459,6 +628,7 @@ class ZfbBlackRecommend {
   ZfbBlackRecommend({
     required this.name,
     this.remark,
+    this.contactId,
     required this.avatar,
     this.alipayAccount = '18888888888',
     this.desc = '最近收过款',
@@ -1033,18 +1203,20 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
     ];
     final hideIdx = items.length - 1;
     final i = await _blackSheet(
-      title: s.contact.name,
+      title: s.contact.displayName,
       items: items,
       subs: {hideIdx: '可在“消息”标题菜单里重新显示'},
     );
     if (i == null || !mounted) return;
     switch (i) {
       case 0:
-        final v = await _blackEdit(title: '修改名称', value: s.contact.name);
+        final v =
+            await _blackEdit(title: '修改名称', value: s.contact.displayName);
         if (v == null) return;
+        final nv = v.trim().isEmpty ? s.contact.name : v.trim();
         setState(() {
-          s.contact = s.contact.copyWith(
-              name: v.trim().isEmpty ? s.contact.name : v.trim());
+          s.contact = s.contact.copyWith(name: nv);
+          zfbBlackSyncContactRename(s.contact, nv);
         });
         _saved();
         break;
@@ -1106,7 +1278,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
       '删除该聊天',
     ];
     final i = await _blackSheet(
-      title: s.contact.name,
+      title: s.contact.displayName,
       items: items,
       red: {items.length - 1},
     );
@@ -1114,11 +1286,13 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
     final k = i;
     switch (k) {
       case 0:
-        final v = await _blackEdit(title: '修改会话名称', value: s.contact.name);
+        final v = await _blackEdit(
+            title: '修改会话名称', value: s.contact.displayName);
         if (v == null) return;
+        final nv = v.trim().isEmpty ? s.contact.name : v.trim();
         setState(() {
-          s.contact = s.contact.copyWith(
-              name: v.trim().isEmpty ? s.contact.name : v.trim());
+          s.contact = s.contact.copyWith(name: nv);
+          zfbBlackSyncContactRename(s.contact, nv);
         });
         _saved();
         break;
@@ -1379,7 +1553,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
   /// 「可能认识的人」长按菜单（原版 11 项）
   Future<void> _showRecommendMenu(ZfbBlackRecommend r) async {
     final i = await _blackSheet(
-      title: r.name,
+      title: zfbBlackRecName(r),
       items: [
         '查看好友资料',
         '修改名字',
@@ -1404,14 +1578,19 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
         _openRecommendProfile(r);
         break;
       case 1:
+        final oldNames = <String>{r.name, zfbBlackRecName(r)};
         final v = await _blackEdit(title: '修改名字', value: r.name);
         if (v == null) return;
-        setState(() => r.name = v.trim().isEmpty ? r.name : v.trim());
+        final nv = v.trim().isEmpty ? r.name : v.trim();
+        setState(() => r.name = nv);
+        zfbBlackSyncProfileEdit(r, oldNames: oldNames, newName: nv);
         _saved();
         break;
       case 2:
+        final oldNames = <String>{r.name, zfbBlackRecName(r)};
         final v = buildRandomUsers(1, idPrefix: 'zfb_black_av').first;
         setState(() => r.avatar = v.avatar);
+        zfbBlackSyncProfileEdit(r, oldNames: oldNames, newAvatar: v.avatar);
         _saved();
         break;
       case 3:
@@ -1438,10 +1617,17 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
         _pickLinkedFriend(r);
         break;
       case 8:
+        final oldNames = <String>{r.name, zfbBlackRecName(r)};
         setState(() {
           r.name = '示例好友1';
+          r.remark = null;
           r.avatar = 'assets/img/zfb_msg_av_rec2.png';
         });
+        zfbBlackSyncProfileEdit(r,
+            oldNames: oldNames,
+            newName: '示例好友1',
+            clearRemark: true,
+            newAvatar: 'assets/img/zfb_msg_av_rec2.png');
         _saved();
         break;
       case 9:
@@ -1463,10 +1649,16 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
       items: list.map((e) => e.name).toList(),
     );
     if (i == null || !mounted) return;
+    final oldNames = <String>{r.name, zfbBlackRecName(r)};
     setState(() {
       r.name = list[i].name;
       r.avatar = list[i].avatar;
+      r.contactId = list[i].id;
     });
+    zfbBlackSyncProfileEdit(r,
+        oldNames: oldNames,
+        newName: list[i].name,
+        newAvatar: list[i].avatar);
     _saved();
   }
 
@@ -1685,6 +1877,11 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
 
   Widget _buildBlack() {
     _store.seedIfNeeded();
+    // iOS 异形屏：安全区比 Android 状态栏高出的部分整体下移头图/入口圆，
+    // 避免标题栏与下方圆入口重叠
+    final padTop = MediaQuery.paddingOf(context).top;
+    final extraTop = padTop > 26.9 ? padTop - 26.9 : 0.0;
+    final headerH = 146.7 + extraTop;
     return LayoutBuilder(
       builder: (ctx, cons) => SingleChildScrollView(
         physics: const ClampingScrollPhysics(),
@@ -1699,7 +1896,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
               child: Column(
                 children: [
                   SizedBox(
-                    height: 146.7,
+                    height: headerH,
                     width: double.infinity,
                     child: Image.asset(
                       'assets/images/alipay/message/heika/beijing.jpg',
@@ -1723,12 +1920,12 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
             ),
             Column(
               children: [
-                _blackHeader(), // 160dp 透明区（标题栏 + 两个圆入口）
+                _blackHeader(extraTop), // 标题栏 + 两个圆入口
                 Container(
                   width: double.infinity,
                   constraints: BoxConstraints(
-                      minHeight:
-                          (cons.maxHeight - 160).clamp(0.0, double.infinity)),
+                      minHeight: (cons.maxHeight - 160 - extraTop)
+                          .clamp(0.0, double.infinity)),
                   padding: const EdgeInsets.fromLTRB(10, 10, 10, 40),
                   decoration: const BoxDecoration(
                     color: Color(0xFFF4F4F4),
@@ -1754,17 +1951,19 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
     );
   }
 
-  /// 顶部深色区：160dp（标题栏 50dp + 入口区），背景由原版头图提供
-  Widget _blackHeader() {
+  /// 顶部深色区：146.7dp + iOS 额外安全区（标题栏 50dp + 入口区），背景由原版头图提供
+  Widget _blackHeader(double extraTop) {
     return SizedBox(
-      height: 146.7,
+      height: 146.7 + extraTop,
       width: double.infinity,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           if (!_store.hideTopEntry) ...[
-            Positioned(top: 76.5, left: 15.5, child: _entryCircle(0)),
-            Positioned(top: 76.5, left: 89.2, child: _entryCircle(1)),
+            Positioned(
+                top: 76.5 + extraTop, left: 15.5, child: _entryCircle(0)),
+            Positioned(
+                top: 76.5 + extraTop, left: 89.2, child: _entryCircle(1)),
           ],
           Positioned(
             left: 0,
@@ -2017,7 +2216,8 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
 
   /// cl_title 50dp：「消息(n)」+ 清扫图标 + 搜索框 + 通讯录 + 「+」
   Widget _titleBar() {
-    const title = '消息';
+    final unread = _store.tabUnread;
+    final title = unread <= 0 ? '消息' : (unread > 99 ? '消息(99)' : '消息($unread)');
     return SizedBox(
       height: 50,
       child: Stack(
@@ -2031,26 +2231,28 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: _showMsgSettings,
-                child: const Text(title,
-                    style: TextStyle(
+                child: Text(title,
+                    style: const TextStyle(
                         fontSize: 16.5,
                         color: Colors.white,
                         fontFamily: 'SourceHanSans')),
               ),
             ),
           ),
-          // 清扫圆形按钮（#37476A 圆底 + 浅色图标）→ 消息设置面板
+          // 清扫圆形按钮：原版点击区 x189..310px(63..103.3dp) y72..207px，
+          // 可见圆 63×64px(21.3dp)，扫把图形 40×43px(13.4×14.3dp)
           Positioned(
-            left: 54.7,
+            left: 63,
             top: 0,
             bottom: 0,
+            width: 40.3,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _showMsgSettings,
               child: Center(
                 child: Container(
-                  width: 28,
-                  height: 28,
+                  width: 21.3,
+                  height: 21.3,
                   decoration: const BoxDecoration(
                       color: Color(0xFF37476A), shape: BoxShape.circle),
                   child: Center(
@@ -2058,18 +2260,18 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                       colorFilter: const ColorFilter.mode(
                           Color(0xFFE6ECF7), BlendMode.srcIn),
                       child: Image.asset('assets/img/zfb_msg_clear.png',
-                          width: 19.5, height: 19.5, fit: BoxFit.contain),
+                          width: 13.4, height: 14.3, fit: BoxFit.contain),
                     ),
                   ),
                 ),
               ),
             ),
           ),
-          // 搜索框（白底 34.7dp 高，圆角 17.3）
+          // 搜索框（原版 bounds x310..856px = 103.3..285.3dp，y92..187px）
           Positioned(
-            left: 83,
+            left: 103.3,
             top: 9.5,
-            width: 199,
+            width: 182,
             height: 31,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -2100,16 +2302,16 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
               ),
             ),
           ),
-          // 通讯录
+          // 通讯录（原版点击区 x856..964px = 285.3..321.3dp）
           Positioned(
-            right: 40.8,
+            right: 38.7,
             top: 0,
             bottom: 0,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _openSearch,
               child: SizedBox(
-                width: 32,
+                width: 36,
                 height: 50,
                 child: Center(
                   child: Image.asset('assets/img/zfb_msg_contacts.png',
@@ -2122,16 +2324,16 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
               ),
             ),
           ),
-          // 「+」深色菜单
+          // 「+」深色菜单（原版点击区 x964..1072px = 321.3..357.3dp）
           Positioned(
-            right: 5,
+            right: 2.7,
             top: 0,
             bottom: 0,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _showPlusMenu,
               child: SizedBox(
-                width: 32,
+                width: 36,
                 height: 50,
                 child: Center(
                   child: Image.asset('assets/img/zfb_msg_plus.png',
@@ -2252,7 +2454,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Flexible(
-                    child: Text(s.contact.name,
+                    child: Text(s.contact.displayName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -2559,7 +2761,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Text(r.name,
+                  Text(zfbBlackRecName(r),
                       style: const TextStyle(
                           fontSize: 16,
                           color: Color(0xFF333333),
@@ -2729,7 +2931,7 @@ class _ZfbBlackSearchPageState extends State<_ZfbBlackSearchPage> {
         ? widget.sessions
         : widget.sessions
             .where((s) =>
-                s.contact.name.contains(_q.trim()) ||
+                s.contact.displayName.contains(_q.trim()) ||
                 s.message.contains(_q.trim()))
             .toList();
     return Scaffold(
@@ -2836,7 +3038,7 @@ class _ZfbBlackSearchPageState extends State<_ZfbBlackSearchPage> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        Text(s.contact.name,
+                                        Text(s.contact.displayName,
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                             style: const TextStyle(
@@ -2870,6 +3072,12 @@ class _ZfbBlackSearchPageState extends State<_ZfbBlackSearchPage> {
       ),
     );
   }
+}
+
+/// 首页「+」菜单 → 添加朋友页
+void pushZfbBlackAddFriendPage(BuildContext context) {
+  Navigator.of(context)
+      .push(AppPageRoute(builder: (_) => const _ZfbBlackAddFriendPage()));
 }
 
 /// 添加朋友页
@@ -3051,7 +3259,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                 Row(
                   children: [
                     Flexible(
-                      child: Text(r.name,
+                      child: Text(zfbBlackRecName(r),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
@@ -3322,7 +3530,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
               height: 16,
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text(r.remark ?? r.name,
+                child: Text(zfbBlackRecName(r),
                     style: const TextStyle(
                         fontSize: 12.5,
                         height: 1.0,
@@ -3394,7 +3602,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
               right: 7.2,
               top: 236,
               height: 48.3,
-              child: _rowCard('动态', onTap: _openMoments),
+              child: _rowCard('动态', onTap: _openMoments, chevron: true),
             ),
             Positioned(
               left: 7.2,
@@ -3618,12 +3826,12 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
 
   /// 资料页联系人（已加好友时复用通讯录里的同名好友）
   Contact get _contact {
-    for (final c in ZfbBlackMsgStore.instance.friends) {
-      if (c.name == r.name) return c;
-    }
+    final found = zfbBlackFindContact(r);
+    if (found != null) return found;
     return Contact(
-      id: 'zfb_black_rec_${r.name}',
+      id: r.contactId ?? 'zfb_black_rec_${r.name}',
       name: r.name,
+      nickName: r.remark,
       avatar: r.avatar,
       wxId: '138******01',
       sign: '热爱生活~',
@@ -3701,14 +3909,10 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
         builder: (_) => _ZfbBlackTransferRecordsPage(recommend: r)));
   }
 
-  /// 顶栏「编辑备注」（底部 sheet：标题「编辑备注」/占位「请输入备注」/取消/保存）
+  /// 顶栏「编辑备注」（修改好友备注弹窗）
   Future<void> _editRemark() async {
-    final v = await _blackRemarkDialog(context, r.remark ?? '');
-    if (v == null || !mounted) return;
-    final trimmed = v.trim();
-    setState(() => r.remark = trimmed.isEmpty ? null : trimmed);
-    AppPersist.instance.saveZfbBlackMsgSoon();
-    showAppToast(context, '已保存');
+    final ok = await zfbBlackEditFriendRemark(context, r);
+    if (ok && mounted) setState(() {});
   }
 
   /// 右上「···」→ 资料设置页
@@ -3719,7 +3923,9 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
     if (del == true) {
       widget.onDeleted?.call();
       if (mounted) Navigator.pop(context);
+      return;
     }
+    if (mounted) setState(() {});
   }
 }
 
@@ -3914,12 +4120,8 @@ class _ZfbBlackProfileSettingsPageState
   }
 
   Future<void> _editRemark() async {
-    final v = await _blackRemarkDialog(context, r.remark ?? '');
-    if (v == null || !mounted) return;
-    final trimmed = v.trim();
-    setState(() => r.remark = trimmed.isEmpty ? null : trimmed);
-    AppPersist.instance.saveZfbBlackMsgSoon();
-    showAppToast(context, '已保存');
+    final ok = await zfbBlackEditFriendRemark(context, r);
+    if (ok && mounted) setState(() {});
   }
 
   Future<void> _confirmDelete() async {
@@ -3933,144 +4135,111 @@ class _ZfbBlackProfileSettingsPageState
   }
 }
 
-/// 编辑备注底部 sheet：灰色标题条 + 白色输入框区 + 取消/保存（复用 _blackSheet 风格）
+/// 修改好友备注弹窗（原版：居中白卡 273×167dp r12，标题加粗，
+/// 描边输入框，取消/确认双按钮，确认蓝色）
 Future<String?> _blackRemarkDialog(BuildContext context, String initial) {
   final ctrl = TextEditingController(text: initial);
-  final safeBottom = MediaQuery.paddingOf(context).bottom;
-  final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
   return showGeneralDialog<String>(
     context: context,
     barrierDismissible: true,
     barrierLabel: 'remark',
-    barrierColor: Colors.black.withOpacity(0.32),
-    transitionDuration: const Duration(milliseconds: 200),
-    transitionBuilder: (ctx, animation, secondary, child) {
-      final curved = CurvedAnimation(parent: animation, curve: Curves.easeOut);
-      return SlideTransition(
-        position: Tween<Offset>(
-          begin: const Offset(0, 1),
-          end: Offset.zero,
-        ).animate(curved),
-        child: FadeTransition(
-          opacity: curved,
-          child: child,
-        ),
-      );
-    },
+    barrierColor: const Color(0x80000000),
+    transitionDuration: const Duration(milliseconds: 150),
+    transitionBuilder: (ctx, animation, secondary, child) =>
+        FadeTransition(opacity: animation, child: child),
     pageBuilder: (ctx, _, __) => _BlackScale(
       child: Material(
         type: MaterialType.transparency,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => Navigator.pop(ctx),
-          child: Align(
-            alignment: Alignment.bottomCenter,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () {},
-              child: Container(
-                width: double.infinity,
-                decoration: const BoxDecoration(
-                  color: Color(0xFFF7F7F7),
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // 灰色标题条 44dp
-                    Container(
-                      height: 44,
-                      alignment: Alignment.center,
-                      child: const Text('编辑备注',
-                          style: TextStyle(
-                              fontSize: 18,
-                              color: Color(0xFF7A7A7A),
-                              fontFamily: 'SourceHanSans')),
+        child: Center(
+          child: Container(
+            width: 273,
+            height: 167,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              children: [
+                const SizedBox(height: 19),
+                const Text('修改好友备注',
+                    style: TextStyle(
+                        fontSize: 20,
+                        height: 1.1,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                        fontFamily: 'SourceHanSans')),
+                const SizedBox(height: 17),
+                Container(
+                  height: 34,
+                  margin: const EdgeInsets.symmetric(horizontal: 17),
+                  padding: const EdgeInsets.symmetric(horizontal: 11),
+                  alignment: Alignment.centerLeft,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                        color: const Color(0xFFDDDDDD), width: 0.7),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                  child: TextField(
+                    controller: ctrl,
+                    autofocus: true,
+                    maxLength: 20,
+                    style: const TextStyle(
+                        fontSize: 16,
+                        color: Colors.black,
+                        fontFamily: 'SourceHanSans'),
+                    decoration: const InputDecoration(
+                      isDense: true,
+                      border: InputBorder.none,
+                      contentPadding: EdgeInsets.zero,
+                      counterText: '',
                     ),
-                    // 白色输入框区
-                    Container(
-                      color: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 14),
-                      child: Container(
-                        height: 40,
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 12),
-                        alignment: Alignment.centerLeft,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF2F2F2),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: TextField(
-                          controller: ctrl,
-                          autofocus: true,
-                          maxLength: 20,
-                          style: const TextStyle(
-                              fontSize: 17,
-                              color: Color(0xFF333333),
-                              fontFamily: 'SourceHanSans'),
-                          decoration: const InputDecoration(
-                            isDense: true,
-                            border: InputBorder.none,
-                            contentPadding: EdgeInsets.zero,
-                            counterText: '',
-                            hintText: '请输入备注',
-                            hintStyle: TextStyle(
-                                fontSize: 17,
-                                color: Color(0xFF999999),
-                                fontFamily: 'SourceHanSans'),
+                  ),
+                ),
+                const Spacer(),
+                const Divider(
+                    height: 0.7,
+                    thickness: 0.7,
+                    color: Color(0xFFE5E5E5)),
+                SizedBox(
+                  height: 49,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => Navigator.pop(ctx),
+                          child: Container(
+                            alignment: Alignment.center,
+                            child: const Text('取消',
+                                style: TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF333333),
+                                    fontFamily: 'SourceHanSans')),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    // 取消 / 保存
-                    SizedBox(
-                      height: 57.9,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTap: () => Navigator.pop(ctx),
-                              child: Container(
-                                color: Colors.white,
-                                alignment: Alignment.center,
-                                child: const Text('取消',
-                                    style: TextStyle(
-                                        fontSize: 21.4,
-                                        color: Color(0xFF333333),
-                                        fontFamily: 'SourceHanSans')),
-                              ),
-                            ),
+                      Container(
+                          width: 0.7, color: const Color(0xFFE5E5E5)),
+                      Expanded(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => Navigator.pop(ctx, ctrl.text),
+                          child: Container(
+                            alignment: Alignment.center,
+                            child: const Text('确认',
+                                style: TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF1677FF),
+                                    fontFamily: 'SourceHanSans')),
                           ),
-                          const SizedBox(
-                              width: 0.5,
-                              child: ColoredBox(color: Color(0xFFEDEDED))),
-                          Expanded(
-                            child: GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTap: () => Navigator.pop(ctx, ctrl.text),
-                              child: Container(
-                                color: Colors.white,
-                                alignment: Alignment.center,
-                                child: const Text('保存',
-                                    style: TextStyle(
-                                        fontSize: 21.4,
-                                        color: Color(0xFF1677FF),
-                                        fontFamily: 'SourceHanSans')),
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
-                    // 底部安全区 + 键盘适配
-                    SizedBox(
-                        height: safeBottom + MediaQuery.of(ctx).viewInsets.bottom),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         ),
@@ -4240,7 +4409,7 @@ class _ZfbBlackMoreInfoPage extends StatelessWidget {
       backgroundColor: const Color(0xFFF2F5F4),
       body: Column(
         children: [
-          _blackPageHeader(context, '${r.name}的个人资料'),
+          _blackPageHeader(context, '${zfbBlackRecName(r)}的个人资料'),
           const SizedBox(height: 7.2),
           _group([
             _kv('支付宝账户', r.alipayAccount),

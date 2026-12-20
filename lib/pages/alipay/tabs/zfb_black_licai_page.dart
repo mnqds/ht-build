@@ -9,9 +9,14 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../data/zfb_theme_store.dart';
 import '../../../res/app_transitions.dart';
+import '../../../widgets/common/wx_edit_dialog.dart';
 import '../../../res/motion.dart';
 import '../../../widgets/common/ui.dart';
+import '../zfb_advisor_edit.dart';
 import '../zfb_fund_main_page.dart';
+import '../zfb_fund_sub_pages.dart';
+import '../zfb_gold_page.dart';
+import '../zfb_wealth_service_page.dart';
 import '../zfb_yuebao_page.dart';
 
 const String _wealthAssetRoot = 'assets/img/xingtu_ali_wealth_';
@@ -129,6 +134,30 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   String? _editedHint;
   File? _communityImage;
 
+  // 理财页底部各处可编辑文案/数据
+  String _hotReview = '突破2900点！或迎反转好时机';
+  String? _bigFundName;
+  String? _bigFundPct;
+  String? _bigFundSub;
+  String _watchName = '示例沪深300ETF联接...';
+  String _watchPct = '-0.81%';
+  String _watchTag = '稳健优选';
+  String _watchPeriod = '近6月';
+  String? _rankTitle;
+  String _rankSubText = '行业均衡TOP';
+  String _rank1Text = '1. 精选基金...+89.07%';
+  String _rank2Text = '2. 精选基金...+88.69%';
+  String? _tipTitle;
+  String? _tipSub;
+  final List<String> _strategyTitles = ['配底仓', '抓机会', '诊持仓', '盘友圈'];
+  final List<String> _strategySubs = ['追求稳健', '看行情机会', '看理财建议', '小理蚁聊聊'];
+
+  Future<void> _editText(
+      String title, String cur, ValueChanged<String> save) async {
+    final v = await zfbEditTextDialog(context, title, cur);
+    if (v != null && v.isNotEmpty && mounted) setState(() => save(v));
+  }
+
   String get _hintText {
     final edited = _editedHint;
     if (edited != null) return edited;
@@ -197,8 +226,11 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   ],
               };
               return Container(
-                color:
-                    lv >= 5 ? const Color(0xFFFBFBFD) : const Color(0xFFF1F2F6),
+                color: lv >= 5
+                    ? const Color(0xFFFBFBFD)
+                    : (lv == 4
+                        ? const Color(0xFFEFF1F6)
+                        : const Color(0xFFF0F3F8)),
                 child: SingleChildScrollView(
                   physics: const ClampingScrollPhysics(),
                   child: Column(
@@ -250,7 +282,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             top: d(32),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child: Image.asset(_wa('assistant2.png'),
                   width: d(89), height: d(98)),
             ),
@@ -262,7 +294,11 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             height: d(94),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () async {
+                final v = await zfbEditTextDialog(context, '修改搜索文字', _hintText);
+                if (v != null && v.isNotEmpty && mounted)
+                  setState(() => _editedHint = v);
+              },
               child: Container(
                 padding: EdgeInsets.only(left: d(38), right: d(26)),
                 decoration: BoxDecoration(
@@ -368,7 +404,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             top: d(32),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child: Image.asset(_wa('fb-assistant-v3.png'),
                   width: d(89), height: d(98)),
             ),
@@ -447,7 +483,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             top: d(46),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child: Image.asset(_wa('fb-search.png'),
                   width: d(64), height: d(64)),
             ),
@@ -551,33 +587,43 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                     ),
                   ),
                 ),
-                SizedBox(width: d(34)),
-                Container(
-                  height: d(lv == 5 ? 44 : 40),
-                  padding: EdgeInsets.only(left: d(22), right: d(18)),
-                  decoration: BoxDecoration(
-                    color: capsule,
-                    borderRadius: BorderRadius.circular(d(20)),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (lv == 5)
-                        Image.asset(_wa('shield.png'),
-                            width: d(40), height: d(40))
-                      else
-                        _HeaderShieldIcon(
-                            size: d(20), dark: _isDark, blue: lv == 4),
-                      SizedBox(width: d(8)),
-                      Text('免费升级保障',
-                          style: TextStyle(
-                              fontSize: d(lv == 5 ? 26 : 24),
-                              color: _isDark
-                                  ? label
-                                  : (lv == 4
-                                      ? Colors.white
-                                      : const Color(0xFF453D37)))),
-                    ],
+                SizedBox(width: d(lv == 5 ? 34 : 20)),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _showLevelMenu(),
+                  child: Container(
+                    height: d(lv == 5 ? 44 : 58),
+                    padding: EdgeInsets.only(
+                        left: d(lv == 5 ? 22 : 20),
+                        right: d(lv == 5 ? 18 : 22)),
+                    decoration: BoxDecoration(
+                      color: capsule,
+                      borderRadius: BorderRadius.circular(d(30)),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (lv == 5)
+                          Image.asset(_wa('shield.png'),
+                              width: d(40), height: d(40))
+                        else
+                          _HeaderShieldIcon(
+                              size: d(lv == 4 ? 30 : 36),
+                              dark: _isDark,
+                              blue: lv == 4),
+                        SizedBox(width: d(8)),
+                        Text('免费升级保障',
+                            style: TextStyle(
+                                fontSize: d(lv == 5
+                                    ? 26
+                                    : (lv == 4 ? 26 : 31)),
+                                color: _isDark
+                                    ? label
+                                    : (lv == 4
+                                        ? Colors.white
+                                        : const Color(0xFF453D37)))),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -590,7 +636,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => _editNumber(
-                title: '修改昨日收益',
+                title: '自定义昨日收益',
                 value: _s.blackEarn,
                 onSaved: (v) => _s.setBlackLicai(earn: v),
               ),
@@ -655,7 +701,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => _editNumber(
-                title: '修改昨日收益',
+                title: '自定义昨日收益',
                 value: _s.blackEarn,
                 onSaved: (v) => _s.setBlackLicai(earn: v),
               ),
@@ -762,14 +808,14 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                     '余额',
                     fenComma(_s.blackBalance),
                     () => _editNumber(
-                        title: '修改余额',
+                        title: '自定义余额',
                         value: _s.blackBalance,
                         onSaved: (v) => _s.setBlackLicai(balance: v))),
                 _MoneyCellData(
                     '余额宝',
                     fenComma(_s.blackYueBao),
                     () => _editNumber(
-                        title: '修改余额宝',
+                        title: '自定义余额宝',
                         value: _s.blackYueBao,
                         onSaved: (v) => _s.setBlackLicai(yueBao: v))),
                 label,
@@ -782,12 +828,12 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   '定期',
                   fenComma(_s.blackDingQi),
                   () => _editNumber(
-                      title: '修改定期',
+                      title: '自定义定期',
                       value: _s.blackDingQi,
                       onSaved: (v) => _s.setBlackLicai(dingQi: v)),
                   earn: fenTz0(_s.blackDingQiEarn),
                   onEarnTap: () => _editNumber(
-                      title: '修改定期收益',
+                      title: '自定义定期收益',
                       value: _s.blackDingQiEarn,
                       onSaved: (v) => _s.setBlackLicai(dingQiEarn: v)),
                 ),
@@ -795,12 +841,12 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   '基金',
                   fenComma(_s.blackFund),
                   () => _editNumber(
-                      title: '修改基金',
+                      title: '自定义基金',
                       value: _s.blackFund,
                       onSaved: (v) => _s.setBlackLicai(fund: v)),
                   earn: fenTz0(_s.blackFundEarn),
                   onEarnTap: () => _editNumber(
-                      title: '修改基金收益',
+                      title: '自定义基金收益',
                       value: _s.blackFundEarn,
                       onSaved: (v) => _s.setBlackLicai(fundEarn: v)),
                 ),
@@ -814,12 +860,12 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   '黄金',
                   fenComma(_s.blackGold),
                   () => _editNumber(
-                      title: '修改黄金',
+                      title: '自定义黄金',
                       value: _s.blackGold,
                       onSaved: (v) => _s.setBlackLicai(gold: v)),
                   earn: '+${fenTz0(_s.blackGoldEarn)}',
                   onEarnTap: () => _editNumber(
-                      title: '修改黄金收益',
+                      title: '自定义黄金收益',
                       value: _s.blackGoldEarn,
                       onSaved: (v) => _s.setBlackLicai(goldEarn: v)),
                 ),
@@ -827,12 +873,12 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   '帮你投',
                   fenComma(_s.blackBangNiTou),
                   () => _editNumber(
-                      title: '修改帮你投',
+                      title: '自定义帮你投',
                       value: _s.blackBangNiTou,
                       onSaved: (v) => _s.setBlackLicai(bangNiTou: v)),
                   earn: '+${fenTz0(_s.blackBangNiTouEarn)}',
                   onEarnTap: () => _editNumber(
-                      title: '修改帮你投收益',
+                      title: '自定义帮你投收益',
                       value: _s.blackBangNiTouEarn,
                       onSaved: (v) => _s.setBlackLicai(bangNiTouEarn: v)),
                 ),
@@ -847,7 +893,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   height: 87 * u,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: () => showAppToast(context, '开发中'),
+                    onTap: () => showAppToast(context, '模拟页面'),
                     child: Row(
                       children: [
                         SizedBox(width: 22 * u),
@@ -892,11 +938,11 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   label,
                   value,
                   () => _editNumber(
-                      title: '修改花呗',
+                      title: '自定义花呗',
                       value: _s.blackHuaBei,
                       onSaved: (v) => _s.setBlackLicai(huaBei: v)),
                   () => _editNumber(
-                      title: '修改借呗',
+                      title: '自定义借呗',
                       value: _s.blackJieBei,
                       onSaved: (v) => _s.setBlackLicai(jieBei: v))),
               _creditRow(
@@ -909,10 +955,10 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   label,
                   value,
                   () => _editNumber(
-                      title: '修改备用金',
+                      title: '自定义备用金',
                       value: _s.blackBeiYongJin,
                       onSaved: (v) => _s.setBlackLicai(beiYongJin: v)),
-                  () => showAppToast(context, '开发中')),
+                  () => showAppToast(context, '模拟页面')),
             ],
             Positioned(
               left: 0,
@@ -1124,7 +1170,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
         borderRadius: lv == 5
             ? BorderRadius.circular(d(20))
             : BorderRadius.vertical(
-                top: Radius.circular((lv == 6 ? 38 : 13) * (1206 / 1080) * u)),
+                top: Radius.circular((lv == 6 ? 38 : 16) * (1206 / 1080) * u)),
         border: lv == 6
             ? Border.all(color: const Color(0xFF8F7A55), width: 1.2 * u)
             : (lv == 5
@@ -1142,8 +1188,15 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                     fit: BoxFit.cover,
                     alignment: Alignment.topLeft,
                   )
-                : null),
-        gradient: (lv == 6 || lv == 5)
+                : (lv >= 0 && lv <= 3
+                    // 原版 V1先享/V1/V2/V3 磨砂颗粒卡面（按参考截图裁切修补出的干净卡底，已带颗粒）。
+                    ? DecorationImage(
+                        image: AssetImage(_wa(lv == 0 ? 'v1-card.jpg' : 'v$lv-card.jpg')),
+                        fit: BoxFit.fill,
+                        alignment: Alignment.center,
+                      )
+                    : null)),
+        gradient: lv <= 3 || lv >= 5
             ? null
             : LinearGradient(
                 begin: Alignment.centerLeft,
@@ -1156,7 +1209,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
         borderRadius: lv == 5
             ? BorderRadius.circular(d(20))
             : BorderRadius.vertical(
-                top: Radius.circular((lv == 6 ? 38 : 13) * (1206 / 1080) * u)),
+                top: Radius.circular((lv == 6 ? 38 : 16) * (1206 / 1080) * u)),
         child: Stack(
           children: [
             // 原版 S1 卡面下半部比切图更暗（实测 y650 #121317 vs 切图 #232429），
@@ -1177,26 +1230,16 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   ),
                 ),
               ),
-            Positioned.fill(
-              child: Opacity(
-                opacity: lv == 6 ? 0.03 : (dark ? 0.08 : 0.06),
-                child: Image.asset(
-                  _wa('card-noise.png'),
-                  repeat: ImageRepeat.repeat,
-                  fit: BoxFit.none,
-                  scale: 1,
-                ),
-              ),
-            ),
-            if (lv != 6 && lv == 2)
+            // 磨砂颗粒：V1/V2/V3 卡底已自带颗粒纹理，不再叠加噪点。
+            if (lv >= 5)
               Positioned.fill(
                 child: Opacity(
-                  opacity: 0.05,
+                  opacity: lv == 6 ? 0.03 : (dark ? 0.08 : 0.06),
                   child: Image.asset(
-                    _wa('v2-bg.jpg'),
-                    fit: BoxFit.cover,
-                    colorBlendMode: BlendMode.softLight,
-                    color: Colors.white,
+                    _wa('card-noise.png'),
+                    repeat: ImageRepeat.repeat,
+                    fit: BoxFit.none,
+                    scale: 1,
                   ),
                 ),
               ),
@@ -1204,8 +1247,8 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             // 1) 全宽顶部微亮带（整条顶边 +10，向下约 33px 衰减）；
             // 2) 左上角矩形强光斑（约 80×28，+50，右/下边缘软过渡）；
             // 3) 55% 宽度处窄反光条（约 x570-640，+31，向下 26px 衰减）。
-            // 仅作用于纯渐变卡（V1先享/V1/V2/V3）。
-            if (lv != 5 && lv != 6)
+            // 仅作用于普通蓝色主题（V1先享/V1/V2/V3 卡底已含原版高光纹理）。
+            if (lv == 4)
               Positioned.fill(
                 child: IgnorePointer(
                   child: Stack(
@@ -1672,7 +1715,12 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 stops: [0.0, 0.35, 1.0],
               ),
             )
-          : const BoxDecoration(color: Color(0xFFEFF1F6)),
+          : BoxDecoration(
+              color: lv == 4
+                  ? const Color(0xFFEFF1F6)
+                  // 原版 V1/V2/V3 黑卡下方底色：接近白的冷灰 #F0F3F8
+                  : const Color(0xFFF0F3F8),
+            ),
       child: Column(
         children: [
           if (lv == 4) ...[
@@ -1729,7 +1777,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             top: 49 * u,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child: Image.asset(_wa('assistant2.png'),
                   width: 94 * u, height: 94 * u),
             ),
@@ -1741,7 +1789,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             height: 105 * u,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child: Container(
                 padding: EdgeInsets.only(left: 44 * u, right: 50 * u),
                 decoration: BoxDecoration(
@@ -1893,7 +1941,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => _editNumber(
-                title: '修改昨日收益',
+                title: '自定义昨日收益',
                 value: _s.blackEarn,
                 onSaved: (v) => _s.setBlackLicai(earn: v),
               ),
@@ -1912,11 +1960,11 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             ),
           ),
           Positioned(
-            left: 944 * u,
-            top: 4 * u,
+            left: 921 * u,
+            top: 13 * u,
             child: Container(
                 width: 1.6 * u,
-                height: 180 * u,
+                height: 117 * u,
                 color: Colors.white.withValues(alpha: 0.22)),
           ),
           Positioned(
@@ -1944,7 +1992,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => _editNumber(
-                title: '修改昨日收益',
+                title: '自定义昨日收益',
                 value: _s.blackEarn,
                 onSaved: (v) => _s.setBlackLicai(earn: v),
               ),
@@ -2155,7 +2203,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             Expanded(
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => showAppToast(context, '开发中'),
+                onTap: () => showAppToast(context, '模拟页面'),
                 child: Container(
                   height: 172 * u,
                   decoration: BoxDecoration(
@@ -2216,36 +2264,40 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
       child: Stack(
         children: [
           Positioned(
-            left: 34 * u,
-            top: 12 * u,
-            child: Container(
-              width: 136 * u,
-              height: 136 * u,
-              padding: EdgeInsets.all(3 * u),
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: Color(0xFFCBA269),
-              ),
-              child: ClipOval(
-                child: Image.asset(_wa('advisor-s2.png'),
-                    width: 130 * u, height: 130 * u, fit: BoxFit.cover),
+            left: 35 * u,
+            top: 11 * u,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showAdvisorAvatarSheet(context),
+              child: Container(
+                width: 146 * u,
+                height: 146 * u,
+                padding: EdgeInsets.all(3.5 * u),
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color(0xFFCBA269),
+                ),
+                child: ClipOval(
+                  child: advisorAvatar(_s.blackAdvisorAvatar,
+                      width: 139 * u, height: 139 * u, fit: BoxFit.cover),
+                ),
               ),
             ),
           ),
           Positioned(
-            left: 60 * u,
-            top: 112 * u,
+            left: 62 * u,
+            top: 117 * u,
             child: Container(
-              width: 104 * u,
-              height: 44 * u,
+              width: 112 * u,
+              height: 48 * u,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: const Color(0xFF00B578),
-                borderRadius: BorderRadius.circular(22 * u),
+                borderRadius: BorderRadius.circular(24 * u),
               ),
               child: Text('在线',
                   style: TextStyle(
-                      fontSize: 28 * u, height: 1.0, color: Colors.white)),
+                      fontSize: 30 * u, height: 1.0, color: Colors.white)),
             ),
           ),
           Positioned(
@@ -2253,8 +2305,8 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             top: 42 * u,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
-              child: Text('王少杰',
+              onTap: () => showAdvisorNameDialog(context),
+              child: Text(_s.blackAdvisorName,
                   style: TextStyle(
                       fontSize: 46 * u,
                       height: 1.0,
@@ -2272,13 +2324,13 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                     color: const Color(0xFF8A8A8E))),
           ),
           Positioned(
-            right: 180 * u,
-            top: 62 * u,
+            right: 178 * u,
+            top: 60 * u,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child:
-                  Image.asset(_wa('chat.png'), width: 84 * u, height: 82 * u),
+                  Image.asset(_wa('chat.png'), width: 88 * u, height: 86 * u),
             ),
           ),
           Positioned(
@@ -2295,13 +2347,13 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             ),
           ),
           Positioned(
-            right: 70 * u,
-            top: 64 * u,
+            right: 68 * u,
+            top: 62 * u,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child:
-                  Image.asset(_wa('call.png'), width: 78 * u, height: 74 * u),
+                  Image.asset(_wa('call.png'), width: 82 * u, height: 78 * u),
             ),
           ),
         ],
@@ -2331,13 +2383,13 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 children: [
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: () => showAppToast(context, '开发中'),
+                    onTap: () => showAppToast(context, '模拟页面'),
                     child: Text('${names[i]} ›',
                         style: TextStyle(
-                            fontSize: 42 * u,
+                            fontSize: 44 * u,
                             height: 1.0,
-                            fontWeight: FontWeight.w500,
-                            color: const Color(0xFF242424))),
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF222222))),
                   ),
                   SizedBox(height: 32 * u),
                   Row(
@@ -2355,7 +2407,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                                     height: 1.0,
                                     color: colors[i],
                                     fontFamily: 'AlipayNumber',
-                                    fontWeight: FontWeight.w500)),
+                                    fontWeight: FontWeight.w700)),
                           ),
                         ),
                       ),
@@ -2364,8 +2416,10 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                         behavior: HitTestBehavior.opaque,
                         onTap: () => _editIndex(i, false),
                         child: Text(changes[i],
-                            style:
-                                TextStyle(fontSize: 28 * u, color: colors[i])),
+                            style: TextStyle(
+                                fontSize: 32 * u,
+                                fontWeight: FontWeight.w500,
+                                color: colors[i])),
                       ),
                     ],
                   ),
@@ -2466,7 +2520,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ClipOval(
-                  child: Image.asset(_wa('advisor-s2.png'),
+                  child: advisorAvatar(_s.blackAdvisorAvatar,
                       width: 48 * u, height: 48 * u, fit: BoxFit.cover),
                 ),
                 SizedBox(width: 14 * u),
@@ -2519,7 +2573,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             Expanded(
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => showAppToast(context, '开发中'),
+                onTap: () => showAppToast(context, '模拟页面'),
                 child: Column(
                   children: [
                     SizedBox(height: 56 * u),
@@ -2766,14 +2820,63 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
 
   Widget _serviceBlock(double u) {
     final lv = _s.blackLevel;
-    return Column(
+    final body = Column(
       children: [
-        Container(
-          color: lv >= 5 ? Colors.transparent : Colors.white,
-          child: _serviceGrid(u),
-        ),
+        _serviceGrid(u),
         if (lv == 6) _subServiceRow(u) else if (lv != 5) _smallServices(u),
       ],
+    );
+    if (lv >= 5 || lv == 4) return body;
+    // 原版 V1/V2/V3：财富黑卡下方是一整块磨砂玻璃底 ——
+    // 自卡底近白 #FEFEFF 向下平滑过渡到冷灰 #F0F3F8，并叠一层细颗粒噪点；
+    // 颜色取自资源包整屏参考图 wealth-reference-v1/v2-classic 的逐点采样。
+    final isV2 = lv == 2;
+    return ClipRect(
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: isV2
+                      ? const [
+                          Color(0xFFFCFCFE),
+                          Color(0xFFF8F9FB),
+                          Color(0xFFF1F4F9),
+                          Color(0xFFF0F3F8),
+                        ]
+                      : const [
+                          Color(0xFFFEFEFF),
+                          Color(0xFFF7FAFC),
+                          Color(0xFFF2F5F9),
+                          Color(0xFFF0F3F8),
+                        ],
+                  stops: isV2
+                      ? const [0.0, 0.22, 0.58, 1.0]
+                      : const [0.0, 0.20, 0.56, 1.0],
+                ),
+              ),
+            ),
+          ),
+          // 细颗粒磨砂层（复用卡面噪点贴图，低透明度平铺）
+          Positioned.fill(
+            child: IgnorePointer(
+              child: Opacity(
+                opacity: 0.05,
+                child: Image.asset(
+                  _wa('card-noise.png'),
+                  repeat: ImageRepeat.repeat,
+                  fit: BoxFit.none,
+                  scale: 1,
+                ),
+              ),
+            ),
+          ),
+          body,
+        ],
+      ),
     );
   }
 
@@ -2970,21 +3073,8 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
       ('service-compare.png', '产品对比'),
       ('service-private.png', '私享会'),
     ];
-    final lv = _s.blackLevel;
-    final background = switch (lv) {
-      2 => const [Color(0xFFF3F4F8), Color(0xFFEFF1F6)],
-      1 => const [Color(0xFFF8F9FB), Color(0xFFF4F5F9)],
-      _ => const [Color(0xFFF7F8FB), Color(0xFFF1F3F7)],
-    };
     return Container(
       height: 175 * v,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: background,
-        ),
-      ),
       child: Stack(
         children: [
           Positioned(
@@ -3014,7 +3104,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                     ],
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
-                      onTap: () => showAppToast(context, '开发中'),
+                      onTap: () => showAppToast(context, '模拟页面'),
                       child: Row(
                         children: [
                           Image.asset(_wa(items[i].$1),
@@ -3052,11 +3142,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
     u = u * (1206 / 1080);
     final lv = _s.blackLevel;
     final named = lv == 2 || lv >= 5;
-    final name = switch (lv) {
-      2 => '王少杰',
-      5 || 6 => '王少杰',
-      _ => '财富黑卡理财师',
-    };
+    final name = named ? _s.blackAdvisorName : '财富黑卡理财师';
     final badge = '3';
     return Container(
       height: (lv == 5 ? 172 : (lv == 2 ? 178 : (lv == 3 ? 200 : 198))) * u,
@@ -3069,22 +3155,26 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           Positioned(
             left: (lv == 5 ? 18 : 32) * u,
             top: 14 * u,
-            child: Container(
-              width: (lv == 5 ? 126 : 122) * u,
-              height: (lv == 5 ? 126 : 122) * u,
-              padding: EdgeInsets.all(lv == 2 ? 3 * u : 0),
-              decoration: lv == 2
-                  ? const BoxDecoration(
-                      shape: BoxShape.circle, color: Color(0xFFCBA269))
-                  : null,
-              child: ClipOval(
-                child: Image.asset(
-                  _wa(lv == 5
-                      ? 'advisor-s1.png'
-                      : (named ? 'advisor-s2.png' : 'advisor-group.png')),
-                  width: (lv == 5 ? 126 : 122) * u,
-                  height: (lv == 5 ? 126 : 122) * u,
-                  fit: BoxFit.cover,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showAdvisorAvatarSheet(context),
+              child: Container(
+                width: (lv == 5 ? 126 : 122) * u,
+                height: (lv == 5 ? 126 : 122) * u,
+                padding: EdgeInsets.all(lv == 2 ? 3 * u : 0),
+                decoration: lv == 2
+                    ? const BoxDecoration(
+                        shape: BoxShape.circle, color: Color(0xFFCBA269))
+                    : null,
+                child: ClipOval(
+                  child: advisorAvatar(
+                    named
+                        ? _s.blackAdvisorAvatar
+                        : _wa('advisor-group.png'),
+                    width: (lv == 5 ? 126 : 122) * u,
+                    height: (lv == 5 ? 126 : 122) * u,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
             ),
@@ -3116,7 +3206,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             right: 190 * u,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAdvisorNameDialog(context),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Column(
@@ -3153,7 +3243,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               top: 56 * u,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => showAppToast(context, '开发中'),
+                onTap: () => showAppToast(context, '模拟页面'),
                 child:
                     Image.asset(_wa('call.png'), width: 64 * u, height: 64 * u),
               ),
@@ -3163,7 +3253,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             top: 56 * u,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child: SizedBox(
                 width: 84 * u,
                 height: 84 * u,
@@ -3214,7 +3304,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           Expanded(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child: Text(
                 '学理财知识，领88.00元财运红包',
                 maxLines: 1,
@@ -3226,7 +3316,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           ),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () => showAppToast(context, '开发中'),
+            onTap: () => showAppToast(context, '模拟页面'),
             child: Container(
               width: 170 * u,
               height: 64 * u,
@@ -3260,7 +3350,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
     u = u * (1206 / 1080);
     final lv = _s.blackLevel;
     final names = lv >= 5 ? ['上证指数', '深证成指', '创业板指'] : ['上证指数', '道琼斯', '纳斯达克'];
-    final hot = '突破2900点！或迎反转好时机';
+    final hot = _hotReview;
     final values = lv >= 5
         ? const ['2961.18', '11790.95', '2768.62']
         : [_s.blackIdxVal1, _s.blackIdxVal2, _s.blackIdxVal3];
@@ -3301,7 +3391,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                       children: [
                         GestureDetector(
                           behavior: HitTestBehavior.opaque,
-                          onTap: () => showAppToast(context, '开发中'),
+                          onTap: () => showAppToast(context, '模拟页面'),
                           child: Text('${names[i]} ›',
                               style: TextStyle(
                                   fontSize: 38 * u,
@@ -3349,7 +3439,8 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             SizedBox(height: 10 * u),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () =>
+                  _editText('修改每日热评', _hotReview, (v) => _hotReview = v),
               child: Row(
                 children: [
                   Container(
@@ -3387,8 +3478,8 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
 
   Widget _strategyCard(double u) {
     u = u * (1206 / 1080);
-    final titles = ['配底仓', '抓机会', '诊持仓', '盘友圈'];
-    final subtitles = ['追求稳健', '看行情机会', '看理财建议', '小理蚁聊聊'];
+    final titles = _strategyTitles;
+    final subtitles = _strategySubs;
     return Container(
       height: (_s.blackLevel == 0 ? 180 : 202) * u,
       margin: EdgeInsets.fromLTRB(
@@ -3411,12 +3502,17 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                     right: 0,
                     top: 30 * u,
                     child: Center(
-                      child: Text(
-                        titles[i],
-                        style: TextStyle(
-                          fontSize: (_s.blackLevel == 0 ? 42 : 38) * u,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF393432),
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _editText('修改策略标题', titles[i],
+                            (v) => titles[i] = v),
+                        child: Text(
+                          titles[i],
+                          style: TextStyle(
+                            fontSize: (_s.blackLevel == 0 ? 42 : 38) * u,
+                            fontWeight: FontWeight.w600,
+                            color: const Color(0xFF393432),
+                          ),
                         ),
                       ),
                     ),
@@ -3426,11 +3522,16 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                     right: 0,
                     top: 102 * u,
                     child: Center(
-                      child: Text(
-                        subtitles[i],
-                        style: TextStyle(
-                          fontSize: 26 * u,
-                          color: const Color(0xFF9A928D),
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _editText('修改策略副标题', subtitles[i],
+                            (v) => subtitles[i] = v),
+                        child: Text(
+                          subtitles[i],
+                          style: TextStyle(
+                            fontSize: 26 * u,
+                            color: const Color(0xFF9A928D),
+                          ),
                         ),
                       ),
                     ),
@@ -3539,7 +3640,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           const Spacer(),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () => showAppToast(context, '开发中'),
+            onTap: () => showAppToast(context, '模拟页面'),
             child: Row(
               children: [
                 Text('本月专属福利，攒米兑好礼',
@@ -3682,7 +3783,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             top: 58 * u,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child: Icon(Icons.close,
                   size: 42 * u, color: const Color(0xFF8C8681)),
             ),
@@ -3731,7 +3832,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             height: 95 * u,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child: Container(
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
@@ -4309,6 +4410,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
 
   Widget _fundPair(double u, {required String rankSub}) {
     u = u * (1206 / 1080);
+    final rankTitle = _rankTitle ?? (_s.blackLevel == 3 ? '领航清单' : '基金排行');
     return Padding(
       padding: EdgeInsets.fromLTRB(32 * u, 18 * u, 32 * u, 0),
       child: Row(
@@ -4331,39 +4433,59 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                           fontWeight: FontWeight.w700,
                           color: const Color(0xFF2E2A28))),
                   SizedBox(height: 16 * u),
-                  Text('示例沪深300ETF联接...',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                          fontSize: 32 * u, color: const Color(0xFF6B625C))),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () =>
+                        _editText('修改自选基金名称', _watchName, (v) => _watchName = v),
+                    child: Text(_watchName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            fontSize: 32 * u, color: const Color(0xFF6B625C))),
+                  ),
                   SizedBox(height: 14 * u),
                   Row(
                     children: [
-                      Text('-0.81%',
-                          style: TextStyle(
-                              fontSize: 50 * u,
-                              height: 1.1,
-                              fontWeight: FontWeight.w600,
-                              color: const Color(0xFF12A47A))),
-                      SizedBox(width: 12 * u),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 10 * u, vertical: 3 * u),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFEFF5EC),
-                          borderRadius: BorderRadius.circular(5 * u),
-                        ),
-                        child: Text('稳健优选',
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () =>
+                            _editText('修改自选涨跌幅', _watchPct, (v) => _watchPct = v),
+                        child: Text(_watchPct,
                             style: TextStyle(
-                                fontSize: 24 * u,
-                                color: const Color(0xFF5C8F4A))),
+                                fontSize: 50 * u,
+                                height: 1.1,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFF12A47A))),
+                      ),
+                      SizedBox(width: 12 * u),
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () =>
+                            _editText('修改自选标签', _watchTag, (v) => _watchTag = v),
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 10 * u, vertical: 3 * u),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEFF5EC),
+                            borderRadius: BorderRadius.circular(5 * u),
+                          ),
+                          child: Text(_watchTag,
+                              style: TextStyle(
+                                  fontSize: 24 * u,
+                                  color: const Color(0xFF5C8F4A))),
+                        ),
                       ),
                     ],
                   ),
                   SizedBox(height: 12 * u),
-                  Text('近6月',
-                      style: TextStyle(
-                          fontSize: 28 * u, color: const Color(0xFF9A928D))),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => _editText(
+                        '修改收益周期', _watchPeriod, (v) => _watchPeriod = v),
+                    child: Text(_watchPeriod,
+                        style: TextStyle(
+                            fontSize: 28 * u, color: const Color(0xFF9A928D))),
+                  ),
                 ],
               ),
             ),
@@ -4380,27 +4502,47 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(_s.blackLevel == 3 ? '领航清单' : '基金排行',
-                      style: TextStyle(
-                          fontSize: 46 * u,
-                          fontWeight: FontWeight.w700,
-                          color: const Color(0xFF2E2A28))),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () =>
+                        _editText('修改排行标题', rankTitle, (v) => _rankTitle = v),
+                    child: Text(rankTitle,
+                        style: TextStyle(
+                            fontSize: 46 * u,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF2E2A28))),
+                  ),
                   SizedBox(height: 16 * u),
-                  Text(rankSub,
-                      style: TextStyle(
-                          fontSize: 28 * u, color: const Color(0xFF9A928D))),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => _editText('修改排行副标题', _rankSubText,
+                        (v) => _rankSubText = v),
+                    child: Text(_rankSubText,
+                        style: TextStyle(
+                            fontSize: 28 * u, color: const Color(0xFF9A928D))),
+                  ),
                   SizedBox(height: 20 * u),
-                  Text('1. 精选基金...+89.07%',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                          fontSize: 32 * u, color: const Color(0xFFE8503F))),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () =>
+                        _editText('修改排行第一行', _rank1Text, (v) => _rank1Text = v),
+                    child: Text(_rank1Text,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            fontSize: 32 * u, color: const Color(0xFFE8503F))),
+                  ),
                   SizedBox(height: 14 * u),
-                  Text('2. 精选基金...+88.69%',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                          fontSize: 32 * u, color: const Color(0xFFE8503F))),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () =>
+                        _editText('修改排行第二行', _rank2Text, (v) => _rank2Text = v),
+                    child: Text(_rank2Text,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            fontSize: 32 * u, color: const Color(0xFFE8503F))),
+                  ),
                 ],
               ),
             ),
@@ -4412,11 +4554,13 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
 
   Widget _bigFundCard(double u) {
     final lv = _s.blackLevel;
-    final name = lv == 6 ? '星图汇景MTT50E...' : '星图中证半导体产...';
-    final pct = lv == 6 ? '+5.70%' : '+83.73%';
-    final sub = lv == 6
-        ? '超10万人自选 年度绿优基'
-        : (lv == 5 ? '本周超60万人浏览  高性价比' : '本基金超60万人浏览 高性价比');
+    final name =
+        _bigFundName ?? (lv == 6 ? '星图汇景MTT50E...' : '星图中证半导体产...');
+    final pct = _bigFundPct ?? (lv == 6 ? '+5.70%' : '+83.73%');
+    final sub = _bigFundSub ??
+        (lv == 6
+            ? '超10万人自选 年度绿优基'
+            : (lv == 5 ? '本周超60万人浏览  高性价比' : '本基金超60万人浏览 高性价比'));
     return Container(
       margin: EdgeInsets.fromLTRB(44 * u, (lv == 5 ? 20 : 26) * u, 44 * u, 0),
       height: (lv == 6 ? 830 : (lv == 5 ? 218 : 320)) * u,
@@ -4449,31 +4593,41 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              fontSize: (lv == 5 ? 38 : 34) * u,
-                              fontWeight: FontWeight.w500,
-                              color: const Color(0xFF2E2A28))),
-                      SizedBox(height: 10 * u),
-                      Container(
-                        padding: lv == 5
-                            ? EdgeInsets.symmetric(
-                                horizontal: 8 * u, vertical: 4 * u)
-                            : EdgeInsets.zero,
-                        decoration: lv == 5
-                            ? BoxDecoration(
-                                color: const Color(0xFFF6F0E8),
-                                borderRadius: BorderRadius.circular(5 * u),
-                              )
-                            : null,
-                        child: Text(sub,
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _editText(
+                            '修改基金名称', name, (v) => _bigFundName = v),
+                        child: Text(name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                                fontSize: (lv == 5 ? 26 : 24) * u,
-                                color: const Color(0xFF9A928D))),
+                                fontSize: (lv == 5 ? 38 : 34) * u,
+                                fontWeight: FontWeight.w500,
+                                color: const Color(0xFF2E2A28))),
+                      ),
+                      SizedBox(height: 10 * u),
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _editText(
+                            '修改基金推荐语', sub, (v) => _bigFundSub = v),
+                        child: Container(
+                          padding: lv == 5
+                              ? EdgeInsets.symmetric(
+                                  horizontal: 8 * u, vertical: 4 * u)
+                              : EdgeInsets.zero,
+                          decoration: lv == 5
+                              ? BoxDecoration(
+                                  color: const Color(0xFFF6F0E8),
+                                  borderRadius: BorderRadius.circular(5 * u),
+                                )
+                              : null,
+                          child: Text(sub,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                  fontSize: (lv == 5 ? 26 : 24) * u,
+                                  color: const Color(0xFF9A928D))),
+                        ),
                       ),
                     ],
                   ),
@@ -4489,13 +4643,18 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                               ? const Color(0xFF9A928D)
                               : const Color(0xFF1677FF))),
                   SizedBox(height: (lv == 5 ? 9 : 2) * u),
-                  Text(pct,
-                      style: TextStyle(
-                          fontSize: (lv == 5 ? 48 : 44) * u,
-                          height: 1.1,
-                          fontWeight:
-                              lv == 5 ? FontWeight.w500 : FontWeight.w600,
-                          color: const Color(0xFFE8503F))),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () =>
+                        _editText('修改涨跌幅', pct, (v) => _bigFundPct = v),
+                    child: Text(pct,
+                        style: TextStyle(
+                            fontSize: (lv == 5 ? 48 : 44) * u,
+                            height: 1.1,
+                            fontWeight:
+                                lv == 5 ? FontWeight.w500 : FontWeight.w600,
+                            color: const Color(0xFFE8503F))),
+                  ),
                   SizedBox(height: 1 * u),
                   Text('近6个月涨跌幅',
                       style: TextStyle(
@@ -4522,6 +4681,14 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
 
   Widget _fundTipBar(double u) {
     final lv = _s.blackLevel;
+    final tipTitle = _tipTitle ??
+        (lv == 5
+            ? '基金上报盘面新变化，投资体验不错'
+            : (lv == 6 ? '本基金连年正收益，投资体验不错' : '基金上报提振市场变化，投资体验不错'));
+    final tipSub = _tipSub ??
+        (lv == 5
+            ? '市场认可度进一步提高，基金有什么亮点？'
+            : (lv == 6 ? '连续3年取得正收益，产品都有什么亮点？' : '市场认可度进一步提高，基金有什么亮点？'));
     if (lv == 5) {
       return Container(
         height: 222 * u,
@@ -4552,14 +4719,19 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.only(top: 4 * u),
-                      child: Text('基金上报盘面新变化，投资体验不错',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              fontSize: 37 * u,
-                              letterSpacing: -0.7 * u,
-                              fontWeight: FontWeight.w600,
-                              color: const Color(0xFF9F5458))),
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () =>
+                            _editText('修改上报标题', tipTitle, (v) => _tipTitle = v),
+                        child: Text(tipTitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                fontSize: 37 * u,
+                                letterSpacing: -0.7 * u,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFF9F5458))),
+                      ),
                     ),
                   ),
                   Padding(
@@ -4571,11 +4743,15 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 ],
               ),
               SizedBox(height: 12 * u),
-              Text('市场认可度进一步提高，基金有什么亮点？',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                      fontSize: 36 * u, color: const Color(0xFF9A928D))),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _editText('修改上报副标题', tipSub, (v) => _tipSub = v),
+                child: Text(tipSub,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        fontSize: 36 * u, color: const Color(0xFF9A928D))),
+              ),
             ],
           ),
         ),
@@ -4604,13 +4780,23 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(lv == 6 ? '本基金连年正收益，投资体验不错' : '基金上报提振市场变化，投资体验不错',
-                    style: TextStyle(
-                        fontSize: 28 * u, color: const Color(0xFF2E2A28))),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () =>
+                      _editText('修改上报标题', tipTitle, (v) => _tipTitle = v),
+                  child: Text(tipTitle,
+                      style: TextStyle(
+                          fontSize: 28 * u, color: const Color(0xFF2E2A28))),
+                ),
                 SizedBox(height: 8 * u),
-                Text(lv == 6 ? '连续3年取得正收益，产品都有什么亮点？' : '市场认可度进一步提高，基金有什么亮点？',
-                    style: TextStyle(
-                        fontSize: 24 * u, color: const Color(0xFF9A928D))),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () =>
+                      _editText('修改上报副标题', tipSub, (v) => _tipSub = v),
+                  child: Text(tipSub,
+                      style: TextStyle(
+                          fontSize: 24 * u, color: const Color(0xFF9A928D))),
+                ),
               ],
             ),
           ),
@@ -4663,7 +4849,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             Expanded(
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => showAppToast(context, '开发中'),
+                onTap: () => showAppToast(context, '模拟页面'),
                 child: Container(
                   height: 100 * u,
                   margin: EdgeInsets.symmetric(horizontal: 4 * u),
@@ -4710,7 +4896,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
         borderRadius: BorderRadius.circular(20 * u),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: () => showAppToast(context, '开发中'),
+          onTap: () => showAppToast(context, '模拟页面'),
           child: Image.asset(
             _wa('v3-gift-banner.png'),
             width: double.infinity,
@@ -4776,8 +4962,12 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
     } else if (label == '基金') {
       Navigator.of(context)
           .push(AppPageRoute(builder: (_) => const ZfbFundMainPage()));
+    } else if (label == '黄金') {
+      Navigator.of(context)
+          .push(AppPageRoute(builder: (_) => const ZfbGoldPage()));
     } else {
-      showAppToast(context, '开发中');
+      Navigator.of(context).push(
+          AppPageRoute(builder: (_) => ZfbWealthServicePage(title: label)));
     }
   }
 
@@ -4792,7 +4982,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
     final values = [_s.blackIdxVal1, _s.blackIdxVal2, _s.blackIdxVal3];
     final changes = [_s.blackIdxChg1, _s.blackIdxChg2, _s.blackIdxChg3];
     final result = await _showEditor(
-      title: valueField ? '修改${names[index]}' : '修改${names[index]}涨跌幅',
+      title: valueField ? '自定义${names[index]}' : '自定义${names[index]}涨跌幅',
       subtitle: '请输入要显示的数据',
       initial: valueField ? values[index] : changes[index],
     );
@@ -4819,7 +5009,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   }) async {
     final result = await _showEditor(
       title: title,
-      subtitle: '支持正数和负数输入',
+      subtitle: '支持中文和负数输入，如: 好几个亿',
       initial: fenTz0(value),
       keyboardType:
           const TextInputType.numberWithOptions(decimal: true, signed: true),
@@ -4831,8 +5021,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
 
   Future<void> _editFamily() async {
     final result = await _showEditor(
-      title: '修改家庭保障',
-      subtitle: '请输入家庭保障份数',
+      title: '自定义家庭保障',
       initial: '${_s.blackFamilyNum}',
       keyboardType: TextInputType.number,
     );
@@ -4842,135 +5031,132 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
 
   Future<void> _editName() async {
     final result = await _showEditor(
-      title: '修改艺术签名',
+      title: '自定义艺术签名',
       subtitle: '比如林小思是LinXiaoSi，记得每个字拼音首字母大写',
       initial: _s.blackLicaiName,
     );
     if (result != null) _s.setBlackLicai(licaiName: result);
   }
 
+  /// 解析自定义金额：支持负数/小数/中文数字与 万/亿（如「好几个亿」）
+  static int? _parseAmountFen(String raw) {
+    var t = raw.trim().replaceAll(RegExp(r'[,，\s¥￥]'), '');
+    if (t.isEmpty) return null;
+    var neg = false;
+    if (t.startsWith('-') || t.startsWith('−') || t.startsWith('负')) {
+      neg = true;
+      t = t.substring(1);
+    }
+    if (t.isEmpty) return null;
+    if (RegExp(r'^\d+(\.\d+)?$').hasMatch(t)) {
+      final v = double.tryParse(t);
+      if (v == null || !v.isFinite) return null;
+      final fen = (v * 100).round();
+      return neg ? -fen : fen;
+    }
+    const cnDigits = <String, int>{
+      '零': 0, '〇': 0, '一': 1, '壹': 1, '二': 2, '两': 2, '贰': 2,
+      '三': 3, '叁': 3, '四': 4, '肆': 4, '五': 5, '伍': 5, '六': 6,
+      '陆': 6, '七': 7, '柒': 7, '八': 8, '捌': 8, '九': 9, '玖': 9,
+    };
+    const cnSmall = <String, int>{
+      '十': 10, '拾': 10, '百': 100, '佰': 100, '千': 1000, '仟': 1000,
+    };
+    const cnBig = <String, double>{'万': 1e4, '萬': 1e4, '亿': 1e8, '億': 1e8};
+    double total = 0, section = 0, num = 0;
+    var hasNum = false;
+    var any = false;
+    var i = 0;
+    while (i < t.length) {
+      final ch = t[i];
+      if (RegExp(r'[0-9.]').hasMatch(ch)) {
+        final m = RegExp(r'^\d+\.?\d*').firstMatch(t.substring(i));
+        if (m == null) {
+          i++;
+          continue;
+        }
+        num = double.tryParse(m.group(0)!) ?? 0;
+        hasNum = true;
+        any = true;
+        i += m.group(0)!.length;
+        if (i < t.length) {
+          final nx = t[i];
+          if (cnBig.containsKey(nx)) {
+            total += num * cnBig[nx]!;
+            num = 0;
+            hasNum = false;
+            i++;
+          } else if (cnSmall.containsKey(nx)) {
+            section += num * cnSmall[nx]!;
+            num = 0;
+            hasNum = false;
+            i++;
+          }
+        }
+        continue;
+      }
+      if (cnDigits.containsKey(ch)) {
+        num = num * 10 + cnDigits[ch]!;
+        hasNum = true;
+        any = true;
+        i++;
+        continue;
+      }
+      if (cnSmall.containsKey(ch)) {
+        if (!hasNum) num = 1;
+        section += num * cnSmall[ch]!;
+        num = 0;
+        hasNum = false;
+        any = true;
+        i++;
+        continue;
+      }
+      if (cnBig.containsKey(ch)) {
+        section += num;
+        if (section == 0 && !hasNum) section = 1;
+        total += section * cnBig[ch]!;
+        section = 0;
+        num = 0;
+        hasNum = false;
+        any = true;
+        i++;
+        continue;
+      }
+      i++;
+    }
+    if (!any) return null;
+    total += section + num;
+    final fen = (total * 100).round();
+    return neg ? -fen : fen;
+  }
+
+  /// 黑卡修改数据弹窗（复用与原版 1080px 实测一致的弹窗尺寸与样式）
   Future<String?> _showEditor({
     required String title,
-    required String subtitle,
+    String? subtitle,
     String initial = '',
     TextInputType? keyboardType,
   }) async {
-    final controller = TextEditingController(text: initial);
-    final result = await showAppDialog<String>(
-      context: context,
-      builder: (dialogContext) {
-        final u = MediaQuery.sizeOf(dialogContext).width / 1206;
-        return Transform.translate(
-          offset: Offset(0, -36 * u),
-          child: Dialog(
-            backgroundColor: Colors.white,
-            surfaceTintColor: Colors.transparent,
-            insetPadding: EdgeInsets.symmetric(horizontal: 141 * u),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20 * u)),
-            child: SizedBox(
-              height: 474 * u,
-              child: Column(
-                children: [
-                  SizedBox(height: 65 * u),
-                  Text(title,
-                      style: TextStyle(
-                          fontSize: 40 * u,
-                          height: 1.2,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF302D2B))),
-                  SizedBox(height: 14 * u),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 35 * u),
-                    child: Text(
-                      subtitle,
-                      maxLines: 2,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          fontSize: 25 * u,
-                          height: 1.35,
-                          color: const Color(0xFF8C8682)),
-                    ),
-                  ),
-                  SizedBox(height: 35 * u),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 52 * u),
-                    child: Container(
-                      height: 74 * u,
-                      color: const Color(0xFFFAFAFA),
-                      child: StatefulBuilder(
-                        builder: (context, setFieldState) => TextField(
-                          controller: controller,
-                          keyboardType: keyboardType,
-                          onChanged: (_) => setFieldState(() {}),
-                          style: TextStyle(
-                              fontSize: 33 * u, color: const Color(0xFF373230)),
-                          decoration: InputDecoration(
-                            border: InputBorder.none,
-                            contentPadding: EdgeInsets.fromLTRB(
-                                20 * u, 18 * u, 8 * u, 18 * u),
-                            suffixIcon: controller.text.isEmpty
-                                ? null
-                                : GestureDetector(
-                                    onTap: () {
-                                      controller.clear();
-                                      setFieldState(() {});
-                                    },
-                                    child: Icon(Icons.cancel,
-                                        size: 36 * u,
-                                        color: const Color(0xFFD3D0CE)),
-                                  ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const Spacer(),
-                  Container(height: 1 * u, color: const Color(0xFFF0EFEE)),
-                  SizedBox(
-                    height: 98 * u,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () => Navigator.pop(dialogContext),
-                            child: Center(
-                                child: Text('取消',
-                                    style: TextStyle(
-                                        fontSize: 34 * u,
-                                        color: const Color(0xFF1677FF)))),
-                          ),
-                        ),
-                        Container(width: 1 * u, color: const Color(0xFFF0EFEE)),
-                        Expanded(
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () {
-                              if (controller.text.trim().isEmpty) return;
-                              Navigator.pop(dialogContext, controller.text);
-                            },
-                            child: Center(
-                                child: Text('确认',
-                                    style: TextStyle(
-                                        fontSize: 34 * u,
-                                        color: const Color(0xFF1677FF)))),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
+    final isInteger = keyboardType == TextInputType.number;
+    return showZfbBlackDataDialog(
+      context,
+      title: title,
+      subtitle: subtitle,
+      initial: initial,
+      integer: isInteger,
+      confirmValidator: (t) {
+        if (t.trim().isEmpty) return false;
+        if (title == '自定义余额') return _parseAmountFen(t) != null;
+        if (title.contains('收益') || title.contains('金额') || title.contains('余额')) {
+          return parseFen(t) != null;
+        }
+        if (title == '自定义家庭保障' || title.contains('数量')) {
+          final v = int.tryParse(t.trim());
+          return v != null && v >= 0;
+        }
+        return true;
       },
     );
-    // showAppDialog 在退场动画开始时返回，输入框在动画期间仍会重建。
-    await Future<void>.delayed(M.dialog);
-    controller.dispose();
-    return result;
   }
 
   Future<void> _showTotalActions() async {
@@ -5008,8 +5194,20 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
       final result = await _showEditor(
         title: '自定义余额',
         subtitle: '支持中文和负数输入，如: 好几个亿',
+        initial: _s.blackMoneyTotalText.isEmpty
+            ? fenTz0(_s.blackMoneyTotal)
+            : _s.blackMoneyTotalText,
       );
-      if (result != null) _s.setBlackLicai(moneyTotalText: result);
+      if (result != null) {
+        final fen = _parseAmountFen(result);
+        if (fen != null) {
+          // 与原版一致：解析数值 → 千分位两位小数展示，并按原收益率重算昨日收益
+          final t0 = _s.blackMoneyTotal;
+          final e0 = _s.blackEarn;
+          final newEarn = t0 > 0 ? (fen * e0 / t0).round() : e0;
+          _s.setBlackLicai(moneyTotal: fen, moneyTotalText: '', earn: newEarn);
+        }
+      }
     } else if (action == 'rich') {
       _s.setBlackLicai(moneyTotal: 1000000000, moneyTotalText: '');
     } else if (action == 'charge') {

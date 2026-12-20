@@ -100,6 +100,16 @@ class ZfbThemeStore extends ChangeNotifier {
   // 0 V1、1 V1先享版、2 V2、3 V3、4 普通蓝色、5 S1、6 S2
   int blackLevel = 0;
   String blackLicaiName = 'LinXiaoSi';
+  // 理财师名字 / 头像（理财页与总资产页共用，可在页面内点击修改）
+  String blackAdvisorName = '李佳';
+  String blackAdvisorAvatar =
+      'assets/img/xingtu_ali_wealth_advisor-cartoon-4.jpg';
+  void setAdvisor({String? name, String? avatar}) {
+    if (name != null && name.isNotEmpty) blackAdvisorName = name;
+    if (avatar != null && avatar.isNotEmpty) blackAdvisorAvatar = avatar;
+    notifyListeners();
+  }
+
   String blackZhishu = '9,332.45';
   String blackIdxVal1 = '2961.18';
   String blackIdxChg1 = '+0.74%';
@@ -213,8 +223,8 @@ class ZfbThemeStore extends ChangeNotifier {
   String blackMinePhone = ''; // 原始手机号（空→显示 188******88）
   bool blackIsNew = true; // 体验新版 no1.d.d0（原IPA默认新版布局）
   /// 支付银行卡（原IPA「添加银行」页可改，支付密码弹窗回显）
-  String blackBankName = '中国银行';
-  String blackBankLast4 = '9999';
+  String blackBankName = '交通银行';
+  String blackBankLast4 = '6666';
 
   void setBlackBank({String? name, String? last4}) {
     if (name != null) blackBankName = name;
@@ -223,6 +233,8 @@ class ZfbThemeStore extends ChangeNotifier {
   }
 
   // ---- 商家服务（可修改数据）----
+  String blackMerchantAccountName = '幻图'; // 顶部商家账号名
+  String blackMerchantInfoTip = '你的信息未完善，完善后方便顾客联系';
   String blackMerchantName = '小牛';
   int blackMerchantTodayFen = 0; // 今日收款金额（分）
   int blackMerchantTodayCount = 0; // 今日收款笔数
@@ -233,6 +245,8 @@ class ZfbThemeStore extends ChangeNotifier {
   String blackMerchantAssistantTime = '23小时前';
 
   void setMerchant({
+    String? accountName,
+    String? infoTip,
     String? name,
     int? todayFen,
     int? todayCount,
@@ -242,6 +256,8 @@ class ZfbThemeStore extends ChangeNotifier {
     int? toolCount,
     String? assistantTime,
   }) {
+    blackMerchantAccountName = accountName ?? blackMerchantAccountName;
+    blackMerchantInfoTip = infoTip ?? blackMerchantInfoTip;
     blackMerchantName = name ?? blackMerchantName;
     blackMerchantTodayFen = todayFen ?? blackMerchantTodayFen;
     blackMerchantTodayCount = todayCount ?? blackMerchantTodayCount;

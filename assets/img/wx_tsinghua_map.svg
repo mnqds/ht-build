@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <rect width="640" height="300" fill="#e4dfce"/>
+  <g stroke="#fff" stroke-width="7" fill="none" opacity=".95">
+    <path d="M-20 44H675M-20 122H675M-20 232H675"/>
+    <path d="M70-20V330M194-20V330M350-20V330M520-20V330"/>
+    <path d="M-20 190L170 145 310 168 675 88"/>
+  </g>
+  <g stroke="#b9b5a9" stroke-width="2" fill="none">
+    <path d="M-20 44H675M-20 122H675M-20 232H675M70-20V330M194-20V330M350-20V330M520-20V330"/>
+  </g>
+  <path d="M-10 205C130 182 245 229 365 206S535 146 660 158" fill="none" stroke="#73b7dc" stroke-width="15" opacity=".85"/>
+  <path d="M-10 205C130 182 245 229 365 206S535 146 660 158" fill="none" stroke="#cde7f4" stroke-width="7"/>
+  <g fill="#b8d19f" opacity=".8"><rect x="215" y="60" width="125" height="62" rx="5"/><rect x="370" y="175" width="128" height="64" rx="5"/></g>
+  <g font-family="sans-serif" fill="#59605d"><text x="24" y="105" font-size="23">近春路</text><text x="230" y="95" font-size="23">双清路</text><text x="416" y="225" font-size="26" font-weight="bold">清华大学</text></g>
+  <g transform="translate(390 70)"><path d="M0 0c-29 0-52 23-52 52 0 42 52 91 52 91s52-49 52-91C52 23 29 0 0 0z" fill="#0b8f57"/><circle cx="0" cy="51" r="21" fill="#fff"/></g>
+  <text x="535" y="282" font-family="sans-serif" font-size="16" fill="#52708a">腾讯地图</text>
+</svg>

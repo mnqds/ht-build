@@ -34,7 +34,7 @@ class _HomePageState extends State<HomePage> {
           if (mounted) maybeShowAnnouncement(context);
         });
         return PageAnnotated(
-          darkIcons: true,
+          darkIcons: false,
           navBarColor: Colors.white,
           child: Scaffold(
             backgroundColor: Colors.white,

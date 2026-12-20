@@ -141,14 +141,19 @@ class AppPersist {
         .map((s) => s.copyWith(messages: store.messagesOf(s.id)).toJson())
         .toList();
     final contacts = store.allContacts.map((c) => c.toJson()).toList();
+    final friends = store.friends.map((c) => c.toJson()).toList();
     final m = {
       'sessions': sessions,
       'contacts': contacts,
+      'friends': friends,
       'globalBackground': store.globalBackground,
       'loginState': store.loginState,
       'addressUnread': store.addressUnread,
       'momentsUnread': store.momentsUnread,
       'momentsRedOn': store.momentsRedOn,
+      'corpContactsVisible': store.corpContactsVisible,
+      'friendCountOverride': store.friendCountOverride,
+      'blacklist': store.blacklist.map((c) => c.toJson()).toList(),
     };
     (await _sp).setString(_kChat, jsonEncode(m));
   }
@@ -167,15 +172,25 @@ class AppPersist {
               ?.map((e) => Contact.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [];
+      final friends = (m['friends'] as List?)
+          ?.map((e) => Contact.fromJson(e as Map<String, dynamic>))
+          .toList();
+      final blacklist = (m['blacklist'] as List?)
+          ?.map((e) => Contact.fromJson(e as Map<String, dynamic>))
+          .toList();
       store.persistLoading = true;
       store.restoreFromPersist(
         sessions: sessions,
         contacts: contacts,
+        friends: friends,
         globalBackground: m['globalBackground'] as String? ?? '',
         loginState: m['loginState'] as int? ?? 1,
         addressUnread: m['addressUnread'] as int? ?? 0,
         momentsUnread: m['momentsUnread'] as int? ?? 0,
         momentsRedOn: m['momentsRedOn'] as bool? ?? false,
+        corpContactsVisible: m['corpContactsVisible'] as bool? ?? false,
+        friendCountOverride: m['friendCountOverride'] as int?,
+        blacklist: blacklist,
       );
       store.persistLoading = false;
     } catch (_) {
@@ -528,6 +543,11 @@ class AppPersist {
       t.blackIsNew = m['blackIsNew'] as bool? ?? t.blackIsNew;
       t.blackBankName = m['blackBankName'] as String? ?? t.blackBankName;
       t.blackBankLast4 = m['blackBankLast4'] as String? ?? t.blackBankLast4;
+      // 旧默认值（中国银行/9999）迁移到原版默认卡：交通银行储蓄卡(6666)
+      if (t.blackBankName == '中国银行' && t.blackBankLast4 == '9999') {
+        t.blackBankName = '交通银行';
+        t.blackBankLast4 = '6666';
+      }
       t.blackBusinessRaw = m['blackBusinessRaw'] as bool?;
       t.blackGrade = m['blackGrade'] as int? ?? t.blackGrade;
       t.blackJifen = m['blackJifen'] as int? ?? t.blackJifen;
@@ -980,7 +1000,10 @@ class AppPersist {
       'recommends': st.recommends
           .map((r) => {
                 'name': r.name,
+                'remark': r.remark,
+                'contactId': r.contactId,
                 'avatar': r.avatar,
+                'alipayAccount': r.alipayAccount,
                 'desc': r.desc,
                 'certified': r.certified,
                 'certText': r.certText,
@@ -992,6 +1015,9 @@ class AppPersist {
                 'hideMyMoments': r.hideMyMoments,
                 'hideHerMoments': r.hideHerMoments,
                 'blocked': r.blocked,
+                'realName': r.realName,
+                'region': r.region,
+                'signature': r.signature,
               })
           .toList(),
       'sessions': st.sessions
@@ -1039,7 +1065,10 @@ class AppPersist {
         ..addAll(((m['recommends'] as List?) ?? const []).whereType<Map>().map(
               (e) => ZfbBlackRecommend(
                 name: e['name'] as String? ?? '',
+                remark: e['remark'] as String?,
+                contactId: e['contactId'] as String?,
                 avatar: e['avatar'] as String? ?? '',
+                alipayAccount: e['alipayAccount'] as String? ?? '18888888888',
                 desc: e['desc'] as String? ?? '最近收过款',
                 certified: e['certified'] as bool? ?? true,
                 certText: e['certText'] as String? ?? '已认证',
@@ -1051,6 +1080,9 @@ class AppPersist {
                 hideMyMoments: e['hideMyMoments'] as bool? ?? false,
                 hideHerMoments: e['hideHerMoments'] as bool? ?? false,
                 blocked: e['blocked'] as bool? ?? false,
+                realName: e['realName'] as String? ?? '赵小思',
+                region: e['region'] as String? ?? '广东 深圳',
+                signature: e['signature'] as String? ?? '热爱生活~',
               ),
             ));
       st.friends

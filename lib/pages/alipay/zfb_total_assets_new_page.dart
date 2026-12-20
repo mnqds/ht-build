@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../data/zfb_theme_store.dart';
 import '../../widgets/common/ui.dart';
+import 'zfb_advisor_edit.dart';
 import 'zfb_main_page.dart';
 
 String _wa(String name) => 'assets/img/xingtu_ali_wealth_$name';
@@ -1338,13 +1339,13 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
   Widget _advisorCard(BuildContext context, double u, int lv) {
     double d(double v) => v * u;
     final named = lv == 2 || lv >= 5;
-    final name = named ? '王少杰' : '财富黑卡理财师';
+    final name = named ? _s.blackAdvisorName : '财富黑卡理财师';
     final sub = named
         ? (lv >= 5 ? '黑曜理财师' : '财富黑卡理财师')
         : '欢迎找我咨询理财相关建议';
     final avatar = named
-        ? (lv == 2 ? 'advisor-s1.png' : 'advisor-s2.png')
-        : 'advisor-group.png';
+        ? _s.blackAdvisorAvatar
+        : _wa('advisor-group.png');
     const tabs = ['持仓分析', '收益分析', '投资机会', '专属福利', '保障分析'];
     final avLeft = named ? 62.0 : 68.0;
     final avTop = named ? 37.0 : 52.0;
@@ -1362,20 +1363,24 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
           Positioned(
             left: d(avLeft),
             top: d(avTop),
-            child: Container(
-              width: d(avSize),
-              height: d(avSize),
-              padding: EdgeInsets.all(d(named ? 2 : 4)),
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFFF0DDB6), Color(0xFFB98A4E)],
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: named ? () => showAdvisorAvatarSheet(context) : null,
+              child: Container(
+                width: d(avSize),
+                height: d(avSize),
+                padding: EdgeInsets.all(d(named ? 2 : 4)),
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFFF0DDB6), Color(0xFFB98A4E)],
+                  ),
                 ),
-              ),
-              child: ClipOval(
-                child: Image.asset(_wa(avatar), fit: BoxFit.cover),
+                child: ClipOval(
+                  child: advisorAvatar(avatar, fit: BoxFit.cover),
+                ),
               ),
             ),
           ),
@@ -1399,11 +1404,15 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
           Positioned(
             left: d(223),
             top: d(named ? 64 : 71),
-            child: Text(name,
-                style: _ts(d(44), _ink,
-                    w: FontWeight.w600,
-                    font: 'SourceHanSans',
-                    height: 1.0)),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: named ? () => showAdvisorNameDialog(context) : null,
+              child: Text(name,
+                  style: _ts(d(44), _ink,
+                      w: FontWeight.w600,
+                      font: 'SourceHanSans',
+                      height: 1.0)),
+            ),
           ),
           Positioned(
             left: d(223),
@@ -1416,7 +1425,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
             top: d(52),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child: SizedBox(
                 width: d(96),
                 height: d(96),
@@ -1453,7 +1462,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
               top: d(70),
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => showAppToast(context, '开发中'),
+                onTap: () => showAppToast(context, '模拟页面'),
                 child:
                     Image.asset(_wa('call.png'), width: d(78), height: d(78)),
               ),
@@ -1715,7 +1724,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
     double d(double v) => v * u;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => showAppToast(context, '开发中'),
+      onTap: () => showAppToast(context, '模拟页面'),
       child: Container(
         width: d(176),
         height: d(68),
@@ -2081,7 +2090,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
         SizedBox(height: d(34)),
         GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: () => showAppToast(context, '开发中'),
+          onTap: () => showAppToast(context, '模拟页面'),
           child: Container(
             height: d(63),
             padding: EdgeInsets.symmetric(horizontal: d(24)),
@@ -2507,7 +2516,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
             bottom: d(50),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child: Container(
                 width: d(168),
                 height: d(76),
@@ -2728,7 +2737,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
             top: d(176),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showAppToast(context, '开发中'),
+              onTap: () => showAppToast(context, '模拟页面'),
               child: Text('›',
                   style: _ts(d(48), const Color(0xFF9AA0A8), height: 1.0)),
             ),
@@ -2775,7 +2784,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                     top: d(232),
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
-                      onTap: () => showAppToast(context, '开发中'),
+                      onTap: () => showAppToast(context, '模拟页面'),
                       child: Text('去签到 ›',
                           style: _ts(d(36), _blue,
                               w: FontWeight.w500, height: 1.0)),

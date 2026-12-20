@@ -4,6 +4,7 @@ import '../../data/ios_preview_flag.dart';
 import 'package:flutter/material.dart';
 import '../../data/zfb_data.dart';
 import '../../data/zfb_theme_store.dart';
+import '../../data/zfb_transfer_personalize_store.dart';
 import '../../models/chat.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
@@ -11,6 +12,7 @@ import '../../widgets/pay_verify_sheet.dart';
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
 import 'zfb_trans_money_success_page.dart';
+import 'zfb_transfer_personalize_page.dart';
 import '../../res/app_transitions.dart';
 
 /// 转账（zfb_act_create_trans_money_1.xml + ZfbCreateTransMoney1Activity）
@@ -34,12 +36,26 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
   bool _keyboardDismissed = false; // 键盘关闭后显示档位行+按钮
   bool _keyboardVisible = false;
 
+  final _personalize = ZfbTransferPersonalizeStore.instance;
+
   @override
   void initState() {
     super.initState();
+    _personalize.addListener(_refreshSelf);
+    _personalize.ensureLoaded();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _showKeyboard();
     });
+  }
+
+  @override
+  void dispose() {
+    _personalize.removeListener(_refreshSelf);
+    super.dispose();
+  }
+
+  void _refreshSelf() {
+    if (mounted) setState(() {});
   }
 
   Contact get _display => _isMine ? ZfbData.self : widget.peer;
@@ -54,13 +70,14 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
         phone: ZfbThemeStore.instance.blackMinePhone,
       );
 
-  /// 展示名：name（realName ?? name）
+  /// 展示名：备注优先 + 半角括号脱敏真实姓名（原版：TestBZ(**思)）
+  /// 真实姓名优先取「转账个性化配置」里的好友真名
   String get _displayName {
-    final n = _display.name;
-    final real = _display.realName;
-    return real == null || real.isEmpty
-        ? '$n（$n）'
-        : '$n（**${real.substring(real.length - 1)}）';
+    final n = _display.displayName;
+    final cfgReal = _isMine ? '' : _personalize.realName.trim();
+    final real = cfgReal.isNotEmpty ? cfgReal : (_display.realName ?? '').trim();
+    if (real.isEmpty) return '$n($n)';
+    return '$n(${zfbMaskRealName(real)})';
   }
 
   /// 电话非空原样显示，空 → 188******88
@@ -115,6 +132,28 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
             doneColor: const Color(0xFF1678FF),
             transferTip: true,
             requireContent: true,
+            passThrough: true,
+            // 原版键盘常驻时头部仍可点击：头像/名字 → 个性化配置；返回键 → 关闭页面
+            onTopTap: (p) {
+              if (p.dy < 70 && p.dx < 60) {
+                Future.microtask(() {
+                  if (mounted) Navigator.of(context).maybePop();
+                });
+                return true;
+              }
+              if (p.dy >= 60 && p.dy < 130 && p.dx < 300) {
+                Future.microtask(() {
+                  if (mounted) {
+                    Navigator.of(context).push(
+                      AppPageRoute(
+                          builder: (_) => const ZfbTransferPersonalizePage()),
+                    );
+                  }
+                });
+                return true;
+              }
+              return false;
+            },
             onSure: _trans,
             onDone: () => setState(() => _keyboardDismissed = true))
         .whenComplete(() {
@@ -449,7 +488,10 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
     }
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => setState(() => _isMine = !_isMine),
+      // 原版：点击页面头部（头像/名字）进入「转账个性化配置」
+      onTap: () => Navigator.of(context).push(
+        AppPageRoute(builder: (_) => const ZfbTransferPersonalizePage()),
+      ),
       child: Padding(
         padding: const EdgeInsets.only(top: 9),
         child: Row(
@@ -460,16 +502,16 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
               clipBehavior: Clip.none,
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   child: avatarImage(_display.avatar,
-                      width: 50, height: 50, fit: BoxFit.cover),
+                      width: 47, height: 47, fit: BoxFit.cover),
                 ),
                 if (gradeImg != null)
                   Positioned(
-                    left: 35,
-                    top: 30,
+                    left: 32,
+                    top: 28,
                     child: Image.asset(gradeImg,
-                        width: 25, height: 25, fit: BoxFit.contain),
+                        width: 24, height: 24, fit: BoxFit.contain),
                   ),
               ],
             ),
@@ -492,11 +534,16 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
                                 fontFamily: 'SourceHanSans')),
                       ),
                       const SizedBox(width: 10),
-                      const Text('验证姓名',
-                          style: TextStyle(
-                              fontSize: 13,
-                              color: Color(0xFF1677FF),
-                              fontFamily: 'SourceHanSans')),
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () =>
+                            showAppToast(context, '仅本地模拟，不校验真实姓名'),
+                        child: const Text('验证姓名',
+                            style: TextStyle(
+                                fontSize: 13,
+                                color: Color(0xFF1677FF),
+                                fontFamily: 'SourceHanSans')),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 5),
@@ -519,7 +566,9 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
     final tier = _tier;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: _showKeyboard,
+      onTap: () {
+        if (!_keyboardVisible) _showKeyboard();
+      },
       child: Container(
         height: 136,
         margin: const EdgeInsets.fromLTRB(12, 20, 12, 0),
@@ -582,6 +631,14 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
+                        // 原版空金额时输入光标在占位文案左侧
+                        if (_keyboardVisible && _amount.isEmpty)
+                          Container(
+                            width: 2,
+                            height: 57.6,
+                            margin: const EdgeInsets.only(right: 3),
+                            color: const Color(0xFF1677FF),
+                          ),
                         Flexible(
                           child: Text(
                             _amount.isEmpty ? '请输入金额' : _amount,
@@ -597,11 +654,11 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
                                 height: 1.0),
                           ),
                         ),
-                        if (_keyboardVisible)
+                        if (_keyboardVisible && _amount.isNotEmpty)
                           Container(
                             width: 2,
                             height: 57.6,
-                            margin: const EdgeInsets.only(left: 4),
+                            margin: const EdgeInsets.only(left: 2),
                             color: const Color(0xFF1677FF),
                           ),
                       ],

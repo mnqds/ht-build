@@ -55,7 +55,8 @@ class WxMomentsListPage extends StatelessWidget {
     final rows = <_Row>[_Row.type3()];
     // postType5 相机块（对标 MomentsListActivity.getMomentList：head 之后、
     // 动态之前就 add 相机实体，所以发布后相机不会被新动态挤走）
-    if (!isOwner || ownerContact != null) rows.add(_Row.add());
+    // 原版仅自己的相册显示相机块；查看好友相册无相机块
+    if (!isOwner) rows.add(_Row.add());
     int? lastYear;
     for (final m in list) {
       final y = (m.createdAt ?? DateTime(1970)).year;
@@ -107,7 +108,7 @@ class WxMomentsListPage extends StatelessWidget {
     final r = rows[i];
     switch (r.kind) {
       case _RowKind.head:
-        return _head(context);
+        return _head(context, empty: rows.length == 1);
       case _RowKind.year:
         // item_wechat_moments_list_year：70dp，「2026年」20sp bold #191919 marginTop40 marginStart15
         return SizedBox(
@@ -129,78 +130,121 @@ class WxMomentsListPage extends StatelessWidget {
     }
   }
 
-  /// item_wechat_moments_list_head：封面 240dp + 名字 18sp bold 白 + 头像 55x55
-  /// 圆角10 + 签名 13sp #737373 右对齐 220 宽
-  Widget _head(BuildContext context) {
+  Widget _defaultCover() {
+    return ClipRect(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          OverflowBox(
+            maxHeight: 450,
+            alignment: Alignment.bottomCenter,
+            child: Image.asset('assets/img/wx_moments_cover.jpg',
+                width: double.infinity,
+                height: 450,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(color: dc(0xFF808080))),
+          ),
+          // 原版封面花田整体偏深、饱和
+          Container(color: Colors.black.withOpacity(0.30)),
+        ],
+      ),
+    );
+  }
+
+  /// 原版实测：封面高 324dp；头像 61×61dp 圆角 10、右距 15dp、下沿超出封面 17.3dp；
+  /// 名字 20sp bold 白；签名 14sp #737373 右对齐；无动态时显示居中的「— —」。
+  Widget _head(BuildContext context, {bool empty = false}) {
     final showName = ownerName ?? _me.name;
     final showAvatar = ownerAvatar ?? _me.avatar;
+    final signText = isOwnerView
+        ? ((ownerContact?.sign?.isNotEmpty ?? false)
+            ? ownerContact!.sign!
+            : '热爱生活~')
+        : _me.sign;
     return Column(
       children: [
         SizedBox(
-          // item_wechat_moments_list_head.xml：封面 iv_top_bg 高 240dp（第4行），
-          // 头像 iv_icon marginTop205 + 55 = 260（第6行），头像下沿超出封面 20dp；
-          // 容器须容得下 260，否则头像下半被 Stack 裁掉。
-          height: 260,
+          height: 341.3,
           width: double.infinity,
           child: Stack(
             children: [
-              // 封面 iv_top_bg：顶对齐、高 240dp
               Positioned(
                 left: 0,
                 right: 0,
                 top: 0,
-                height: 240,
+                height: 324,
                 child: WxMomentsStore.instance.coverPath != null && !isOwnerView
                     ? Image.asset(WxMomentsStore.instance.coverPath!,
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) =>
                             Container(color: dc(0xFF808080)))
-                    : Container(color: dc(0xFF808080)),
+                    : _defaultCover(),
               ),
-              // tv_name：头像左侧、顶部对齐（marginTop5 相对头像）
               Positioned(
-                right: 15 + 55 + 10,
-                top: 205 + 5,
+                right: 15 + 61 + 10,
+                top: 285,
                 child: Text(showName,
                     style: const TextStyle(
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                         fontFamily: 'SourceHanSans')),
               ),
               Positioned(
                 right: 15,
-                top: 205,
+                top: 280,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10),
-                  child: avatarImage(showAvatar, width: 55, height: 55),
+                  child: avatarImage(showAvatar, width: 61, height: 61),
                 ),
               ),
             ],
           ),
         ),
-        // tv_qm：13sp #737373 右对齐 220 宽 marginTop16 marginRight15 maxLines2
-        // （yx0：签名空则隐藏；好友相册无签名数据，仅自己显示）
-        if (!isOwnerView)
-          Align(
-            alignment: Alignment.centerRight,
-            child: Container(
-              width: 220,
-              margin: const EdgeInsets.only(top: 16, right: 15),
-              child: ListenableBuilder(
-                listenable: _me,
-                builder: (_, __) => _me.sign.isEmpty
-                    ? const SizedBox.shrink()
-                    : Text(_me.sign,
-                        textAlign: TextAlign.right,
-                        maxLines: 2,
-                        style: TextStyle(
-                            fontSize: 13,
-                            color: dc(0xFF737373),
-                            fontFamily: 'SourceHanSans')),
-              ),
-            ),
+        Align(
+          alignment: Alignment.centerRight,
+          child: Container(
+            width: 220,
+            margin: const EdgeInsets.only(top: 16, right: 15),
+            child: isOwnerView
+                ? Text(signText,
+                    textAlign: TextAlign.right,
+                    maxLines: 2,
+                    style: TextStyle(
+                        fontSize: 14,
+                        color: dc(0xFF737373),
+                        fontFamily: 'SourceHanSans'))
+                : ListenableBuilder(
+                    listenable: _me,
+                    builder: (_, __) => _me.sign.isEmpty
+                        ? const SizedBox.shrink()
+                        : Text(_me.sign,
+                            textAlign: TextAlign.right,
+                            maxLines: 2,
+                            style: TextStyle(
+                                fontSize: 14,
+                                color: dc(0xFF737373),
+                                fontFamily: 'SourceHanSans')),
+                  ),
           ),
+        ),
+        if (empty && isOwnerView) ...[
+          const SizedBox(height: 48),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                  width: 11,
+                  height: 1.4,
+                  color: dc(0xFFB3B3B3)),
+              const SizedBox(width: 5),
+              Container(
+                  width: 11,
+                  height: 1.4,
+                  color: dc(0xFFB3B3B3)),
+            ],
+          ),
+        ],
         const SizedBox(height: 32), // v_zhiding 32dp
       ],
     );

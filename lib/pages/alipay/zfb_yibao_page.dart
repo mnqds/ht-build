@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
+import '../../widgets/common/ui.dart';
 
 /// 黑金支付宝首页 → 医保子页面
 /// 原版实测: 全白（从顶部一直白，没有深色渐变）
@@ -11,6 +12,7 @@ class ZfbYibaoPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final u = MediaQuery.sizeOf(context).width / 1206;
+    final extraTop = iosTopExtra(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.white,
@@ -22,9 +24,13 @@ class ZfbYibaoPage extends StatelessWidget {
         body: Stack(
           children: [
             // ======== 全白顶部 ========
-            Positioned(top: 0, left: 0, right: 0, height: 230 * u,
+            Positioned(top: 0, left: 0, right: 0, height: 230 * u + extraTop,
               child: Container(color: Colors.white)),
 
+            Positioned.fill(
+              top: extraTop,
+              child: Stack(
+                children: [
             // ======== 返回键 ========
             Positioned(
               top: 94 * u, left: 25 * u, width: 80 * u, height: 80 * u,
@@ -99,6 +105,10 @@ class ZfbYibaoPage extends StatelessWidget {
                   _feed(u, RImg.AliMedicalFeed1, '医保新政策解读'),
                   _feed(u, RImg.AliMedicalFeed2, '常用药品价格查询'),
                   _feed(u, RImg.AliMedicalFeed3, '在线问诊注意事项'),
+                ],
+              ),
+            ),
+
                 ],
               ),
             ),

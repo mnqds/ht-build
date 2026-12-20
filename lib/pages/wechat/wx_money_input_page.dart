@@ -61,6 +61,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
   /// 对标原 g 类点击头像切换 isMine：false=转账给好友（默认），
   /// true=转账给自己（支付成功后聊天插入好友发来的转账消息）
   bool _isMine = false;
+  bool _showTransferTip = true;
 
   /// iOS 平台（含 Windows 预览开关）：名字/微信号/金额字号字重按原IPA分支
   static final bool _isIos = Platform.isIOS || kIosPreview;
@@ -139,8 +140,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
       showAppToast(context, '请输入转账金额~');
       return;
     }
-    // 对标原版 onKeyDoneClicked：金额有效先 transMoneyDialog.dismiss()，再走后续弹窗
-    Navigator.of(context).pop();
+    // 原版键盘常驻页面底部，不再有关闭键盘弹层的 pop
     if (v >= 5000) {
       final ok = await _showIdentityConfirm();
       if (ok != true) return;
@@ -152,9 +152,23 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
         money: fmtTransMoney(v), title: '转账给${widget.peer.displayName}');
     if (!mounted) return;
     if (face == PayVerifyResult.cancelled) return;
-    final paid =
-        face == PayVerifyResult.success ? true : await _showPaySheet(v);
-    if (paid == true && mounted) {
+    // 原版实测：点绿色「转账」后先播 1.5s 微信支付加载动画，再弹出密码输入层
+    bool paid = false;
+    if (face == PayVerifyResult.success) {
+      paid = true;
+    } else {
+      showAppDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        barrierColor: const Color(0x66000000),
+        builder: (_) => const WechatPayLoading(),
+      );
+      await Future.delayed(const Duration(milliseconds: 1500));
+      if (!mounted) return;
+      Navigator.of(context).pop();
+      paid = (await _showPaySheet(v)) == true;
+    }
+    if (paid && mounted) {
       // 欺诈风险禁止支付：输完密码不扣款，弹拦截弹窗后直接返回
       if (widget.fraudRisk) {
         await showFraudRiskDialog(context);
@@ -174,15 +188,13 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
         // 对标原版 CreateTransMoneyActivity：支付成功 setResult 回填
         // + ARouter 打开转账成功页(D) + finish() → pushReplacement：
         // 成功页以进入动画直接顶替本页，result 同时送达聊天页 await
-        Navigator.of(context).pushReplacement(
-          AppPageRoute(
-            builder: (_) => WxTransMoneySuccessPage(
-              amount: fmtTransMoney(v),
-              peerName: _isMine
-                  ? WxProfileStore.instance.name
-                  : widget.peer.displayName,
-            ),
-          ),
+        Navigator.of(context).pushReplacement<void, ({String amount, bool mine})>(
+          wxSuccessSlideRoute<void>(WxTransMoneySuccessPage(
+            amount: fmtTransMoney(v),
+            peerName: _isMine
+                ? WxProfileStore.instance.name
+                : widget.peer.displayName,
+          )),
           result: (amount: fmtTransMoney(v), mine: _isMine),
         );
       }
@@ -387,7 +399,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
       builder: (_) => WxMoneyKeyboard(
         onKey: _onKey,
         onDone: _onKeyDone,
-        actionAsset: RImg.iconWechatKeyboardDrawThreeUnclick,
+        actionAsset: RImg.iconWechatKeyboardDrawThree,
       ),
     );
   }
@@ -396,17 +408,17 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
   Widget build(BuildContext context) {
     return PageAnnotated(
       child: Scaffold(
-        backgroundColor: dc(0xFFEFEFEF), // we_chat_top
+        backgroundColor: dc(0xFFEDEDED),
         body: Column(
           children: [
-            // 标题栏 50dp：仅返回键（ic_back 30x35 marginLeft5 padding10）
+            // 状态栏 #EAEAEA + 标题栏 40dp：仅返回键（原版实测）
             Container(
-              color: dc(0xFFEFEFEF),
+              color: dc(0xFFEDEDED),
               child: Column(
                 children: [
-                  StatusBarSpacer(color: dc(0xFFEFEFEF)),
+                  StatusBarSpacer(color: dc(0xFFEAEAEA)),
                   SizedBox(
-                    height: 50,
+                    height: 40,
                     child: Align(
                       alignment: Alignment.centerLeft,
                       child: GestureDetector(
@@ -425,84 +437,57 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                 ],
               ),
             ),
-            // 顶部区 cl_top
+            // 顶部区（原版星图实测 2026-12-19 二次校准：高 89.7dp，
+            // 标题左 23 上 27.3：16sp Medium #181818；副标题 13sp Medium #888888 间距 8.8）
             SizedBox(
-              height: 58,
+              height: 89.7,
               child: Stack(
                 children: [
                   Positioned(
-                    left: 30,
-                    top: 10,
-                    child: SizedBox(
-                      height: 42,
-                      child: Column(
+                    left: 23,
+                    top: 27.3,
+                    right: 68,
+                    child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: _editRealName,
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                ConstrainedBox(
-                                  constraints:
-                                      const BoxConstraints(maxWidth: 140),
-                                  child: Text('转账给 $_displayName',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                          fontSize: _isIos ? 15 : 16,
-                                          fontWeight: _isIos
-                                              ? FontWeight.w500
-                                              : FontWeight.bold,
-                                          color: _isIos
-                                              ? dc(0xFF333333)
-                                              : dc(0xFF181818),
-                                          fontFamily: 'SourceHanSans')),
-                                ),
-                                ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                      minWidth: 40, maxWidth: 90),
-                                  child: Text('($_maskedName)',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                          fontSize: _isIos ? 15 : 16,
-                                          fontWeight: _isIos
-                                              ? FontWeight.w500
-                                              : FontWeight.bold,
-                                          color: _isIos
-                                              ? dc(0xFF333333)
-                                              : dc(0xFF181818),
-                                          fontFamily: 'SourceHanSans')),
-                                ),
-                              ],
-                            ),
+                            child: Text('转账给 $_displayName($_maskedName)',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                    fontSize: 16,
+                                    height: 1.2,
+                                    fontWeight: FontWeight.w500,
+                                    color: Color(0xFF181818),
+                                    fontFamily: 'SourceHanSans')),
                           ),
+                          const SizedBox(height: 8.8),
                           if (_wxIdText.isNotEmpty)
                             Text(
                               '微信号：$_wxIdText',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                  fontSize: _isIos ? 12 : 10,
-                                  color: dc(0xFF6A6A6A),
+                              style: const TextStyle(
+                                  fontSize: 13,
+                                  height: 1.2,
+                                  fontWeight: FontWeight.w500,
+                                  color: Color(0xFF888888),
                                   fontFamily: 'SourceHanSans'),
                             ),
                         ],
                       ),
-                    ),
                   ),
                   Positioned(
-                    right: 30,
-                    top: 8,
+                    right: 22.5,
+                    top: 22.7,
                     child: GestureDetector(
                       // 对标原 g 类：P(头像) 点击切换 isMine（转账给 好友/自己）
                       behavior: HitTestBehavior.opaque,
                       onTap: () => setState(() => _isMine = !_isMine),
-                      child: avatarImage(_avatar, width: 42, height: 42),
+                      child: avatarImage(_avatar, width: 35, height: 35),
                     ),
                   ),
                 ],
@@ -520,10 +505,12 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding: EdgeInsets.only(left: 30, top: 30),
+                      padding: const EdgeInsets.only(left: 26.7, top: 26),
                       child: Text('转账金额',
                           style: TextStyle(
-                              fontSize: 13,
+                              fontSize: 14,
+                              height: 1.2,
+                              fontWeight: FontWeight.w500,
                               color: dc(0xFF181818),
                               fontFamily: 'SourceHanSans')),
                     ),
@@ -532,38 +519,35 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                     // 点 edt_input 金额区弹出、无遮罩变暗、点外取消）
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
-                      onTap: _showMoneyKeyboard,
+                      onTap: () {},
                       child: Padding(
-                        padding: const EdgeInsets.only(left: 30, top: 14),
+                        padding: const EdgeInsets.only(left: 26.7, top: 19),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.baseline,
                           textBaseline: TextBaseline.alphabetic,
                           children: [
+                            // 原版实测：¥ 28sp bold（字形高约 23.7dp，左 26.7dp）
                             Text('¥',
                                 style: TextStyle(
-                                    fontSize: _isIos ? 36 : 34,
-                                    fontWeight: FontWeight.w500,
+                                    fontSize: 28,
+                                    height: 1.0,
+                                    fontWeight: FontWeight.bold,
                                     color: dc(0xFF000000),
                                     fontFamily: 'WeChatSans',
                                     fontFamilyFallback: const [
                                       'SourceHanSans'
                                     ])),
-                            const SizedBox(width: 6),
+                            const SizedBox(width: 4),
                             Expanded(
-                              // 数字视觉下移一点（¥ 不动）：Transform 只改绘制位置
-                              // 不影响 baseline 对齐与布局高度
-                              child: Transform.translate(
-                                offset: const Offset(0, 3),
-                                child: Text(
-                                  _moneyText,
-                                  style: TextStyle(
-                                    fontSize: _isIos ? 50 : 46,
-                                    height: 1.05,
-                                    fontWeight: FontWeight.w500,
-                                    color: dc(0xFF000000),
-                                    fontFamily: 'WeChatSans',
-                                    fontFamilyFallback: const ['SourceHanSans'],
-                                  ),
+                              child: Text(
+                                _moneyText,
+                                style: TextStyle(
+                                  fontSize: 40,
+                                  height: 1.0,
+                                  fontWeight: FontWeight.bold,
+                                  color: dc(0xFF000000),
+                                  fontFamily: 'WeChatSans',
+                                  fontFamilyFallback: const ['SourceHanSans'],
                                 ),
                               ),
                             ),
@@ -571,35 +555,76 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                         ),
                       ),
                     ),
-                    // v_line 1px #E6E6E6 marginH30 marginTop4+5(线图为gone)
+                    // 分隔线 1px #E6E6E6（原版实测：金额行下方约 10dp，左右 27dp）
                     Container(
                       margin:
-                          const EdgeInsets.only(left: 30, right: 30, top: 9),
+                          const EdgeInsets.only(left: 27, right: 27, top: 12),
                       height: 1,
                       color: dc(0xFFE6E6E6),
                     ),
-                    // tv_trans_hine "添加转账说明" 14sp bold #4D638F marginStart30 marginTop5+9(单位行invisible)
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: _editNote,
                       child: Container(
-                        margin: const EdgeInsets.only(left: 30, top: 14),
+                        margin: const EdgeInsets.only(left: 26.7, top: 24),
                         constraints: const BoxConstraints(
                             minWidth: 100, minHeight: 25),
                         alignment: Alignment.centerLeft,
                         child: Text(
                           _note.isEmpty ? '添加转账说明' : _note,
                           style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
-                              color: dc(0xFF4D638F),
+                              fontSize: 14,
+                              height: 1.2,
+                              fontWeight: FontWeight.w500,
+                              color: dc(0xFF576B95),
                               fontFamily: 'SourceHanSans'),
                         ),
                       ),
                     ),
+                    if (_showTransferTip)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 12, right: 12, top: 27),
+                        child: Container(
+                          height: 34.5,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFD7F6E6),
+                            borderRadius: BorderRadius.circular(17.25),
+                          ),
+                          child: Row(
+                            children: [
+                              const SizedBox(width: 14),
+                              const Expanded(
+                                child: Text('点击页面头部可自定义转账提示哦~',
+                                    maxLines: 1,
+                                    style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                        color: Color(0xFF07C160),
+                                        fontFamily: 'SourceHanSans')),
+                              ),
+                              GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () =>
+                                    setState(() => _showTransferTip = false),
+                                child: const Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 10),
+                                  child: Icon(Icons.close,
+                                      size: 16, color: Color(0xFF8FD3B0)),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),
+            ),
+            // 原版：数字键盘常驻页面底部（195dp）
+            WxMoneyKeyboard(
+              onKey: _onKey,
+              onDone: _onKeyDone,
+              actionAsset: RImg.iconWechatKeyboardDrawThree,
             ),
           ],
         ),
@@ -643,113 +668,123 @@ class WxMoneyKeyboard extends StatelessWidget {
     required this.actionAsset,
   });
 
-  Widget _imgKey(String tag, String asset, {int flex = 1}) {
-    return Expanded(
-      flex: flex,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          HapticFeedback.selectionClick();
+  // ---------- 原版星图实测（2026-12-19 二次校准，逐像素量取 cr.png）----------
+  // 总高 193.3dp；底色 #F7F7F7；左右边距 7.33/7.67，上 6.33，下 7.67；
+  // 4 列等宽 80.7dp，4 行等高 39.3dp，行列缝隙均 7.67dp；
+  // 键为纯白圆角 5.5、无描边无阴影；数字 22sp Medium #111；
+  // 绿色「转账」跨第 2~4 行（高 132.7dp），文字 17sp Medium 白；删除图标 19.5×14。
+  Widget _key(String tag, Widget child, {bool isDone = false}) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        HapticFeedback.selectionClick();
+        if (isDone) {
+          onDone();
+        } else {
           onKey(tag);
-        },
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-          child: Image.asset(asset, fit: BoxFit.fill),
+        }
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: isDone ? const Color(0xFF07C160) : dcCard,
+          borderRadius: BorderRadius.circular(5.5),
         ),
+        alignment: Alignment.center,
+        child: child,
       ),
     );
   }
 
-  // ---------- Android 原版（XML 图键） ----------
+  Widget _digitKey(String d) => Text(d,
+      style: const TextStyle(
+          fontSize: 22,
+          height: 1.0,
+          fontWeight: FontWeight.w500,
+          color: Color(0xFF111111),
+          fontFamily: 'WeChatSans',
+          fontFamilyFallback: ['SourceHanSans']));
 
   Widget _android() {
+    const gap = 7.67;
     return Container(
-      height: 210,
+      height: 193.3,
       color: dc(0xFFF7F7F7),
-      child: Column(
-        children: [
-          Container(height: 1, color: dc(0xFFDEDEDE)),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(3),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // 左 3 列数字区
-                  Expanded(
-                    flex: 3,
-                    child: Column(
-                      children: [
-                        Expanded(
-                          child: Row(children: [
-                            _imgKey('1', RImg.iconWechatKeyboard1),
-                            _imgKey('2', RImg.iconWechatKeyboard2),
-                            _imgKey('3', RImg.iconWechatKeyboard3),
-                          ]),
-                        ),
-                        Expanded(
-                          child: Row(children: [
-                            _imgKey('4', RImg.iconWechatKeyboard4),
-                            _imgKey('5', RImg.iconWechatKeyboard5),
-                            _imgKey('6', RImg.iconWechatKeyboard6),
-                          ]),
-                        ),
-                        Expanded(
-                          child: Row(children: [
-                            _imgKey('7', RImg.iconWechatKeyboard7),
-                            _imgKey('8', RImg.iconWechatKeyboard8),
-                            _imgKey('9', RImg.iconWechatKeyboard9),
-                          ]),
-                        ),
-                        Expanded(
-                          child: Row(children: [
-                            _imgKey('0', RImg.iconWechatKeyboard0, flex: 2),
-                            _imgKey('.', RImg.iconWechatKeyboardDian),
-                          ]),
-                        ),
-                      ],
-                    ),
-                  ),
-                  // 右列：删除(1行) + 操作键(3行)
-                  Expanded(
-                    child: Column(
-                      children: [
-                        Expanded(
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () {
-                              HapticFeedback.selectionClick();
-                              onKey('del');
-                            },
-                            child: Container(
-                              margin: const EdgeInsets.all(3),
-                              child: Image.asset(
-                                  RImg.iconWechatKeyboardDeleteTwo,
-                                  fit: BoxFit.fill),
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 3,
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: onDone,
-                            child: Container(
-                              margin: const EdgeInsets.all(3),
-                              child: Image.asset(actionAsset, fit: BoxFit.fill),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+      padding: const EdgeInsets.fromLTRB(7.33, 6.33, 7.67, 7.67),
+      child: LayoutBuilder(builder: (_, c) {
+        final w = c.maxWidth, h = c.maxHeight;
+        final kw = (w - gap * 3) / 4;
+        final kh = (h - gap * 3) / 4;
+        double lx(int col) => col * (kw + gap);
+        double ty(int row) => row * (kh + gap);
+        return Stack(
+          children: [
+            for (var i = 0; i < 3; i++)
+              Positioned(
+                left: lx(i),
+                top: ty(0),
+                width: kw,
+                height: kh,
+                child: _key('${i + 1}', _digitKey('${i + 1}')),
               ),
+            Positioned(
+              left: lx(3),
+              top: ty(0),
+              width: kw,
+              height: kh,
+              child: _key(
+                  'del',
+                  Image.asset(RImg.wxKeypadDelete,
+                      width: 19.5, height: 14, fit: BoxFit.contain)),
             ),
-          ),
-          SafeArea(top: false, child: const SizedBox.shrink()),
-        ],
-      ),
+            for (var i = 0; i < 3; i++)
+              Positioned(
+                left: lx(i),
+                top: ty(1),
+                width: kw,
+                height: kh,
+                child: _key('${i + 4}', _digitKey('${i + 4}')),
+              ),
+            for (var i = 0; i < 3; i++)
+              Positioned(
+                left: lx(i),
+                top: ty(2),
+                width: kw,
+                height: kh,
+                child: _key('${i + 7}', _digitKey('${i + 7}')),
+              ),
+            Positioned(
+              left: 0,
+              top: ty(3),
+              width: kw * 2 + gap,
+              height: kh,
+              child: _key('0', _digitKey('0')),
+            ),
+            Positioned(
+              left: lx(2),
+              top: ty(3),
+              width: kw,
+              height: kh,
+              child: _key('.', _digitKey('.')),
+            ),
+            Positioned(
+              left: lx(3),
+              top: ty(1),
+              width: kw,
+              height: kh * 3 + gap * 2,
+              child: _key(
+                  'done',
+                  const Text('转账',
+                      style: TextStyle(
+                          fontSize: 17,
+                          height: 1.0,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.white,
+                          fontFamily: 'SourceHanSans')),
+                  isDone: true),
+            ),
+          ],
+        );
+      }),
     );
   }
 
@@ -759,134 +794,100 @@ class WxMoneyKeyboard extends StatelessWidget {
   }
 }
 
-/// 22.apk 支付密码键盘：3列×4行 图片键（1-9Pass/0Pass/DeletePass，白底细线 #EAEBEC，高205）。
+/// 原版星图支付密码键盘（2026-12-19 实测）：
+/// 白底 3 列 × 4 行，行高 48.7dp；细线 #E5E5E5；数字 24sp w500 #111；
+/// 左下空格 #EFEFEF，右下黑色删除图标（原包 wechat-keypad-delete）；总高 194.3dp。
 class WxPwdLetterKeyboard extends StatelessWidget {
   final ValueChanged<String> onKey;
 
   const WxPwdLetterKeyboard({super.key, required this.onKey});
 
-  static Color get _aLineColor => dc(0xFFEAEBEC);
-  static Color get _aBgColor => dc(0xFFF7F7F7);
+  static Color get _line => dc(0xFFE5E5E5);
 
-  /// iOS 实测（原IPA截图 1206×2622 @3x ÷1.117 换算）：
-  /// 底/分隔线 #ECEDEE、行高 49.3（4行共197）、左下空格为灰色
-  static Color get _iLineColor => dc(0xFFECEDEE);
-  static Color get _iBgColor => dc(0xFFECEDEE);
-
-  Widget _aKey(String tag, String asset) {
+  Widget _cell({
+    required String tag,
+    Widget? child,
+    Color? bg,
+    bool tap = true,
+  }) {
     return Expanded(
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () {
-          HapticFeedback.selectionClick();
-          onKey(tag);
-        },
-        child: SizedBox.expand(
-          child: Image.asset(asset, fit: BoxFit.fill),
+        onTap: tap
+            ? () {
+                HapticFeedback.selectionClick();
+                onKey(tag);
+              }
+            : null,
+        child: Container(
+          color: bg ?? dcCard,
+          alignment: Alignment.center,
+          child: child,
         ),
       ),
     );
   }
 
-  Widget _row(List<Widget> cells, Color lineColor) {
+  Widget _digit(String d) => Text(d,
+      style: const TextStyle(
+          fontSize: 24,
+          height: 1.0,
+          fontWeight: FontWeight.w500,
+          color: Color(0xFF111111),
+          fontFamily: 'SourceHanSans'));
+
+  Widget _row(List<Widget> cells) {
     final children = <Widget>[];
     for (var i = 0; i < cells.length; i++) {
       children.add(cells[i]);
       if (i < cells.length - 1) {
-        children.add(Container(width: 1, color: lineColor));
+        children.add(Container(width: 0.7, color: _line));
       }
     }
     return Expanded(child: Row(children: children));
   }
 
-  Widget _android() {
-    return SizedBox(
-      width: double.infinity,
-      height: 205,
-      child: Container(
-        color: _aBgColor,
-        child: Column(
-          children: [
-            _row([
-              _aKey('1', RImg.iconWechatKeyboard1Pass),
-              _aKey('2', RImg.iconWechatKeyboard2Pass),
-              _aKey('3', RImg.iconWechatKeyboard3Pass),
-            ], _aLineColor),
-            Container(height: 1, color: _aLineColor),
-            _row([
-              _aKey('4', RImg.iconWechatKeyboard4Pass),
-              _aKey('5', RImg.iconWechatKeyboard5Pass),
-              _aKey('6', RImg.iconWechatKeyboard6Pass),
-            ], _aLineColor),
-            Container(height: 1, color: _aLineColor),
-            _row([
-              _aKey('7', RImg.iconWechatKeyboard7Pass),
-              _aKey('8', RImg.iconWechatKeyboard8Pass),
-              _aKey('9', RImg.iconWechatKeyboard9Pass),
-            ], _aLineColor),
-            Container(height: 1, color: _aLineColor),
-            _row([
-              // 左下空白（white_pass，无点击）
-              Expanded(
-                child: SizedBox.expand(
-                  child: Image.asset(RImg.iconWechatKeyboardWhitePass,
-                      fit: BoxFit.fill),
-                ),
-              ),
-              _aKey('0', RImg.iconWechatKeyboard0Pass),
-              _aKey('del', RImg.iconWechatKeyboardDeletePass),
-            ], _aLineColor),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _ios() {
-    return SizedBox(
-      width: double.infinity,
-      height: 197,
-      child: Container(
-        color: _iBgColor,
-        child: Column(
-          children: [
-            // 键盘顶部分割线（123 行上方）
-            Container(height: 1, color: _iLineColor),
-            _row([
-              _aKey('1', RImg.iconWechatKeyboard1Pass),
-              _aKey('2', RImg.iconWechatKeyboard2Pass),
-              _aKey('3', RImg.iconWechatKeyboard3Pass),
-            ], _iLineColor),
-            Container(height: 1, color: _iLineColor),
-            _row([
-              _aKey('4', RImg.iconWechatKeyboard4Pass),
-              _aKey('5', RImg.iconWechatKeyboard5Pass),
-              _aKey('6', RImg.iconWechatKeyboard6Pass),
-            ], _iLineColor),
-            Container(height: 1, color: _iLineColor),
-            _row([
-              _aKey('7', RImg.iconWechatKeyboard7Pass),
-              _aKey('8', RImg.iconWechatKeyboard8Pass),
-              _aKey('9', RImg.iconWechatKeyboard9Pass),
-            ], _iLineColor),
-            Container(height: 1, color: _iLineColor),
-            _row([
-              // iOS 左下为灰色空格（与键盘底色一致，无点击）
-              Expanded(
-                child: Container(color: _iBgColor),
-              ),
-              _aKey('0', RImg.iconWechatKeyboard0Pass),
-              _aKey('del', RImg.iconWechatKeyboardDeletePass),
-            ], _iLineColor),
-          ],
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    return (Platform.isIOS || kIosPreview) ? _ios() : _android();
+    return SizedBox(
+      width: double.infinity,
+      height: 194.3,
+      child: ColoredBox(
+        color: dcCard,
+        child: Column(
+          children: [
+            _row([
+              _cell(tag: '1', child: _digit('1')),
+              _cell(tag: '2', child: _digit('2')),
+              _cell(tag: '3', child: _digit('3')),
+            ]),
+            Container(height: 0.7, color: _line),
+            _row([
+              _cell(tag: '4', child: _digit('4')),
+              _cell(tag: '5', child: _digit('5')),
+              _cell(tag: '6', child: _digit('6')),
+            ]),
+            Container(height: 0.7, color: _line),
+            _row([
+              _cell(tag: '7', child: _digit('7')),
+              _cell(tag: '8', child: _digit('8')),
+              _cell(tag: '9', child: _digit('9')),
+            ]),
+            Container(height: 0.7, color: _line),
+            _row([
+              // 左下灰色空格（无点击）
+              _cell(tag: '', bg: dc(0xFFEFEFEF), tap: false),
+              _cell(tag: '0', child: _digit('0')),
+              _cell(
+                tag: 'del',
+                child: Image.asset(RImg.wxKeypadDelete,
+                    width: 24, height: 24, fit: BoxFit.contain),
+              ),
+            ]),
+          ],
+        ),
+      ),
+    );
   }
 }
 
@@ -1103,8 +1104,8 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: dcCard, // radius_white_12_top
-        borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+        color: dcCard,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -1118,7 +1119,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
               child: Container(
                 width: 25,
                 height: 25,
-                margin: const EdgeInsets.only(left: 15, top: 24),
+                margin: const EdgeInsets.only(left: 15, top: 18),
                 padding: const EdgeInsets.all(5),
                 child: ColorFiltered(
                   colorFilter: ColorFilter.mode(
@@ -1129,35 +1130,19 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
               ),
             ),
           ),
-          // "向 xx 转账" 16sp #333 marginTop60（相对顶部，close占24+25=49，故净距≈11）
-          const SizedBox(height: 11),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text('向',
-                  style: TextStyle(
-                      fontSize: 17,
-                      color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 230),
-                child: Text(widget.peerName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                        fontSize: 17,
-                        color: dc(0xFF333333),
-                        fontFamily: 'SourceHanSans')),
-              ),
-              Text('转账',
-                  style: TextStyle(
-                      fontSize: 17,
-                      color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
-            ],
-          ),
-          // 金额：¥ 文字 + 35sp bold #333（基线对齐），整体再往下一点
-          const SizedBox(height: 6),
+          const SizedBox(height: 15),
+          // 原版：17sp Medium #111111 单行居中
+          Text('向${widget.peerName}转账',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                  fontSize: 17,
+                  height: 1.2,
+                  fontWeight: FontWeight.w500,
+                  color: dc(0xFF111111),
+                  fontFamily: 'SourceHanSans')),
+          const SizedBox(height: 2),
+          // 金额：¥ 30sp + 42sp bold（原版实测 ¥ 字形高约 25dp，数字约 28dp）
           SizedBox(
             height: 50,
             child: Row(
@@ -1167,38 +1152,39 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
               children: [
                 Text('¥',
                     style: TextStyle(
-                        fontSize: 24,
+                        fontSize: 30,
+                        height: 1.0,
                         fontWeight: FontWeight.bold,
-                        color: dc(0xFF333333),
+                        color: dc(0xFF111111),
                         fontFamily: 'WeChatSans',
-                        fontFamilyFallback: ['SourceHanSans'])),
+                        fontFamilyFallback: const ['SourceHanSans'])),
                 const SizedBox(width: 4),
                 Text(widget.amount,
                     style: TextStyle(
-                        fontSize: 35,
-                        height: 1.15,
+                        fontSize: 42,
+                        height: 1.0,
                         fontWeight: FontWeight.bold,
-                        color: dc(0xFF333333),
+                        color: dc(0xFF111111),
                         fontFamily: 'WeChatSans',
-                        fontFamilyFallback: ['SourceHanSans'])),
+                        fontFamilyFallback: const ['SourceHanSans'])),
               ],
             ),
           ),
-          // 线 marginTop20 marginH20
+          // 分隔线（原版：距面板顶 141dp，左右 18dp，#EBEBEB）
           Container(
-            margin: const EdgeInsets.only(left: 20, right: 20, top: 20),
-            height: 0.5,
-            color: dc(0xFFE2E2E2),
+            margin: const EdgeInsets.only(left: 18, right: 18, top: 12),
+            height: 0.7,
+            color: dc(0xFFEBEBEB),
           ),
-          // 支付方式行 marginTop13
+          // 付款方式行：15sp #888888
           Padding(
-            padding: const EdgeInsets.only(left: 20, right: 20, top: 13),
+            padding: const EdgeInsets.only(left: 18, right: 18, top: 9),
             child: Row(
               children: [
-                Text('支付方式',
+                Text('付款方式',
                     style: TextStyle(
-                        fontSize: 13,
-                        color: dc(0xFF707070),
+                        fontSize: 15,
+                        color: dc(0xFF888888),
                         fontFamily: 'SourceHanSans')),
                 const Spacer(),
                 GestureDetector(
@@ -1208,65 +1194,64 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                     children: [
                       Text('更改',
                           style: TextStyle(
-                              fontSize: 13,
-                              color: dc(0xFF707070),
+                              fontSize: 15,
+                              color: dc(0xFF888888),
                               fontFamily: 'SourceHanSans')),
-                      const SizedBox(width: 7),
-                      Transform.rotate(
-                        angle: 3.1415926 / 2, // rotation 90°
-                        child: Image.asset(RImg.iconArrawRight,
-                            width: 6, height: 12, fit: BoxFit.contain),
-                      ),
+                      const SizedBox(width: 3),
+                      Icon(Icons.expand_more,
+                          size: 18, color: dc(0xFF888888)),
                     ],
                   ),
                 ),
               ],
             ),
           ),
-          // 零钱卡片 #FFF9E5 4圆角 marginH20 marginTop8 paddingV16
+          // 零钱卡片：原版实测 #FBF6E7，左右 18dp，高约 46dp
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: _showPayTypeSheet,
             child: Container(
-              margin: const EdgeInsets.only(left: 20, right: 20, top: 8),
-              padding: const EdgeInsets.symmetric(vertical: 16),
+              margin: const EdgeInsets.only(left: 18, right: 18, top: 8.5),
+              padding: const EdgeInsets.symmetric(vertical: 13.5),
               decoration: BoxDecoration(
-                color: dc(0xFFFFF9E5),
+                color: dc(0xFFFBF6E7),
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Row(
                 children: [
                   const SizedBox(width: 12),
-                  Image.asset(RImg.iconWechatLooseChange,
-                      width: 17, height: 17, fit: BoxFit.contain),
-                  const SizedBox(width: 5),
+                  Image.asset(RImg.wxPayBalanceCoin,
+                      width: 20, height: 20, fit: BoxFit.contain),
+                  const SizedBox(width: 8),
                   Text('零钱',
                       style: TextStyle(
-                          fontSize: 13,
-                          color: dc(0xFF707070),
+                          fontSize: 16,
+                          height: 1.15,
+                          fontWeight: FontWeight.w500,
+                          color: dc(0xFF111111),
                           fontFamily: 'SourceHanSans')),
                   const Spacer(),
                   Padding(
-                    padding: const EdgeInsets.only(right: 18),
-                    child: Image.asset(RImg.iconWechatPayTypeSelectTipBg,
+                    padding: const EdgeInsets.only(right: 16),
+                    child: Image.asset(RImg.wxPayCheck,
                         width: 20, height: 20, fit: BoxFit.contain),
                   ),
                 ],
               ),
             ),
           ),
-          // 6 格密码 45dp marginH50 marginTop18（bg_gray_trans_money #EDEDED 3圆角，每格margin3.5，●10sp）
+          // 6 格密码：原版实测 每格 37.7×38dp、间距 7.7dp、#EFEFEF、圆角 3
           Container(
-            height: 45,
-            margin: const EdgeInsets.only(left: 50, right: 50, top: 18),
+            height: 38,
+            margin: const EdgeInsets.only(left: 48.6, right: 48.6, top: 21),
             child: Row(
               children: List.generate(6, (i) {
                 final filled = i < _pwd.length;
                 return Expanded(
                   child: Container(
-                    margin: const EdgeInsets.all(3.5),
+                    margin: const EdgeInsets.symmetric(horizontal: 3.85),
                     decoration: BoxDecoration(
-                      color: dc(0xFFEDEDED),
+                      color: dc(0xFFEFEFEF),
                       borderRadius: BorderRadius.circular(3),
                     ),
                     alignment: Alignment.center,
@@ -1285,17 +1270,9 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
               }),
             ),
           ),
-          // KeyboardNumberView（密码键盘：数字+字母，左下空白、0、⊗删除）
-          // iOS：键盘灰色 #ECEDEE 延伸到底部手势区（与删除键同灰）
-          (Platform.isIOS || kIosPreview)
-              ? Container(
-                  color: dc(0xFFECEDEE),
-                  child: SafeArea(
-                    top: false,
-                    child: WxPwdLetterKeyboard(onKey: _onKey),
-                  ),
-                )
-              : WxPwdLetterKeyboard(onKey: _onKey),
+          // 原版密码键盘：白色 3×4 细线网格，高 194.3dp，顶部间距 21dp
+          const SizedBox(height: 21),
+          WxPwdLetterKeyboard(onKey: _onKey),
         ],
       ),
     );

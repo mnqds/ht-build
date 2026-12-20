@@ -21,11 +21,12 @@ class _WxMainPageState extends State<WxMainPage> {
   int _index = 0;
   late final PageController _page;
 
+  // 原版 WeChat 8.0.77 包内 tab 图标（未选=outlined 黑，选中=filled 绿 07C160）
   static const _tabs = [
-    (RImg.icWxBottomChat, RImg.icWxBottomChatChecked, '微信'),
-    (RImg.icWxBottomLinkman, RImg.icWxBottomLinkmanChecked, '通讯录'),
-    (RImg.icWxBottomFind, RImg.icWxBottomFindChecked, '发现'),
-    (RImg.icWxBottomMe, RImg.icWxBottomMeChecked, '我'),
+    (RImg.wxTabChats, RImg.wxTabChatsOn, '微信'),
+    (RImg.wxTabContacts, RImg.wxTabContactsOn, '通讯录'),
+    (RImg.wxTabDiscover, RImg.wxTabDiscoverOn, '发现'),
+    (RImg.wxTabMe, RImg.wxTabMeOn, '我'),
   ];
 
   @override
@@ -75,7 +76,7 @@ class _WxMainPageState extends State<WxMainPage> {
   Widget _bottomBar() {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: dc(0xFFFAFAFA),
+        color: dc(0xFFF7F7F7),
         border: Border(
           top: BorderSide(color: dc(0xFFE2E2E2), width: 0.5),
         ),
@@ -83,7 +84,7 @@ class _WxMainPageState extends State<WxMainPage> {
       child: SafeArea(
         top: false,
         child: SizedBox(
-          height: 58,
+          height: 61.7,
           // 对标 qb2：tab 角标随未读数重算（1-9 小红圈 / 10-99 大圈 / 100+ 胶囊）
           child: ListenableBuilder(
             listenable: WxChatStore.instance,
@@ -102,15 +103,15 @@ class _WxMainPageState extends State<WxMainPage> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            // 原 v_space1 8dp
-                            const SizedBox(height: 8),
-                            // 原 iv_img 50x28 centerInside（+ tab 未读角标）
+                            // 原 v_space1
+                            const SizedBox(height: 5),
+                            // 原 iv_img centerInside（+ tab 未读角标）
                             Stack(
                               clipBehavior: Clip.none,
                               children: [
                                 SizedBox(
-                                  width: 25,
-                                  height: 21,
+                                  width: 27,
+                                  height: 27,
                                   child: Image.asset(
                                     da(_index == i
                                         ? _tabs[i].$2
@@ -147,10 +148,10 @@ class _WxMainPageState extends State<WxMainPage> {
                               _tabs[i].$3,
                               maxLines: 1,
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 11.5,
                                 height: 1.0,
                                 color: _index == i
-                                    ? const Color(0xFF48C169)
+                                    ? const Color(0xFF07C160)
                                     : dc(0xFF000000),
                                 fontFamily: 'WeChatSans',
                                 fontFamilyFallback: const ['SourceHanSans'],

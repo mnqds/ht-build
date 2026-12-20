@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="250" viewBox="0 0 640 250">
+  <rect width="640" height="250" fill="#f2f2f0"/>
+  <g fill="#e6e6e3">
+    <rect x="18" y="14" width="92" height="52" rx="3"/><rect x="128" y="10" width="70" height="44" rx="3"/><rect x="462" y="16" width="84" height="40" rx="3"/>
+    <rect x="560" y="70" width="66" height="58" rx="3"/><rect x="30" y="150" width="78" height="40" rx="3"/><rect x="452" y="182" width="96" height="46" rx="3"/>
+  </g>
+  <g fill="#d5ecd2"><path d="M214 34h112v62H214z"/><path d="M402 150l92-14 20 70-96 12z"/><circle cx="586" cy="200" r="26"/></g>
+  <path d="M-10 112C86 92 158 140 250 126S392 74 470 92 590 140 660 120v34C590 172 528 132 470 128S338 170 250 162 96 124-10 148z" fill="#a9d4f4"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#d6d6d3" stroke-width="13"><path d="M-10 72H660M-10 214H660M120-10V260M372-10V260M540-10V260"/><path d="M-10 186C90 176 190 196 300 182S470 150 660 172"/></g>
+    <g stroke="#ffffff" stroke-width="10"><path d="M-10 72H660M-10 214H660M120-10V260M372-10V260M540-10V260"/><path d="M-10 186C90 176 190 196 300 182S470 150 660 172"/></g>
+    <g stroke="#dcdcd9" stroke-width="7"><path d="M196-10L246 260M430-10L458 260M-10 30H120M372 40H660"/></g>
+    <g stroke="#ffffff" stroke-width="4.5"><path d="M196-10L246 260M430-10L458 260M-10 30H120M372 40H660"/></g>
+    <path d="M598-10L560 260" stroke="#f3c38b" stroke-width="9"/><path d="M598-10L560 260" stroke="#fde3bd" stroke-width="5"/>
+  </g>
+  <g font-family="PingFang SC,Helvetica,sans-serif">
+    <text x="22" y="62" font-size="17" fill="#8a8a87">近春路</text>
+    <text x="214" y="66" font-size="18" fill="#5f8f5a">双清公园</text>
+    <text x="388" y="228" font-size="19" fill="#c47b23" font-weight="bold">清华大学</text>
+    <text x="130" y="206" font-size="16" fill="#8a8a87">双清路</text>
+  </g>
+  <g transform="translate(320 0)">
+    <rect x="-4.5" y="86" width="9" height="70" rx="4.5" fill="#07c160"/>
+    <circle cx="0" cy="84" r="31" fill="#07c160"/>
+    <circle cx="0" cy="84" r="14" fill="#ffffff"/>
+  </g>
+  <g transform="translate(548 222)" font-family="PingFang SC,Helvetica,sans-serif">
+    <path d="M0 14L9 2l7 9z" fill="#2f7de1"/><path d="M5 16L14 4l4 12z" fill="#e8463b"/>
+    <text x="22" y="16" font-size="16" fill="#3d4a5c">腾讯地图</text>
+  </g>
+</svg>

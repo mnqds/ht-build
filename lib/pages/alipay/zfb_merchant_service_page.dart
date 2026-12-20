@@ -118,7 +118,9 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
                         baseOffset: 0, extentOffset: ctrl.text.length),
                     keyboardType: decimal
                         ? const TextInputType.numberWithOptions(decimal: true)
-                        : (title.contains('名称') || title.contains('时间')
+                        : (title.contains('名称') ||
+                                title.contains('时间') ||
+                                title.contains('文案')
                             ? TextInputType.text
                             : TextInputType.number),
                     style: TextStyle(
@@ -312,25 +314,49 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
               ),
             ),
           ),
-          // 标题
-          const Positioned(
+          // 标题（可点击修改商家账号名）
+          Positioned(
             left: 139,
             top: 9,
             height: 24,
-            child: Text('星图自媒体',
-                style: TextStyle(
-                    fontSize: 18,
-                    height: 1.3,
-                    fontWeight: FontWeight.w600,
-                    color: _text,
-                    fontFamily: _font)),
+            width: 96,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _editText(
+                title: '修改商家名称',
+                initial: _s.blackMerchantAccountName,
+                onSure: (v) => _s.setMerchant(accountName: v),
+              ),
+              child: Text(_s.blackMerchantAccountName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      fontSize: 18,
+                      height: 1.3,
+                      fontWeight: FontWeight.w600,
+                      color: _text,
+                      fontFamily: _font)),
+            ),
           ),
           // 编辑笔
           Positioned(
             left: 237.7,
-            top: 12.5,
-            child: Image.asset(RImg.receiptsEditPen,
-                width: 18.7, height: 19.3, fit: BoxFit.contain),
+            top: 6,
+            width: 28,
+            height: 32,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _editText(
+                title: '修改商家名称',
+                initial: _s.blackMerchantAccountName,
+                onSure: (v) => _s.setMerchant(accountName: v),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 6.5),
+                child: Image.asset(RImg.receiptsEditPen,
+                    width: 18.7, height: 19.3, fit: BoxFit.contain),
+              ),
+            ),
           ),
           // 扫码
           Positioned(
@@ -346,19 +372,27 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
             child: Image.asset(RImg.receiptsGear,
                 width: 25.3, height: 25.3, fit: BoxFit.contain),
           ),
-          // 未完善信息行
+          // 未完善信息行（可点击修改提示文案）
           Positioned(
             left: 72.4,
             top: 32,
             height: 18,
             child: Row(
               children: [
-                const Text('你的信息未完善，完善后方便顾客联系',
-                    style: TextStyle(
-                        fontSize: 12.4,
-                        height: 1.2,
-                        color: _blue,
-                        fontFamily: _font)),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _editText(
+                    title: '修改提示文案',
+                    initial: _s.blackMerchantInfoTip,
+                    onSure: (v) => _s.setMerchant(infoTip: v),
+                  ),
+                  child: Text(_s.blackMerchantInfoTip,
+                      style: const TextStyle(
+                          fontSize: 12.4,
+                          height: 1.2,
+                          color: _blue,
+                          fontFamily: _font)),
+                ),
                 const SizedBox(width: 0.7),
                 Container(
                   width: 5.3,

@@ -20,6 +20,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
     final u = MediaQuery.sizeOf(context).width / 1206;
     // 以原版 1080px 截图像素值直接书写，d() 换算到 1206 设计基准
     double d(double px) => px * (1206 / 1080) * u;
+    final extraTop = iosTopExtra(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -35,7 +36,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
               top: 0,
               left: 0,
               right: 0,
-              height: d(540),
+              height: d(540) + extraTop,
               child: const DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -53,6 +54,10 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
               ),
             ),
 
+            Positioned.fill(
+              top: extraTop,
+              child: Stack(
+                children: [
             // ======== 标题栏 ========
             Positioned(
               top: d(94),
@@ -430,6 +435,10 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                     ],
                   ),
                 ),
+              ),
+            ),
+
+                ],
               ),
             ),
 

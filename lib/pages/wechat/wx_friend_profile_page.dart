@@ -14,6 +14,7 @@ import '../../widgets/common/ui.dart';
 import 'wx_chat_detail_page.dart';
 import 'wx_create_dialogs.dart';
 import 'wx_friend_state_page.dart';
+import 'wx_friend_data_page.dart';
 import 'wx_moments_list_page.dart';
 import '../../res/app_transitions.dart';
 
@@ -173,7 +174,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
     final subColor = hasState ? Colors.white : dc(0xFF7F7F7F);
     // 分割线以下整体不透明底色：wei_act_address_book_detail.xml 第47行 LinearLayout
     // background=@color/we_chat_top(#FFEFEFEF)，把 img_state_bg 挡在顶部 rl_top_bg 内
-    final belowBg = dcPageBg;
+    final belowBg = dc(0xFFEDEDED);
     // 分割线以下各内容块底色：第48/68/73/85行 background=@color/we_chat_mine_frame(白)
     final belowBlockBg = dcCard;
     // 分割线以下分隔线：第49/65/71/78行 gray_horizontal，沿用原无状态线色 #E5E5E5
@@ -184,7 +185,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
     return PageAnnotated(
       child: Scaffold(
         backgroundColor:
-            hasState ? dcCard : dc(0xFFEFEFEF),
+            hasState ? dcCard : dc(0xFFEDEDED),
         body: Stack(
           children: [
             // 有状态时全屏背景图（原 img_state_bg fill_parent centerCrop：
@@ -200,11 +201,11 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
               children: [
                 StatusBarSpacer(color: topWhite),
                 _titleBar(context, topWhite),
-                // 头部（对标原版截图：左边距16、头像64×64、与文字列间距30、
-                // 名字20sp粗体、昵称/微信号/地区13sp #7F7F7F、行距约22pt）
+                // 头部（原版星图实测：左 18.7、头像 56×56 圆角3、与文字列间距 25.3、
+                // 名字 22sp 粗体 #111、昵称/微信号/地区 15sp #666666 行距 20dp）
                 Container(
                   color: topWhite,
-                  padding: const EdgeInsets.fromLTRB(16, 27, 16, 12),
+                  padding: const EdgeInsets.fromLTRB(18.7, 25, 16, 10),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -221,10 +222,10 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(3),
                               child: avatarImage(c.avatar,
-                                  width: 60, height: 60),
+                                  width: 56, height: 56),
                             ),
                           ),
-                          const SizedBox(width: 22),
+                          const SizedBox(width: 25.3),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -239,14 +240,15 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
-                                            fontSize: 17,
-                                            fontWeight: FontWeight.bold,
+                                            fontSize: 22,
+                                            height: 1.2,
+                                            fontWeight: FontWeight.w500,
                                             color: dc(0xFF191919),
                                             fontFamily: 'SourceHanSans'),
                                       ),
                                     ),
-                                    const SizedBox(width: 5),
-                                    // 性别图标 13dp（sex==1→icon_woman，否则 icon_man）
+                                    const SizedBox(width: 6),
+                                    // 性别图标 14dp（sex==1→icon_woman，否则 icon_man）
                                     Padding(
                                       padding:
                                           const EdgeInsets.only(top: 6),
@@ -254,35 +256,36 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                         c.sex == 1
                                             ? RImg.iconWoman
                                             : RImg.iconMan,
-                                        width: 13,
-                                        height: 13,
+                                        width: 14,
+                                        height: 14,
                                         fit: BoxFit.contain,
                                       ),
                                     ),
                                   ],
                                 ),
-                                const SizedBox(height: 4),
-                                // 昵称行（对标原版：有备注名且原昵称非空才显示，否则整行不显示）
-                                if (c.nickName != null &&
-                                    c.nickName!.isNotEmpty &&
-                                    c.name.isNotEmpty) ...[
-                                  Text('昵称：${c.name}',
-                                      style: TextStyle(
-                                          fontSize: 13,
-                                          color: subColor,
-                                          fontFamily: 'SourceHanSans')),
-                                  const SizedBox(height: 4),
-                                ],
+                                const SizedBox(height: 3),
+                                // 原版好友主页固定展示「昵称」行（无单独昵称时回落联系人名）
+                                Text(
+                                    '昵称：${(c.nickName?.isNotEmpty ?? false) ? c.nickName! : c.name}',
+                                    style: TextStyle(
+                                        fontSize: 15,
+                                        height: 1.33,
+                                        fontWeight: FontWeight.w500,
+                                        color: dc(0xFF666666),
+                                        fontFamily: 'SourceHanSans')),
                                 Text('微信号：${c.wxId ?? ''}',
                                     style: TextStyle(
-                                        fontSize: 13,
-                                        color: subColor,
+                                        fontSize: 15,
+                                        height: 1.33,
+                                        fontWeight: FontWeight.w500,
+                                        color: dc(0xFF666666),
                                         fontFamily: 'SourceHanSans')),
-                                const SizedBox(height: 4),
                                 Text('地区：${c.region ?? ''}',
                                     style: TextStyle(
-                                        fontSize: 13,
-                                        color: subColor,
+                                        fontSize: 15,
+                                        height: 1.33,
+                                        fontWeight: FontWeight.w500,
+                                        color: dc(0xFF666666),
                                         fontFamily: 'SourceHanSans')),
                               ],
                             ),
@@ -303,183 +306,197 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // 头部与朋友资料之间的内嵌 1px 线（marginLeft16）
-                      Container(
-                          height: 1,
-                          margin: const EdgeInsets.only(left: 16),
-                          color: belowLine),
-                // 朋友资料（对标截图：上下 18、左右 16，标题 14sp 中黑，
-                // tip 12sp #A7A7A7 两行，底部通栏 1px 线）
+                // 朋友资料 + 电话（原版实测：与头部同块白底、无分隔线；
+                // 标题 17sp 粗黑，电话行标签灰 + 蓝色号码，值列左对齐）
                 Container(
-                  decoration: BoxDecoration(
-                    color: belowBlockBg,
-                    border: Border(
-                        bottom:
-                            BorderSide(color: belowLine, width: 1)),
-                  ),
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      HapticFeedback.selectionClick();
-                      showEditContactInfoDialog(context, contact: c);
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text('朋友资料',
-                                    style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w500,
-                                        color: belowTitle,
-                                        fontFamily: 'SourceHanSans')),
-                              ),
-                              Image.asset(RImg.iconArrawRight,
-                                  width: 6, height: 12, fit: BoxFit.contain),
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            '添加朋友的备注名、电话、标签、备忘、照片等，并设置朋友权限。',
-                            style: TextStyle(
-                                fontSize: 12,
-                                height: 1.3,
-                                color: dc(0xFFA7A7A7),
-                                fontFamily: 'SourceHanSans'),
-                          ),
-                          // 电话行（原 ll_phone：标签14sp #737373 + 值14sp #576B95 marginStart50）
-                          if (c.phone != null && c.phone!.isNotEmpty)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 10),
-                              child: Row(
-                                children: [
-                                  Text('电话',
-                                      style: TextStyle(
-                                          fontSize: 15,
-                                          color: dc(0xFF737373),
-                                          fontFamily: 'SourceHanSans')),
-                                  const SizedBox(width: 50),
-                                  Text(c.phone!,
-                                      style: TextStyle(
-                                          fontSize: 15,
-                                          color: dc(0xFF576B95),
-                                          fontFamily: 'SourceHanSans')),
-                                ],
-                              ),
-                            ),
-                          // 标签行（原 ll_tag：标签13sp #7F7F7F + 值13sp 黑 marginStart50）
-                          if (c.tag != null && c.tag!.isNotEmpty)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 10),
-                              child: Row(
-                                children: [
-                                  Text('标签',
-                                      style: TextStyle(
-                                          fontSize: 13,
-                                          color: belowSub,
-                                          fontFamily: 'SourceHanSans')),
-                                  const SizedBox(width: 50),
-                                  Text(c.tag!,
-                                      style: TextStyle(
-                                          fontSize: 13,
-                                          color: belowTitle,
-                                          fontFamily: 'SourceHanSans')),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                // 朋友圈（对标截图：行高55，标题13sp粗体，通栏上下1px线，缩略图43×43）
-                Container(
-                  decoration: BoxDecoration(
-                    color: belowBlockBg,
-                    border: Border.symmetric(
-                        horizontal:
-                            BorderSide(color: belowLine, width: 1)),
-                  ),
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => Navigator.of(context).push(AppPageRoute(
-                      builder: (_) => WxMomentsListPage(
-                          ownerName: c.displayName,
-                          ownerAvatar: c.avatar,
-                          ownerContact: c),
-                    )),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: SizedBox(
-                        height: 60,
+                  color: belowBlockBg,
+                  padding: const EdgeInsets.fromLTRB(16, 13.5, 16, 13.5),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () {
+                          HapticFeedback.selectionClick();
+                          Navigator.of(context).push(AppPageRoute(
+                              builder: (_) => WxFriendDataPage(contact: c)));
+                        },
                         child: Row(
                           children: [
-                            // 对标截图：标题 14sp、颜色淡一些 #868686
-                            Text('朋友圈',
-                                style: TextStyle(
-                                    fontSize: 15,
-                                    color: dc(0xFF868686),
-                                    fontFamily: 'SourceHanSans')),
-                            const SizedBox(width: 12),
-                            // 缩略图从左边开始（紧跟标题）
-                            ListenableBuilder(
-                              // 发布/删除动态后好友主页缩略图即时刷新
-                              listenable: WxMomentsStore.instance,
-                              builder: (context, _) {
-                                // 好友相簿预览（对标 wechat_moment where SEND_USER_ID=?
-                                // and POST_TYPE!=2，最多 4 张，43×43、间距7）
-                                final thumbs = <String>[];
-                                for (final m in WxMomentsStore.instance
-                                    .moments) {
-                                  if (!m.isMine &&
-                                      (m.avatar == c.avatar ||
-                                          m.name == c.displayName)) {
-                                    for (final img in m.images) {
-                                      if (thumbs.length >= 4) break;
-                                      thumbs.add(img);
-                                    }
-                                  }
-                                  if (thumbs.length >= 4) break;
-                                }
-                                if (thumbs.isEmpty) {
-                                  return const SizedBox.shrink();
-                                }
-                                return Padding(
-                                  padding: const EdgeInsets.only(right: 7),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      for (int i = 0; i < thumbs.length; i++)
-                                        Padding(
-                                          padding: EdgeInsets.only(
-                                              left: i == 0 ? 0 : 7),
-                                          child: thumbs[i].startsWith('assets/')
-                                              ? Image.asset(thumbs[i],
-                                                  width: 43,
-                                                  height: 43,
-                                                  fit: BoxFit.cover)
-                                              : Image.file(File(thumbs[i]),
-                                                  width: 43,
-                                                  height: 43,
-                                                  fit: BoxFit.cover),
-                                        ),
-                                    ],
-                                  ),
-                                );
-                              },
+                            Expanded(
+                              child: Text('朋友资料',
+                                  style: TextStyle(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w500,
+                                      color: belowTitle,
+                                      fontFamily: 'SourceHanSans')),
                             ),
-                            const Spacer(),
                             Image.asset(RImg.iconArrawRight,
                                 width: 6, height: 12, fit: BoxFit.contain),
                           ],
                         ),
                       ),
-                    ),
+                      const SizedBox(height: 11),
+                      Row(
+                        children: [
+                          Text('电话',
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  height: 1.25,
+                                  color: dc(0xFF7F7F7F),
+                                  fontFamily: 'SourceHanSans')),
+                          const SizedBox(width: 54),
+                          Expanded(
+                            child: Text(c.phone ?? '',
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    height: 1.25,
+                                    fontWeight: FontWeight.w500,
+                                    color: dc(0xFF576B95),
+                                    fontFamily: 'SourceHanSans')),
+                          ),
+                        ],
+                      ),
+                      if (c.tag != null && c.tag!.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Text('标签',
+                                style: TextStyle(
+                                    fontSize: 17,
+                                    color: dc(0xFF737373),
+                                    fontFamily: 'SourceHanSans')),
+                            const SizedBox(width: 50),
+                            Text(c.tag!,
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    color: belowTitle,
+                                    fontFamily: 'SourceHanSans')),
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                // 朋友圈 + 视频号（原版实测：同一白块，行高 54/51，中间 1px 线）
+                Container(
+                  color: belowBlockBg,
+                  child: Column(
+                    children: [
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => Navigator.of(context).push(AppPageRoute(
+                          builder: (_) => WxMomentsListPage(
+                              ownerName: c.displayName,
+                              ownerAvatar: c.avatar,
+                              ownerContact: c),
+                        )),
+                        child: SizedBox(
+                          height: 57.3,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Row(
+                              children: [
+                                Text('朋友圈',
+                                    style: TextStyle(
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.w500,
+                                        color: belowTitle,
+                                        fontFamily: 'SourceHanSans')),
+                                const SizedBox(width: 12),
+                                ListenableBuilder(
+                                  listenable: WxMomentsStore.instance,
+                                  builder: (context, _) {
+                                    final thumbs = <String>[];
+                                    for (final m in WxMomentsStore.instance
+                                        .moments) {
+                                      if (!m.isMine &&
+                                          (m.avatar == c.avatar ||
+                                              m.name == c.displayName)) {
+                                        for (final img in m.images) {
+                                          if (thumbs.length >= 4) break;
+                                          thumbs.add(img);
+                                        }
+                                      }
+                                      if (thumbs.length >= 4) break;
+                                    }
+                                    if (thumbs.isEmpty) {
+                                      return const SizedBox.shrink();
+                                    }
+                                    return Padding(
+                                      padding: const EdgeInsets.only(right: 7),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          for (int i = 0;
+                                              i < thumbs.length;
+                                              i++)
+                                            Padding(
+                                              padding: EdgeInsets.only(
+                                                  left: i == 0 ? 0 : 7),
+                                              child: thumbs[i]
+                                                      .startsWith('assets/')
+                                                  ? Image.asset(thumbs[i],
+                                                      width: 43,
+                                                      height: 43,
+                                                      fit: BoxFit.cover)
+                                                  : Image.file(File(thumbs[i]),
+                                                      width: 43,
+                                                      height: 43,
+                                                      fit: BoxFit.cover),
+                                            ),
+                                        ],
+                                      ),
+                                    );
+                                  },
+                                ),
+                                const Spacer(),
+                                Image.asset(RImg.iconArrawRight,
+                                    width: 6, height: 12, fit: BoxFit.contain),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      Container(height: 1, color: belowLine),
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () {},
+                        child: SizedBox(
+                          height: 51.3,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Row(
+                              children: [
+                                SizedBox(
+                                  width: 85,
+                                  child: Text('视频号',
+                                      style: TextStyle(
+                                          fontSize: 17,
+                                          fontWeight: FontWeight.w500,
+                                          color: belowTitle,
+                                          fontFamily: 'SourceHanSans')),
+                                ),
+                                Expanded(
+                                  child: Text(
+                                      (c.videoAccountName?.isNotEmpty ?? false)
+                                          ? c.videoAccountName!
+                                          : '视频号昵称',
+                                      style: TextStyle(
+                                          fontSize: 17,
+                                          fontWeight: FontWeight.w500,
+                                          color: belowTitle,
+                                          fontFamily: 'SourceHanSans')),
+                                ),
+                                Image.asset(RImg.iconArrawRight,
+                                    width: 6, height: 12, fit: BoxFit.contain),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -495,7 +512,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                   child: Column(
                     children: [
                       SizedBox(
-                        height: 55,
+                        height: 51,
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () => _openChat(context),
@@ -504,10 +521,11 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                             children: [
                               Image.asset(RImg.iconSendMessage,
                                   width: 18, height: 18, fit: BoxFit.contain),
-                              const SizedBox(width: 10),
+                              const SizedBox(width: 8),
                               Text('发消息',
                                   style: TextStyle(
-                                      fontSize: 15,
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w500,
                                       color: dc(0xFF576B95),
                                       fontFamily: 'SourceHanSans')),
                             ],
@@ -517,7 +535,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                       Container(height: 1, color: belowLine),
                       // 音视频通话（对标原版 ll_video 与发消息行为相同：查/建会话进聊天页）
                       SizedBox(
-                        height: 55,
+                        height: 51,
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () => _openChat(context),
@@ -526,10 +544,11 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                             children: [
                               Image.asset(RImg.icWechatProfileAudioVideo,
                                   width: 18, height: 17, fit: BoxFit.contain),
-                              const SizedBox(width: 10),
+                              const SizedBox(width: 8),
                               Text('音视频通话',
                                   style: TextStyle(
-                                      fontSize: 15,
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w500,
                                       color: dc(0xFF576B95),
                                       fontFamily: 'SourceHanSans')),
                             ],
@@ -617,7 +636,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                 ),
               ),
             ),
-            // 右上：状态笔图标（≈21×20）+ ⋯（右间距20）
+            // 右上：原版仅 ⋯（右间距20）
             Positioned(
               right: 0,
               top: 0,
@@ -625,22 +644,6 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      HapticFeedback.selectionClick();
-                      Navigator.of(context).push(AppPageRoute(
-                          builder: (_) =>
-                              WxFriendStatePage(contact: _contact)));
-                    },
-                    child: Container(
-                      width: 40,
-                      height: 44,
-                      alignment: Alignment.center,
-                      child: Image.asset(RImg.icProfileStatePen,
-                          width: 21, height: 20, fit: BoxFit.contain),
-                    ),
-                  ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: _showMoreMenu,

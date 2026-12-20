@@ -9,6 +9,7 @@ class ZfbPaySuccessPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final extraTop = iosTopExtra(context);
     return PageAnnotated(
       darkIcons: false,
       child: ZfbScale(
@@ -19,6 +20,10 @@ class ZfbPaySuccessPage extends StatelessWidget {
                 child: Image.asset(RImg.iconAlipayPaySuccessBackBg,
                     fit: BoxFit.fill),
               ),
+              Positioned.fill(
+                top: extraTop,
+                child: Stack(
+                  children: [
               Positioned(
                 top: 55,
                 right: 20,
@@ -102,6 +107,9 @@ class ZfbPaySuccessPage extends StatelessWidget {
                             color: Color(0xFF1576FF),
                             fontFamily: 'SourceHanSans')),
                   ),
+                ),
+              ),
+                  ],
                 ),
               ),
             ],

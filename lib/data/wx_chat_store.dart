@@ -39,7 +39,7 @@ class WxChatStore extends ChangeNotifier {
   /// 在线状态（原 wei_wechat_login_state）：
   /// 1 手机登陆(不显示状态条) 2 Mac微信已登陆 3 Windows微信已登陆
   /// 4 Mac微信已登陆，手机通知已关闭 5 Windows微信已登陆，手机通知已关闭
-  int loginState = 1;
+  int loginState = 3;
 
   void setLoginState(int v) {
     loginState = v;
@@ -79,15 +79,25 @@ class WxChatStore extends ChangeNotifier {
   void restoreFromPersist({
     required List<ChatSession> sessions,
     required List<Contact> contacts,
+    List<Contact>? friends,
     required String globalBackground,
     required int loginState,
     required int addressUnread,
     required int momentsUnread,
     required bool momentsRedOn,
+    bool? corpContactsVisible,
+    int? friendCountOverride,
+    List<Contact>? blacklist,
   }) {
     _ensureInit();
     _sessions = sessions;
     _contacts = contacts;
+    if (friends != null) {
+      _friends = friends;
+    }
+    if (corpContactsVisible != null) this.corpContactsVisible = corpContactsVisible;
+    this.friendCountOverride = friendCountOverride;
+    if (blacklist != null) this.blacklist = blacklist;
     _messages = {
       for (final s in sessions) s.id: List<ChatMessage>.from(s.messages),
     };
@@ -112,6 +122,64 @@ class WxChatStore extends ChangeNotifier {
       AppPersist.instance.saveChat();
     });
   }
+
+  /// 通讯录「管理好友」数据：企业微信联系人开关 / 修改好友数量 / 黑名单
+  bool corpContactsVisible = false;
+  int? friendCountOverride;
+  List<Contact> blacklist = [];
+
+  /// 原版「我的企业及企业联系人」3 位联系人
+  List<Contact> get corpContacts => const [
+        Contact(
+            id: 'corp_xinghe',
+            name: '星河科技',
+            avatar: 'assets/img/wx_corp1.png',
+            wxId: 'xinghe_tech',
+            region: '广东 深圳',
+            source: '来自企业微信'),
+        Contact(
+            id: 'corp_yuanshan',
+            name: '远山工作室',
+            avatar: 'assets/img/wx_corp2.png',
+            wxId: 'yuanshan_studio',
+            region: '广东 深圳',
+            source: '来自企业微信'),
+        Contact(
+            id: 'corp_qiyewx',
+            name: '企业微信团队',
+            avatar: 'assets/img/wx_corp3.png',
+            wxId: 'work_wechat',
+            region: '广东 深圳',
+            source: '来自企业微信'),
+      ];
+
+  int get displayFriendCount {
+    _ensureInit();
+    return friendCountOverride ?? friends.length;
+  }
+
+  void setCorpContactsVisible(bool v) {
+    corpContactsVisible = v;
+    notifyListeners();
+  }
+
+  void setFriendCountOverride(int? v) {
+    friendCountOverride = v;
+    notifyListeners();
+  }
+
+  void addToBlacklist(Contact c) {
+    if (blacklist.any((e) => e.id == c.id)) return;
+    blacklist = [...blacklist, c];
+    notifyListeners();
+  }
+
+  void removeFromBlacklist(String id) {
+    blacklist = blacklist.where((e) => e.id != id).toList();
+    notifyListeners();
+  }
+
+  bool isBlacklisted(String id) => blacklist.any((e) => e.id == id);
 
   void addContact(Contact c) {
     _ensureInit();
@@ -184,6 +252,36 @@ class WxChatStore extends ChangeNotifier {
   void addMessage(String sessionId, ChatMessage m) {
     _ensureInit();
     _messages.putIfAbsent(sessionId, () => []).add(m);
+    _syncSessionDigest(sessionId);
+    notifyListeners();
+  }
+
+  /// 消息互换：交换两条消息在列表中的位置，内容与发送者保持不变
+  void swapMessages(String sessionId, String idA, String idB) {
+    _ensureInit();
+    final list = _messages[sessionId];
+    if (list == null) return;
+    final ia = list.indexWhere((m) => m.id == idA);
+    final ib = list.indexWhere((m) => m.id == idB);
+    if (ia < 0 || ib < 0 || ia == ib) return;
+    final tmp = list[ia];
+    list[ia] = list[ib];
+    list[ib] = tmp;
+    _syncSessionDigest(sessionId);
+    notifyListeners();
+  }
+
+  /// 排序聊天内容：按 ReorderableListView 的下标重排
+  void reorderMessages(String sessionId, int oldIndex, int newIndex) {
+    _ensureInit();
+    final list = _messages[sessionId];
+    if (list == null) return;
+    if (newIndex > oldIndex) newIndex -= 1;
+    if (oldIndex < 0 || oldIndex >= list.length) return;
+    if (newIndex < 0) newIndex = 0;
+    if (newIndex >= list.length) newIndex = list.length - 1;
+    final it = list.removeAt(oldIndex);
+    list.insert(newIndex, it);
     _syncSessionDigest(sessionId);
     notifyListeners();
   }
@@ -343,7 +441,7 @@ class WxChatStore extends ChangeNotifier {
     addressUnread = 0;
     momentsUnread = 0;
     momentsRedOn = false;
-    loginState = 1;
+    loginState = 3;
     notifyListeners();
   }
 

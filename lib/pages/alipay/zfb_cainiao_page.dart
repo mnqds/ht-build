@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
+import '../../widgets/common/ui.dart';
 
 /// 菜鸟（ali-cainiao）子页面。
 ///
@@ -21,6 +22,7 @@ class ZfbCainiaoPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final u = MediaQuery.sizeOf(context).width / 1206;
+    final extraTop = iosTopExtra(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -43,7 +45,7 @@ class ZfbCainiaoPage extends StatelessWidget {
                   physics: const ClampingScrollPhysics(),
                   child: Column(
                     children: [
-                      _header(context, u),
+                      _header(context, u, extraTop),
                       SizedBox(height: 25 * u),
                       _taskCard(u),
                       SizedBox(height: 25 * u),
@@ -90,9 +92,9 @@ class ZfbCainiaoPage extends StatelessWidget {
 
   // ---------------------------------------------------------------- 顶部
 
-  Widget _header(BuildContext context, double u) {
+  Widget _header(BuildContext context, double u, [double extraTop = 0]) {
     return SizedBox(
-      height: 485 * u,
+      height: 485 * u + extraTop,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -101,61 +103,69 @@ class ZfbCainiaoPage extends StatelessWidget {
             top: 0,
             left: 0,
             right: 0,
-            height: 434 * u,
+            height: 434 * u + extraTop,
             child: Container(color: _blue),
           ),
-          // 返回：原版箭头墨迹 x37..55 y94..126
-          Positioned(
-            left: 24 * u,
-            top: 81 * u,
-            child: _tap(
-              () => Navigator.maybePop(context),
-              SizedBox(
-                width: 70 * u,
-                height: 70 * u,
-                child: Stack(
-                  children: [
-                    Positioned(
-                      left: 10 * u,
-                      top: 10 * u,
-                      child: _img(RImg.xingtuAliCainiaoBack, 26, 39, u, fit: BoxFit.contain),
+          Positioned.fill(
+            top: extraTop,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                // 返回：原版箭头墨迹 x37..55 y94..126
+                Positioned(
+                  left: 24 * u,
+                  top: 81 * u,
+                  child: _tap(
+                    () => Navigator.maybePop(context),
+                    SizedBox(
+                      width: 70 * u,
+                      height: 70 * u,
+                      child: Stack(
+                        children: [
+                          Positioned(
+                            left: 10 * u,
+                            top: 10 * u,
+                            child: _img(RImg.xingtuAliCainiaoBack, 26, 39, u, fit: BoxFit.contain),
+                          ),
+                        ],
+                      ),
                     ),
-                  ],
+                  ),
                 ),
-              ),
+                Positioned(
+                  left: 67 * u,
+                  top: 99 * u,
+                  child: Text('菜鸟',
+                      style: _ts(36, u, color: Colors.white, weight: FontWeight.w600)),
+                ),
+                // 右上「···」+ 相机胶囊：原版 x1041..1175 y85..135
+                Positioned(left: 1041 * u, top: 85 * u, child: _cap(u)),
+                // 搜索条：原版 x32..1174 y151..209
+                Positioned(left: 32 * u, top: 151 * u, child: _searchBar(u)),
+                // 三个入口
+                _entry(u, 128, RImg.xingtuAliCainiaoEntryTake, '取包裹'),
+                _entry(u, 517, RImg.xingtuAliCainiaoEntrySend, '寄包裹'),
+                _entry(u, 904, RImg.xingtuAliCainiaoEntryCoupon, '卡券包'),
+                // 「1元起」角标（寄包裹上方）
+                Positioned(
+                  left: 537 * u,
+                  top: 208 * u,
+                  child: Container(
+                    width: 86 * u,
+                    height: 40 * u,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFD5C5A),
+                      borderRadius: BorderRadius.circular(20 * u),
+                    ),
+                    child: Text('1元起', style: _ts(24, u, color: Colors.white)),
+                  ),
+                ),
+                // 工具白卡：原版 x24..1181 y347..485
+                Positioned(left: 24 * u, top: 347 * u, child: _toolsCard(u)),
+              ],
             ),
           ),
-          Positioned(
-            left: 67 * u,
-            top: 99 * u,
-            child: Text('菜鸟',
-                style: _ts(36, u, color: Colors.white, weight: FontWeight.w600)),
-          ),
-          // 右上「···」+ 相机胶囊：原版 x1041..1175 y85..135
-          Positioned(left: 1041 * u, top: 85 * u, child: _cap(u)),
-          // 搜索条：原版 x32..1174 y151..209
-          Positioned(left: 32 * u, top: 151 * u, child: _searchBar(u)),
-          // 三个入口
-          _entry(u, 128, RImg.xingtuAliCainiaoEntryTake, '取包裹'),
-          _entry(u, 517, RImg.xingtuAliCainiaoEntrySend, '寄包裹'),
-          _entry(u, 904, RImg.xingtuAliCainiaoEntryCoupon, '卡券包'),
-          // 「1元起」角标（寄包裹上方）
-          Positioned(
-            left: 537 * u,
-            top: 208 * u,
-            child: Container(
-              width: 86 * u,
-              height: 40 * u,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: const Color(0xFFFD5C5A),
-                borderRadius: BorderRadius.circular(20 * u),
-              ),
-              child: Text('1元起', style: _ts(24, u, color: Colors.white)),
-            ),
-          ),
-          // 工具白卡：原版 x24..1181 y347..485
-          Positioned(left: 24 * u, top: 347 * u, child: _toolsCard(u)),
         ],
       ),
     );

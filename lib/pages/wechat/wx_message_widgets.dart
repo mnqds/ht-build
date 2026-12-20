@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:math' show pi;
 import 'package:flutter/material.dart';
 import '../../models/chat.dart';
 import '../../res/colors.dart';
@@ -50,6 +49,7 @@ class WxMessageItem extends StatelessWidget {
         mainAxisAlignment:
             isSelf ? MainAxisAlignment.end : MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
+        // 原版星图实测：头像 34dp，头像到气泡 7dp，屏幕边距 9dp
         children: isSelf
             ? [
                 if (msg.sendFailed) _failIcon(),
@@ -61,14 +61,14 @@ class WxMessageItem extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 7),
                 _avatar(),
-                const SizedBox(width: 10),
+                const SizedBox(width: 9),
               ]
             : [
-                const SizedBox(width: 10),
+                const SizedBox(width: 9),
                 _avatar(),
-                const SizedBox(width: 10),
+                const SizedBox(width: 7),
                 Flexible(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,7 +98,7 @@ class WxMessageItem extends StatelessWidget {
         onTap: onAvatarTap,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(4),
-          child: avatarImage(avatar, width: 36, height: 36),
+          child: avatarImage(avatar, width: 34, height: 34),
         ),
       );
 
@@ -113,19 +113,18 @@ class WxMessageItem extends StatelessWidget {
   bool get _hasTriangle => msg.type == MsgType.text;
 
   Widget _wrapTriangle(Widget bubble, Color color) {
+    // 原版实测：三角尖伸出气泡外，不占布局宽度；右侧 5×8.3dp / 左侧约 3×10dp，
+    // 垂直位置约在顶部 13dp（对齐首行文字中线）
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 5),
-          child: bubble,
-        ),
+        bubble,
         Positioned(
-          top: 10,
-          left: isSelf ? null : 0,
-          right: isSelf ? 0 : null,
+          top: isSelf ? 13 : 12.7,
+          left: isSelf ? null : -2.5,
+          right: isSelf ? -4.5 : null,
           child: CustomPaint(
-            size: const Size(10, 12),
+            size: Size(isSelf ? 5 : 3.5, isSelf ? 8.3 : 10),
             painter: _TrianglePainter(isSelf: isSelf, color: color),
           ),
         ),
@@ -141,8 +140,8 @@ class WxMessageItem extends StatelessWidget {
       case MsgType.text:
         inner = Container(
           constraints:
-              BoxConstraints(maxWidth: MediaQuery.of(context).size.width - 120),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              BoxConstraints(maxWidth: MediaQuery.of(context).size.width - 112),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           decoration: BoxDecoration(
             color: bg,
             borderRadius: BorderRadius.circular(4),
@@ -151,8 +150,8 @@ class WxMessageItem extends StatelessWidget {
             msg.text,
             style: TextStyle(
               fontSize: 15,
-              height: 1.35,
-              color: dc(0xFF000000),
+              height: 1.5,
+              color: dc(0xFF111111),
               fontFamily: 'SourceHanSans',
             ),
           ),
@@ -200,38 +199,6 @@ class _TrianglePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _TrianglePainter oldDelegate) =>
       oldDelegate.isSelf != isSelf || oldDelegate.color != color;
-}
-
-/// 精确复刻 res/drawable/icon_wechat_chatting_trans_money_expired.xml
-/// （40dp/viewport48 白色矢量：r21 圆环 stroke3.2 + 感叹号竖线 + 圆点）
-class _TransExpiredIconPainter extends CustomPainter {
-  const _TransExpiredIconPainter();
-  @override
-  void paint(Canvas canvas, Size size) {
-    final u = size.width / 48.0;
-    final stroke = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3.2 * u
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    // M24,3 A21,21 0,1 0 24,45 A21,21 0,1 0 24,3（整圆）
-    canvas.drawArc(
-        Rect.fromCircle(
-            center: Offset(24 * u, 24 * u), radius: 21 * u),
-        -pi / 2, 2 * pi, false, stroke);
-    // M24,13 L24,29
-    canvas.drawLine(
-        Offset(24 * u, 13 * u), Offset(24 * u, 29 * u), stroke);
-    // m-2,0 a2,2 圆点
-    final dot = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.fill;
-    canvas.drawCircle(Offset(24 * u, 34 * u), 2 * u, dot);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _MessageContent extends StatelessWidget {
@@ -294,209 +261,180 @@ class _MessageContent extends StatelessWidget {
   }
 
   // ---------------- 红包 ----------------
+  /// 原版星图实测（2026-12-19 模拟器对标）：
+  /// 卡片 218×77dp 圆角 4，未领 #F69539 / 已领 #F2BA84，无左侧三角；
+  /// 信封图标 32.3dp（原包 c2c-hongbao，已领叠 38% 白），左 10.3 上 12.7；
+  /// 主文案 16sp w500 白（左 54 垂直中心 ~30dp），副文案 13sp 90% 白；
+  /// 底部「红包」11sp 90% 白，左 11，距底 ~2dp。
   Widget _redPacket() {
-    final opened = msg.redState == RedPacketState.opened;
-    final bg = opened ? dshape(0xFFFCCE9D) : dshape(0xFFFA9E3B);
-    final triColor = opened ? dshape(0xFFFDE1C3) : dshape(0xFFFA9D3B);
-    final footerColor =
-        opened ? C.wxRedFooterReceived : C.wxRedFooterUnreceive;
-    final icon = opened
-        ? da(RImg.iconWechatChattingRedPackageReceived)
-        : RImg.iconWechatCommonsRedPackage;
+    final expired = msg.redState == RedPacketState.expired;
+    final opened = msg.redState == RedPacketState.opened || expired;
+    final bg = opened ? dshape(0xFFF2BA84) : dshape(0xFFF69539);
+    final subText =
+        expired ? '已过期' : (opened ? (isSelf ? '已被领完' : '已领取') : null);
 
-    // 副文案：原布局右侧「已被领完」/ 左侧「已领取」，未领取时 gone（#E6FFFFFF 13sp）
-    final subText = opened ? (isSelf ? '已被领完' : '已领取') : null;
-
-    final card = Container(
-      width: 220,
+    final Widget iconImg = Image.asset(RImg.wxC2cHongbao,
+        width: 32.3, height: 32.3, fit: BoxFit.contain);
+    return Container(
+      width: 218,
       height: 77,
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(4),
       ),
-      child: Column(
+      child: Stack(
         children: [
-          // 上区 55dp：图标(30x36 左距15) + 主/副文案
-          SizedBox(
-            height: 55,
-            child: Row(
-              children: [
-                const SizedBox(width: 15),
-                Image.asset(icon, width: 30, height: 36, fit: BoxFit.contain),
-                const SizedBox(width: 15),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // 15sp 常规体 单行
-                      Text(
-                        msg.redPacketGreeting ?? '恭喜发财，大吉大利',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Colors.white,
-                          fontFamily: F.han.first,
-                        ),
-                      ),
-                      if (subText != null) ...[
-                        const SizedBox(height: 5),
-                        Text(subText,
-                            style: TextStyle(
-                                fontSize: 13,
-                                color: C.wxRedStatus,
-                                fontFamily: F.wx.first)),
-                      ],
-                    ],
+          Positioned(
+            left: 10.3,
+            top: 12.7,
+            child: opened
+                ? ColorFiltered(
+                    colorFilter: const ColorFilter.mode(
+                        Color(0x61FFFFFF), BlendMode.srcATop),
+                    child: iconImg)
+                : iconImg,
+          ),
+          Positioned(
+            left: 54,
+            right: 10,
+            top: 0,
+            bottom: 17,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    msg.redPacketGreeting ?? '恭喜发财，大吉大利',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white,
+                      fontFamily: F.han.first,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 15),
-              ],
+                  if (subText != null) ...[
+                    const SizedBox(height: 5),
+                    Text(subText,
+                        style: TextStyle(
+                            fontSize: 13,
+                            color: const Color(0xE6FFFFFF),
+                            fontFamily: F.wx.first)),
+                  ],
+                ],
+              ),
             ),
           ),
-          // 下区 22dp：「微信红包」10sp paddingTop2，无分隔线（原 XML 无 divider）
-          Container(
-            height: 22,
-            width: double.infinity,
-            margin: const EdgeInsets.symmetric(horizontal: 15),
-            padding: const EdgeInsets.only(top: 2),
-            alignment: Alignment.topLeft,
-            child: Text('微信红包',
-                style:
-                    TextStyle(fontSize: 10, color: footerColor, fontFamily: F.wx.first)),
+          Positioned(
+            left: 11,
+            bottom: 2,
+            child: Text('红包',
+                style: TextStyle(
+                    fontSize: 11,
+                    height: 1.0,
+                    color: const Color(0xE6FFFFFF),
+                    fontFamily: F.wx.first)),
           ),
         ],
       ),
     );
-
-    return _wrapCardTriangle(card, triColor, top: 10);
   }
 
   // ---------------- 转账 ----------------
+  /// 原版星图实测（2026-12-19 模拟器对标）：
+  /// 卡片 218×77dp 圆角 4，无三角；待收款 #F69539 / 已收款·已退还·已过期 #F2BA84；
+  /// 图标 32dp（c2c-transfer / c2c-received / c2c-refund / c2c-overtime），左 10.7 上 12.7；
+  /// 主文案 15sp 白（左 54），副文案 12.5sp 白；底部「转账」11sp 90% 白（左 11）。
   Widget _transfer() {
     final state = msg.transState;
-    // 原 smali initTransMoney 的三态映射
     late final Color bg;
-    late final Color triColor;
-    late final Color mainColor;
-    late final Color subColor;
-    late final Color hintColor;
     late final String icon;
     late final String subText;
 
     if (state == TransferState.returned) {
-      // readState==2 已退还（两侧文案相反：己方 duration!=1「已退还」/对方「已被退还」）
-      bg = dshape(0xFFE9CFB4);
-      triColor = dshape(0xFFE9CFB4);
-      icon = da(RImg.iconWechatChattingTransMoneyRetrun);
-      mainColor = C.wxTransMain;
-      subColor = C.wxTransSub;
-      hintColor = C.wxTransHint;
+      bg = dshape(0xFFF2BA84);
+      icon = RImg.wxC2cRefund;
       subText = isSelf
-          ? (msg.duration == 1 ? '已被退还' : '已退还')
-          : (msg.duration == 1 ? '已退还' : '已被退还');
+          ? (msg.duration == 1 ? '对方已退还' : '已退还')
+          : (msg.duration == 1 ? '已退还' : '对方已退还');
     } else if (state == TransferState.expired) {
-      // readState==3 已过期：专属浅粉 #EACEB5 + 白色感叹号时钟矢量 + 专属三角
-      bg = dshape(0xFFEACEB5);
-      triColor = dshape(0xFFEACEB5);
-      icon = RImg.iconWechatChattingTransMoneyRetrun; // expired 用矢量 painter，不走 asset
-      mainColor = C.wxTransMain;
-      subColor = C.wxTransSub;
-      hintColor = C.wxTransHint;
-      subText = '已过期';
+      bg = dshape(0xFFF2BA84);
+      icon = RImg.wxC2cOvertime;
+      subText = '转账已过期';
     } else if (state == TransferState.collected) {
-      // readState==1 已收款（两侧文案相反）
-      bg = dshape(0xFFFCCD9C);
-      triColor = dshape(0xFFFCCD9C);
-      icon = da(RImg.iconWechatChattingTransMoneyReceivedTwo);
-      mainColor = C.wxTransMain;
-      subColor = C.wxTransSub;
-      hintColor = C.wxTransHint;
+      bg = dshape(0xFFF2BA84);
+      icon = RImg.wxC2cReceived;
       subText = isSelf
           ? (msg.duration == 1 ? '已被接收' : '已收款')
           : (msg.duration == 1 ? '已收款' : '已被接收');
     } else {
-      // readState==0 待收款（对方「请收款」，己方「你发起了一笔转账」）
-      bg = dshape(0xFFFA9E3B);
-      triColor = dshape(0xFFFA9E3B);
-      icon = RImg.iconWechatChattingTransMoneyUnreceive;
-      mainColor = C.wxTransMainUnreceive;
-      subColor = C.wxTransSubUnreceive;
-      hintColor = C.wxTransHint;
+      bg = dshape(0xFFF69539);
+      icon = RImg.wxC2cTransfer;
       subText = (msg.text.isEmpty)
           ? (isSelf ? '你发起了一笔转账' : '请收款')
           : msg.text;
     }
 
-    final card = Container(
-      width: 220,
+    const white = Colors.white;
+    return Container(
+      width: 218,
       height: 77,
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(4),
       ),
-      child: Column(
+      child: Stack(
         children: [
-          // 上区：图标 39×39 + 主/副文案（垂直居中，对齐图标 top/bottom）
-          Padding(
-            padding: const EdgeInsets.only(top: 10, left: 10),
-            child: Row(
-              children: [
-                state == TransferState.expired
-                    ? const SizedBox(
-                        width: 39,
-                        height: 39,
-                        child: CustomPaint(
-                            painter: _TransExpiredIconPainter()),
-                      )
-                    : Image.asset(icon,
-                        width: 39, height: 39, fit: BoxFit.contain),
-                const SizedBox(width: 7),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('¥${msg.amount}',
-                        style: TextStyle(
-                            fontSize: 15,
-                            color: mainColor,
-                            fontFamily: F.wx.first)),
-                    const SizedBox(height: 2),
-                    SizedBox(
-                      width: 155,
-                      child: Text(subText,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              fontSize: 12.5,
-                              color: subColor,
-                              fontFamily: F.wx.first)),
-                    ),
-                  ],
-                ),
-              ],
+          Positioned(
+            left: 10.7,
+            top: 12.7,
+            child: Image.asset(icon, width: 32, height: 32, fit: BoxFit.contain),
+          ),
+          Positioned(
+            left: 54,
+            right: 8,
+            top: 0,
+            bottom: 17,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('¥${msg.amount}',
+                      maxLines: 1,
+                      style: TextStyle(
+                          fontSize: 15,
+                          color: white,
+                          fontFamily: F.wx.first)),
+                  const SizedBox(height: 2),
+                  Text(subText,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          fontSize: 12.5,
+                          color: white,
+                          fontFamily: F.wx.first)),
+                ],
+              ),
             ),
           ),
-          // 底部「转账」标签：paddingStart 10，填满剩余高度
-          Expanded(
-            child: Container(
-              width: double.infinity,
-              alignment: Alignment.centerLeft,
-              padding: const EdgeInsets.only(
-                  left: 10, top: 3, bottom: 3),
-              child: Text('转账',
-                  style: TextStyle(
-                      fontSize: 10,
-                      color: hintColor,
-                      fontFamily: F.wx.first)),
-            ),
+          Positioned(
+            left: 11,
+            bottom: 2,
+            child: Text('转账',
+                style: TextStyle(
+                    fontSize: 11,
+                    height: 1.0,
+                    color: const Color(0xE6FFFFFF),
+                    fontFamily: F.wx.first)),
           ),
         ],
       ),
     );
-
-    return _wrapCardTriangle(card, triColor, top: 10);
   }
 
   /// 转账/红包卡片的左侧（对手）/右侧（自己）同色小三角：

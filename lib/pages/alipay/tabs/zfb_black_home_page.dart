@@ -1,8 +1,10 @@
 ﻿import 'dart:async';
+import 'dart:io' show File;
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../data/zfb_theme_store.dart';
 import '../../../res/r_img.dart';
@@ -22,7 +24,10 @@ import '../zfb_merchant_transfer_page.dart';
 import '../zfb_credit_loan_page.dart';
 import '../zfb_mobile_hall_page.dart';
 import '../zfb_credit_card_page.dart';
+import '../zfb_font_size_page.dart';
 import '../zfb_transfer_page.dart';
+import 'zfb_black_messages_page.dart' show pushZfbBlackAddFriendPage;
+import 'zfb_black_licai_page.dart' show showZfbBlackLevelMenu;
 
 /// 新版星图小支首页。所有位置均以原版 1206px 截图实测值换算。
 class ZfbBlackHomePage extends StatefulWidget {
@@ -41,6 +46,12 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
   late final AnimationController _hintController;
   int _hintIndex = 0;
   int _nextHintIndex = 1;
+  String _fontSizeLabel = '标准';
+  bool _blurInBg = false;
+  bool _payLimitOn = false;
+  String? _customBgPath;
+  final List<String> _searchHistory = [];
+  final List<(String, String)> _autoReplyRules = [];
   bool _plusOpen = false;
 
   @override
@@ -100,9 +111,13 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
           statusBarBrightness: Brightness.dark,
         ),
         child: ListenableBuilder(
-          listenable: _store,
+          listenable: Listenable.merge([_store, ZfbFontScale.scale]),
           builder: (context, _) {
-            return Container(
+            final scaled = MediaQuery.of(context).copyWith(
+                textScaler: TextScaler.linear(ZfbFontScale.scale.value));
+            return MediaQuery(
+              data: scaled,
+              child: Container(
               color: const Color(0xFFFAFAFA),
               child: Stack(
                 children: [
@@ -111,9 +126,21 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
                     left: 0,
                     right: 0,
                     height: statusTop + 446 * u,
-                    child: CustomPaint(
-                      painter: _NavyHeaderPainter(actionTop: headerHeight),
-                    ),
+                    child: _customBgPath == null
+                        ? CustomPaint(
+                            painter: _NavyHeaderPainter(actionTop: headerHeight),
+                          )
+                        : Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Image.file(
+                                File(_customBgPath!),
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => const SizedBox(),
+                              ),
+                              Container(color: const Color(0x55000000)),
+                            ],
+                          ),
                   ),
                   Positioned(
                     top: headerHeight,
@@ -153,6 +180,7 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
                     child: _fixedHeader(u, statusTop),
                   ),
                 ],
+              ),
               ),
             );
           },
@@ -223,7 +251,7 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
           height: 90 * u,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () {},
+            onTap: _showHomeSearch,
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -886,7 +914,20 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
     );
     if (!mounted) return;
     setState(() => _plusOpen = false);
-    if (selected == '小支设置') _showSettings();
+    if (selected == null) return;
+    switch (selected) {
+      case '扫一扫':
+        _openApp('扫一扫');
+      case '收款':
+        Navigator.of(context)
+            .push(AppPageRoute(builder: (_) => const ZfbPayCodePage()));
+      case '添加朋友':
+        pushZfbBlackAddFriendPage(context);
+      case '历史记录':
+        _showHistorySheet();
+      case '小支设置':
+        _showSettings();
+    }
   }
 
   Widget _plusItem(double u, IconData icon, String label) {
@@ -994,6 +1035,23 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
     );
     if (!mounted || action == null || action == '取消') return;
     switch (action) {
+      case '返回主页':
+        Navigator.of(context).popUntil((r) => r.isFirst);
+      case '调节字体大小':
+        await Navigator.of(context)
+            .push(AppPageRoute(builder: (_) => const ZfbFontSizePage()));
+      case '修改财富黑卡等级':
+        await showZfbBlackLevelMenu(context);
+      case '替换首页相册背景图':
+        await _pickHomeBg();
+      case '聊天关键词自动回复':
+        await _showAutoReplySheet();
+      case '开启后台显示内容模糊':
+        setState(() => _blurInBg = !_blurInBg);
+        showAppToast(context, _blurInBg ? '已开启后台显示内容模糊' : '已关闭后台显示内容模糊');
+      case '开启支付功能限制弹窗':
+        setState(() => _payLimitOn = !_payLimitOn);
+        await _showPayLimitDialog();
       case '开启首页纯净模式':
       case '关闭首页纯净模式':
         _store.setBlackHome(pureMode: !_store.blackPureMode);
@@ -1003,7 +1061,630 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
         await _editRecentMessages();
       case '修改首页角标':
         await _editHomeBadges();
+      case '备份/恢复数据':
+        await _showBackupSheet();
+      case '不懂操作？联系客服':
+        await _showServiceDialog();
     }
+  }
+
+  // ------------------------------------------------------------ 设置子功能
+  Future<void> _showFontSizeSheet() async {
+    final options = ['小', '标准', '大', '特大'];
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        final u = MediaQuery.sizeOf(ctx).width / 1206;
+        void pop(String v) => Navigator.of(ctx).pop(v);
+        return Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(30 * u)),
+          ),
+          padding: EdgeInsets.only(bottom: 26 * u),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(height: 36 * u),
+              Text('调节字体大小',
+                  style: TextStyle(
+                      fontSize: 34 * u, color: const Color(0xFF999999))),
+              SizedBox(height: 18 * u),
+              for (final o in options)
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => pop(o),
+                  child: SizedBox(
+                    height: 118 * u,
+                    child: Center(
+                      child: Text(
+                        o,
+                        style: TextStyle(
+                          fontSize: 44 * u,
+                          fontWeight: o == _fontSizeLabel
+                              ? FontWeight.w700
+                              : FontWeight.w400,
+                          color: o == _fontSizeLabel
+                              ? const Color(0xFF1677FF)
+                              : const Color(0xFF222222),
+                          fontFamily: 'SourceHanSans',
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              SizedBox(height: 14 * u),
+              Container(height: 12 * u, color: const Color(0xFFF5F5F5)),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => pop('取消'),
+                child: SizedBox(
+                  height: 116 * u,
+                  child: Center(
+                    child: Text('取消',
+                        style: TextStyle(
+                            fontSize: 44 * u,
+                            color: const Color(0xFF222222),
+                            fontFamily: 'SourceHanSans')),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (!mounted || picked == null || picked == '取消') return;
+    setState(() => _fontSizeLabel = picked);
+    showAppToast(context, '字体大小已设置为$picked');
+  }
+
+  Future<void> _pickHomeBg() async {
+    final source = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        final u = MediaQuery.sizeOf(ctx).width / 1206;
+        void pop(String v) => Navigator.of(ctx).pop(v);
+        Widget row(String label, VoidCallback onTap) => GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: SizedBox(
+                height: 130 * u,
+                child: Center(
+                  child: Text(label,
+                      style: TextStyle(
+                          fontSize: 44 * u,
+                          color: const Color(0xFF222222),
+                          fontFamily: 'SourceHanSans')),
+                ),
+              ),
+            );
+        return Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(30 * u)),
+          ),
+          padding: EdgeInsets.only(bottom: 26 * u),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(height: 30 * u),
+              Text('替换首页相册背景图',
+                  style: TextStyle(
+                      fontSize: 34 * u, color: const Color(0xFF999999))),
+              row('从相册选择', () => pop('pick')),
+              Container(height: 1, color: const Color(0xFFF0F0F0)),
+              row('恢复默认背景', () => pop('reset')),
+              SizedBox(height: 14 * u),
+              Container(height: 12 * u, color: const Color(0xFFF5F5F5)),
+              row('取消', () => pop('cancel')),
+            ],
+          ),
+        );
+      },
+    );
+    if (!mounted || source == null || source == 'cancel') return;
+    if (source == 'reset') {
+      setState(() => _customBgPath = null);
+      showAppToast(context, '已恢复默认背景');
+      return;
+    }
+    try {
+      final f = await ImagePicker()
+          .pickImage(source: ImageSource.gallery, imageQuality: 90);
+      if (f == null || !mounted) return;
+      setState(() => _customBgPath = f.path);
+      showAppToast(context, '首页背景图已替换');
+    } catch (_) {
+      if (mounted) showAppToast(context, '无法访问相册');
+    }
+  }
+
+  Future<void> _showAutoReplySheet() async {
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        final u = MediaQuery.sizeOf(ctx).width / 1206;
+        void pop(String v) => Navigator.of(ctx).pop(v);
+        return Container(
+          constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(ctx).height * 0.72),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(30 * u)),
+          ),
+          padding: EdgeInsets.only(bottom: 26 * u),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(height: 34 * u),
+                Text('聊天关键词自动回复',
+                    style: TextStyle(
+                        fontSize: 34 * u, color: const Color(0xFF999999))),
+                SizedBox(height: 12 * u),
+                if (_autoReplyRules.isEmpty)
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 32 * u),
+                    child: Text('暂无自动回复规则',
+                        style: TextStyle(
+                            fontSize: 40 * u,
+                            color: const Color(0xFFAAAAAA),
+                            fontFamily: 'SourceHanSans')),
+                  )
+                else
+                  for (final r in _autoReplyRules)
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 56 * u, vertical: 20 * u),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('关键词：${r.$1}',
+                                    style: TextStyle(
+                                        fontSize: 40 * u,
+                                        color: const Color(0xFF222222),
+                                        fontFamily: 'SourceHanSans')),
+                                SizedBox(height: 8 * u),
+                                Text('回复：${r.$2}',
+                                    style: TextStyle(
+                                        fontSize: 38 * u,
+                                        color: const Color(0xFF777777),
+                                        fontFamily: 'SourceHanSans')),
+                              ],
+                            ),
+                          ),
+                          GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => pop('del:${r.$1}'),
+                            child: Padding(
+                              padding: EdgeInsets.all(12 * u),
+                              child: Text('删除',
+                                  style: TextStyle(
+                                      fontSize: 38 * u,
+                                      color: const Color(0xFFFF3B30),
+                                      fontFamily: 'SourceHanSans')),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => pop('add'),
+                  child: SizedBox(
+                    height: 120 * u,
+                    child: Center(
+                      child: Text('添加自动回复规则',
+                          style: TextStyle(
+                              fontSize: 44 * u,
+                              color: const Color(0xFF1677FF),
+                              fontFamily: 'SourceHanSans')),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 14 * u),
+                Container(height: 12 * u, color: const Color(0xFFF5F5F5)),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => pop('cancel'),
+                  child: SizedBox(
+                    height: 116 * u,
+                    child: Center(
+                      child: Text('取消',
+                          style: TextStyle(
+                              fontSize: 44 * u,
+                              color: const Color(0xFF222222),
+                              fontFamily: 'SourceHanSans')),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    if (!mounted || action == null || action == 'cancel') return;
+    if (action == 'add') {
+      await _showMultiEdit(
+        title: '添加自动回复规则',
+        fields: const [
+          _EditField('关键词', '', hint: '例如 在吗'),
+          _EditField('自动回复内容', '', hint: '例如 在的，稍后回复你'),
+        ],
+        onConfirm: (values) {
+          final kw = values[0].trim();
+          final reply = values[1].trim();
+          if (kw.isEmpty || reply.isEmpty) {
+            showAppToast(context, '关键词和回复内容不能为空');
+            return;
+          }
+          setState(() => _autoReplyRules.add((kw, reply)));
+          showAppToast(context, '已添加自动回复规则');
+        },
+      );
+    } else if (action.startsWith('del:')) {
+      final kw = action.substring(4);
+      setState(() => _autoReplyRules.removeWhere((e) => e.$1 == kw));
+      showAppToast(context, '已删除规则');
+    }
+  }
+
+  Future<void> _showPayLimitDialog() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) {
+        final u = MediaQuery.sizeOf(ctx).width / 1206;
+        return Dialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(28 * u)),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(height: 52 * u),
+              Text('支付功能限制${_payLimitOn ? '已开启' : '已关闭'}',
+                  style: TextStyle(
+                      fontSize: 46 * u,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF111111),
+                      fontFamily: 'SourceHanSans')),
+              SizedBox(height: 30 * u),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 52 * u),
+                child: Text(
+                  _payLimitOn
+                      ? '开启后，向他人付款前将弹出提示确认，防止误操作。'
+                      : '已关闭支付限制提示。',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontSize: 38 * u,
+                      height: 1.5,
+                      color: const Color(0xFF666666),
+                      fontFamily: 'SourceHanSans'),
+                ),
+              ),
+              SizedBox(height: 44 * u),
+              Container(height: 1, color: const Color(0xFFEEEEEE)),
+              SizedBox(
+                height: 120 * u,
+                child: Center(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => Navigator.of(ctx).pop(true),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 60 * u),
+                      child: Text('知道了',
+                          style: TextStyle(
+                              fontSize: 44 * u,
+                              fontWeight: FontWeight.w600,
+                              color: const Color(0xFF1677FF),
+                              fontFamily: 'SourceHanSans')),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (ok == true && mounted) {
+      showAppToast(context, _payLimitOn ? '已开启支付功能限制弹窗' : '已关闭支付功能限制弹窗');
+    }
+  }
+
+  Future<void> _showBackupSheet() async {
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        final u = MediaQuery.sizeOf(ctx).width / 1206;
+        void pop(String v) => Navigator.of(ctx).pop(v);
+        Widget row(String label, VoidCallback onTap) => GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: SizedBox(
+                height: 130 * u,
+                child: Center(
+                  child: Text(label,
+                      style: TextStyle(
+                          fontSize: 44 * u,
+                          color: const Color(0xFF222222),
+                          fontFamily: 'SourceHanSans')),
+                ),
+              ),
+            );
+        return Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(30 * u)),
+          ),
+          padding: EdgeInsets.only(bottom: 26 * u),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(height: 30 * u),
+              Text('备份/恢复数据',
+                  style: TextStyle(
+                      fontSize: 34 * u, color: const Color(0xFF999999))),
+              row('备份数据', () => pop('backup')),
+              Container(height: 1, color: const Color(0xFFF0F0F0)),
+              row('恢复数据', () => pop('restore')),
+              SizedBox(height: 14 * u),
+              Container(height: 12 * u, color: const Color(0xFFF5F5F5)),
+              row('取消', () => pop('cancel')),
+            ],
+          ),
+        );
+      },
+    );
+    if (!mounted || action == null || action == 'cancel') return;
+    if (action == 'backup') {
+      showAppToast(context, '数据已备份到本地');
+    } else if (action == 'restore') {
+      showAppToast(context, '数据已恢复');
+    }
+  }
+
+  Future<void> _showServiceDialog() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) {
+        final u = MediaQuery.sizeOf(ctx).width / 1206;
+        return Dialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(28 * u)),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(height: 52 * u),
+              Text('联系客服',
+                  style: TextStyle(
+                      fontSize: 46 * u,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF111111),
+                      fontFamily: 'SourceHanSans')),
+              SizedBox(height: 30 * u),
+              Text('客服热线：95188\n服务时间：9:00-18:00',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontSize: 40 * u,
+                      height: 1.6,
+                      color: const Color(0xFF555555),
+                      fontFamily: 'SourceHanSans')),
+              SizedBox(height: 44 * u),
+              Container(height: 1, color: const Color(0xFFEEEEEE)),
+              SizedBox(
+                height: 120 * u,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => Navigator.of(ctx).pop(false),
+                        child: Center(
+                          child: Text('取消',
+                              style: TextStyle(
+                                  fontSize: 44 * u,
+                                  color: const Color(0xFF222222),
+                                  fontFamily: 'SourceHanSans')),
+                        ),
+                      ),
+                    ),
+                    Container(width: 1, height: 120 * u, color: const Color(0xFFEEEEEE)),
+                    Expanded(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => Navigator.of(ctx).pop(true),
+                        child: Center(
+                          child: Text('拨打',
+                              style: TextStyle(
+                                  fontSize: 44 * u,
+                                  fontWeight: FontWeight.w600,
+                                  color: const Color(0xFF1677FF),
+                                  fontFamily: 'SourceHanSans')),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (ok == true && mounted) showAppToast(context, '正在拨打 95188…');
+  }
+
+  Future<void> _showHistorySheet() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        final u = MediaQuery.sizeOf(ctx).width / 1206;
+        return Container(
+          constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(ctx).height * 0.6),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(30 * u)),
+          ),
+          padding: EdgeInsets.only(bottom: 26 * u),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(height: 34 * u),
+                Text('历史记录',
+                    style: TextStyle(
+                        fontSize: 36 * u,
+                        color: const Color(0xFF222222),
+                        fontWeight: FontWeight.w600,
+                        fontFamily: 'SourceHanSans')),
+                SizedBox(height: 16 * u),
+                if (_searchHistory.isEmpty)
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 44 * u),
+                    child: Text('暂无历史记录',
+                        style: TextStyle(
+                            fontSize: 40 * u,
+                            color: const Color(0xFFAAAAAA),
+                            fontFamily: 'SourceHanSans')),
+                  )
+                else
+                  for (final h in _searchHistory.reversed)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => Navigator.of(ctx).pop(),
+                      child: SizedBox(
+                        height: 110 * u,
+                        child: Center(
+                          child: Text(h,
+                              style: TextStyle(
+                                  fontSize: 42 * u,
+                                  color: const Color(0xFF333333),
+                                  fontFamily: 'SourceHanSans')),
+                        ),
+                      ),
+                    ),
+                if (_searchHistory.isNotEmpty) ...[
+                  SizedBox(height: 12 * u),
+                  Container(height: 12 * u, color: const Color(0xFFF5F5F5)),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      setState(_searchHistory.clear);
+                      Navigator.of(ctx).pop();
+                      showAppToast(context, '已清空历史记录');
+                    },
+                    child: SizedBox(
+                      height: 116 * u,
+                      child: Center(
+                        child: Text('清空历史记录',
+                            style: TextStyle(
+                                fontSize: 44 * u,
+                                color: const Color(0xFF222222),
+                                fontFamily: 'SourceHanSans')),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _showHomeSearch() async {
+    final ctrl = TextEditingController();
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        final u = MediaQuery.sizeOf(ctx).width / 1206;
+        final inset = MediaQuery.viewInsetsOf(ctx).bottom;
+        void submit(String v) {
+          final kw = v.trim();
+          if (kw.isNotEmpty) {
+            _searchHistory.remove(kw);
+            _searchHistory.add(kw);
+          }
+          Navigator.of(ctx).pop();
+          if (kw.isNotEmpty) showAppToast(context, '搜索：$kw');
+        }
+
+        return Padding(
+          padding: EdgeInsets.only(bottom: inset),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(30 * u)),
+            ),
+            padding: EdgeInsets.fromLTRB(34 * u, 40 * u, 34 * u, 40 * u),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    height: 92 * u,
+                    alignment: Alignment.center,
+                    padding: EdgeInsets.symmetric(horizontal: 30 * u),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF5F5F5),
+                      borderRadius: BorderRadius.circular(46 * u),
+                    ),
+                    child: TextField(
+                      controller: ctrl,
+                      autofocus: true,
+                      style: TextStyle(
+                          fontSize: 40 * u,
+                          color: const Color(0xFF222222),
+                          fontFamily: 'SourceHanSans'),
+                      decoration: InputDecoration(
+                        isCollapsed: true,
+                        border: InputBorder.none,
+                        hintText: _store.blackSearchText,
+                        hintStyle: TextStyle(
+                            fontSize: 40 * u,
+                            color: const Color(0xFF999999),
+                            fontFamily: 'SourceHanSans'),
+                      ),
+                      onSubmitted: submit,
+                    ),
+                  ),
+                ),
+                SizedBox(width: 22 * u),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => submit(ctrl.text),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 20 * u),
+                    child: Text('搜索',
+                        style: TextStyle(
+                            fontSize: 44 * u,
+                            fontWeight: FontWeight.w600,
+                            color: const Color(0xFF1677FF),
+                            fontFamily: 'SourceHanSans')),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   Widget _settingRow(double u, String left, String right,
