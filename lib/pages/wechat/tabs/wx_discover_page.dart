@@ -81,19 +81,19 @@ class WxDiscoverPage extends StatelessWidget {
                         onTap: () => _goMoments(context)),
                   ]),
                   _group(context, [
-                    _D(RImg.iconVideo, '视频号'),
+                    _D(RImg.iconVideo, '视频号', showArrow: false),
                     _D(RImg.iconFindLiveBg, '直播'),
                   ]),
                   _group(context, [
                     _D(RImg.icWxScan, '扫一扫'),
-                    _D(RImg.icWxFindShake, '摇一摇'),
+                    _D(RImg.icWxFindShake, '听一听'),
                   ]),
                   _group(context, [
                     _D(RImg.icWxFindLook, '看一看'),
                     _D(RImg.icWxFindSearch, '搜一搜'),
                   ]),
                   _group(context, [
-                    _D(RImg.icWxFindNear, '附近'),
+                    _D(RImg.icWxFindNear, '附近的人'),
                   ]),
                   _group(context, [
                     _D(RImg.iconEshop, '购物'),
@@ -139,7 +139,8 @@ class _D {
   final String icon;
   final String label;
   final VoidCallback? onTap;
-  _D(this.icon, this.label, {this.onTap});
+  final bool showArrow;
+  _D(this.icon, this.label, {this.onTap, this.showArrow = true});
 }
 
 class _DiscoverRow extends StatelessWidget {
@@ -164,8 +165,12 @@ class _DiscoverRow extends StatelessWidget {
             Row(
               children: [
                 const SizedBox(width: 15),
-                Image.asset(data.icon,
-                    width: 18, height: 18, fit: BoxFit.contain),
+                if (data.label == '听一听')
+                  const Icon(Icons.music_note,
+                      size: 20, color: Color(0xFFFA5151))
+                else
+                  Image.asset(data.icon,
+                      width: 18, height: 18, fit: BoxFit.contain),
                 const SizedBox(width: 15),
                 Expanded(
                   child: Text(data.label,
@@ -192,11 +197,14 @@ class _DiscoverRow extends StatelessWidget {
                       );
                     },
                   ),
-                Padding(
-                  padding: const EdgeInsets.only(right: 14),
-                  child: Image.asset(RImg.iconArrawRight,
-                      width: 6, height: 12, fit: BoxFit.contain),
-                ),
+                if (data.showArrow)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 14),
+                    child: Image.asset(RImg.iconArrawRight,
+                        width: 6, height: 12, fit: BoxFit.contain),
+                  )
+                else
+                  const SizedBox(width: 14),
               ],
             ),
             if (showDivider)

@@ -104,7 +104,7 @@ class _WxMainPageState extends State<WxMainPage> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             // 原 v_space1
-                            const SizedBox(height: 5),
+                            const SizedBox(height: 1.3),
                             // 原 iv_img centerInside（+ tab 未读角标）
                             Stack(
                               clipBehavior: Clip.none,

@@ -82,7 +82,11 @@ class MomentItem {
     if (diffYear || diffMonth || (diffDay && now.day - t.day > 1)) {
       return '${t.year}年${t.month}月${t.day}日 ${_hm(t)}';
     }
-    if (diffDay) return '昨天 ${_hm(t)}';
+    if (diffDay) {
+      final d = now.day - t.day;
+      if (d == 1) return '1天前';
+      return '昨天 ${_hm(t)}';
+    }
     if (t.hour != now.hour) return '${now.hour - t.hour}小时前 ${_hm(t)}';
     final mins = now.minute - t.minute;
     return '${mins < 1 ? 1 : mins}分钟前 ${_hm(t)}';

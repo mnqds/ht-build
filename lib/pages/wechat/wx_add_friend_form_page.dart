@@ -11,6 +11,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_new_edit_dialog.dart';
 import 'wx_create_dialogs.dart';
+import 'wx_friend_profile_page.dart';
 
 /// 添加朋友（原版星图 MuMu 实测 2026-12-19）：
 /// 白底；导航「添加朋友」18sp Medium 居中，右「批量添加」17sp，返回箭头同 wxNavBack；
@@ -38,6 +39,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
   String _verify = '随机';
   String _fixedSource = '';
   String _fixedNote = '';
+  String _error = '';
 
   static const _verifyOptions = [
     '随机',
@@ -277,7 +279,8 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
     final nicks = nicknames.isNotEmpty ? nicknames : null;
     final reals = realNames.isNotEmpty ? realNames : null;
     final adds = addresses.isNotEmpty ? addresses : null;
-    if (nicks == null || reals == null || adds == null) {
+    final rms = remarks.isNotEmpty ? remarks : null;
+    if (nicks == null || reals == null || adds == null || rms == null) {
       ensureNicknamesLoaded();
     }
     final nick = nicks != null && nicks.isNotEmpty
@@ -288,12 +291,16 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
         : '张三';
     final addr =
         adds != null && adds.isNotEmpty ? adds[rnd.nextInt(adds.length)] : '广东 深圳';
+    final rm = rms != null && rms.isNotEmpty ? rms[rnd.nextInt(rms.length)] : '';
+    const wxChars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    final wxid = 'x${List.generate(12, (_) => wxChars[rnd.nextInt(wxChars.length)]).join()}';
     setState(() {
+      _error = '';
       _avatar = randomAvatars[rnd.nextInt(randomAvatars.length)];
       _nick.text = nick;
       _gender = rnd.nextBool() ? '男' : '女';
-      _wxid.text = 'wxid_${(100000 + rnd.nextInt(899999))}abc';
-      _remark.text = rnd.nextBool() ? nick : '';
+      _wxid.text = wxid;
+      _remark.text = rm;
       _realname.text = real;
       _phone.text = '1${[3, 5, 7, 8, 9][rnd.nextInt(5)]}${(rnd.nextInt(900000000) + 100000000)}';
       _region.text = addr;
@@ -326,41 +333,39 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
     });
   }
 
-  void _confirm() {
+  Future<void> _confirm() async {
     HapticFeedback.selectionClick();
     if (_avatar.isEmpty) {
-      showAppToast(context, '请选择头像');
+      setState(() => _error = '请选择头像');
       return;
     }
     final nick = _nick.text.trim();
     if (nick.isEmpty) {
-      showAppToast(context, '请输入昵称');
+      setState(() => _error = '请输入昵称');
       return;
     }
     if (_gender == null) {
-      showAppToast(context, '请选择性别');
+      setState(() => _error = '请选择性别');
       return;
     }
     final wxid = _wxid.text.trim();
     if (wxid.isEmpty) {
-      showAppToast(context, '请输入微信号');
+      setState(() => _error = '请输入微信号');
       return;
     }
+    setState(() => _error = '');
     final ts = DateTime.now().millisecondsSinceEpoch;
     final src = _fixedSource.isNotEmpty
         ? _fixedSource
         : (_verify == '随机' ? '来自手机号搜索' : _verify);
-    final note = _fixedNote.isNotEmpty
-        ? _fixedNote
-        : (['我是$nick', '来自手机号搜索', '来自微信号搜索'].contains(_verify)
-            ? '我是$nick'
-            : '我是$nick');
+    final note = _fixedNote.isNotEmpty ? _fixedNote : '我是$nick';
+    final remark = _remark.text.trim();
     final c = Contact(
       id: 'gen_add_$ts',
       name: nick,
       avatar: _avatar,
       wxId: wxid,
-      nickName: _remark.text.trim().isEmpty ? null : _remark.text.trim(),
+      nickName: remark.isEmpty ? null : remark,
       realName: _realname.text.trim().isEmpty ? null : _realname.text.trim(),
       phone: _phone.text.trim().isEmpty ? null : _phone.text.trim(),
       region: _region.text.trim().isEmpty ? null : _region.text.trim(),
@@ -368,12 +373,88 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
       applyNote: note,
       source: src,
       addTime: '2026年12月',
-      isAdded: false,
+      isAdded: true,
       inThreeDay: true,
     );
     WxChatStore.instance.addNewFriend(c);
-    Navigator.of(context).pop(true);
-    showAppToast(context, '已发送添加请求');
+    // 原版：确认后弹出「添加好友“备注名”成功」对话框
+    final act = await showAppDialog<String>(
+      context: context,
+      barrierColor: const Color(0x66000000),
+      builder: (ctx) => Dialog(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            color: dcCard,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 16, vertical: 30),
+                  child: Text('添加好友“${c.displayName}”成功',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: 17,
+                          height: 1.3,
+                          fontWeight: FontWeight.w500,
+                          color: dc(0xFF111111),
+                          fontFamily: 'SourceHanSans')),
+                ),
+                Container(height: 0.5, color: dc(0xFFE5E5E5)),
+                SizedBox(
+                  height: 50,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => Navigator.of(ctx).pop('back'),
+                          child: Center(
+                            child: Text('返回',
+                                style: TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w500,
+                                    color: dc(0xFF111111),
+                                    fontFamily: 'SourceHanSans')),
+                          ),
+                        ),
+                      ),
+                      Container(width: 0.5, color: dc(0xFFE5E5E5)),
+                      Expanded(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => Navigator.of(ctx).pop('view'),
+                          child: Center(
+                            child: Text('查看好友信息',
+                                style: TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w500,
+                                    color: dc(0xFF576B95),
+                                    fontFamily: 'SourceHanSans')),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (act == 'view') {
+      Navigator.of(context).pushReplacement(
+        AppPageRoute(builder: (_) => WxFriendProfilePage(contact: c)),
+      );
+    } else {
+      Navigator.of(context).pop(true);
+    }
   }
 
   @override
@@ -500,7 +581,19 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
               value: _verify,
               onTap: _pickVerify,
             ),
-            const SizedBox(height: 38.3),
+            if (_error.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              Center(
+                child: Text(_error,
+                    style: TextStyle(
+                        fontSize: 15,
+                        height: 1.2,
+                        color: dc(0xFFFF4B4B),
+                        fontFamily: 'SourceHanSans')),
+              ),
+              const SizedBox(height: 12),
+            ] else
+              const SizedBox(height: 38.3),
             Center(
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,

@@ -144,7 +144,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 4),
                               child: Text('¥',
                                   style: const TextStyle(
-                                      fontSize: 25,
+                                      fontSize: 27,
                                       fontWeight: FontWeight.w700,
                                       color: Colors.white,
                                       height: 1.0,
@@ -153,7 +153,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                             const SizedBox(width: 2),
                             Text(_moneyText,
                                 style: const TextStyle(
-                                    fontSize: 40,
+                                    fontSize: 44,
                                     fontWeight: FontWeight.w700,
                                     color: Colors.white,
                                     height: 1.0,
@@ -216,6 +216,8 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                       yuan: '2元',
                     ),
                     const SizedBox(height: 8.3),
+                    _zqbCard(context),
+                    const SizedBox(height: 8.3),
                     _couponCard(
                       context,
                       icon: Icons.flight_takeoff,
@@ -249,7 +251,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 54),
                   ],
                 ),
               ),
@@ -340,7 +342,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                       fontSize: 17,
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w500,
                                       color: Color(0xFF111111),
                                       fontFamily: 'SourceHanSans')),
                             ),
@@ -384,6 +386,91 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 中间卡片：周期宝银行托管（原版转账成功页第二张卡）
+  Widget _zqbCard(BuildContext context) {
+    return Container(
+      height: 70,
+      margin: const EdgeInsets.symmetric(horizontal: 12.7),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            alignment: Alignment.center,
+            decoration: const BoxDecoration(
+              color: Color(0xFFFF8A00),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.savings, size: 20, color: Colors.white),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('周期宝银行托管',
+                    style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF222222),
+                        fontFamily: 'SourceHanSans')),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 4, vertical: 1.5),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFE9E2),
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                      child: const Text('周期宝',
+                          style: TextStyle(
+                              fontSize: 12,
+                              color: Color(0xFFFF6A3D),
+                              fontFamily: 'SourceHanSans')),
+                    ),
+                    const SizedBox(width: 6),
+                    const Text('五年定投记录可查',
+                        style: TextStyle(
+                            fontSize: 12.5,
+                            color: Color(0xFF999999),
+                            fontFamily: 'SourceHanSans')),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => showAppToast(context, '周期宝银行托管'),
+            child: Container(
+              width: 57,
+              height: 25,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: const Color(0xFFFA2C2C),
+                borderRadius: BorderRadius.circular(13),
+              ),
+              child: const Text('去看看',
+                  style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                      fontFamily: 'SourceHanSans')),
             ),
           ),
         ],

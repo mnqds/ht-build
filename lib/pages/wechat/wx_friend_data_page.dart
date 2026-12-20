@@ -223,17 +223,8 @@ class _WxFriendDataPageState extends State<WxFriendDataPage> {
                   _section('更多信息', 35.7),
                   _row('我和他的共同群聊', '0个',
                       valueColor: 0xFF191919, chevron: false),
-                  _row('签名', _c.sign ?? '',
-                      valueColor: 0xFF737373,
-                      chevron: false,
-                      onTap: () => _edit(
-                            title: '签名',
-                            initial: _c.sign ?? '',
-                            maxLength: 60,
-                            apply: (c, v) => c.copyWith(sign: v),
-                          )),
                   Container(height: 7.3, color: dc(0xFFEDEDED)),
-                  _row('来源', _c.source ?? '来自手机号搜索',
+                  _row('来源', _sourceLabel(_c.source),
                       valueColor: 0xFF737373, chevron: false),
                   _row('添加时间', _c.addTime ?? '2026年09月',
                       valueColor: 0xFF737373,
@@ -247,6 +238,17 @@ class _WxFriendDataPageState extends State<WxFriendDataPage> {
         ),
       ),
     );
+  }
+
+  static String _sourceLabel(String? src) {
+    final s = (src ?? '').trim();
+    if (s.isEmpty || s.contains('手机号')) return '对方通过搜索手机号添加';
+    if (s.contains('微信号') || s == '来自微信号搜索') return '对方通过搜索微信号添加';
+    if (s.contains('QQ')) return '对方通过搜索QQ号添加';
+    if (s.contains('群聊')) return '对方通过群聊添加';
+    if (s.contains('通讯录')) return '对方通过手机通讯录添加';
+    if (s.contains('名片')) return '对方通过名片添加';
+    return s;
   }
 
   Widget _section(String label, double height) {

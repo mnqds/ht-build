@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_merchant_service_page.dart';
-import 'zfb_transfer_page.dart';
+import 'zfb_merchant_transfer_page.dart';
 import 'zfb_wealth_parts.dart';
 
 /// 小支首页 → 收付款。
@@ -719,7 +719,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
           .push(AppPageRoute(builder: (_) => const ZfbMerchantServicePage()));
     } else if (label == '转账') {
       Navigator.of(context)
-          .push(AppPageRoute(builder: (_) => const ZfbTransferPage()));
+          .push(AppPageRoute(builder: (_) => const ZfbMerchantTransferPage()));
     }
   }
 

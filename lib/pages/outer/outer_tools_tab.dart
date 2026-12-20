@@ -9,6 +9,7 @@ import '../home/my_wallet_page.dart';
 import '../home/video_watermark_page.dart';
 import '../wechat/wx_add_friend_page.dart';
 import '../wechat/wx_moments_page.dart';
+import 'outer_collect_sound_page.dart';
 import 'outer_ui.dart';
 
 /// 外层「工具」Tab：渐变大标题 + 搜索 + 分类筛选 + 常用 + 分组工具清单。
@@ -60,6 +61,10 @@ class _OuterToolsTabState extends State<OuterToolsTab> {
             icon: Icons.video_library_rounded,
             grad: kOuterGradViolet,
             onTap: () => _open(context, const VideoWatermarkPage())),
+        _ToolEntry('模拟收款声音', '多种收款语音装逼效果', '整蛊模拟',
+            icon: Icons.campaign_rounded,
+            grad: kOuterGradPink,
+            onTap: () => _open(context, const OuterCollectSoundPage())),
         _ToolEntry('模拟来电', '自定义来电界面', '整蛊模拟',
             icon: Icons.phone_in_talk_rounded,
             grad: kOuterGradIndigo,

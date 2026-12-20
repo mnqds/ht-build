@@ -21,6 +21,7 @@ import '../wx_trans_helper_manage_page.dart';
 import '../wx_set_background_page.dart';
 import '../wx_wechat_pay_page.dart';
 import '../wx_create_dialogs.dart';
+import '../wx_plus_menu.dart';
 import '../../../res/app_transitions.dart';
 
 class WxChatListPage extends StatelessWidget {
@@ -47,8 +48,7 @@ class WxChatListPage extends StatelessWidget {
                       Center(
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
-                          onTap: () =>
-                              showAppToast(context, '点击页面头部可批量添加聊天'),
+                          onTap: () => _showAddMenu(context),
                           child: ListenableBuilder(
                             listenable: WxChatStore.instance,
                             builder: (_, __) {
@@ -82,7 +82,7 @@ class WxChatListPage extends StatelessWidget {
                                           builder: (_) =>
                                               const WxSearchPage()))),
                             _topIcon(context, 'plus', 11,
-                                () => _showAddMenu(context)),
+                                () => showWxPlusMenu(context)),
                           ],
                         ),
                       ),
@@ -119,12 +119,17 @@ class WxChatListPage extends StatelessWidget {
                     Expanded(
                       child: ListView.builder(
                         padding: EdgeInsets.zero,
-                        itemCount: ordered.length,
-                        itemBuilder: (ctx, i) => _SessionRow(
-                          session: ordered[i],
-                          bg: ordered[i].pinned ? _pinnedBg : dcCard,
-                          onTap: () => _openDetail(context, ordered[i]),
-                        ),
+                        itemCount: ordered.length + (ordered.isEmpty ? 0 : 1),
+                        itemBuilder: (ctx, i) {
+                          if (i == ordered.length) {
+                            return const _BatchAddHint();
+                          }
+                          return _SessionRow(
+                            session: ordered[i],
+                            bg: ordered[i].pinned ? _pinnedBg : dcCard,
+                            onTap: () => _openDetail(context, ordered[i]),
+                          );
+                        },
                       ),
                     ),
                   ],
@@ -175,19 +180,19 @@ class WxChatListPage extends StatelessWidget {
     if (text == null) return const SizedBox.shrink();
     // 原版星图实测：高 51.3dp，底色 #EAEAEA，图标+文案整体左 31dp，#666666 16sp
     return Container(
-      height: 51.3,
+      height: 50.0,
       color: dc(0xFFEAEAEA),
       child: Row(
         children: [
           const SizedBox(width: 31),
-          Image.asset(RImg.iconComputer, width: 19, height: 19),
+          Image.asset(RImg.iconComputer, width: 19.7, height: 19.7),
           const SizedBox(width: 22),
           Text(
             text,
             style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
-              color: dc(0xFF666666),
+              fontSize: 15.2,
+              fontWeight: FontWeight.w400,
+              color: dc(0xFF888888),
               fontFamily: 'SourceHanSans',
             ),
           ),
@@ -263,18 +268,18 @@ class _SessionRow extends StatelessWidget {
       // 头像与文字间距 12dp，分割线自文字左缘（75dp）起
       child: Container(
         color: bg,
-        padding: const EdgeInsets.symmetric(vertical: 12.65),
+        padding: const EdgeInsets.symmetric(vertical: 11.83),
         child: Stack(
           clipBehavior: Clip.none,
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(width: 16),
-                // 头像 + 角标（47dp）
+                const SizedBox(width: 14.3),
+                // 头像 + 角标（48.7dp）
                 SizedBox(
-                  width: 47,
-                  height: 47,
+                  width: 48.7,
+                  height: 48.7,
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
@@ -282,7 +287,7 @@ class _SessionRow extends StatelessWidget {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(4),
                           child: session.isGroup && avatars.length > 1
-                              ? WxNineGridAvatar(avatars: avatars, size: 47)
+                              ? WxNineGridAvatar(avatars: avatars, size: 48.7)
                               : avatarImage(c.avatar, fit: BoxFit.cover),
                         ),
                       ),
@@ -298,7 +303,7 @@ class _SessionRow extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 11.5),
                 // 文本列（约束到头像上下缘垂直居中）
                 Expanded(
                   child: Column(
@@ -308,7 +313,9 @@ class _SessionRow extends StatelessWidget {
                       // ll_name：tv_name 15sp + img_state 16×16 marginStart4；
                       // tv_time 11sp 独立约束右上（marginEnd14）→ Row+Spacer 在
                       // 部分机型上未贴右，改 Stack+Positioned 物理钉死右对齐
-                      Stack(
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2.4),
+                        child: Stack(
                         children: [
                           // 名字区右侧预留 80 避让时间文字
                           Padding(
@@ -321,12 +328,10 @@ class _SessionRow extends StatelessWidget {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      fontSize: 17,
+                                      fontSize: 18,
                                       height: 1.2,
                                       fontWeight: FontWeight.w500,
-                                      color: c.blueName
-                                          ? dc(0xFF576B95)
-                                          : dc(0xFF1A1A1A),
+                                      color: dc(0xFF111111),
                                       fontFamily: 'WeChatSans',
                                       fontFamilyFallback: const [
                                         'SourceHanSans'
@@ -362,7 +367,7 @@ class _SessionRow extends StatelessWidget {
                                     ? wxListTime(context, session.lastUpdate!)
                                     : session.timeText,
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 10.5,
                                   color: dc(0xFFB0B0B0),
                                   fontFamily: 'WeChatSans',
                                   fontFamilyFallback: const ['SourceHanSans'],
@@ -371,8 +376,9 @@ class _SessionRow extends StatelessWidget {
                             ),
                           ),
                         ],
+                        ),
                       ),
-                      const SizedBox(height: 9.5),
+                      const SizedBox(height: 7.0),
                       // tv_content：12sp marginEnd20 singleLine；
                       // 转账摘要「[转账]」前缀为红色（对标原版列表）
                       Padding(
@@ -387,9 +393,9 @@ class _SessionRow extends StatelessWidget {
             // 底部分割线（line：1px marginStart8 自头像右缘起 = 12+43+8=63，
             // 约束条目真实底部 → bottom:-10 补回 padding 偏移）
             Positioned(
-              left: 75,
+              left: 73.7,
               right: 0,
-              bottom: -12.65,
+              bottom: -11.83,
               child: SizedBox(height: 0.5, child: ColoredBox(color: dc(0xFFF0F0F0))),
             ),
           ],
@@ -401,7 +407,7 @@ class _SessionRow extends StatelessWidget {
   /// 摘要：草稿红色；转账「[转账]」红色前缀 + 状态文案灰色（对标原版列表）
   Widget _digestText(ChatSession session) {
     final textStyle = TextStyle(
-      fontSize: 13,
+      fontSize: 14,
       height: 1.2,
       color: dc(0xFF9A9A9A),
       fontFamily: 'WeChatSans',
@@ -1035,4 +1041,57 @@ class _CirclePlusPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _CirclePlusPainter oldDelegate) =>
       oldDelegate.color != color;
+}
+
+/// 会话列表底部提示胶囊（原版：点击页面头部可批量添加聊天，可点 × 关闭）
+class _BatchAddHint extends StatefulWidget {
+  const _BatchAddHint();
+
+  @override
+  State<_BatchAddHint> createState() => _BatchAddHintState();
+}
+
+class _BatchAddHintState extends State<_BatchAddHint> {
+  bool _closed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    if (_closed) return const SizedBox.shrink();
+    const green = Color(0xFF07A653);
+    return Padding(
+      padding: const EdgeInsets.only(top: 17, bottom: 12),
+      child: Center(
+        child: Container(
+          height: 29.7,
+          padding: const EdgeInsets.only(left: 14, right: 9),
+          decoration: BoxDecoration(
+            color: const Color(0xFFDFF5E7),
+            borderRadius: BorderRadius.circular(14.85),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('点击页面头部可批量添加聊天',
+                  style: TextStyle(
+                    fontSize: 13.6,
+                    height: 1.1,
+                    fontWeight: FontWeight.w500,
+                    color: green,
+                    fontFamily: 'SourceHanSans',
+                  )),
+              const SizedBox(width: 5),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => setState(() => _closed = true),
+                child: const Padding(
+                  padding: EdgeInsets.all(3),
+                  child: Icon(Icons.close, size: 15, color: green),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

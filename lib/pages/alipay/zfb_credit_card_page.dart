@@ -361,22 +361,26 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
           top: P(515),
           width: P(372),
           height: P(115),
-          child: Container(
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: Colors.black,
-              borderRadius: BorderRadius.circular(P(57.5)),
-            ),
-            child: Padding(
-              padding: EdgeInsets.only(bottom: P(10)),
-              child: Text(
-                '去还款',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: P(44),
-                  height: 1.0,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: _font,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _editAndSave('修改按钮文案', _payBtn, (v) => _payBtn = v),
+            child: Container(
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: Colors.black,
+                borderRadius: BorderRadius.circular(P(57.5)),
+              ),
+              child: Padding(
+                padding: EdgeInsets.only(bottom: P(10)),
+                child: Text(
+                  _payBtn,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: P(44),
+                    height: 1.0,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: _font,
+                  ),
                 ),
               ),
             ),
@@ -983,14 +987,18 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
             Positioned(
               left: P(231),
               top: P(54),
-              child: Text(
-                '还款满1800.00元减6元',
-                style: TextStyle(
-                  color: _stripText,
-                  fontSize: P(41),
-                  height: 1.0,
-                  fontWeight: FontWeight.w500,
-                  fontFamily: _font,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _editAndSave('修改减免金额', _reduce, (v) => _reduce = v),
+                child: Text(
+                  '还款满1800.00元减$_reduce元',
+                  style: TextStyle(
+                    color: _stripText,
+                    fontSize: P(41),
+                    height: 1.0,
+                    fontWeight: FontWeight.w500,
+                    fontFamily: _font,
+                  ),
                 ),
               ),
             ),

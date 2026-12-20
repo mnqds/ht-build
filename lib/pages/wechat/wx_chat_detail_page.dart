@@ -1187,7 +1187,8 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 17,
+                          fontSize: 17.5,
+                          fontWeight: FontWeight.w500,
                           color: C.wxNavTitle,
                           fontFamily: 'WeChatSans',
                           fontFamilyFallback: ['SourceHanSans'],
@@ -1197,7 +1198,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                   ),
                 ),
                 Positioned(
-                  left: 5,
+                  left: 6.7,
                   top: 0,
                   bottom: 0,
                   child: Center(
@@ -1207,7 +1208,8 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                       child: Container(
                         width: 30,
                         height: 35,
-                        padding: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 9.5, vertical: 7),
                         child: Image.asset(da(RImg.icBack),
                             fit: BoxFit.contain),
                       ),
@@ -1215,7 +1217,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                   ),
                 ),
                 Positioned(
-                  right: 6,
+                  right: 10,
                   top: 0,
                   bottom: 0,
                   child: GestureDetector(
@@ -1229,9 +1231,9 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         children: List.generate(
                           3,
                           (_) => Container(
-                            width: 2.74,
-                            height: 2.74,
-                            margin: const EdgeInsets.symmetric(horizontal: 2),
+                            width: 3.67,
+                            height: 3.67,
+                            margin: const EdgeInsets.symmetric(horizontal: 0.94),
                             decoration: const BoxDecoration(
                                 color: Color(0xFF1A1A1A),
                                 shape: BoxShape.circle),

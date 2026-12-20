@@ -10,9 +10,9 @@ class WxProfileStore extends ChangeNotifier {
   WxProfileStore._();
   static final WxProfileStore instance = WxProfileStore._();
 
-  String avatar = RImg.iconWechatDefaultHeadImage;
-  String name = '';
-  String wxId = '';
+  String avatar = RImg.saiAvatarSelf;
+  String name = '账号1';
+  String wxId = 'hello';
   String sign = '';
   String region = '';
   String gender = '';
