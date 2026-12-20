@@ -273,7 +273,7 @@ class _ZfbMerchantBalanceBillDetailPageState
   }
 
   Future<void> _editTime(ZfbBill bill) async {
-    final r = await showWxEditTextDialog(
+    final r = await showZfbEditDialog(
       context,
       title: '修改支付时间',
       hint: '2026-12-12 13:18:37',
@@ -299,7 +299,7 @@ class _ZfbMerchantBalanceBillDetailPageState
   }
 
   Future<void> _editAccount(ZfbBill bill) async {
-    final r = await showWxEditTextDialog(
+    final r = await showZfbEditDialog(
       context,
       title: '修改对方账户',
       hint: '请输入对方账户',
@@ -310,7 +310,7 @@ class _ZfbMerchantBalanceBillDetailPageState
   }
 
   Future<void> _editTxn(ZfbBill bill) async {
-    final r = await showWxEditTextDialog(
+    final r = await showZfbEditDialog(
       context,
       title: '修改交易号',
       hint: '请输入交易号',

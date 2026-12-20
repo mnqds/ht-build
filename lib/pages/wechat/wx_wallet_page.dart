@@ -1,80 +1,98 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import '../../data/wx_wallet_store.dart';
-import '../../res/dark_assets.dart';
+import '../../res/app_transitions.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart';
 import '../../widgets/common/wx_edit_dialog.dart' show showWxEditTextDialog;
+import 'wx_bank_cards_page.dart';
 import 'wx_bill_list_page.dart';
+import 'wx_identity_information_page.dart';
 import 'wx_wallet_detail_history_page.dart';
+import 'wx_recharge_withdraw_pages.dart';
 import 'wx_wallet_through_page.dart';
 
-/// 微信-钱包页（对标 wei_act_wallet.xml + item_wallet.xml）
+/// 微信-钱包（原版星图 MuMu 实测 2026-12-19）：
+/// 导航 #EAEAEA 高 71.7，标题 钱包 18sp Medium #191919，右「账单」16sp；
+/// 页面 bg #EAEAEA；白底两大组：零钱(¥金额)/经营账户/零钱通(收益率0.90%)/银行卡/亲属卡，
+/// 间隔 11.3dp；支付分/支付设置/身份信息/客服中心。行高 52.7dp，图标 22dp（左 15.7），
+/// 标题 17sp Medium 起于 50.7dp，分割线左 50.7 #E5E5E5，箭头 17dp #B2B2B2 右 15。
 class WxWalletPage extends StatelessWidget {
   const WxWalletPage({super.key});
+
+  String _money(int cents) => (cents / 100).toStringAsFixed(2);
+
+  void _todo(BuildContext context, String t) {
+    HapticFeedback.selectionClick();
+    showAppToast(context, '$t（模拟）');
+  }
 
   @override
   Widget build(BuildContext context) {
     return PageAnnotated(
       child: Scaffold(
-        backgroundColor: dc(0xFFEFEFEF),
+        backgroundColor: dc(0xFFEAEAEA),
         body: Column(
           children: [
-            Container(
-              color: dc(0xFFEFEFEF),
+            ColoredBox(
+              color: dc(0xFFEAEAEA),
               child: Column(
                 children: [
-                  StatusBarSpacer(color: dc(0xFFEFEFEF)),
+                  StatusBarSpacer(color: dc(0xFFEAEAEA)),
                   SizedBox(
-                    height: 47,
+                    height: 47.7,
                     child: Stack(
                       children: [
                         Center(
                           child: Text('钱包',
                               style: TextStyle(
-                                  fontSize: 15,
-                                  color: dc(0xFF333333),
+                                  fontSize: 18,
+                                  height: 1.4,
                                   fontWeight: FontWeight.w500,
-                                  fontFamily: 'WeChatSans',
-                                  fontFamilyFallback: ['SourceHanSans'])),
+                                  color: dc(0xFF191919),
+                                  fontFamily: 'SourceHanSans')),
                         ),
                         Positioned(
-                          left: 5,
+                          left: 0,
                           top: 0,
                           bottom: 0,
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
-                            onTap: () => Navigator.maybePop(context),
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              Navigator.maybePop(context);
+                            },
                             child: Container(
-                              width: 40,
-                              padding:
-                                  const EdgeInsets.only(left: 5, right: 10),
+                              width: 52,
                               alignment: Alignment.centerLeft,
-                              child: Image.asset(da(RImg.icBack),
-                                  height: 18, fit: BoxFit.contain),
+                              padding: const EdgeInsets.only(left: 16),
+                              child: Image.asset(RImg.wxNavBack,
+                                  width: 21, height: 21, fit: BoxFit.contain),
                             ),
                           ),
                         ),
                         Positioned(
-                          right: 6,
+                          right: 0,
                           top: 0,
                           bottom: 0,
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
-                            onTap: () => Navigator.of(context).push(
-                              AppPageRoute(
-                                  builder: (_) => const WxBillListPage()),
-                            ),
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              Navigator.of(context).push(AppPageRoute(
+                                  builder: (_) => const WxBillListPage()));
+                            },
                             child: Container(
                               alignment: Alignment.center,
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 8),
+                              padding: const EdgeInsets.only(left: 10, right: 8),
                               child: Text('账单',
                                   style: TextStyle(
-                                      fontSize: 17,
-                                      color: dc(0xFF333333),
+                                      fontSize: 15.5,
+                                      height: 1.4,
+                                      color: dc(0xFF191919),
                                       fontFamily: 'SourceHanSans')),
                             ),
                           ),
@@ -97,12 +115,9 @@ class WxWalletPage extends StatelessWidget {
                         context,
                         icon: RImg.iconWechatMinePay0,
                         title: '零钱',
-                        bigIcon: true,
                         amount: '¥${_money(s.changeBalance)}',
                         onTap: () => Navigator.of(context).push(
-                          AppPageRoute(
-                              builder: (_) => const WxChangePage()),
-                        ),
+                            AppPageRoute(builder: (_) => const WxChangePage())),
                       ),
                       _row(
                         context,
@@ -114,27 +129,26 @@ class WxWalletPage extends StatelessWidget {
                         context,
                         icon: RImg.iconWechatMinePay1,
                         title: '零钱通',
-                        bigIcon: true,
-                        yieldText: '收益率${s.throughYield.toStringAsFixed(2)}%',
-                        amount: '¥${_money(s.throughBalance)}',
-                        onTap: () => Navigator.of(context).push(
-                          AppPageRoute(
-                              builder: (_) => const WxWalletThroughPage()),
-                        ),
+                        yieldText:
+                            '收益率${s.throughYield.toStringAsFixed(2)}%',
+                        onTap: () => Navigator.of(context).push(AppPageRoute(
+                            builder: (_) => const WxWalletThroughPage())),
                       ),
                       _row(
                         context,
                         icon: RImg.iconWechatMinePay2,
                         title: '银行卡',
-                        onTap: () => _todo(context, '银行卡'),
+                        onTap: () => Navigator.of(context).push(AppPageRoute(
+                            builder: (_) => const WxBankCardsPage())),
                       ),
                       _row(
                         context,
                         icon: RImg.iconWechatMinePay4,
                         title: '亲属卡',
+                        showDivider: false,
                         onTap: () => _todo(context, '亲属卡'),
                       ),
-                      Container(height: 8, color: dc(0xFFEFEFEF)),
+                      Container(height: 11.3, color: dc(0xFFEAEAEA)),
                       _row(
                         context,
                         icon: RImg.iconWechatMinePay3,
@@ -151,7 +165,8 @@ class WxWalletPage extends StatelessWidget {
                         context,
                         icon: RImg.iconWechatMinePay7,
                         title: '身份信息',
-                        onTap: () => _todo(context, '身份信息'),
+                        onTap: () => Navigator.of(context).push(AppPageRoute(
+                            builder: (_) => const WxIdentityInformationPage())),
                       ),
                       _row(
                         context,
@@ -178,100 +193,83 @@ class WxWalletPage extends StatelessWidget {
     String? yieldText,
     String? amount,
     bool showDivider = true,
-    bool bigIcon = false,
     required VoidCallback onTap,
   }) {
-    final iconWidget = Image.asset(
-      icon,
-      width: bigIcon ? 20 : 18,
-      height: bigIcon ? 20 : 18,
-      fit: BoxFit.contain,
-    );
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: onTap,
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap();
+      },
       child: Container(
-        height: 50,
+        height: 52.7,
         color: dcCard,
         child: Stack(
+          alignment: Alignment.centerLeft,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 0),
+              padding: const EdgeInsets.only(left: 15.7, right: 15),
               child: Row(
                 children: [
-                  const SizedBox(width: 15),
-                  // 零钱/零钱通图标加大并稍作压暗（bigIcon）
-                  bigIcon
-                      ? ColorFiltered(
-                          colorFilter: const ColorFilter.matrix([
-                            0.85, 0, 0, 0, 0, //
-                            0, 0.85, 0, 0, 0, //
-                            0, 0, 0.85, 0, 0, //
-                            0, 0, 0, 1, 0, //
-                          ]),
-                          child: iconWidget,
-                        )
-                      : iconWidget,
-                  const SizedBox(width: 15),
+                  Image.asset(icon,
+                      width: 22, height: 22, fit: BoxFit.contain),
+                  const SizedBox(width: 13),
                   Text(title,
                       style: TextStyle(
-                          fontSize: 15,
-                          color: dc(0xFF222222),
-                          fontFamily: 'WeChatSans',
-                          fontFamilyFallback: ['SourceHanSans'])),
+                          fontSize: 17,
+                          height: 1.4,
+                          fontWeight: FontWeight.w500,
+                          color: dc(0xFF191919),
+                          fontFamily: 'SourceHanSans')),
                   if (yieldText != null) ...[
-                    const SizedBox(width: 9),
+                    const SizedBox(width: 8.7),
                     Text(yieldText,
-                        style: const TextStyle(
-                            fontSize: 10,
-                            color: Color(0xFFFA9E3F),
-                            fontWeight: FontWeight.w500,
-                            fontFamily: 'WeChatSans',
-                            fontFamilyFallback: ['SourceHanSans'])),
-                  ],
-                  Expanded(child: Container()),
-                  if (amount != null) ...[
-                    // 余额：对标iOS截图——大一点点、细一点点、颜色浅一点
-                    Text(amount,
                         style: TextStyle(
-                            fontSize: 17,
+                            fontSize: 12,
+                            height: 1.4,
                             fontWeight: FontWeight.w500,
-                            color: dc(0xFF333333),
-                            fontFamily: 'WeChatSans',
-                            fontFamilyFallback: ['SourceHanSans'])),
-                    const SizedBox(width: 8),
+                            color: dc(0xFFFA9E3F),
+                            fontFamily: 'SourceHanSans')),
                   ],
-                  Padding(
-                    padding: const EdgeInsets.only(right: 18),
-                    child: Image.asset(RImg.iconArrawRight,
-                        width: 6, height: 12, fit: BoxFit.contain),
-                  ),
+                  const Spacer(),
+                  if (amount != null) ...[
+                    Transform.translate(
+                      offset: const Offset(0, -3),
+                      child: Text(amount,
+                          style: TextStyle(
+                              fontSize: 15.5,
+                              height: 1.4,
+                              fontWeight: FontWeight.w500,
+                              color: dc(0xFF191919),
+                              fontFamily: 'WeChatSans',
+                              fontFamilyFallback: const ['SourceHanSans'])),
+                    ),
+                    const SizedBox(width: 8.3),
+                  ],
+                  Icon(Icons.chevron_right,
+                      size: 17, color: dc(0xFFB2B2B2)),
                 ],
               ),
             ),
             if (showDivider)
               Positioned(
-                left: 35,
+                left: 50.7,
                 right: 0,
                 bottom: 0,
                 child: SizedBox(
-                    height: 0.5, child: ColoredBox(color: dc(0xFFEDEDED))),
+                    height: 0.5, child: ColoredBox(color: dc(0xFFE5E5E5))),
               ),
           ],
         ),
       ),
     );
   }
-
-  String _money(int cents) => (cents / 100).toStringAsFixed(2);
-
-  void _todo(BuildContext context, String t) {
-    HapticFeedback.selectionClick();
-    showAppToast(context, '$t（模拟）');
-  }
 }
 
-/// 零钱页（对标 wei_act_wallet_detail.xml + WalletDetailActivity）
+/// 零钱页（原版星图 MuMu 实测 2026-12-19）：
+/// 白底；右上「零钱明细」17sp Medium；黄色圆形 ¥ 图标 52.3dp（top 127.3）；
+/// 「我的零钱」17sp Medium；金额 42sp WeChatSans；橙色说明 16.5sp；绿「充值」与
+/// 浅灰「提现」按钮 185.3×49.3dp 圆角 4；底部蓝灰「常见问题」+ 灰色「本服务由财付通提供」。
 class WxChangePage extends StatefulWidget {
   const WxChangePage({super.key});
 
@@ -280,49 +278,12 @@ class WxChangePage extends StatefulWidget {
 }
 
 class _WxChangePageState extends State<WxChangePage> {
-  int? _toCents(String s) {
-    final v = double.tryParse(s);
-    if (v == null) return null;
-    return (v * 100).round();
-  }
-
-  /// 充值（原 WalletDetailActivity$d → withdrawMoneyDialog：balance + amount）
-  Future<void> _recharge() async {
-    final r = await showWxSaveMoneyDialog(context,
-        title: '充值金额', hint: '输入充值金额');
-    if (r == null) return;
-    final cents = _toCents(r);
-    if (r.isEmpty || cents == null || cents <= 0) {
-      showAppToast(context, '请输入金额');
-      return;
-    }
-    WxWalletStore.instance.rechargeChange(cents);
-  }
-
-  /// 提现（原 WalletDetailActivity$f：减余额）
-  Future<void> _withdraw() async {
-    final r = await showWxSaveMoneyDialog(context,
-        title: '提现金额', hint: '输入提现金额');
-    if (r == null) return;
-    final cents = _toCents(r);
-    if (r.isEmpty || cents == null || cents <= 0) {
-      showAppToast(context, '请输入金额');
-      return;
-    }
-    WxWalletStore.instance.withdrawChange(cents);
-  }
-
-  /// 点击橙色描述行 → BottomMenuDialog「编辑文字」
-  /// （对标 WalletDetailActivity.showWalletActionDialog 约 594-608 行；
-  /// 原第二项「开启/关闭冻结状态」本项目无冻结态逻辑，先不实现）
   void _showWalletActionDialog(BuildContext context) {
     showWxBottomMenu(context, items: const ['编辑文字'], onSelected: (i) {
       if (i == 0) _editDescribe(context);
     });
   }
 
-  /// 「编辑文字」→ EditNameDialog「文本内容：」初始值=当前 describe → updateDesc
-  /// （对标 showDescriptionEditDialog 约 581-592 行 + updateDesc 约 611-613 行）
   Future<void> _editDescribe(BuildContext context) async {
     final v = await showWxEditTextDialog(
       context,
@@ -339,33 +300,34 @@ class _WxChangePageState extends State<WxChangePage> {
   Widget build(BuildContext context) {
     return PageAnnotated(
       child: Scaffold(
-        backgroundColor: dc(0xFFF5F5F5),
+        backgroundColor: dcCard,
         body: ListenableBuilder(
           listenable: WxWalletStore.instance,
           builder: (context, _) {
             final cents = WxWalletStore.instance.changeBalance;
             return Column(
               children: [
-                StatusBarSpacer(color: dc(0xFFF5F5F5)),
-                // rl_title：返回 + 右上「零钱明细」
+                StatusBarSpacer(color: dcCard),
                 SizedBox(
-                  height: 50,
+                  height: 47.7,
                   child: Stack(
                     children: [
                       Positioned(
-                        left: 5,
+                        left: 0,
                         top: 0,
                         bottom: 0,
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
-                          onTap: () => Navigator.maybePop(context),
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            Navigator.maybePop(context);
+                          },
                           child: Container(
-                            width: 30,
-                            height: 50,
-                            padding: const EdgeInsets.all(10),
-                            alignment: Alignment.center,
-                            child: Image.asset(da(RImg.icBack),
-                                height: 14, fit: BoxFit.contain),
+                            width: 52,
+                            alignment: Alignment.centerLeft,
+                            padding: const EdgeInsets.only(left: 16),
+                            child: Image.asset(RImg.wxNavBack,
+                                width: 21, height: 21, fit: BoxFit.contain),
                           ),
                         ),
                       ),
@@ -375,16 +337,21 @@ class _WxChangePageState extends State<WxChangePage> {
                         bottom: 0,
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
-                          onTap: () => Navigator.of(context).push(AppPageRoute(
-                              builder: (_) =>
-                                  const WxWalletDetailHistoryPage())),
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            Navigator.of(context).push(AppPageRoute(
+                                builder: (_) =>
+                                    const WxWalletDetailHistoryPage()));
+                          },
                           child: Container(
                             alignment: Alignment.center,
-                            padding: const EdgeInsets.only(right: 6),
-                            child: Text('零钱明细 ',
+                            padding: const EdgeInsets.only(right: 14.7),
+                            child: Text('零钱明细',
                                 style: TextStyle(
-                                    fontSize: 15,
-                                    color: dc(0xFF111111),
+                                    fontSize: 16.5,
+                                    height: 1.4,
+                                    fontWeight: FontWeight.w500,
+                                    color: dc(0xFF191919),
                                     fontFamily: 'SourceHanSans')),
                           ),
                         ),
@@ -392,93 +359,142 @@ class _WxChangePageState extends State<WxChangePage> {
                     ],
                   ),
                 ),
-                // iv_pic 48x48 marginTop 46
-                const SizedBox(height: 46),
-                Image.asset(RImg.iconWechatChange,
-                    width: 48, height: 48, fit: BoxFit.contain),
-                // tv_money_text 15dip marginTop 35
-                const SizedBox(height: 35),
+                const SizedBox(height: 55.6),
+                Container(
+                  width: 52.3,
+                  height: 52.3,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFFFC818),
+                    shape: BoxShape.circle,
+                  ),
+                  alignment: Alignment.center,
+                  child: const Text('¥',
+                      style: TextStyle(
+                          fontSize: 29,
+                          height: 1.0,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.white,
+                          fontFamily: 'WeChatSans')),
+                ),
+                const SizedBox(height: 35.4),
                 Text('我的零钱',
                     style: TextStyle(
-                        fontSize: 15,
-                        color: dc(0xFF222222),
+                        fontSize: 17,
+                        height: 1.2,
+                        fontWeight: FontWeight.w500,
+                        color: dc(0xFF191919),
                         fontFamily: 'SourceHanSans')),
-                // ll_money marginTop 10：¥ 25x43 + 42dip bold
-                const SizedBox(height: 10),
+                const SizedBox(height: 15.1),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
                   children: [
-                    Image.asset(da(RImg.iconMoneySymbol),
-                        width: 25, height: 43, fit: BoxFit.contain),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 2),
-                      child: Text((cents / 100).toStringAsFixed(2),
-                          style: TextStyle(
-                              fontSize: 42,
-                              fontWeight: FontWeight.bold,
-                              color: dc(0xFF222222),
-                              fontFamily: 'WeChatSans',
-                              fontFamilyFallback: ['SourceHanSans'])),
-                    ),
+                    Text('¥',
+                        style: TextStyle(
+                            fontSize: 31,
+                            height: 1.0,
+                            fontWeight: FontWeight.w500,
+                            color: dc(0xFF191919),
+                            fontFamily: 'WeChatSans')),
+                    const SizedBox(width: 2),
+                    Text((cents / 100).toStringAsFixed(2),
+                        style: TextStyle(
+                            fontSize: 47,
+                            height: 1.0,
+                            fontWeight: FontWeight.w500,
+                            color: dc(0xFF191919),
+                            fontFamily: 'WeChatSans')),
                   ],
                 ),
-                // ll_title marginTop 12（宽 dp_0=MATCH_CONSTRAINT 占满整行、可点）：
-                // tv_title 13dp #EDA150（文本 = balance_info.DESCRIBE）+ iv_right 箭头
-                const SizedBox(height: 12),
+                const SizedBox(height: 14.3),
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => _showWalletActionDialog(context),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(WxWalletStore.instance.changeDescribe,
-                            style: TextStyle(
-                                fontSize: 13,
-                                color: dc(0xFFEDA150),
-                                fontFamily: 'SourceHanSans')),
-                        const SizedBox(width: 5),
-                        Icon(Icons.chevron_right,
-                            size: 12, color: dc(0xFFEDA150)),
-                      ],
-                    ),
-                  ),
-                ),
-                const Spacer(),
-                // 充值/提现按钮（原 ic_wallet_detail_button1/2_bg 图片）
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: _recharge,
-                  child: Image.asset(RImg.icWalletDetailButton1Bg,
-                      width: 166, height: 43, fit: BoxFit.fill),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 15),
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: _withdraw,
-                    child: Image.asset(da(RImg.icWalletDetailButton2Bg),
-                        width: 166, height: 46, fit: BoxFit.fill),
-                  ),
-                ),
-                const SizedBox(height: 76),
-                // 底部：常见问题 + 本服务由财付通提供
-                Text('常见问题',
-                    style: TextStyle(
-                        fontSize: 12,
-                        color: dc(0xFF616F95),
-                        fontFamily: 'SourceHanSans')),
-                const SizedBox(height: 10),
-                Padding(
-                  padding: EdgeInsets.only(bottom: 19),
-                  child: Text('本服务由财付通提供',
+                  child: Text(
+                      WxWalletStore.instance.changeDescribe.isEmpty
+                          ? '转入零钱通，能赚又能花'
+                          : WxWalletStore.instance.changeDescribe,
                       style: TextStyle(
-                          fontSize: 11,
-                          color: dc(0xFFA6A6A6),
+                          fontSize: 16,
+                          height: 1.2,
+                          fontWeight: FontWeight.w500,
+                          color: dc(0xFFFF9900),
                           fontFamily: 'SourceHanSans')),
                 ),
+                const SizedBox(height: 207.3),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    Navigator.of(context).push(
+                        AppPageRoute(builder: (_) => const WxRechargePage()));
+                  },
+                  child: Container(
+                    width: 185.3,
+                    height: 49.3,
+                    decoration: BoxDecoration(
+                      color: dc(0xFF07C160),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    alignment: Alignment.center,
+                    child: const Text('充值',
+                        style: TextStyle(
+                            fontSize: 17,
+                            height: 1.4,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.white,
+                            fontFamily: 'SourceHanSans')),
+                  ),
+                ),
+                const SizedBox(height: 15.4),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    Navigator.of(context).push(
+                        AppPageRoute(builder: (_) => const WxWithdrawPage()));
+                  },
+                  child: Container(
+                    width: 185.3,
+                    height: 49.3,
+                    decoration: BoxDecoration(
+                      color: dc(0xFFF2F2F2),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    alignment: Alignment.center,
+                    child: Text('提现',
+                        style: TextStyle(
+                            fontSize: 17,
+                            height: 1.4,
+                            fontWeight: FontWeight.w500,
+                            color: dc(0xFF191919),
+                            fontFamily: 'SourceHanSans')),
+                  ),
+                ),
+                const SizedBox(height: 79.2),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    showAppToast(context, '常见问题（模拟）');
+                  },
+                  child: Text('常见问题',
+                      style: TextStyle(
+                          fontSize: 13.5,
+                          height: 1.4,
+                          fontWeight: FontWeight.w500,
+                          color: dc(0xFF576B95),
+                          fontFamily: 'SourceHanSans')),
+                ),
+                const SizedBox(height: 8.7),
+                Text('本服务由财付通提供',
+                    style: TextStyle(
+                        fontSize: 12,
+                        height: 1.2,
+                        color: dc(0xFF999999),
+                        fontFamily: 'SourceHanSans')),
+                const SizedBox(height: 5),
               ],
             );
           },

@@ -87,6 +87,11 @@ class _ZfbScanPageState extends State<ZfbScanPage> {
   @override
   Widget build(BuildContext context) {
     final u = MediaQuery.sizeOf(context).width / 1206;
+    // 异形屏安全区高于模拟器状态栏(24dp)时，顶部按钮下移差额，避免压到状态栏
+    final extraTop =
+        (MediaQuery.paddingOf(context).top - 24.0).clamp(0.0, 999.0);
+    // 底部 Home Indicator 安全区：底部 tab 抬高，避免贴底
+    final safeBottom = MediaQuery.paddingOf(context).bottom;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -102,7 +107,7 @@ class _ZfbScanPageState extends State<ZfbScanPage> {
 
             // ======== 返回 ========
             Positioned(
-              top: 112 * u,
+              top: 112 * u + extraTop,
               left: 40 * u,
               width: 90 * u,
               height: 82 * u,
@@ -116,7 +121,7 @@ class _ZfbScanPageState extends State<ZfbScanPage> {
 
             // ======== 右上更多 ========
             Positioned(
-              top: 112 * u,
+              top: 112 * u + extraTop,
               right: 26 * u,
               width: 90 * u,
               height: 82 * u,
@@ -124,40 +129,10 @@ class _ZfbScanPageState extends State<ZfbScanPage> {
                   color: Colors.white, size: 52 * u),
             ),
 
-            // ======== 手电筒 ========
-            Positioned(
-              top: 1712 * u,
-              left: 0,
-              right: 0,
-              height: 96 * u,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: _toggleTorch,
-                child: Icon(Icons.flashlight_on_outlined,
-                    color: _torch ? const Color(0xFF1677FF) : Colors.white,
-                    size: 86 * u),
-              ),
-            ),
-            Positioned(
-              top: 1872 * u,
-              left: 0,
-              right: 0,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: _toggleTorch,
-                child: Text(_torch ? '轻触关闭' : '轻触照亮',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 36 * u,
-                        fontWeight: FontWeight.w500,
-                        fontFamily: 'SourceHanSans')),
-              ),
-            ),
-
             // ======== 提示文案 ========
+            // 原版实测（1080 截图）：提示文案 ink 位于 1806..1844，无手电筒/示例胶囊
             Positioned(
-              top: 1988 * u,
+              top: 2004 * u,
               left: 0,
               right: 0,
               child: Text('扫二维码/条码/小程序码',
@@ -169,82 +144,10 @@ class _ZfbScanPageState extends State<ZfbScanPage> {
                       fontFamily: 'SourceHanSans')),
             ),
 
-            // ======== 支持的二维码示例 ========
-            Positioned(
-              top: 2155 * u,
-              left: 325 * u,
-              width: 716 * u,
-              height: 183 * u,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(92 * u),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text('支',
-                            style: TextStyle(
-                                color: const Color(0xFF1677FF),
-                                fontSize: 38 * u,
-                                fontWeight: FontWeight.w800,
-                                fontFamily: 'SourceHanSans')),
-                        Container(
-                            width: 3 * u,
-                            height: 34 * u,
-                            margin: EdgeInsets.symmetric(horizontal: 8 * u),
-                            color: const Color(0xFF1677FF)),
-                        Text('Alipay',
-                            style: TextStyle(
-                                color: const Color(0xFF1677FF),
-                                fontSize: 36 * u,
-                                fontWeight: FontWeight.w800,
-                                fontFamily: 'SourceHanSans')),
-                        SizedBox(width: 34 * u),
-                        Container(
-                          width: 42 * u,
-                          height: 42 * u,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFE21B1B),
-                            borderRadius: BorderRadius.circular(8 * u),
-                          ),
-                          alignment: Alignment.center,
-                          child: Text('P',
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 28 * u,
-                                  fontWeight: FontWeight.w800,
-                                  height: 1.0,
-                                  fontFamily: 'SourceHanSans')),
-                        ),
-                        SizedBox(width: 8 * u),
-                        Text('PayPal',
-                            style: TextStyle(
-                                color: const Color(0xFF1A1A1A),
-                                fontSize: 36 * u,
-                                fontWeight: FontWeight.w800,
-                                fontFamily: 'SourceHanSans')),
-                      ],
-                    ),
-                    SizedBox(height: 10 * u),
-                    Text('支持的二维码示例',
-                        style: TextStyle(
-                            color: const Color(0xFF333333),
-                            fontSize: 32 * u,
-                            fontWeight: FontWeight.w500,
-                            fontFamily: 'SourceHanSans')),
-                  ],
-                ),
-              ),
-            ),
-
             // ======== 左下 收付款 ========
             Positioned(
-              top: 2162 * u,
-              left: 51 * u,
+              top: 2146 * u,
+              left: 71 * u,
               width: 143 * u,
               height: 166 * u,
               child: GestureDetector(
@@ -289,8 +192,8 @@ class _ZfbScanPageState extends State<ZfbScanPage> {
 
             // ======== 右下 相册 ========
             Positioned(
-              top: 2162 * u,
-              right: 61 * u,
+              top: 2146 * u,
+              right: 116 * u,
               width: 143 * u,
               height: 166 * u,
               child: Container(
@@ -314,41 +217,50 @@ class _ZfbScanPageState extends State<ZfbScanPage> {
             ),
 
             // ======== 底部 tab ========
+            // 原版实测：扫码中心 x≈307px、下划线 57px 宽；灵光中心 x≈772px；ink 顶 2225
             Positioned(
-              top: 2490 * u,
+              top: 2483 * u - safeBottom,
               left: 0,
               right: 0,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              height: 100 * u,
+              child: Stack(
                 children: [
-                  SizedBox(width: 120 * u),
-                  Column(
-                    children: [
-                      Text('扫码',
-                          style: TextStyle(
+                  Positioned(
+                    left: 343 * u - 60 * u,
+                    width: 120 * u,
+                    child: Column(
+                      children: [
+                        Text('扫码',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                color: const Color(0xFF1677FF),
+                                fontSize: 46 * u,
+                                height: 1.1,
+                                fontWeight: FontWeight.w600,
+                                fontFamily: 'SourceHanSans')),
+                        SizedBox(height: 10 * u),
+                        Container(
+                            width: 64 * u,
+                            height: 7 * u,
+                            decoration: BoxDecoration(
                               color: const Color(0xFF1677FF),
-                              fontSize: 46 * u,
-                              height: 1.1,
-                              fontWeight: FontWeight.w600,
-                              fontFamily: 'SourceHanSans')),
-                      SizedBox(height: 10 * u),
-                      Container(
-                          width: 100 * u,
-                          height: 7 * u,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF1677FF),
-                            borderRadius: BorderRadius.circular(4 * u),
-                          )),
-                    ],
+                              borderRadius: BorderRadius.circular(4 * u),
+                            )),
+                      ],
+                    ),
                   ),
-                  SizedBox(width: 290 * u),
-                  Text('灵光',
-                      style: TextStyle(
-                          color: const Color(0xFF9A9A9A),
-                          fontSize: 46 * u,
-                          height: 1.1,
-                          fontWeight: FontWeight.w500,
-                          fontFamily: 'SourceHanSans')),
+                  Positioned(
+                    left: 862 * u - 60 * u,
+                    width: 120 * u,
+                    child: Text('灵光',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: const Color(0xFF9A9A9A),
+                            fontSize: 46 * u,
+                            height: 1.1,
+                            fontWeight: FontWeight.w500,
+                            fontFamily: 'SourceHanSans')),
+                  ),
                 ],
               ),
             ),

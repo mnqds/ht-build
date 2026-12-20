@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/zfb_theme_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
-import '../../widgets/common/wx_edit_dialog.dart' show showWxEditTextDialog;
+import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_balance_withdraw_success_page.dart';
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
@@ -47,7 +47,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
 
   /// 修改当前选中银行的卡号尾号
   Future<void> _editBankNum() async {
-    final r = await showWxEditTextDialog(context,
+    final r = await showZfbEditDialog(context,
         title: '银行卡号', initial: _numOf(_bankIndex), hint: '请输入银行卡号',
         appendColon: false);
     if (r != null && r.isNotEmpty) {

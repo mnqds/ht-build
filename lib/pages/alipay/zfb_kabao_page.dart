@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
+import '../../widgets/common/ui.dart';
 
 /// 小支首页 → 卡包（新版星图）
 ///
@@ -35,13 +36,16 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
 
   @override
   Widget build(BuildContext context) {
-    final u = MediaQuery.sizeOf(context).width / 1206;
+    final width = MediaQuery.sizeOf(context).width;
+    final u = width / 1206;
+    final v = width / 1080;
+    final extraTop = iosTopExtra(context);
     final children = <Widget>[
-      ..._topTabs(context, u),
+      ..._topTabs(context, v),
       if (_tab == 0) ...[
-        ..._couponChips(u),
-        ..._couponSection(u),
-        ..._recommendSection(u),
+        ..._couponChipsNew(v),
+        ..._couponSectionNew(v),
+        ..._recommendSectionNew(v),
       ] else if (_tab == 1) ...[
         ..._shenquanSection(u),
       ] else if (_tab == 2) ...[
@@ -63,8 +67,15 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
           padding: EdgeInsets.zero,
           child: SizedBox(
             width: double.infinity,
-            height: 2622 * u,
-            child: Stack(children: children),
+            height: (_tab == 0 ? 3400 : 2622) * (_tab == 0 ? v : u) + extraTop,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  top: extraTop,
+                  child: Stack(children: children),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -83,7 +94,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
   ];
   static const List<String> _tabNames = ['我的券', '神券', '会员卡', '票', '证件'];
 
-  List<Widget> _topTabs(BuildContext context, double u) {
+  List<Widget> _topTabsOld(BuildContext context, double u) {
     final list = <Widget>[
       // 返回
       Positioned(
@@ -590,6 +601,696 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  // ==================== 我的券（1080 实屏重排）====================
+  List<Widget> _topTabs(BuildContext context, double v) {
+    final list = <Widget>[
+      Positioned(
+        left: 24 * v,
+        top: 126 * v,
+        width: 68 * v,
+        height: 68 * v,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => Navigator.maybePop(context),
+          child: Center(
+            child: SizedBox(
+              width: 38 * v,
+              height: 38 * v,
+              child: Image.asset(RImg.AliCardbagBack, fit: BoxFit.contain),
+            ),
+          ),
+        ),
+      ),
+    ];
+    const names = ['我的券', '神券', '会员卡', '票', '证件'];
+    const cxs = [183.0, 375.0, 608.0, 758.0, 883.0];
+    for (int i = 0; i < names.length; i++) {
+      final active = _tab == i;
+      final enabled = i <= 3;
+      list.add(Positioned(
+        left: (cxs[i] - 80) * v,
+        top: 120 * v,
+        width: 160 * v,
+        height: 78 * v,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: enabled ? () => setState(() => _tab = i) : null,
+          child: Center(
+            child: Text(
+              names[i],
+              style: TextStyle(
+                fontSize: 44 * v,
+                height: 1.0,
+                fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+                color: active ? _blue : _inkDark,
+                fontFamily: 'SourceHanSans',
+              ),
+            ),
+          ),
+        ),
+      ));
+      if (active) {
+        list.add(Positioned(
+          left: (cxs[i] - 48) * v,
+          top: 184 * v,
+          width: 96 * v,
+          height: 5 * v,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: _blue,
+              borderRadius: BorderRadius.circular(2.5 * v),
+            ),
+          ),
+        ));
+      }
+    }
+    // 神券右侧「团购」角标（原版蓝底白字）
+    list.add(Positioned(
+      left: 440 * v,
+      top: 137 * v,
+      width: 88 * v,
+      height: 40 * v,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: _blue,
+          borderRadius: BorderRadius.circular(8 * v),
+        ),
+        child: Center(
+          child: Text('团购',
+              style: TextStyle(
+                  fontSize: 26 * v,
+                  height: 1.0,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white,
+                  fontFamily: 'SourceHanSans')),
+        ),
+      ),
+    ));
+    // 右侧三点
+    list.add(Positioned(
+      left: 988 * v,
+      top: 157 * v,
+      width: 44 * v,
+      height: 8 * v,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          for (int i = 0; i < 3; i++)
+            Container(
+              width: 8 * v,
+              height: 8 * v,
+              decoration:
+                  const BoxDecoration(color: _inkDark, shape: BoxShape.circle),
+            ),
+        ],
+      ),
+    ));
+    return list;
+  }
+
+  List<Widget> _couponChipsNew(double v) {
+    Widget chip(String label, double cx, double width, Color color,
+        {double size = 36, FontWeight weight = FontWeight.w400}) {
+      return Positioned(
+        left: (cx - width / 2) * v,
+        top: 234 * v,
+        width: width * v,
+        height: 87 * v,
+        child: Center(
+          child: Text(label,
+              style: TextStyle(
+                  fontSize: size * v,
+                  height: 1.0,
+                  fontWeight: weight,
+                  color: color,
+                  fontFamily: 'SourceHanSans')),
+        ),
+      );
+    }
+
+    return [
+      Positioned(
+        left: 47 * v,
+        top: 234 * v,
+        width: 238 * v,
+        height: 87 * v,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: const Color(0xFFD8DDE1),
+            borderRadius: BorderRadius.circular(44 * v),
+          ),
+        ),
+      ),
+      chip('全部(15)', 166, 238, _inkDark, size: 38, weight: FontWeight.w500),
+      chip('碰一下', 400, 150, const Color(0xFF666666)),
+      chip('即将过期', 650, 200, const Color(0xFF666666)),
+      chip('最近领', 893, 160, const Color(0xFFAAB0B6)),
+      Positioned(
+        left: 986 * v,
+        top: 250 * v,
+        width: 50 * v,
+        height: 50 * v,
+        child: Image.asset(RImg.AliCardbagFilter, fit: BoxFit.contain),
+      ),
+    ];
+  }
+
+  Widget _nText(String s, double v, double left, double top, double size,
+      Color color,
+      {FontWeight w = FontWeight.w400, String family = 'SourceHanSans'}) {
+    return Positioned(
+      left: left * v,
+      top: top * v,
+      child: Text(s,
+          style: TextStyle(
+              fontSize: size * v,
+              height: 1.0,
+              fontWeight: w,
+              color: color,
+              fontFamily: family)),
+    );
+  }
+
+  Widget _nChevron(double v, double left, double top,
+      {Color color = const Color(0xFF999999), double size = 20}) {
+    return Positioned(
+      left: left * v,
+      top: top * v,
+      child: Icon(Icons.chevron_right, size: size * v, color: color),
+    );
+  }
+
+  List<Widget> _groupNew(double v, double top, double bottom, String icon,
+      String title) {
+    return [
+      Positioned(
+        left: 36 * v,
+        top: top * v,
+        width: 1008 * v,
+        height: (bottom - top) * v,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(26 * v),
+          ),
+        ),
+      ),
+      Positioned(
+        left: 56 * v,
+        top: (top + 24) * v,
+        width: 46 * v,
+        height: 46 * v,
+        child: Image.asset(icon, fit: BoxFit.contain),
+      ),
+      _nText(title, v, 112, top + 29, 36, _inkDark, w: FontWeight.w600),
+    ];
+  }
+
+  List<Widget> _groupNewCustom(double v, double top, double bottom, String title) {
+    return [
+      Positioned(
+        left: 36 * v,
+        top: top * v,
+        width: 1008 * v,
+        height: (bottom - top) * v,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(26 * v),
+          ),
+        ),
+      ),
+      Positioned(
+        left: 58 * v,
+        top: (top + 26) * v,
+        width: 42 * v,
+        height: 42 * v,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFFFF6B5B), Color(0xFFE53935)],
+            ),
+            borderRadius: BorderRadius.circular(9 * v),
+          ),
+          child: Center(
+            child: Text('¥',
+                style: TextStyle(
+                    fontSize: 26 * v,
+                    height: 1.0,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: 'SourceHanSans')),
+          ),
+        ),
+      ),
+      _nText(title, v, 112, top + 29, 36, _inkDark, w: FontWeight.w600),
+    ];
+  }
+
+  List<Widget> _couponSectionNew(double v) {
+    List<Widget> buildCoupon({
+      required double top,
+      required double height,
+      required Color color,
+      required List<Widget> left,
+      required List<Widget> right,
+      bool willExpire = false,
+      double btnTop = 55,
+    }) {
+      return [
+        Positioned(
+          left: 48 * v,
+          top: top * v,
+          width: 984 * v,
+          height: height * v,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(20 * v),
+            child: ColoredBox(color: color),
+          ),
+        ),
+        Positioned(
+          left: 284 * v,
+          top: (top + 20) * v,
+          width: 2 * v,
+          height: (height - 40) * v,
+          child: _DashedVLine(u: v, height: (height - 40) * v),
+        ),
+        ...left,
+        ...right,
+        Positioned(
+          right: 40 * v,
+          top: (top + 10) * v,
+          child: willExpire
+              ? Container(
+                  width: 104 * v,
+                  height: 32 * v,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFDE0E2),
+                    borderRadius: BorderRadius.circular(8 * v),
+                  ),
+                  child: Text('将过期',
+                      style: TextStyle(
+                          fontSize: 19 * v,
+                          height: 1.0,
+                          color: _red,
+                          fontFamily: 'SourceHanSans')),
+                )
+              : const SizedBox.shrink(),
+        ),
+        Positioned(
+          left: 853 * v,
+          top: (top + btnTop) * v,
+          width: 134 * v,
+          height: 46 * v,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: _red,
+              borderRadius: BorderRadius.circular(23 * v),
+            ),
+            child: Center(
+              child: Text('去使用',
+                  style: TextStyle(
+                      fontSize: 25 * v,
+                      height: 1.0,
+                      color: Colors.white,
+                      fontFamily: 'SourceHanSans')),
+            ),
+          ),
+        ),
+      ];
+    }
+
+    Widget txt(double absLeft, double relTop, double size, Color c,
+        {FontWeight w = FontWeight.w400, String? text, String? s}) {
+      return _couponAbsText(s ?? text ?? '', v, absLeft, relTop, size, c, w: w);
+    }
+
+    List<Widget> lr(double top, double leftAbs, double relTop, double size,
+        Color c, String s,
+        {FontWeight w = FontWeight.w400}) {
+      return [
+        Positioned(
+          left: leftAbs * v,
+          top: (top + relTop) * v,
+          child: Text(s,
+              style: TextStyle(
+                  fontSize: size * v,
+                  height: 1.0,
+                  fontWeight: w,
+                  color: c,
+                  fontFamily: 'SourceHanSans')),
+        ),
+      ];
+    }
+
+    List<Widget> rule(double top, double relTop, double absLeft) => [
+          Positioned(
+            left: absLeft * v,
+            top: (top + relTop) * v,
+            child: Text('规则',
+                style: TextStyle(
+                    fontSize: 22 * v,
+                    height: 1.0,
+                    color: const Color(0xFF999999),
+                    fontFamily: 'SourceHanSans')),
+          ),
+          Positioned(
+            left: (absLeft + 50) * v,
+            top: (top + relTop - 2) * v,
+            child: Icon(Icons.chevron_right,
+                size: 20 * v, color: const Color(0xFF999999)),
+          ),
+        ];
+
+    return [
+      // -------- 组1 碰一下支付 --------
+      ..._groupNew(v, 354, 704, RImg.AliCardbagGroupAlipay, '碰一下支付'),
+      ...buildCoupon(
+        top: 446,
+        height: 231,
+        color: _blueCard,
+        willExpire: true,
+        left: [
+          ...lr(446, 96, 64, 58, _red, '1.8', w: FontWeight.w700),
+          ...lr(446, 196, 96, 26, _red, '元'),
+          ...lr(446, 96, 142, 24, const Color(0xFF999999), '无门槛'),
+        ],
+        right: [
+          ...lr(446, 287, 34, 34, _inkDark, '碰一下支付券', w: FontWeight.w600),
+          ...lr(446, 287, 86, 26, _red, '后天14:00过期'),
+          ...rule(446, 86, 525),
+        ],
+      ),
+      // -------- 组2 其他 --------
+      ..._groupNew(v, 727, 1077, RImg.AliCardbagGroupOther, '其他'),
+      ...buildCoupon(
+        top: 819,
+        height: 230,
+        color: _pink,
+        left: [
+          ...lr(819, 96, 64, 27, _red, '最高优惠'),
+          ...lr(819, 96, 96, 54, _red, '10.18', w: FontWeight.w700),
+          ...lr(819, 252, 124, 26, _red, '元'),
+        ],
+        right: [
+          ...lr(819, 287, 38, 33, _inkDark, '最高10.18元财运红包',
+              w: FontWeight.w600),
+          ...lr(819, 287, 88, 25, const Color(0xFF999999), '11月10日11:32过期'),
+          ...rule(819, 88, 540),
+        ],
+      ),
+      // -------- 组3 外卖红包（两张）--------
+      ..._groupNewCustom(v, 1099, 1749, '外卖红包'),
+      ...buildCoupon(
+        top: 1191,
+        height: 231,
+        color: _pink,
+        willExpire: true,
+        left: [
+          ...lr(1191, 96, 66, 58, _red, '11', w: FontWeight.w700),
+          ...lr(1191, 178, 98, 26, _red, '元'),
+          ...lr(1191, 96, 144, 24, const Color(0xFF999999), '满11元可用'),
+        ],
+        right: [
+          ...lr(1191, 287, 34, 34, _inkDark, '购物红包', w: FontWeight.w600),
+          ...lr(1191, 287, 86, 26, _red, '今天23:59过期'),
+          ...rule(1191, 86, 470),
+        ],
+      ),
+      ...buildCoupon(
+        top: 1446,
+        height: 231,
+        color: _pink,
+        willExpire: true,
+        left: [
+          ...lr(1446, 96, 66, 58, _red, '13', w: FontWeight.w700),
+          ...lr(1446, 178, 98, 26, _red, '元'),
+          ...lr(1446, 96, 144, 24, const Color(0xFF999999), '满16元可用'),
+        ],
+        right: [
+          ...lr(1446, 287, 34, 34, _inkDark, '新人红包', w: FontWeight.w600),
+          ...lr(1446, 287, 86, 26, _red, '今天23:59过期'),
+          ...rule(1446, 86, 470),
+        ],
+      ),
+      // 展开(9张)
+      Positioned(
+        left: 828 * v,
+        top: 1684 * v,
+        width: 202 * v,
+        height: 54 * v,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(27 * v),
+            border: Border.all(color: const Color(0xFFE8E8E8), width: 1 * v),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text('展开(9张)',
+                  style: TextStyle(
+                      fontSize: 24 * v,
+                      height: 1.0,
+                      color: _inkDark,
+                      fontFamily: 'SourceHanSans')),
+              SizedBox(width: 6 * v),
+              SizedBox(
+                width: 20 * v,
+                height: 20 * v,
+                child: Image.asset(RImg.AliCardbagFoldDown,
+                    fit: BoxFit.contain),
+              ),
+            ],
+          ),
+        ),
+      ),
+      // -------- 组4 网商银行·余利宝 --------
+      ..._groupNew(v, 1772, 2122, RImg.AliCardbagGroupBank, '网商银行·余利宝'),
+      ...buildCoupon(
+        top: 1864,
+        height: 230,
+        color: _pink,
+        left: [
+          ...lr(1864, 96, 96, 38, _red, '优惠', w: FontWeight.w600),
+        ],
+        right: [
+          ...lr(1864, 287, 38, 33, _inkDark, '网商账户红包', w: FontWeight.w600),
+          ...lr(1864, 287, 88, 25, const Color(0xFF999999), '11月09日23:59过期'),
+          ...rule(1864, 88, 540),
+        ],
+      ),
+      // -------- 组5 由蚂蚁财富提供 --------
+      ..._groupNew(v, 2144, 2494, RImg.AliCardbagGroupFortune, '由蚂蚁财富提供'),
+      ...buildCoupon(
+        top: 2236,
+        height: 231,
+        color: _pink,
+        left: [
+          ...lr(2236, 96, 96, 38, _red, '优惠', w: FontWeight.w600),
+        ],
+        right: [
+          ...lr(2236, 287, 34, 34, _inkDark, '定投省钱卡', w: FontWeight.w600),
+          ...lr(2236, 287, 86, 25, const Color(0xFF999999), '11月10日11:32过期'),
+          ...rule(2236, 86, 470),
+        ],
+      ),
+    ];
+  }
+
+  Widget _couponAbsText(String s, double v, double absLeft, double relTop,
+      double size, Color c,
+      {FontWeight w = FontWeight.w400}) {
+    return const SizedBox.shrink();
+  }
+
+  List<Widget> _recommendSectionNew(double v) {
+    return [
+      Positioned(
+        left: 0,
+        right: 0,
+        top: 2534 * v,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(width: 60 * v, height: 2 * v, color: _line),
+            SizedBox(width: 14 * v),
+            Container(
+              width: 34 * v,
+              height: 34 * v,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                    colors: [Color(0xFFFF8A65), Color(0xFFFF5252)]),
+                borderRadius: BorderRadius.circular(8 * v),
+              ),
+              child: Text('¥',
+                  style: TextStyle(
+                      fontSize: 22 * v,
+                      height: 1.0,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700)),
+            ),
+            SizedBox(width: 8 * v),
+            Text('推荐好券',
+                style: TextStyle(
+                    fontSize: 30 * v,
+                    height: 1.0,
+                    fontWeight: FontWeight.w600,
+                    color: _inkDark,
+                    fontFamily: 'SourceHanSans')),
+            SizedBox(width: 12 * v),
+            Text('券后更划算',
+                style: TextStyle(
+                    fontSize: 24 * v,
+                    height: 1.0,
+                    color: _gray,
+                    fontFamily: 'SourceHanSans')),
+            SizedBox(width: 14 * v),
+            Container(width: 60 * v, height: 2 * v, color: _line),
+          ],
+        ),
+      ),
+      _recBeige(v, 2590, '出行优惠', '顺风车商家券', '5', '满0.1元可用'),
+      _recBeige(v, 2800, '生活缴费', '生活缴费红包', '1', '无门槛'),
+      _recBeige(v, 3010, '支付宝小荷包', '线上线下通用支付红包', '0.38', '满0.39元可用'),
+    ];
+  }
+
+  Widget _recBeige(double v, double top, String group, String title,
+      String price, String sub) {
+    return Positioned(
+      left: 48 * v,
+      top: top * v,
+      width: 984 * v,
+      height: 194 * v,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(left: 4 * v, bottom: 10 * v),
+            child: Row(
+              children: [
+                Container(
+                  width: 34 * v,
+                  height: 34 * v,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF2B7FF7),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.local_activity,
+                      size: 20 * v, color: Colors.white),
+                ),
+                SizedBox(width: 8 * v),
+                Text(group,
+                    style: TextStyle(
+                        fontSize: 28 * v,
+                        height: 1.0,
+                        fontWeight: FontWeight.w600,
+                        color: _inkDark,
+                        fontFamily: 'SourceHanSans')),
+                const Spacer(),
+                Container(
+                  padding: EdgeInsets.symmetric(
+                      horizontal: 14 * v, vertical: 6 * v),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFF8A00),
+                    borderRadius: BorderRadius.circular(16 * v),
+                  ),
+                  child: Text('立即领取',
+                      style: TextStyle(
+                          fontSize: 20 * v,
+                          height: 1.0,
+                          color: Colors.white,
+                          fontFamily: 'SourceHanSans')),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: 984 * v,
+            height: 138 * v,
+            padding: EdgeInsets.symmetric(horizontal: 20 * v),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                  colors: [Color(0xFFFFF3E2), Color(0xFFFFF8EE)]),
+              borderRadius: BorderRadius.circular(20 * v),
+            ),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 210 * v,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(price,
+                              style: TextStyle(
+                                  fontSize: 48 * v,
+                                  height: 1.0,
+                                  fontWeight: FontWeight.w700,
+                                  color: _red,
+                                  fontFamily: 'SourceHanSans')),
+                          SizedBox(width: 2 * v),
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 8 * v),
+                            child: Text('元',
+                                style: TextStyle(
+                                    fontSize: 24 * v,
+                                    height: 1.0,
+                                    color: _red,
+                                    fontFamily: 'SourceHanSans')),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 8 * v),
+                      Text(sub,
+                          style: TextStyle(
+                              fontSize: 22 * v,
+                              height: 1.0,
+                              color: const Color(0xFF999999),
+                              fontFamily: 'SourceHanSans')),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title,
+                          style: TextStyle(
+                              fontSize: 30 * v,
+                              height: 1.0,
+                              fontWeight: FontWeight.w600,
+                              color: _inkDark,
+                              fontFamily: 'SourceHanSans')),
+                      SizedBox(height: 14 * v),
+                      Text('限部分场景可用',
+                          style: TextStyle(
+                              fontSize: 23 * v,
+                              height: 1.0,
+                              color: const Color(0xFF999999),
+                              fontFamily: 'SourceHanSans')),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

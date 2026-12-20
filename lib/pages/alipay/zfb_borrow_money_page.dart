@@ -3,7 +3,7 @@ import '../../data/zfb_theme_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart' show showWxSaveMoneyDialog;
-import '../../widgets/common/wx_edit_dialog.dart' show showWxEditTextDialog;
+import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_scale.dart';
 
 /// 借呗（zfb_act_borrow_money.xml 数据驱动布局）
@@ -250,7 +250,7 @@ class _ZfbBorrowMoneyPageState extends State<ZfbBorrowMoneyPage> {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () async {
-        final v = await showWxEditTextDialog(
+        final v = await showZfbEditDialog(
           context,
           title: '日利率',
           initial: day,

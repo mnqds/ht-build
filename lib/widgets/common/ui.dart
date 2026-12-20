@@ -273,6 +273,13 @@ class StatusBarSpacer extends StatelessWidget {
   }
 }
 
+/// 顶部安全区相对 Android 24dp 状态栏的额外高度（Android 恒为 0，iOS 异形屏 > 0）。
+/// 用于那些按「状态栏 24dp」写死顶栏坐标、未跟随安全区的页面做整体下移。
+double iosTopExtra(BuildContext context, {double base = 24.0}) {
+  final v = MediaQuery.paddingOf(context).top - base;
+  return v > 0 ? v : 0.0;
+}
+
 /// 微信风格通用导航栏
 /// [height] 标题栏内容高度（不含状态栏）：主页 43/44，聊天页 50
 class WxNavBar extends StatelessWidget {

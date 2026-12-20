@@ -6,7 +6,7 @@ import '../../data/zfb_xiaohebao_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart' show showWxBottomMenu;
-import '../../widgets/common/wx_edit_dialog.dart' show showWxEditTextDialog;
+import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
 import '../../res/app_transitions.dart';
@@ -346,14 +346,14 @@ class _ZfbXiaoHeBaoPageState extends State<ZfbXiaoHeBaoPage> {
       final store = ZfbXiaohebaoStore.instance;
       switch (i) {
         case 0:
-          final r = await showWxEditTextDialog(context,
+          final r = await showZfbEditDialog(context,
               title: '修改小荷包名称',
               initial: store.list[index].name,
               hint: '请输入名称');
           if (r != null) store.rename(index, r);
           break;
         case 1:
-          final r = await showWxEditTextDialog(context,
+          final r = await showZfbEditDialog(context,
               title: '自定义支付宝小荷包金额',
               hint: '请输入金额',
               appendColon: false,
@@ -365,7 +365,7 @@ class _ZfbXiaoHeBaoPageState extends State<ZfbXiaoHeBaoPage> {
           }
           break;
         case 2:
-          final r = await showWxEditTextDialog(context,
+          final r = await showZfbEditDialog(context,
               title: '自定义到账金额',
               hint: '请输入到账金额',
               appendColon: false,
@@ -377,7 +377,7 @@ class _ZfbXiaoHeBaoPageState extends State<ZfbXiaoHeBaoPage> {
           }
           break;
         case 3:
-          final r = await showWxEditTextDialog(context,
+          final r = await showZfbEditDialog(context,
               title: '小荷包收益',
               hint: '请输入收益金额',
               appendColon: false,
@@ -522,7 +522,7 @@ class _ZfbXiaoHeBaoPageState extends State<ZfbXiaoHeBaoPage> {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () async {
-        final r = await showWxEditTextDialog(context,
+        final r = await showZfbEditDialog(context,
             title: '新建荷包',
             hint: '请输入荷包名称',
             appendColon: false);

@@ -55,14 +55,19 @@ class _WxBillStatisticsPageState extends State<WxBillStatisticsPage> {
                   children: [
                     // 月/年 切换
                     SizedBox(
-                      height: 35,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          _tab('月账单', _month, () => setState(() => _month = true)),
-                          const SizedBox(width: 26),
-                          _tab('年账单', !_month, () => setState(() => _month = false)),
-                        ],
+                      height: 42,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            _tab('月账单', _month,
+                                () => setState(() => _month = true)),
+                            const SizedBox(width: 26),
+                            _tab('年账单', !_month,
+                                () => setState(() => _month = false)),
+                          ],
+                        ),
                       ),
                     ),
                     if (_month) const _MonthBill() else const _YearBill(),

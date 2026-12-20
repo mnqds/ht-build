@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/zfb_theme_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
-import '../../widgets/common/wx_edit_dialog.dart' show showWxEditTextDialog;
+import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
 
@@ -131,7 +131,7 @@ class _ZfbZhimaCreditPageState extends State<ZfbZhimaCreditPage> {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () async {
-                    final v = await showWxEditTextDialog(context,
+                    final v = await showZfbEditDialog(context,
                         title: '可用额度',
                         initial: s.blackZhimaQuota,
                         hint: '请输入可用额度');
@@ -158,7 +158,7 @@ class _ZfbZhimaCreditPageState extends State<ZfbZhimaCreditPage> {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () async {
-                    final v = await showWxEditTextDialog(context,
+                    final v = await showZfbEditDialog(context,
                         title: '可享优惠',
                         initial: s.blackZhimaDiscount,
                         hint: '请输入可享优惠');
@@ -185,7 +185,7 @@ class _ZfbZhimaCreditPageState extends State<ZfbZhimaCreditPage> {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () async {
-                    final v = await showWxEditTextDialog(context,
+                    final v = await showZfbEditDialog(context,
                         title: '可用特权',
                         initial: s.blackZhimaPrivilege,
                         hint: '请输入可用特权');

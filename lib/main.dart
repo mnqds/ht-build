@@ -77,12 +77,23 @@ class SocialSimulatorApp extends StatelessWidget {
           color: dark ? const Color(0xFF101112) : const Color(0xFFEDEDED),
           child: AppScale(child: child!),
         );
-        // 预览模式注入 iPhone 状态栏 47 / 底部横条 34，使顶部布局与真机一致
+        // 预览模式按机型注入 iPhone 安全区（刘海屏 47 / 灵动岛 59、
+        // 16 Pro 等 402pt 宽机型 62；底部横条 34），使顶部布局与真机一致
         if (kIosPreview) {
           final mq = MediaQuery.of(context);
+          final logicalW = mq.size.width;
+          final safeTop = logicalW >= 402
+              ? 62.0
+              : (logicalW >= 393 ? 59.0 : 47.0);
+          final inset = EdgeInsets.only(top: safeTop, bottom: 34.0);
           w = MediaQuery(
             data: mq.copyWith(
-                padding: mq.padding.copyWith(top: 47, bottom: 34)),
+              padding: inset,
+              viewPadding: mq.viewPadding.copyWith(
+                top: safeTop,
+                bottom: 34.0,
+              ),
+            ),
             child: w,
           );
         }

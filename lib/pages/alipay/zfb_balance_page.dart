@@ -4,7 +4,7 @@ import '../../data/zfb_theme_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart' show showWxBottomMenu;
-import '../../widgets/common/wx_edit_dialog.dart' show showWxEditTextDialog;
+import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_balance_withdraw_page.dart';
 import 'zfb_bill_create_page.dart';
 import 'zfb_pay_widgets.dart';
@@ -253,7 +253,7 @@ class ZfbBalancePage extends StatelessWidget {
               behavior: HitTestBehavior.opaque,
               onTap: () async {
                 final cur = ZfbThemeStore.instance.blackBalanceTip;
-                final r = await showWxEditTextDialog(context,
+                final r = await showZfbEditDialog(context,
                     title: '消息',
                     initial: cur,
                     hint: '请输入提示消息',

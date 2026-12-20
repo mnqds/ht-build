@@ -45,6 +45,7 @@ class _ZfbRedPacketDetail2PageState extends State<ZfbRedPacketDetail2Page> {
 
   @override
   Widget build(BuildContext context) {
+    final extraTop = iosTopExtra(context);
     return PageAnnotated(
       darkIcons: false,
       child: ZfbScale(
@@ -61,6 +62,10 @@ class _ZfbRedPacketDetail2PageState extends State<ZfbRedPacketDetail2Page> {
                 child: Image.asset(RImg.iconAliRedPackageDetailBg,
                     fit: BoxFit.cover),
               ),
+              Positioned.fill(
+                top: extraTop,
+                child: Stack(
+                  children: [
               // status_bar 27dp #73000000
               Container(
                 width: double.infinity,
@@ -214,6 +219,9 @@ class _ZfbRedPacketDetail2PageState extends State<ZfbRedPacketDetail2Page> {
                 child: Center(
                   child: Image.asset(RImg.iconRedPackageAcknowledge,
                       width: 180, height: 65, fit: BoxFit.contain),
+                ),
+              ),
+                  ],
                 ),
               ),
             ],

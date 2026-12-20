@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
+import '../../widgets/common/ui.dart';
 
 /// 黑金支付宝首页 → 转账
 /// 全部尺寸取自 MuMu 实跑原版 1080×2344 截图像素实测；P(v) 把 1080 基准像素换算到当前屏。
@@ -24,6 +25,7 @@ class ZfbTransferPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final u = MediaQuery.sizeOf(context).width / 360;
     double P(double v) => v * u / 3;
+    final extraTop = iosTopExtra(context);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
@@ -37,18 +39,25 @@ class ZfbTransferPage extends StatelessWidget {
           physics: const ClampingScrollPhysics(),
           child: SizedBox(
             width: double.infinity,
-            height: P(2344),
+            height: P(2344) + extraTop,
             child: Stack(
               children: [
                 Positioned.fill(child: _bg()),
-                Positioned.fill(child: _header(context, P)),
-                Positioned.fill(child: _guardRow(P)),
-                Positioned.fill(child: _searchBar(P)),
-                Positioned.fill(child: _cards(P)),
-                Positioned.fill(child: _toolsCard(P)),
-                Positioned.fill(child: _successCard(P)),
-                Positioned.fill(child: _tabs(P)),
-                Positioned.fill(child: _listCard(P)),
+                Positioned.fill(
+                  top: extraTop,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(child: _header(context, P)),
+                      Positioned.fill(child: _guardRow(P)),
+                      Positioned.fill(child: _searchBar(P)),
+                      Positioned.fill(child: _cards(P)),
+                      Positioned.fill(child: _toolsCard(P)),
+                      Positioned.fill(child: _successCard(P)),
+                      Positioned.fill(child: _tabs(P)),
+                      Positioned.fill(child: _listCard(P)),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),

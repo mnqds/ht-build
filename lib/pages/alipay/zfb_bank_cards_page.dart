@@ -19,42 +19,172 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
 
   String _cardCount = '26';
   String _saved = '116.59';
-  String _jtTail = '6666';
-  String _gsTail = '8888';
   String _offer1 = '10.0';
   String _offer2 = '6.0';
   String _notice1 = '浦发银行(2281) 有收入';
   String _notice2 = '光大银行信用卡(9368)需重新绑定后恢复使用';
+  int _lottery = 1;
+  bool _expanded = false;
+  bool _amountVisible = true;
 
-  Future<void> _edit(String title, String value, ValueChanged<String> onSave) async {
+  final List<Map<String, dynamic>> _cards = [
+    {
+      'bank': '交通银行',
+      'logo': 'jiaotongyh-hd.png',
+      'type': '储蓄卡',
+      'tail': '6666',
+      'default': true,
+      'colors': const [Color(0xFF3478C6), Color(0xFF2261A8)],
+    },
+    {
+      'bank': '工商银行',
+      'logo': 'gongshangyh-hd.png',
+      'type': '信用卡',
+      'tail': '8888',
+      'default': false,
+      'colors': const [Color(0xFFD15550), Color(0xFFB43F3B)],
+    },
+    {
+      'bank': '工商银行',
+      'logo': 'gongshangyh-hd.png',
+      'type': '信用卡',
+      'tail': '8877',
+      'default': false,
+      'colors': const [Color(0xFFD15550), Color(0xFFB43F3B)],
+    },
+  ];
+
+  /// 原版弹窗：白色圆角 14、标题 19 加粗、灰底输入框（预填 + 右侧清除 x）、
+  /// 取消(黑) / 确认(#2196F3)
+  Future<String?> _edit(String title, String value) async {
     final ctrl = TextEditingController(text: value);
     final result = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(title,
-            style: const TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
-                fontFamily: 'SourceHanSans')),
-        content: TextField(
-          controller: ctrl,
-          autofocus: true,
-          style: const TextStyle(fontSize: 16, fontFamily: 'SourceHanSans'),
-          decoration: const InputDecoration(hintText: '请输入内容'),
-        ),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('取消')),
-          TextButton(
-              onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
-              child: const Text('确定')),
-        ],
-      ),
+      barrierDismissible: false,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setSt) {
+        return Dialog(
+          insetPadding: const EdgeInsets.symmetric(horizontal: 26),
+          backgroundColor: Colors.white,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          child: SizedBox(
+            width: 308,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: 20),
+                Text(title,
+                    style: const TextStyle(
+                        fontSize: 19,
+                        height: 1.0,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF111111),
+                        fontFamily: 'PingFangSC')),
+                const SizedBox(height: 20),
+                Container(
+                  height: 40,
+                  margin: const EdgeInsets.symmetric(horizontal: 20),
+                  padding: const EdgeInsets.only(left: 10, right: 8),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF4F4F5),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: ctrl,
+                          autofocus: true,
+                          style: const TextStyle(
+                              fontSize: 16.5,
+                              height: 1.0,
+                              color: Color(0xFF111111),
+                              fontFamily: 'SourceHanSans'),
+                          decoration: const InputDecoration(
+                            border: InputBorder.none,
+                            isCollapsed: true,
+                            contentPadding: EdgeInsets.zero,
+                          ),
+                          onChanged: (_) => setSt(() {}),
+                        ),
+                      ),
+                      if (ctrl.text.isNotEmpty)
+                        GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () {
+                            ctrl.clear();
+                            setSt(() {});
+                          },
+                          child: Container(
+                            width: 17,
+                            height: 17,
+                            decoration: const BoxDecoration(
+                              color: Color(0xFFBDBDBD),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.close,
+                                size: 12, color: Colors.white),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Container(height: 0.6, color: const Color(0xFFE8E8E8)),
+                SizedBox(
+                  height: 52,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => Navigator.pop(ctx),
+                          child: const Center(
+                            child: Text('取消',
+                                style: TextStyle(
+                                    fontSize: 18,
+                                    height: 1.0,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF111111),
+                                    fontFamily: 'PingFangSC')),
+                          ),
+                        ),
+                      ),
+                      Container(
+                          width: 0.6,
+                          height: 52,
+                          color: const Color(0xFFE8E8E8)),
+                      Expanded(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () =>
+                              Navigator.pop(ctx, ctrl.text.trim()),
+                          child: const Center(
+                            child: Text('确认',
+                                style: TextStyle(
+                                    fontSize: 18,
+                                    height: 1.0,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF2196F3),
+                                    fontFamily: 'PingFangSC')),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }),
     );
-    if (result != null && result.isNotEmpty) {
-      setState(() => onSave(result));
-    }
+    return result;
+  }
+
+  Future<void> _editAndSave(String title, String value, ValueChanged<String> onSave) async {
+    final v = await _edit(title, value);
+    if (v != null && v.isNotEmpty && mounted) setState(() => onSave(v));
   }
 
   @override
@@ -230,16 +360,15 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
       width: 78.7,
       child: Column(
         children: [
-          ClipOval(
-            child: Container(
-              width: 33.3,
-              height: 33.3,
-              color: Colors.white,
-              child: Transform.scale(
-                scale: 1.5,
-                child: Image.asset('$_img$icon', fit: BoxFit.contain),
-              ),
-            ),
+          // 原版：33.3dp 白色圆底 + 24.6dp 银行彩色 Logo 居中
+          Container(
+            width: 33.3,
+            height: 33.3,
+            decoration: const BoxDecoration(
+                color: Colors.white, shape: BoxShape.circle),
+            alignment: Alignment.center,
+            child: Image.asset('$_img$icon',
+                width: 24.6, height: 24.6, fit: BoxFit.contain),
           ),
           const SizedBox(height: 8.5),
           Text(name,
@@ -251,71 +380,6 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
         ],
       ),
     );
-  }
-
-  Future<void> _showCardTypeSheet() async {
-    final type = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => Container(
-        padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(ctx).bottom),
-        decoration: const BoxDecoration(
-          color: Color(0xFFF2F3F5),
-          borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-              ),
-              child: Column(
-                children: [
-                  _sheetOption(ctx, '储蓄卡', 'saving'),
-                  _sheetDivider(),
-                  _sheetOption(ctx, '信用卡', 'credit'),
-                  _sheetDivider(),
-                  _sheetOption(ctx, '借记卡', 'debit'),
-                ],
-              ),
-            ),
-            const SizedBox(height: 8),
-            Container(
-              color: Colors.white,
-              child: _sheetOption(ctx, '取消', null),
-            ),
-          ],
-        ),
-      ),
-    );
-    if (type != null && mounted) {
-      await _edit('$type数量', _cardCount, (v) => _cardCount = v);
-    }
-  }
-
-  Widget _sheetOption(BuildContext ctx, String label, String? value) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => Navigator.pop(ctx, value),
-      child: SizedBox(
-        height: 56,
-        child: Center(
-          child: Text(label,
-              style: const TextStyle(
-                  fontSize: 17.5,
-                  height: 1.0,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF111111),
-                  fontFamily: 'PingFangSC')),
-        ),
-      ),
-    );
-  }
-
-  Widget _sheetDivider() {
-    return Container(height: 0.7, color: const Color(0xFFEAEBEE));
   }
 
   Widget _panel(BuildContext context) {
@@ -336,179 +400,200 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(9.5, 21.4, 10, 10),
               child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // 26 张银行卡
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onLongPress: _showCardTypeSheet,
-                child: Text(_cardCount,
-                    style: const TextStyle(
-                        fontSize: 45,
-                        height: 1.0,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFFFEEACF),
-                        fontFamily: 'PingFangSC')),
-              ),
-              const Padding(
-                padding: EdgeInsets.only(left: 4, bottom: 8),
-                child: Text('张银行卡',
-                    style: TextStyle(
-                        fontSize: 15.5,
-                        height: 1.0,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                        fontFamily: 'PingFangSC')),
-              ),
-              const Padding(
-                padding: EdgeInsets.only(left: 2, bottom: 7),
-                child: Icon(Icons.chevron_right,
-                    size: 16, color: Color(0xCCFFFFFF)),
-              ),
-              const Spacer(),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 14),
-                child: Image.asset('${_img}eye-closed.png',
-                    width: 18, height: 18, fit: BoxFit.contain),
-              ),
-            ],
-          ),
-          const SizedBox(height: 7),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: 110,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('储蓄卡可查余额',
-                        style: TextStyle(
-                            fontSize: 12.5,
-                            height: 1.0,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xD9FEEACF),
-                            fontFamily: 'SourceHanSans')),
-                    const SizedBox(height: 8),
-                    const Text('查看',
-                        style: TextStyle(
-                            fontSize: 15.5,
-                            height: 1.0,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFFFEEACF),
-                            fontFamily: 'SourceHanSans')),
-                  ],
-                ),
-              ),
-              SizedBox(
-                width: 110,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('信用卡还款',
-                        style: TextStyle(
-                            fontSize: 12.5,
-                            height: 1.0,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xD9FEEACF),
-                            fontFamily: 'SourceHanSans')),
-                    const SizedBox(height: 8),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 13,
-                          height: 13,
-                          padding: const EdgeInsets.all(1.3),
-                          decoration: const BoxDecoration(
-                              color: Colors.white, shape: BoxShape.circle),
-                          child: Image.asset('${_img}pufayh-hd.png',
-                              fit: BoxFit.contain),
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // 26 张银行卡（点击展开/收起全部卡片）
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () =>
+                            setState(() => _expanded = !_expanded),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(_cardCount,
+                                style: const TextStyle(
+                                    fontSize: 45,
+                                    height: 1.0,
+                                    fontWeight: FontWeight.w700,
+                                    color: Color(0xFFFEEACF),
+                                    fontFamily: 'PingFangSC')),
+                            const Padding(
+                              padding: EdgeInsets.only(left: 4, bottom: 8),
+                              child: Text('张银行卡',
+                                  style: TextStyle(
+                                      fontSize: 15.5,
+                                      height: 1.0,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.white,
+                                      fontFamily: 'PingFangSC')),
+                            ),
+                            const Padding(
+                              padding: EdgeInsets.only(left: 2, bottom: 7),
+                              child: Icon(Icons.chevron_right,
+                                  size: 16, color: Color(0xCCFFFFFF)),
+                            ),
+                          ],
                         ),
-                        const SizedBox(width: 3),
-                        const Text('查看',
-                            style: TextStyle(
-                                fontSize: 15.5,
-                                height: 1.0,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFFFEEACF),
-                                fontFamily: 'SourceHanSans')),
-                      ],
+                      ),
+                      const Spacer(),
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => setState(
+                            () => _amountVisible = !_amountVisible),
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 14),
+                          child: Image.asset(
+                              '${_img}${_amountVisible ? 'eye-open.png' : 'eye-closed.png'}',
+                              width: 18, height: 18, fit: BoxFit.contain),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 7),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 110,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('储蓄卡可查余额',
+                                style: TextStyle(
+                                    fontSize: 12.5,
+                                    height: 1.0,
+                                    fontWeight: FontWeight.w500,
+                                    color: Color(0xD9FEEACF),
+                                    fontFamily: 'SourceHanSans')),
+                            const SizedBox(height: 8),
+                            const Text('查看',
+                                style: TextStyle(
+                                    fontSize: 15.5,
+                                    height: 1.0,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFFFEEACF),
+                                    fontFamily: 'SourceHanSans')),
+                          ],
+                        ),
+                      ),
+                      SizedBox(
+                        width: 110,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('信用卡还款',
+                                style: TextStyle(
+                                    fontSize: 12.5,
+                                    height: 1.0,
+                                    fontWeight: FontWeight.w500,
+                                    color: Color(0xD9FEEACF),
+                                    fontFamily: 'SourceHanSans')),
+                            const SizedBox(height: 8),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Container(
+                                  width: 13,
+                                  height: 13,
+                                  padding: const EdgeInsets.all(1.3),
+                                  decoration: const BoxDecoration(
+                                      color: Colors.white,
+                                      shape: BoxShape.circle),
+                                  child: Image.asset('${_img}pufayh-hd.png',
+                                      fit: BoxFit.contain),
+                                ),
+                                const SizedBox(width: 3),
+                                const Text('查看',
+                                    style: TextStyle(
+                                        fontSize: 15.5,
+                                        height: 1.0,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFFFEEACF),
+                                        fontFamily: 'SourceHanSans')),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('本月累计支出',
+                                style: TextStyle(
+                                    fontSize: 12.5,
+                                    height: 1.0,
+                                    fontWeight: FontWeight.w500,
+                                    color: Color(0xD9FEEACF),
+                                    fontFamily: 'SourceHanSans')),
+                            const SizedBox(height: 8),
+                            Text(_amountVisible ? '3,268.50' : '****',
+                                style: const TextStyle(
+                                    fontSize: 15,
+                                    height: 1.0,
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: 1.5,
+                                    color: Color(0xFFFEEACF))),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 29),
+                  const _DashedLine(),
+                  const SizedBox(height: 12),
+                  _notice(
+                    'pufayh-hd.png',
+                    _notice1,
+                    onTap: () => _editAndSave(
+                        '修改收入提醒', _notice1, (v) => _notice1 = v),
+                    rightText: '11-01',
+                  ),
+                  const SizedBox(height: 6),
+                  _notice(
+                    'ios-CEB.png',
+                    _notice2,
+                    onTap: () => _editAndSave(
+                        '修改银行卡提醒', _notice2, (v) => _notice2 = v),
+                    badge: '3',
+                  ),
+                  const SizedBox(height: 6),
+                  _bankCards(context),
+                  const SizedBox(height: 5),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => _expanded = !_expanded),
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 1.5),
+                      child: Text(_expanded ? '收起' : '展开全部(26)',
+                          style: const TextStyle(
+                              fontSize: 13,
+                              height: 1.0,
+                              color: Colors.white,
+                              fontFamily: 'SourceHanSans')),
                     ),
-                  ],
-                ),
-              ),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('本月累计支出',
-                        style: TextStyle(
-                            fontSize: 12.5,
-                            height: 1.0,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xD9FEEACF),
-                            fontFamily: 'SourceHanSans')),
-                    SizedBox(height: 8),
-                    Text('****',
-                        style: TextStyle(
-                            fontSize: 15,
-                            height: 1.0,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: 1.5,
-                            color: Color(0xFFFEEACF))),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 29),
-          const _DashedLine(),
-          const SizedBox(height: 12),
-          _notice(
-            'pufayh-hd.png',
-            _notice1,
-            onLongPress: () =>
-                _edit('到账提醒', _notice1, (v) => _notice1 = v),
-            rightText: '11-01',
-          ),
-          const SizedBox(height: 6),
-          _notice(
-            'nongyeyh-hd.png',
-            _notice2,
-            onLongPress: () =>
-                _edit('卡片提醒', _notice2, (v) => _notice2 = v),
-            badge: '3',
-          ),
-          const SizedBox(height: 6),
-          _bankCards(context),
-          const SizedBox(height: 5),
-          const Padding(
-            padding: EdgeInsets.only(left: 1.5),
-            child: Text('展开全部(26)',
-                style: TextStyle(
-                    fontSize: 13,
-                    height: 1.0,
-                    color: Colors.white,
-                    fontFamily: 'SourceHanSans')),
-          ),
-          const SizedBox(height: 1),
-          Center(
-            child: Container(
-              width: 54,
-              height: 16,
-              decoration: BoxDecoration(
-                color: const Color(0x59000000),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(Icons.expand_more,
-                  size: 14, color: Color(0xCCFFFFFF)),
-            ),
-          ),
-        ],
+                  ),
+                  const SizedBox(height: 1),
+                  Center(
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => setState(() => _expanded = !_expanded),
+                      child: Container(
+                        width: 54,
+                        height: 16,
+                        decoration: BoxDecoration(
+                          color: const Color(0x59000000),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Icon(Icons.expand_more,
+                            size: 14, color: Color(0xCCFFFFFF)),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -518,46 +603,54 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
   }
 
   Widget _notice(String icon, String text,
-      {String? rightText, String? badge, VoidCallback? onLongPress}) {
-    return SizedBox(
-      height: 21,
-      child: Row(
-        children: [
-          Container(
-            width: 14,
-            height: 14,
-            alignment: Alignment.center,
-            padding: icon.isEmpty ? null : const EdgeInsets.all(1.5),
-            decoration: const BoxDecoration(
-                color: Colors.white, shape: BoxShape.circle),
-            child: icon.isEmpty
-                ? Container(
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          Color(0xFFFF8A5B),
-                          Color(0xFFC56BFF),
-                          Color(0xFF5B8CFF),
-                        ],
-                      ),
-                    ),
-                    child: const Center(
-                        child: Text('光',
-                            style: TextStyle(
-                                fontSize: 7,
-                                height: 1.0,
-                                color: Colors.white))),
-                  )
-                : Image.asset('$_img$icon', fit: BoxFit.contain),
-          ),
-          const SizedBox(width: 9.5),
-          Expanded(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onLongPress: onLongPress,
+      {String? rightText, String? badge, VoidCallback? onTap}) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: SizedBox(
+        height: 21,
+        child: Row(
+          children: [
+            // 光大银行原版为「Eank」彩色字标，无白色圆底
+            if (icon == 'ios-CEB.png')
+              SizedBox(
+                width: 21,
+                height: 14,
+                child: Image.asset('$_img$icon', fit: BoxFit.contain),
+              )
+            else
+              Container(
+                width: 14,
+                height: 14,
+                alignment: Alignment.center,
+                padding: icon.isEmpty ? null : const EdgeInsets.all(1.5),
+                decoration: const BoxDecoration(
+                    color: Colors.white, shape: BoxShape.circle),
+                child: icon.isEmpty
+                    ? Container(
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              Color(0xFFFF8A5B),
+                              Color(0xFFC56BFF),
+                              Color(0xFF5B8CFF),
+                            ],
+                          ),
+                        ),
+                        child: const Center(
+                            child: Text('光',
+                                style: TextStyle(
+                                    fontSize: 7,
+                                    height: 1.0,
+                                    color: Colors.white))),
+                      )
+                    : Image.asset('$_img$icon', fit: BoxFit.contain),
+              ),
+            const SizedBox(width: 9.5),
+            Expanded(
               child: Text(text,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -567,123 +660,64 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                       color: Color(0xD9FFFFFF),
                       fontFamily: 'SourceHanSans')),
             ),
-          ),
-          if (rightText != null)
-            Text(rightText,
-                style: const TextStyle(
-                    fontSize: 12.5,
-                    height: 1.0,
-                    color: Color(0x61FFFFFF),
-                    fontFamily: 'SourceHanSans')),
-          if (badge != null)
-            Container(
-              width: 13.5,
-              height: 13.5,
-              alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                  color: Color(0xFF2F7DFF), shape: BoxShape.circle),
-              child: Text(badge,
+            if (rightText != null)
+              Text(rightText,
                   style: const TextStyle(
-                      fontSize: 9.5,
+                      fontSize: 12.5,
                       height: 1.0,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white)),
-            ),
-          const SizedBox(width: 2),
-          Image.asset('${_img}arrow-dim.png',
-              width: 9, height: 9, fit: BoxFit.contain),
-        ],
+                      color: Color(0x61FFFFFF),
+                      fontFamily: 'SourceHanSans')),
+            if (badge != null)
+              Container(
+                width: 13.5,
+                height: 13.5,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                    color: Color(0xFF2F7DFF), shape: BoxShape.circle),
+                child: Text(badge,
+                    style: const TextStyle(
+                        fontSize: 9.5,
+                        height: 1.0,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white)),
+              ),
+            const SizedBox(width: 2),
+            Image.asset('${_img}arrow-dim.png',
+                width: 9, height: 9, fit: BoxFit.contain),
+          ],
+        ),
       ),
     );
   }
 
   Widget _bankCards(BuildContext context) {
+    final visible = <Map<String, dynamic>>[
+      _cards[0],
+      _cards[1],
+      if (_expanded && _cards.length > 2) ..._cards.sublist(2),
+    ];
+    final first = visible[0];
+    final rest = visible.sublist(1);
     return SizedBox(
-      height: 198,
+      height: _expanded ? 258 : 198,
       child: Stack(
         children: [
-          // 交通银行 储蓄卡
-          Container(
+          // 第一张（储蓄卡）
+          _cardFace(
+            card: first,
             height: 100,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFF3478C6), Color(0xFF2261A8)],
-              ),
-            ),
-            padding: const EdgeInsets.fromLTRB(9, 4, 12, 4),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 34,
-                      height: 34,
-                      padding: const EdgeInsets.all(5),
-                      decoration: const BoxDecoration(
-                          color: Colors.white, shape: BoxShape.circle),
-                      child: Image.asset('${_img}jiaotongyh-hd.png',
-                          fit: BoxFit.contain),
-                    ),
-                    const SizedBox(width: 9),
-                    const Padding(
-                      padding: EdgeInsets.only(top: 9),
-                      child: Text('交通银行',
-                          style: TextStyle(
-                              fontSize: 17.5,
-                              height: 1.0,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                              fontFamily: 'PingFangSC')),
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(top: 13.5),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      GestureDetector(
-                        onLongPress: () =>
-                            _edit('储蓄卡尾号', _jtTail, (v) => _jtTail = v),
-                        child: Text('储蓄卡 $_jtTail',
-                            style: const TextStyle(
-                                fontSize: 15,
-                                height: 1.0,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.white,
-                                fontFamily: 'SourceHanSans')),
-                      ),
-                      const SizedBox(height: 5),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 5, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: const Color(0x33FFFFFF),
-                          borderRadius: BorderRadius.circular(3),
-                        ),
-                        child: const Text('当前默认',
-                            style: TextStyle(
-                                fontSize: 10,
-                                height: 1.0,
-                                color: Colors.white,
-                                fontFamily: 'SourceHanSans')),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+            showDefault: true,
+            onTap: () => _cardSheet(0),
+            topRow: Padding(
+              padding: const EdgeInsets.only(top: 13.5),
+              child: _tailBoxes(first),
             ),
           ),
-          // 工商银行 信用卡（向上叠压交通卡）
+          // 其余卡片叠压
           Transform.translate(
             offset: const Offset(0, 60),
             child: Container(
-              height: 138,
+              height: 78 + rest.length * 60,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 gradient: const LinearGradient(
@@ -694,45 +728,45 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
               ),
               child: Column(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(9, 4, 12, 0),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 34,
-                          height: 34,
-                          padding: const EdgeInsets.all(5),
-                          decoration: const BoxDecoration(
-                              color: Colors.white, shape: BoxShape.circle),
-                          child: Image.asset('${_img}gongshangyh-hd.png',
-                              fit: BoxFit.contain),
+                  for (var i = 0; i < rest.length; i++)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _cardSheet(_cards.indexOf(rest[i])),
+                      child: SizedBox(
+                        height: 60,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(9, 4, 12, 0),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 34,
+                                height: 34,
+                                padding: const EdgeInsets.all(5),
+                                decoration: const BoxDecoration(
+                                    color: Colors.white,
+                                    shape: BoxShape.circle),
+                                child: Image.asset(
+                                    '$_img${rest[i]['logo'] as String}',
+                                    fit: BoxFit.contain),
+                              ),
+                              const SizedBox(width: 9),
+                              Padding(
+                                padding: const EdgeInsets.only(top: 1),
+                                child: Text(rest[i]['bank'] as String,
+                                    style: const TextStyle(
+                                        fontSize: 17.5,
+                                        height: 1.0,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                        fontFamily: 'PingFangSC')),
+                              ),
+                              const Spacer(),
+                              _tailBoxes(rest[i]),
+                            ],
+                          ),
                         ),
-                        const SizedBox(width: 9),
-                        const Padding(
-                          padding: EdgeInsets.only(top: 1),
-                          child: Text('工商银行',
-                              style: TextStyle(
-                                  fontSize: 17.5,
-                                  height: 1.0,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.white,
-                                  fontFamily: 'PingFangSC')),
-                        ),
-                        const Spacer(),
-                        GestureDetector(
-                          onLongPress: () =>
-                              _edit('信用卡尾号', _gsTail, (v) => _gsTail = v),
-                          child: Text('信用卡 $_gsTail',
-                              style: const TextStyle(
-                                  fontSize: 15,
-                                  height: 1.0,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.white,
-                                  fontFamily: 'SourceHanSans')),
-                        ),
-                      ],
+                      ),
                     ),
-                  ),
                   const Spacer(),
                   Container(
                     height: 44,
@@ -745,11 +779,13 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                     ),
                     child: Row(
                       children: [
-                        _cardAction('查余额'),
+                        _cardAction('查余额',
+                            () => showAppToast(context, '余额查询')),
                         _cardDivider(),
-                        _cardAction('查卡号'),
+                        _cardAction('查卡号',
+                            () => _cardSheet(1, editOnly: true)),
                         _cardDivider(),
-                        _cardAction('查账单'),
+                        _cardAction('查账单', () => _cardSheet(1)),
                       ],
                     ),
                   ),
@@ -762,11 +798,217 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
     );
   }
 
-  Widget _cardAction(String text) {
+  Widget _cardFace({
+    required Map<String, dynamic> card,
+    required double height,
+    required bool showDefault,
+    required VoidCallback onTap,
+    required Widget topRow,
+  }) {
+    final colors = card['colors'] as List<Color>;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        height: height,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: colors,
+          ),
+        ),
+        padding: const EdgeInsets.fromLTRB(9, 4, 12, 4),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 34,
+                  height: 34,
+                  padding: const EdgeInsets.all(5),
+                  decoration: const BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  child: Image.asset('$_img${card['logo'] as String}',
+                      fit: BoxFit.contain),
+                ),
+                const SizedBox(width: 9),
+                Padding(
+                  padding: const EdgeInsets.only(top: 9),
+                  child: Text(card['bank'] as String,
+                      style: const TextStyle(
+                          fontSize: 17.5,
+                          height: 1.0,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                          fontFamily: 'PingFangSC')),
+                ),
+              ],
+            ),
+            const Spacer(),
+            topRow,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _tailBoxes(Map<String, dynamic> card) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text('${card['type']} ${card['tail']}',
+            style: const TextStyle(
+                fontSize: 15,
+                height: 1.0,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+                fontFamily: 'SourceHanSans')),
+        if (card['default'] == true) ...[
+          const SizedBox(height: 5),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+            decoration: BoxDecoration(
+              color: const Color(0x33FFFFFF),
+              borderRadius: BorderRadius.circular(3),
+            ),
+            child: const Text('当前默认',
+                style: TextStyle(
+                    fontSize: 10,
+                    height: 1.0,
+                    color: Colors.white,
+                    fontFamily: 'SourceHanSans')),
+          ),
+        ],
+      ],
+    );
+  }
+
+  /// 卡片操作菜单：设为默认支付方式 / 修改卡号 / 修改银行名称 / 修改卡类型 /
+  /// 删除此银行卡 / 取消
+  Future<void> _cardSheet(int index, {bool editOnly = false}) async {
+    if (index < 0 || index >= _cards.length) return;
+    if (editOnly) {
+      await _editAndSave('修改卡号', _cards[index]['tail'] as String,
+          (v) => _cards[index]['tail'] = v);
+      return;
+    }
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(14)),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _sheetRow('设为默认支付方式', 'default',
+                      bold: true, onTap: () => Navigator.pop(ctx, 'default')),
+                  _sheetRow('修改卡号', 'no',
+                      onTap: () => Navigator.pop(ctx, 'no')),
+                  _sheetRow('修改银行名称', 'bank',
+                      onTap: () => Navigator.pop(ctx, 'bank')),
+                  _sheetRow('修改卡类型', 'type',
+                      onTap: () => Navigator.pop(ctx, 'type')),
+                  _sheetRow('删除此银行卡', 'del',
+                      red: true, onTap: () => Navigator.pop(ctx, 'del')),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => Navigator.pop(ctx),
+              child: Container(
+                height: 54,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius:
+                      BorderRadius.vertical(top: Radius.circular(14)),
+                ),
+                child: const Text('取消',
+                    style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xE6111111),
+                        fontFamily: 'PingFangSC')),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (action == null || !mounted) return;
+    final card = _cards[index];
+    switch (action) {
+      case 'default':
+        setState(() {
+          for (final c in _cards) {
+            c['default'] = false;
+          }
+          card['default'] = true;
+        });
+        break;
+      case 'no':
+        await _editAndSave('修改卡号', card['tail'] as String,
+            (v) => card['tail'] = v);
+        break;
+      case 'bank':
+        await _editAndSave('修改银行名称', card['bank'] as String,
+            (v) => card['bank'] = v);
+        break;
+      case 'type':
+        await _editAndSave('修改卡类型', card['type'] as String,
+            (v) => card['type'] = v);
+        break;
+      case 'del':
+        setState(() {
+          _cards.removeAt(index);
+          final n = int.tryParse(_cardCount);
+          if (n != null && n > 0) _cardCount = '${n - 1}';
+        });
+        break;
+    }
+  }
+
+  Widget _sheetRow(String label, String value,
+      {bool bold = false,
+      bool red = false,
+      required VoidCallback onTap}) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: SizedBox(
+        height: 54,
+        child: Center(
+          child: Text(label,
+              style: TextStyle(
+                  fontSize: 17,
+                  height: 1.0,
+                  fontWeight: bold ? FontWeight.w600 : FontWeight.w500,
+                  color: red ? const Color(0xFFFF3B30) : const Color(0xFF111111),
+                  fontFamily: 'PingFangSC')),
+        ),
+      ),
+    );
+  }
+
+  Widget _cardAction(String text, VoidCallback onTap) {
     return Expanded(
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () {},
+        onTap: onTap,
         child: Center(
           child: Text(text,
               style: const TextStyle(
@@ -808,8 +1050,9 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                         fontFamily: 'PingFangSC')),
                 const Spacer(),
                 GestureDetector(
-                  onLongPress: () =>
-                      _edit('累计已省金额', _saved, (v) => _saved = v),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _editAndSave(
+                      '修改累计已省金额', _saved, (v) => _saved = v),
                   child: Text('累计已省 ¥ $_saved',
                       style: const TextStyle(
                           fontSize: 13.5,
@@ -861,9 +1104,8 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                     '兴业银行储蓄卡',
                     '满1.0元可享',
                     '通用场景（部分场景除外）',
-                    onLongPressAmount: () =>
-                        _edit('优惠金额', _offer1, (v) => _offer1 = v),
-                    onTap: () => showAppToast(context, '去看看')),
+                    onTapAmount: () => _editAndSave(
+                        '修改立减金额', _offer1, (v) => _offer1 = v)),
                 const SizedBox(height: 8),
                 _offer(
                     _offer2,
@@ -871,9 +1113,8 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                     '建设银行信用卡',
                     '满5.0元可享',
                     null,
-                    onLongPressAmount: () =>
-                        _edit('优惠金额', _offer2, (v) => _offer2 = v),
-                    onTap: () => showAppToast(context, '去看看')),
+                    onTapAmount: () => _editAndSave(
+                        '修改立减金额', _offer2, (v) => _offer2 = v)),
               ],
             ),
           ),
@@ -905,37 +1146,42 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                         color: Color(0xFF1A1A1A),
                         fontFamily: 'PingFangSC')),
                 const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Image.asset('${_img}lottery.png',
-                        width: 64, height: 64, fit: BoxFit.contain),
-                    const SizedBox(width: 8),
-                    const Expanded(
-                      child: Text.rich(TextSpan(children: [
-                        TextSpan(
-                            text: '你',
-                            style: TextStyle(
-                                fontSize: 14.5,
-                                color: Color(0xFF1A1A1A),
-                                fontFamily: 'SourceHanSans')),
-                        TextSpan(
-                            text: '有1次',
-                            style: TextStyle(
-                                fontSize: 14.5,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFFFF6A00),
-                                fontFamily: 'SourceHanSans')),
-                        TextSpan(
-                            text: '抽奖机会',
-                            style: TextStyle(
-                                fontSize: 14.5,
-                                color: Color(0xFF1A1A1A),
-                                fontFamily: 'SourceHanSans')),
-                      ])),
-                    ),
-                    _goButton('去抽奖',
-                        () => showAppToast(context, '去抽奖')),
-                  ],
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _editAndSave(
+                      '修改抽奖次数', '$_lottery',
+                      (v) => _lottery = int.tryParse(v) ?? _lottery),
+                  child: Row(
+                    children: [
+                      Image.asset('${_img}lottery.png',
+                          width: 64, height: 64, fit: BoxFit.contain),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text.rich(TextSpan(children: [
+                          const TextSpan(
+                              text: '你',
+                              style: TextStyle(
+                                  fontSize: 14.5,
+                                  color: Color(0xFF1A1A1A),
+                                  fontFamily: 'SourceHanSans')),
+                          TextSpan(
+                              text: '有$_lottery次',
+                              style: const TextStyle(
+                                  fontSize: 14.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFFFF6A00),
+                                  fontFamily: 'SourceHanSans')),
+                          const TextSpan(
+                              text: '抽奖机会',
+                              style: TextStyle(
+                                  fontSize: 14.5,
+                                  color: Color(0xFF1A1A1A),
+                                  fontFamily: 'SourceHanSans')),
+                        ])),
+                      ),
+                      _goButton('去抽奖'),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -986,7 +1232,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                     ],
                   ),
                 ),
-                _goButton('去邀请', () => showAppToast(context, '去邀请')),
+                _goButton('去邀请'),
               ],
             ),
           ),
@@ -997,7 +1243,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
 
   Widget _offer(String amount, String logo, String bank, String line1,
       String? line2,
-      {VoidCallback? onTap, VoidCallback? onLongPressAmount}) {
+      {VoidCallback? onTapAmount}) {
     return Container(
       padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
       decoration: BoxDecoration(
@@ -1020,7 +1266,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                 const SizedBox(height: 4),
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onLongPress: onLongPressAmount,
+                  onTap: onTapAmount,
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.baseline,
                     textBaseline: TextBaseline.alphabetic,
@@ -1082,38 +1328,30 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
             ),
           ),
           const SizedBox(width: 6),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onTap,
-            child: _goButton('去看看', null),
-          ),
+          _goButton('去看看'),
         ],
       ),
     );
   }
 
-  Widget _goButton(String text, VoidCallback? onTap) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Container(
-        width: 56,
-        height: 26,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(13),
-          gradient: const LinearGradient(
-            colors: [Color(0xFFC1833D), Color(0xFFB06E24)],
-          ),
+  Widget _goButton(String text) {
+    return Container(
+      width: 56,
+      height: 26,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(13),
+        gradient: const LinearGradient(
+          colors: [Color(0xFFC1833D), Color(0xFFB06E24)],
         ),
-        child: Text(text,
-            style: const TextStyle(
-                fontSize: 13,
-                height: 1.0,
-                fontWeight: FontWeight.w500,
-                color: Colors.white,
-                fontFamily: 'SourceHanSans')),
       ),
+      child: Text(text,
+          style: const TextStyle(
+              fontSize: 13,
+              height: 1.0,
+              fontWeight: FontWeight.w500,
+              color: Colors.white,
+              fontFamily: 'SourceHanSans')),
     );
   }
 }

@@ -65,12 +65,15 @@ class _ZfbBlackServiceMsgPageState extends State<ZfbBlackServiceMsgPage> {
 
   @override
   Widget build(BuildContext context) {
+    final padTop = MediaQuery.paddingOf(context).top;
+    // 原版该页顶部留白 19.7dp（比 Android 状态栏 24dp 矮 4.3dp），
+    // iOS 异形屏按安全区同步下移，避免页头压进刘海/状态栏
+    final topInset = padTop - 4.3 > 19.7 ? padTop - 4.3 : 19.7;
     return Scaffold(
       backgroundColor: _cBg,
       body: Column(
         children: [
-          // 原版该页顶部留白 19.7dp（比系统状态栏矮 7.3dp），页头与页面同底色
-          const SizedBox(height: 19.7),
+          SizedBox(height: topInset),
           _header(),
           Expanded(
             child: SingleChildScrollView(

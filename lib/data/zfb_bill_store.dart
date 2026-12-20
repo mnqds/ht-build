@@ -138,6 +138,55 @@ class ZfbBillStore extends ChangeNotifier {
 
   final List<ZfbBill> bills = [];
 
+  // ---------- 月度统计人工改数（账单页/分析页「修改数据」） ----------
+  // key 为 'yyyy-M'（如 '2026-12'）；值单位为分。存在即覆盖自动统计。
+  final Map<String, int> monthExpense = {};
+  final Map<String, int> monthIncome = {};
+  final Map<String, int> monthSaved = {};
+  final Map<String, int> monthCount = {};
+  int monthBudgetFen = 0;
+
+  void setMonthExpense(String key, int? fen) {
+    if (fen == null) {
+      monthExpense.remove(key);
+    } else {
+      monthExpense[key] = fen;
+    }
+    notifyListeners();
+  }
+
+  void setMonthIncome(String key, int? fen) {
+    if (fen == null) {
+      monthIncome.remove(key);
+    } else {
+      monthIncome[key] = fen;
+    }
+    notifyListeners();
+  }
+
+  void setMonthSaved(String key, int? fen) {
+    if (fen == null || fen == 0) {
+      monthSaved.remove(key);
+    } else {
+      monthSaved[key] = fen;
+    }
+    notifyListeners();
+  }
+
+  void setMonthCount(String key, int? count) {
+    if (count == null) {
+      monthCount.remove(key);
+    } else {
+      monthCount[key] = count;
+    }
+    notifyListeners();
+  }
+
+  void setMonthBudget(int fen) {
+    monthBudgetFen = fen;
+    notifyListeners();
+  }
+
   void add(ZfbBill b) {
     bills.insert(0, b);
     notifyListeners();

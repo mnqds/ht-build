@@ -25,6 +25,7 @@ class ZfbBalanceWithdrawSuccessPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final extraTop = iosTopExtra(context);
     return PageAnnotated(
       darkIcons: false,
       child: ZfbScale(
@@ -33,12 +34,12 @@ class ZfbBalanceWithdrawSuccessPage extends StatelessWidget {
           body: Stack(
             children: [
               // 蓝色背景 351dp（从屏幕顶开始，含状态栏区域）
-              Container(height: 351, width: double.infinity, color: _blue),
+              Container(height: 351 + extraTop, width: double.infinity, color: _blue),
               // 内容
               Column(
                 children: [
                   // 图标 marginTop 85（从屏幕顶）
-                  const SizedBox(height: 85),
+                  SizedBox(height: 85 + extraTop),
                   Image.asset(RImg.iconAliSuccessfulPay,
                       width: 21, height: 21, fit: BoxFit.contain),
                   const SizedBox(height: 10),
@@ -82,7 +83,7 @@ class ZfbBalanceWithdrawSuccessPage extends StatelessWidget {
               ),
               // 完成（右上角 marginTop41 marginRight5）
               Positioned(
-                top: 41,
+                top: 41 + extraTop,
                 right: 5,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,

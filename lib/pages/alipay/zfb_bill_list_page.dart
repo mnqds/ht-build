@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 
 import '../../data/zfb_bill_store.dart';
 import '../../data/zfb_theme_store.dart';
+import '../../widgets/common/ui.dart';
+import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_bill_detail_page.dart';
 import 'zfb_bill_edit_page.dart';
 import 'zfb_scale.dart';
@@ -28,13 +30,14 @@ class _Tx {
 }
 
 class _MonthGroup {
+  final String key;
   final String month;
   final String expense;
   final String income;
   final String saved;
   final List<_Tx> rows;
   const _MonthGroup(
-      this.month, this.expense, this.income, this.saved, this.rows);
+      this.key, this.month, this.expense, this.income, this.saved, this.rows);
 }
 
 // 原版 9 月统计还包含未在列表中展开的历史收入；保留基数，修改时照常累加差额。
@@ -69,16 +72,44 @@ String? _billStatus(ZfbBill b) {
   return null;
 }
 
-List<_MonthGroup> _buildBillGroups() {
+bool _matchBillFilter(ZfbBill b, String filter) {
+  if (filter == '全部') return true;
+  final t = billListTitleText(b);
+  final st = _billStatus(b);
+  switch (filter) {
+    case '支出':
+      return b.changeType != 1;
+    case '转账':
+      return t.contains('转账');
+    case '退款':
+      return t.contains('退款') || (st != null && st.contains('退款'));
+    case '订单':
+      return t.startsWith('Xingu') ||
+          t.contains('订单') ||
+          (st != null && st.contains('收货'));
+  }
+  return true;
+}
+
+List<_MonthGroup> _buildBillGroups(
+    {String filter = '全部', String? monthOnly, String keyword = ''}) {
   final bills = ZfbBillStore.instance.bills;
+  final kw = keyword.trim();
   final entries = <MapEntry<int, ZfbBill>>[
-    for (int i = 0; i < bills.length; i++) MapEntry(i, bills[i]),
+    for (int i = 0; i < bills.length; i++)
+      if (_matchBillFilter(bills[i], filter) &&
+          (kw.isEmpty ||
+              billListTitleText(bills[i]).contains(kw) ||
+              billListSubtitleText(bills[i]).contains(kw) ||
+              ZfbThemeStore.fmtMoney(bills[i].money).contains(kw)))
+        MapEntry(i, bills[i]),
   ]..sort((a, b) => b.value.transferTime.compareTo(a.value.transferTime));
   final byMonth = <String, List<MapEntry<int, ZfbBill>>>{};
   for (final e in entries) {
     final d = DateTime.fromMillisecondsSinceEpoch(e.value.transferTime);
     byMonth.putIfAbsent('${d.year}-${d.month}', () => []).add(e);
   }
+  final full = filter == '全部' && kw.isEmpty;
   final result = <_MonthGroup>[];
   for (final entry in byMonth.entries) {
     var expense = 0;
@@ -104,14 +135,21 @@ List<_MonthGroup> _buildBillGroups() {
         _billStatus(b),
       ));
     }
-    income += _incomeOffsetFen[entry.key] ?? 0;
+    if (rows.isEmpty) continue;
+    if (monthOnly != null && monthOnly != entry.key) continue;
+    if (full) income += _incomeOffsetFen[entry.key] ?? 0;
     final first = DateTime.fromMillisecondsSinceEpoch(
         entry.value.first.value.transferTime);
+    final store = ZfbBillStore.instance;
+    final expOv = full ? store.monthExpense[entry.key] : null;
+    final incOv = full ? store.monthIncome[entry.key] : null;
+    final savedOv = full ? (store.monthSaved[entry.key] ?? 0) : 0;
     result.add(_MonthGroup(
+      entry.key,
       '${first.year}年${first.month}月',
-      ZfbThemeStore.fmtMoney(expense),
-      ZfbThemeStore.fmtMoney(income),
-      '0.00',
+      ZfbThemeStore.fmtMoney(expOv ?? expense),
+      ZfbThemeStore.fmtMoney(incOv ?? income),
+      ZfbThemeStore.fmtMoney(savedOv),
       rows,
     ));
   }
@@ -142,16 +180,40 @@ class _MonthHeaderDelegate extends SliverPersistentHeaderDelegate {
 // 账单列表页
 // ===========================================================================
 
-class ZfbBillListPage extends StatelessWidget {
+class ZfbBillListPage extends StatefulWidget {
   const ZfbBillListPage({super.key});
 
+  static int? _parseFen(String s) {
+    final t = s.trim();
+    if (t.isEmpty) return null;
+    final v = double.tryParse(t.replaceAll(',', ''));
+    if (v == null || !v.isFinite || v < 0) return null;
+    return (v * 100).round();
+  }
+
+  @override
+  State<ZfbBillListPage> createState() => _ZfbBillListPageState();
+}
+
+class _ZfbBillListPageState extends State<ZfbBillListPage> {
   static const _img = 'assets/img/';
   static const _pageBg = Color(0xFFF5F5F5);
+  static const _chips = ['全部', '支出', '转账', '退款', '订单'];
+
+  String _filter = '全部';
+  String? _selectedMonth;
+  String _keyword = '';
 
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.sizeOf(context).width;
     double D(num v) => v * w / 1080;
+    // 安全区高于模拟器状态栏(24dp)时，顶部固定头部整体下移（1080 设计像素）
+    final extraTop = ((MediaQuery.paddingOf(context).top - 24.0) * 1080 / w)
+        .clamp(0.0, 999.0);
+    // 底部安全区（iOS 横条）抬高悬浮胶囊，避免贴住 Home Indicator
+    final safeBottomPx =
+        (MediaQuery.paddingOf(context).bottom * 1080 / w).clamp(0.0, 999.0);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
@@ -168,12 +230,15 @@ class ZfbBillListPage extends StatelessWidget {
             Positioned(
               left: 0,
               right: 0,
-              top: D(370),
+              top: D(370 + extraTop),
               bottom: 0,
               child: ListenableBuilder(
                 listenable: ZfbBillStore.instance,
                 builder: (context, _) {
-                  final groups = _buildBillGroups();
+                  final groups = _buildBillGroups(
+                      filter: _filter,
+                      monthOnly: _selectedMonth,
+                      keyword: _keyword);
                   return CustomScrollView(
                     physics: const ClampingScrollPhysics(),
                     slivers: [
@@ -182,7 +247,7 @@ class ZfbBillListPage extends StatelessWidget {
                           pinned: true,
                           delegate: _MonthHeaderDelegate(
                             extent: D(135),
-                            child: _monthHeader(D, groups[i]),
+                            child: _monthHeader(context, D, groups[i]),
                           ),
                         ),
                         SliverToBoxAdapter(child: _card(context, D, groups[i])),
@@ -197,7 +262,7 @@ class ZfbBillListPage extends StatelessWidget {
                             SizedBox(height: D(70)),
                             Center(
                               child: Text(
-                                '没有更多了',
+                                groups.isEmpty ? '暂无相关账单' : '没有更多了',
                                 style: TextStyle(
                                   fontSize: D(36),
                                   height: 1,
@@ -221,13 +286,16 @@ class ZfbBillListPage extends StatelessWidget {
               left: 0,
               right: 0,
               top: 0,
-              height: D(308),
-              child: _header(context, D),
+              height: D(308 + extraTop),
+              child: Padding(
+                padding: EdgeInsets.only(top: D(extraTop)),
+                child: _header(context, D),
+              ),
             ),
             // 底部「列表 | 分析」浮动胶囊
             Positioned(
               left: D(250),
-              top: D(2172),
+              top: D(2172 - safeBottomPx),
               width: D(582),
               height: D(148),
               child: _tabCapsule(context, D),
@@ -270,7 +338,10 @@ class ZfbBillListPage extends StatelessWidget {
             top: d(80),
             width: d(342),
             height: d(100),
-            child: Container(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _showSearchSheet(context),
+              child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(d(50)),
@@ -305,6 +376,7 @@ class ZfbBillListPage extends StatelessWidget {
                 ],
               ),
             ),
+            ),
           ),
           // 贴纸提醒胶囊
           Positioned(
@@ -312,7 +384,10 @@ class ZfbBillListPage extends StatelessWidget {
             top: d(82),
             width: d(425),
             height: d(99),
-            child: Container(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showAppToast(context, '暂无待领取贴纸'),
+              child: Container(
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 color: const Color(0xFFD8F5FD),
@@ -364,15 +439,23 @@ class ZfbBillListPage extends StatelessWidget {
                 ],
               ),
             ),
+            ),
           ),
           // 更多
           Positioned(
-            left: d(965),
-            top: d(125),
-            width: d(60),
-            height: d(13),
-            child: CustomPaint(
-              painter: _DotsPainter(color: const Color(0xFF333333)),
+            left: d(920),
+            top: d(80),
+            width: d(140),
+            height: d(100),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _showMoreSheet(context),
+              child: Center(
+                child: CustomPaint(
+                  size: Size(d(60), d(13)),
+                  painter: _DotsPainter(color: const Color(0xFF333333)),
+                ),
+              ),
             ),
           ),
           // 筛选行（横向裁切 + 右侧「筛选」）
@@ -390,22 +473,28 @@ class ZfbBillListPage extends StatelessWidget {
                       top: 0,
                       width: d(156),
                       height: d(94),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(d(47)),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          const ['全部', '支出', '转账', '退款', '订单'][i],
-                          style: TextStyle(
-                            fontSize: d(40),
-                            height: 1,
-                            fontFamily: 'SourceHanSans',
-                            color: i == 0
-                                ? const Color(0xFF1677FF)
-                                : const Color(0xFF333333),
-                            fontWeight: FontWeight.w500,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => setState(() => _filter = _chips[i]),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(d(47)),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            _chips[i],
+                            style: TextStyle(
+                              fontSize: d(40),
+                              height: 1,
+                              fontFamily: 'SourceHanSans',
+                              color: _filter == _chips[i]
+                                  ? const Color(0xFF1677FF)
+                                  : const Color(0xFF333333),
+                              fontWeight: _filter == _chips[i]
+                                  ? FontWeight.w600
+                                  : FontWeight.w500,
+                            ),
                           ),
                         ),
                       ),
@@ -415,28 +504,38 @@ class ZfbBillListPage extends StatelessWidget {
             ),
           ),
           Positioned(
-            right: d(75),
-            top: d(214),
-            height: d(94),
-            child: Center(
-              child: Text(
-                '筛选',
-                style: TextStyle(
-                  fontSize: d(40),
-                  height: 1,
-                  color: const Color(0xFF666666),
-                  fontFamily: 'SourceHanSans',
+            right: 0,
+            top: d(206),
+            width: d(250),
+            height: d(110),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _showTypeSheet(context),
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Padding(
+                  padding: EdgeInsets.only(right: d(55)),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '筛选',
+                        style: TextStyle(
+                          fontSize: d(40),
+                          height: 1,
+                          color: const Color(0xFF666666),
+                          fontFamily: 'SourceHanSans',
+                        ),
+                      ),
+                      SizedBox(width: d(18)),
+                      CustomPaint(
+                        size: Size(d(30), d(30)),
+                        painter: _TrianglePainter(color: const Color(0xFF333333)),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ),
-          Positioned(
-            left: d(1010),
-            top: d(246),
-            width: d(30),
-            height: d(30),
-            child: CustomPaint(
-              painter: _TrianglePainter(color: const Color(0xFF333333)),
             ),
           ),
         ],
@@ -445,7 +544,551 @@ class ZfbBillListPage extends StatelessWidget {
   }
 
   // ------------------------------------------------------- 月份分组（头部+卡片）
-  Widget _monthHeader(double Function(double) d, _MonthGroup g) {
+  static int? _parseFen(String s) {
+    final t = s.trim();
+    if (t.isEmpty) return null;
+    final v = double.tryParse(t.replaceAll(',', ''));
+    if (v == null || !v.isFinite || v < 0) return null;
+    return (v * 100).round();
+  }
+
+  Future<void> _editMonthStat(BuildContext context, String monthKey,
+      String label, int? overrideFen) async {
+    final monthNo = monthKey.split('-').last;
+    final isExpense = label == '支出';
+    final initial =
+        overrideFen == null ? '' : (overrideFen / 100).toStringAsFixed(2);
+    final r = await showZfbEditDialog(
+      context,
+      title: isExpense ? '修改$monthNo月支出' : '修改$monthNo月收入',
+      hint: '留空则按账单自动统计',
+      initial: initial,
+      numeric: true,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      confirmValidator: (t) {
+        final s = t.trim();
+        if (s.isEmpty) return true;
+        return _parseFen(s) != null;
+      },
+    );
+    if (r == null) return;
+    final fen = _parseFen(r);
+    if (isExpense) {
+      ZfbBillStore.instance.setMonthExpense(monthKey, fen);
+    } else {
+      ZfbBillStore.instance.setMonthIncome(monthKey, fen);
+    }
+  }
+
+  Future<void> _editMonthSaved(
+      BuildContext context, String monthKey, int curFen) async {
+    final initial = curFen == 0 ? '' : (curFen / 100).toStringAsFixed(2);
+    final r = await showZfbEditDialog(
+      context,
+      title: '修改本月已省',
+      hint: '例如 12.50，留空为 0.00',
+      initial: initial,
+      numeric: true,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      confirmValidator: (t) {
+        final s = t.trim();
+        if (s.isEmpty) return true;
+        return _parseFen(s) != null;
+      },
+    );
+    if (r == null) return;
+    ZfbBillStore.instance.setMonthSaved(monthKey, _parseFen(r) ?? 0);
+  }
+
+  // ---------------------------------------------------------- 筛选类型操作表
+  void _showTypeSheet(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        final w = MediaQuery.sizeOf(ctx).width;
+        double D(num v) => v * w / 1080;
+        void pop() => Navigator.of(ctx).pop();
+        return Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(D(36))),
+          ),
+          padding: EdgeInsets.only(bottom: D(30)),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(height: D(42)),
+              Text(
+                '选择账单类型',
+                style: TextStyle(
+                  fontSize: D(34),
+                  height: 1,
+                  color: const Color(0xFF9A9EA6),
+                  fontFamily: 'SourceHanSans',
+                ),
+              ),
+              SizedBox(height: D(28)),
+              Divider(height: D(1), color: const Color(0xFFF0F0F0)),
+              for (final label in _chips)
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    pop();
+                    setState(() => _filter = label);
+                  },
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: D(148),
+                        child: Center(
+                          child: Text(
+                            label,
+                            style: TextStyle(
+                              fontSize: D(44),
+                              height: 1,
+                              fontWeight: FontWeight.w600,
+                              color: _filter == label
+                                  ? const Color(0xFF1677FF)
+                                  : const Color(0xFF1A1A1A),
+                              fontFamily: 'SourceHanSans',
+                            ),
+                          ),
+                        ),
+                      ),
+                      Divider(height: D(1), color: const Color(0xFFF0F0F0)),
+                    ],
+                  ),
+                ),
+              SizedBox(height: D(30)),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: pop,
+                child: SizedBox(
+                  height: D(130),
+                  child: Center(
+                    child: Text(
+                      '取消',
+                      style: TextStyle(
+                        fontSize: D(44),
+                        height: 1,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF1A1A1A),
+                        fontFamily: 'SourceHanSans',
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  // ---------------------------------------------------------- 月份选择面板
+  void _showMonthPicker(BuildContext context) {
+    final now = DateTime.now();
+    int selYear = now.year;
+    int selMonth = now.month;
+    if (_selectedMonth != null) {
+      final parts = _selectedMonth!.split('-');
+      if (parts.length == 2) {
+        selYear = int.tryParse(parts[0]) ?? selYear;
+        selMonth = int.tryParse(parts[1]) ?? selMonth;
+      }
+    }
+    final years = [for (int y = 2020; y <= 2032; y++) y];
+    final months = [for (int m = 1; m <= 12; m++) m];
+    int yIdx = years.indexOf(selYear).clamp(0, years.length - 1);
+    int mIdx = (selMonth - 1).clamp(0, 11);
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (ctx) {
+        final w = MediaQuery.sizeOf(ctx).width;
+        double D(num v) => v * w / 1080;
+        final safeBottom = MediaQuery.paddingOf(ctx).bottom;
+        return StatefulBuilder(
+          builder: (ctx, setSheet) {
+            final yearCtrl = FixedExtentScrollController(initialItem: yIdx);
+            final monthCtrl = FixedExtentScrollController(initialItem: mIdx);
+            Widget wheel({
+              required List<int> items,
+              required FixedExtentScrollController ctrl,
+              required ValueChanged<int> onChanged,
+            }) {
+              return Expanded(
+                child: ListWheelScrollView.useDelegate(
+                  controller: ctrl,
+                  itemExtent: D(110),
+                  diameterRatio: 1.7,
+                  perspective: 0.003,
+                  physics: const FixedExtentScrollPhysics(),
+                  onSelectedItemChanged: onChanged,
+                  childDelegate: ListWheelChildBuilderDelegate(
+                    childCount: items.length,
+                    builder: (_, i) => Center(
+                      child: Text(
+                        '${items[i]}',
+                        style: TextStyle(
+                          fontSize: D(46),
+                          height: 1,
+                          color: const Color(0xFF333333),
+                          fontFamily: 'SourceHanSans',
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            }
+
+            return Container(
+              height: D(1130) + safeBottom,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(D(34))),
+              ),
+              padding: EdgeInsets.only(bottom: safeBottom),
+              child: Column(
+                children: [
+                  SizedBox(height: D(44)),
+                  SizedBox(
+                    height: D(74),
+                    child: Stack(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  '月份选择',
+                                  style: TextStyle(
+                                    fontSize: D(36),
+                                    height: 1,
+                                    fontWeight: FontWeight.w600,
+                                    color: const Color(0xFF1A1A1A),
+                                  ),
+                                ),
+                                SizedBox(height: D(16)),
+                                Container(
+                                  width: D(152),
+                                  height: D(5),
+                                  color: const Color(0xFF1677FF),
+                                ),
+                              ],
+                            ),
+                            SizedBox(width: D(56)),
+                            Padding(
+                              padding: EdgeInsets.only(bottom: D(21)),
+                              child: Text(
+                                '自定义时间',
+                                style: TextStyle(
+                                  fontSize: D(36),
+                                  height: 1,
+                                  fontWeight: FontWeight.w600,
+                                  color: const Color(0xFF1A1A1A),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        Positioned(
+                          right: D(28),
+                          top: 0,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => Navigator.of(ctx).pop(),
+                            child: Icon(Icons.close,
+                                size: D(46), color: const Color(0xFF999999)),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Divider(height: D(1), color: const Color(0xFFF0F0F0)),
+                  SizedBox(
+                    height: D(620),
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        // 选中行浅灰高亮
+                        IgnorePointer(
+                          child: Row(
+                            children: [
+                              SizedBox(width: D(18)),
+                              Expanded(
+                                child: Container(
+                                  height: D(94),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFF5F5F5),
+                                    borderRadius: BorderRadius.circular(D(8)),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: D(18)),
+                              Expanded(
+                                child: Container(
+                                  height: D(94),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFF5F5F5),
+                                    borderRadius: BorderRadius.circular(D(8)),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: D(18)),
+                            ],
+                          ),
+                        ),
+                        Row(
+                          children: [
+                            SizedBox(width: D(18)),
+                            wheel(
+                              items: years,
+                              ctrl: yearCtrl,
+                              onChanged: (i) => selYear = years[i],
+                            ),
+                            SizedBox(width: D(36)),
+                            wheel(
+                              items: months,
+                              ctrl: monthCtrl,
+                              onChanged: (i) => selMonth = months[i],
+                            ),
+                            SizedBox(width: D(18)),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: D(34)),
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        setState(() {
+                          _filter = '全部';
+                          _keyword = '';
+                          _selectedMonth = '$selYear-$selMonth';
+                        });
+                      },
+                      child: Container(
+                        height: D(104),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF1677FF),
+                          borderRadius: BorderRadius.circular(D(6)),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          '确定',
+                          style: TextStyle(
+                            fontSize: D(40),
+                            height: 1,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: D(36)),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      setState(() {
+                        _selectedMonth = null;
+                        _filter = '全部';
+                        _keyword = '';
+                      });
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: D(40), vertical: D(10)),
+                      child: Text(
+                        '查看全部账单',
+                        style: TextStyle(
+                          fontSize: D(38),
+                          height: 1,
+                          color: const Color(0xFF1677FF),
+                          fontFamily: 'SourceHanSans',
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: D(20)),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  // ---------------------------------------------------------- 搜索交易
+  void _showSearchSheet(BuildContext context) {
+    final ctrl = TextEditingController(text: _keyword);
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        final w = MediaQuery.sizeOf(ctx).width;
+        double D(num v) => v * w / 1080;
+        final inset = MediaQuery.viewInsetsOf(ctx).bottom;
+        return Padding(
+          padding: EdgeInsets.only(bottom: inset),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(D(34))),
+            ),
+            padding: EdgeInsets.fromLTRB(D(34), D(40), D(34), D(40)),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    height: D(92),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF5F5F5),
+                      borderRadius: BorderRadius.circular(D(46)),
+                    ),
+                    padding: EdgeInsets.symmetric(horizontal: D(30)),
+                    alignment: Alignment.center,
+                    child: TextField(
+                      controller: ctrl,
+                      autofocus: true,
+                      style: TextStyle(fontSize: D(38), height: 1.2),
+                      decoration: InputDecoration(
+                        isCollapsed: true,
+                        border: InputBorder.none,
+                        hintText: '搜索交易对象、金额',
+                        hintStyle: TextStyle(
+                            fontSize: D(38), color: const Color(0xFF9A9A9A)),
+                      ),
+                      onSubmitted: (v) {
+                        Navigator.of(ctx).pop();
+                        setState(() {
+                          _keyword = v.trim();
+                          _selectedMonth = null;
+                        });
+                      },
+                    ),
+                  ),
+                ),
+                SizedBox(width: D(22)),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    setState(() {
+                      _keyword = ctrl.text.trim();
+                      _selectedMonth = null;
+                    });
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: D(20)),
+                    child: Text(
+                      '搜索',
+                      style: TextStyle(
+                        fontSize: D(40),
+                        height: 1,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF1677FF),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // ---------------------------------------------------------- 更多
+  void _showMoreSheet(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        final w = MediaQuery.sizeOf(ctx).width;
+        double D(num v) => v * w / 1080;
+        void pop() => Navigator.of(ctx).pop();
+        const items = ['账单分类管理', '开具交易流水证明', '导出账单'];
+        return Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(D(36))),
+          ),
+          padding: EdgeInsets.only(bottom: D(30)),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(height: D(28)),
+              for (final label in items)
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    pop();
+                    showAppToast(context, '$label暂未开放');
+                  },
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: D(130),
+                        child: Center(
+                          child: Text(
+                            label,
+                            style: TextStyle(
+                              fontSize: D(42),
+                              height: 1,
+                              color: const Color(0xFF1A1A1A),
+                              fontFamily: 'SourceHanSans',
+                            ),
+                          ),
+                        ),
+                      ),
+                      Divider(height: D(1), color: const Color(0xFFF0F0F0)),
+                    ],
+                  ),
+                ),
+              SizedBox(height: D(26)),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: pop,
+                child: SizedBox(
+                  height: D(124),
+                  child: Center(
+                    child: Text(
+                      '取消',
+                      style: TextStyle(
+                        fontSize: D(42),
+                        height: 1,
+                        color: const Color(0xFF1A1A1A),
+                        fontFamily: 'SourceHanSans',
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _monthHeader(
+      BuildContext context, double Function(double) d, _MonthGroup g) {
+    final store = ZfbBillStore.instance;
     return ColoredBox(
       color: _pageBg,
       child: SizedBox(
@@ -458,34 +1101,48 @@ class ZfbBillListPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  _statLine(d, '支出', g.expense),
+                  _statLine(context, d, '支出', g.expense,
+                      monthKey: g.key,
+                      overrideFen: store.monthExpense[g.key]),
                   SizedBox(height: d(7)),
-                  _statLine(d, '收入', g.income, saved: g.saved),
+                  _statLine(context, d, '收入', g.income,
+                      saved: g.saved,
+                      savedFen: store.monthSaved[g.key] ?? 0,
+                      monthKey: g.key,
+                      overrideFen: store.monthIncome[g.key]),
                 ],
               ),
             ),
             Positioned(
               left: d(36),
-              top: d(40),
-              child: Row(
-                children: [
-                  Text(
-                    g.month,
-                    style: TextStyle(
-                      fontSize: d(51),
-                      height: 1,
-                      color: const Color(0xFF222222),
-                      fontWeight: FontWeight.w600,
-                    ),
+              top: d(20),
+              height: d(90),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _showMonthPicker(context),
+                child: Padding(
+                  padding: EdgeInsets.only(top: d(20)),
+                  child: Row(
+                    children: [
+                      Text(
+                        g.month,
+                        style: TextStyle(
+                          fontSize: d(51),
+                          height: 1,
+                          color: const Color(0xFF222222),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(width: d(14)),
+                      CustomPaint(
+                        size: Size(d(26), d(18)),
+                        painter: _DownTrianglePainter(
+                          color: const Color(0xFF333333),
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(width: d(14)),
-                  CustomPaint(
-                    size: Size(d(26), d(18)),
-                    painter: _DownTrianglePainter(
-                      color: const Color(0xFF333333),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ],
@@ -511,60 +1168,87 @@ class ZfbBillListPage extends StatelessWidget {
     );
   }
 
-  Widget _statLine(double Function(double) d, String label, String value,
-      {String? saved}) {
+  Widget _statLine(
+    BuildContext context,
+    double Function(double) d,
+    String label,
+    String value, {
+    String? saved,
+    int savedFen = 0,
+    required String monthKey,
+    int? overrideFen,
+  }) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: d(38),
-            height: 1,
-            color: const Color(0xFF8F8F8F),
-            fontFamily: 'SourceHanSans',
-          ),
-        ),
-        SizedBox(width: d(7)),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: d(38),
-            height: 1,
-            color: const Color(0xFF333333),
-            fontWeight: FontWeight.w600,
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () =>
+              _editMonthStat(context, monthKey, label, overrideFen),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: d(38),
+                  height: 1,
+                  color: const Color(0xFF8F8F8F),
+                  fontFamily: 'SourceHanSans',
+                ),
+              ),
+              SizedBox(width: d(7)),
+              Text(
+                value,
+                style: TextStyle(
+                  fontSize: d(38),
+                  height: 1,
+                  color: const Color(0xFF333333),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
           ),
         ),
         if (saved != null) ...[
           SizedBox(width: d(20)),
-          Text(
-            '省',
-            style: TextStyle(
-              fontSize: d(38),
-              height: 1,
-              color: const Color(0xFF8F8F8F),
-              fontFamily: 'SourceHanSans',
-            ),
-          ),
-          SizedBox(width: d(4)),
-          Text(
-            saved,
-            style: TextStyle(
-              fontSize: d(38),
-              height: 1,
-              color: const Color(0xFFF63C4A),
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          SizedBox(width: d(6)),
-          Transform.flip(
-            flipX: true,
-            child: CustomPaint(
-              size: Size(d(14), d(24)),
-              painter: _ChevronPainter(
-                color: const Color(0xFF9A9A9A),
-                stroke: d(3.4),
-              ),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _editMonthSaved(context, monthKey, savedFen),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '省',
+                  style: TextStyle(
+                    fontSize: d(38),
+                    height: 1,
+                    color: const Color(0xFF8F8F8F),
+                    fontFamily: 'SourceHanSans',
+                  ),
+                ),
+                SizedBox(width: d(4)),
+                Text(
+                  saved,
+                  style: TextStyle(
+                    fontSize: d(38),
+                    height: 1,
+                    color: const Color(0xFFF63C4A),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                SizedBox(width: d(6)),
+                Transform.flip(
+                  flipX: true,
+                  child: CustomPaint(
+                    size: Size(d(14), d(24)),
+                    painter: _ChevronPainter(
+                      color: const Color(0xFF9A9A9A),
+                      stroke: d(3.4),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -955,6 +1639,7 @@ class _AnalysisData {
   final int lastWeekTotal;
   final int yearTotal;
   final int prevMonthTotal;
+  final int? countOverride;
 
   _AnalysisData({
     required this.period,
@@ -970,6 +1655,7 @@ class _AnalysisData {
     required this.lastWeekTotal,
     required this.yearTotal,
     required this.prevMonthTotal,
+    this.countOverride,
   });
 
   // 本月小结图表：8 月~12 月五个月均值
@@ -1077,6 +1763,18 @@ class _AnalysisData {
         _AnalysisCategory(e.key, e.value, catCount[e.key] ?? 0),
     ]..sort((a, b) => b.money.compareTo(a.money));
 
+    // 人工改数：账单页与分析页共用的月度金额/笔数覆盖
+    final st = ZfbBillStore.instance;
+    final ovMap = income ? st.monthIncome : st.monthExpense;
+    for (int m = 1; m <= 12; m++) {
+      final v = ovMap['2026-$m'];
+      if (v != null) monthly[m - 1] = v;
+    }
+    if (!income) {
+      final pv = st.monthExpense['2026-11'];
+      if (pv != null) prevMonthTotal = pv;
+    }
+
     final yearTotal = monthly.fold<int>(0, (a, b) => a + b);
     final total = switch (period) {
       0 => weekDays.fold<int>(0, (a, b) => a + b),
@@ -1098,6 +1796,7 @@ class _AnalysisData {
       lastWeekTotal: lastWeekTotal,
       yearTotal: yearTotal,
       prevMonthTotal: prevMonthTotal,
+      countOverride: period == 1 ? st.monthCount['2026-12'] : null,
     );
   }
 }
@@ -1247,6 +1946,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
   bool _catExpanded = false;
   bool _calExpanded = false;
   bool _compareOn = false;
+  bool _noticeHidden = false; // 月度支出顶部“投资理财不计入统计”提示卡
   int? _selectedMonth; // 年度对比选中月份（1~12）
 
   // 周度无真实数据时的示例排行（原版支持点击修改名称/分类/金额/日期）
@@ -1605,6 +2305,120 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
     } else {
       _scrollToKey(_monthSavingKey);
     }
+  }
+
+  /// 分析页「点击修改 / 查看统计设置」底部操作表（原版：修改支出金额 / 修改账单笔数 / 取消）
+  Future<void> _showAnalysisEditSheet() async {
+    final u = MediaQuery.sizeOf(context).width / 1080.0;
+    double d(double v) => v * u;
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      isScrollControlled: true,
+      barrierColor: Colors.black.withValues(alpha: 0.45),
+      builder: (ctx) {
+        Widget item(String text, VoidCallback onTap) => GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: Container(
+                height: d(152),
+                alignment: Alignment.center,
+                color: Colors.white,
+                child: Text(text,
+                    style: TextStyle(
+                        fontSize: d(48),
+                        height: 1.0,
+                        color: const Color(0xFF1A1A1A),
+                        fontFamily: 'SourceHanSans')),
+              ),
+            );
+        return SafeArea(
+          top: false,
+          child: Container(
+            color: const Color(0xFFF5F5F5),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ClipRRect(
+                  borderRadius:
+                      BorderRadius.vertical(top: Radius.circular(d(30))),
+                  child: Column(
+                    children: [
+                      item('修改支出金额', () {
+                        Navigator.pop(ctx);
+                        _editAnalysisAmount();
+                      }),
+                      Container(
+                          height: d(1.5), color: const Color(0xFFE5E5E5)),
+                      item('修改账单笔数', () {
+                        Navigator.pop(ctx);
+                        _editAnalysisCount();
+                      }),
+                    ],
+                  ),
+                ),
+                SizedBox(height: d(22)),
+                item('取消', () => Navigator.pop(ctx)),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _editAnalysisAmount() async {
+    final data = _AnalysisData.fromStore(1, _income);
+    final r = await showZfbEditDialog(
+      context,
+      title: _income ? '修改收入金额' : '修改支出金额',
+      initial: ZfbThemeStore.fmtMoney(data.total).replaceAll(',', ''),
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      confirmValidator: (t) => ZfbBillListPage._parseFen(t) != null,
+    );
+    if (r == null) return;
+    final fen = ZfbBillListPage._parseFen(r);
+    if (fen == null) return;
+    if (_income) {
+      ZfbBillStore.instance.setMonthIncome('2026-12', fen);
+    } else {
+      ZfbBillStore.instance.setMonthExpense('2026-12', fen);
+    }
+  }
+
+  Future<void> _editAnalysisCount() async {
+    final data = _AnalysisData.fromStore(1, false);
+    final cur = data.countOverride ?? data.count;
+    final r = await showZfbEditDialog(
+      context,
+      title: '修改账单笔数',
+      initial: '$cur',
+      keyboardType: TextInputType.number,
+      confirmValidator: (t) {
+        final v = int.tryParse(t.trim());
+        return v != null && v >= 0;
+      },
+    );
+    if (r == null) return;
+    final v = int.tryParse(r.trim());
+    if (v == null) return;
+    ZfbBillStore.instance.setMonthCount('2026-12', v);
+  }
+
+  Future<void> _editMonthBudget() async {
+    final store = ZfbBillStore.instance;
+    final r = await showZfbEditDialog(
+      context,
+      title: '修改每月预算',
+      initial: (store.monthBudgetFen / 100).toStringAsFixed(2),
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      confirmValidator: (t) => ZfbBillListPage._parseFen(t) != null,
+    );
+    if (r == null) return;
+    final fen = ZfbBillListPage._parseFen(r);
+    if (fen == null) return;
+    store.setMonthBudget(fen);
   }
 
   @override
@@ -2132,17 +2946,25 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
               top: D(141),
               width: D(520),
               height: D(84),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _period == 1
+                    ? () {
+                        _editAnalysisAmount();
+                      }
+                    : null,
+                child: Align(
                   alignment: Alignment.centerLeft,
-                  child: txt(
-                    '¥${fmt(data.total)}',
-                    D(72),
-                    const Color(0xFF171717),
-                    weight: FontWeight.w600,
-                    family: 'AlipayNumber',
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: txt(
+                      '¥${fmt(data.total)}',
+                      D(72),
+                      const Color(0xFF171717),
+                      weight: FontWeight.w600,
+                      family: 'AlipayNumber',
+                    ),
                   ),
                 ),
               ),
@@ -2150,10 +2972,14 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
             Positioned(
               left: D(43),
               top: D(247),
-              child: txt(
-                '共${data.count}笔  查看统计设置 ›',
-                D(30),
-                blue ? const Color(0xFF6B7C8E) : const Color(0xFF91887F),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _showAnalysisEditSheet,
+                child: txt(
+                  '共${data.countOverride ?? data.count}笔  查看统计设置 ›',
+                  D(30),
+                  blue ? const Color(0xFF6B7C8E) : const Color(0xFF91887F),
+                ),
               ),
             ),
           ],
@@ -2396,9 +3222,24 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                               ? '• 本月目前支出有所减少，对比上月同期减少了 ${fmt(-diff)} 元，'
                               : '• 本月目前支出与上月同期持平，',
                     ),
-                    const TextSpan(
-                      text: '设置每月预算',
-                      style: TextStyle(color: Color(0xFF1677FF)),
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.baseline,
+                      baseline: TextBaseline.alphabetic,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: _editMonthBudget,
+                        child: Text(
+                          '设置每月预算',
+                          style: TextStyle(
+                            fontSize: D(32),
+                            height: 1.95,
+                            color: const Color(0xFF1677FF),
+                            fontFamily: 'SourceHanSans',
+                            fontWeight: FontWeight.w500,
+                            decoration: TextDecoration.none,
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -3642,6 +4483,83 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
             child: child,
           );
 
+      // 原版实测：白卡 726..884、左右各留 36、上方小三角指向横幅；
+      // 第一行黑体提示 + 第二行蓝色“点击修改”，右上 X 可关闭。
+      Widget investNotice() => Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned(
+                left: D(88),
+                top: -D(15),
+                child: CustomPaint(
+                  size: Size(D(38), D(15)),
+                  painter: _NoticeArrowPainter(),
+                ),
+              ),
+              Container(
+                height: D(158),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(D(16)),
+                ),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      left: D(36),
+                      top: D(41),
+                      right: D(80),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '有投资理财交易默认不计入收支统计。如需加入统计，请',
+                            maxLines: 1,
+                            softWrap: false,
+                            overflow: TextOverflow.visible,
+                            style: TextStyle(
+                              fontSize: D(36),
+                              height: 1.0,
+                              fontWeight: FontWeight.w600,
+                              color: const Color(0xFF111111),
+                              fontFamily: 'SourceHanSans',
+                              decoration: TextDecoration.none,
+                            ),
+                          ),
+                          SizedBox(height: D(14)),
+                          GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: _showAnalysisEditSheet,
+                            child: Text(
+                              '点击修改',
+                              style: TextStyle(
+                                fontSize: D(36),
+                                height: 1.0,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFF1677FF),
+                                fontFamily: 'SourceHanSans',
+                                decoration: TextDecoration.none,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Positioned(
+                      right: D(124),
+                      top: D(39),
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => setState(() => _noticeHidden = true),
+                        child: Icon(Icons.close,
+                            size: D(34), color: const Color(0xFF9A9A9A)),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+
       if (_period == 0) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -3666,7 +4584,13 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             analysisBanner(data),
-            gap(28),
+            if (_noticeHidden)
+              gap(28)
+            else ...[
+              gap(40),
+              section(investNotice()),
+              gap(33),
+            ],
             subTabs(apk: true),
             gap(9),
             section(monthSummary(data)),
@@ -3889,4 +4813,20 @@ class _CitySkylinePainter extends CustomPainter {
   @override
   bool shouldRepaint(_CitySkylinePainter old) =>
       old.color != color || old.unit != unit;
+}
+
+/// 账单分析页提示卡顶部白色小三角（指向横幅）。
+class _NoticeArrowPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Path()
+      ..moveTo(size.width / 2, 0)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(p, Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

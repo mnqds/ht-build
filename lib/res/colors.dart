@@ -10,7 +10,7 @@ class C {
   static const Color wxTabGreen = Color(0xFF48C169); // 底部 Tab 选中文字
   static const Color wxBubbleGreen = Color(0xFF95EC69); // 自己的气泡
   static const Color wxBg = Color(0xFFEDEDED); // 全局背景/导航栏
-  static const Color wxTopBar = Color(0xFFEFEFEF); // 首页/聊天页导航栏 we_chat_top #ffefefef
+  static const Color wxTopBar = Color(0xFFEAEAEA); // 首页/聊天页导航栏（原版实测 #EAEAEA）
   static const Color wxWhite = Color(0xFFFFFFFF);
   static const Color wxInputBg = Color(0xFFF7F7F7); // 输入栏底色
   static const Color wxBoardBg = Color(0xFFF6F6F6); // 更多/表情面板底色

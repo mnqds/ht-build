@@ -5,7 +5,7 @@ import '../../data/zfb_theme_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart' show avatarImage, AppPageRoute;
 import '../../widgets/common/wx_dialogs.dart' show showWxBottomMenu;
-import '../../widgets/common/wx_edit_dialog.dart' show showWxEditTextDialog;
+import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_bank_edit_page.dart';
 import '../../res/app_transitions.dart';
 
@@ -25,27 +25,74 @@ Future<void> showAliKeyboard(
   Color doneColor = const Color(0xFF1678FF),
   bool transferTip = false,
   bool requireContent = false,
-}) {
-  return showAppSheet(
+  // 原版转账键盘常驻底部，点页面头部/其它区域仍可交互；true 时不拦截上方点击
+  bool passThrough = false,
+  // passThrough 模式下键盘上方区域的点击回调；返回 true 时关闭键盘浮层
+  bool Function(Offset local)? onTopTap,
+}) async {
+  var doneCalled = false;
+  Widget buildBody(BuildContext ctx) => _AliKeyboardBody(
+        onKey: onKey,
+        onDelete: onDelete,
+        onDone: () {
+          doneCalled = true;
+          onDone();
+        },
+        onSure: onSure,
+        hasContent: hasContent,
+        doneText: doneText,
+        doneColor: doneColor,
+        transferTip: transferTip,
+        requireContent: requireContent,
+      );
+  if (passThrough) {
+    await showGeneralDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      barrierLabel: '',
+      barrierColor: Colors.transparent,
+      transitionDuration: const Duration(milliseconds: 160),
+      transitionBuilder: (c, a, s, child) =>
+          FadeTransition(opacity: a, child: child),
+      pageBuilder: (ctx, _, __) => Material(
+        color: Colors.transparent,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onTapUp: (d) {
+                  if (onTopTap != null && onTopTap!(d.localPosition)) {
+                    Navigator.of(ctx).pop();
+                  }
+                },
+              ),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: SizedBox(
+                width: double.infinity,
+                child: buildBody(ctx),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!doneCalled) onDone();
+    return;
+  }
+  await showAppSheet(
     context: context,
     backgroundColor: transferTip ? Colors.transparent : Colors.white,
     barrierColor: Colors.transparent,
-    isDismissible: false,
+    isDismissible: true,
     enableDrag: false,
     showDragHandle: false,
     shape: const RoundedRectangleBorder(),
-    builder: (_) => _AliKeyboardBody(
-      onKey: onKey,
-      onDelete: onDelete,
-      onDone: onDone,
-      onSure: onSure,
-      hasContent: hasContent,
-      doneText: doneText,
-      doneColor: doneColor,
-      transferTip: transferTip,
-      requireContent: requireContent,
-    ),
+    builder: (_) => buildBody(context),
   );
+  if (!doneCalled) onDone();
 }
 
 class _AliKeyboardBody extends StatefulWidget {
@@ -646,9 +693,9 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
       final bankName = bank.isEmpty ? '交通银行' : bank;
       final tail = last4.isEmpty ? '6666' : last4;
       return [
-        ('账户余额', RImg.iconAliPay, false),
+        ('账户余额', '', false),
         ('$bankName储蓄卡($tail)', logo, false),
-        ('添加银行卡付款', RImg.iconBankLogoBoc6, true),
+        ('添加银行卡付款', '', true),
       ];
     }
     return [
@@ -745,6 +792,377 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
     );
   }
 
+  /// Android 支付方式行图标：账户余额=蓝底白¥圆标 / 银行=银行 Logo / 添加卡=蓝色卡片
+  Widget _androidMethodIcon(int i, String asset) {
+    if (i == 0) {
+      return Container(
+        width: 17,
+        height: 17,
+        alignment: Alignment.center,
+        decoration: const BoxDecoration(
+            color: Color(0xFF1677FF), shape: BoxShape.circle),
+        child: const Text('¥',
+            style: TextStyle(
+                fontSize: 11,
+                height: 1.0,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+                fontFamily: 'AlipayNumber')),
+      );
+    }
+    if (i == 2 || asset.isEmpty) {
+      return SizedBox(
+        width: 17,
+        height: 17,
+        child: Center(
+          child: Container(
+            width: 17,
+            height: 13,
+            decoration: BoxDecoration(
+                color: const Color(0xFF1677FF),
+                borderRadius: BorderRadius.circular(2.5)),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Container(
+                  margin: const EdgeInsets.only(top: 2.4),
+                  height: 2.4,
+                  color: Colors.white),
+            ),
+          ),
+        ),
+      );
+    }
+    return Image.asset(asset, width: 17, height: 17, fit: BoxFit.contain);
+  }
+
+  /// Android 支付方式行（原版实测：行高 55.3dp，选中行浅蓝 #E7EEFD r8，
+  /// 名称 16.5sp w600，副标题 12.5sp #999，右侧蓝色勾选/箭头）
+  Widget _androidMethodRow(int i, List<(String, String, bool)> methods) {
+    final m = methods[i];
+    final isLink = m.$3;
+    final selected = i == _method;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: isLink
+          ? () => Navigator.of(context)
+                  .push(AppPageRoute(builder: (_) => const ZfbBankEditPage()))
+                  .then((_) {
+                if (mounted) setState(() {});
+              })
+          : () => setState(() => _method = i),
+      child: Container(
+        height: 55.3,
+        margin: const EdgeInsets.symmetric(horizontal: 5.3),
+        padding: const EdgeInsets.only(left: 8, right: 4),
+        decoration: BoxDecoration(
+          color: selected ? _rowSel : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          children: [
+            _androidMethodIcon(i, m.$2),
+            const SizedBox(width: 8.7),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(m.$1,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 16.5,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF111111),
+                          fontFamily: 'SourceHanSans',
+                          height: 1.15)),
+                  const SizedBox(height: 2.5),
+                  Text(i == 0 ? '支付工具' : '银行卡',
+                      style: const TextStyle(
+                          fontSize: 12.5,
+                          color: Color(0xFF999999),
+                          fontFamily: 'SourceHanSans',
+                          height: 1.1)),
+                ],
+              ),
+            ),
+            if (isLink)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Image.asset(RImg.iconArrawRight,
+                    width: 7,
+                    height: 12,
+                    fit: BoxFit.contain,
+                    color: const Color(0xFFB5B5B5),
+                    colorBlendMode: BlendMode.srcIn),
+              )
+            else if (selected)
+              Padding(
+                padding: const EdgeInsets.only(right: 1),
+                child: Image.asset(RImg.iconAliPayDialogSelect,
+                    width: 21, height: 15, fit: BoxFit.contain),
+              )
+            else
+              const SizedBox(width: 21),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Android 支付密码面板（原版实测 1080×2344：贴底 605.3dp 渐变面板，
+  /// 顶部 ×、居中「向XX转账」、大金额、支付方式卡 + 折叠箭头、
+  /// 6 个独立密码框、3×4 网格数字键盘 + 浅灰删除键）
+  Widget _buildAndroid(BuildContext context) {
+    final methods = _methods();
+    final visibleRows = _expanded ? methods.length : 1;
+    final bottomPad = MediaQuery.of(context).padding.bottom;
+    final padB = bottomPad > 0 ? bottomPad : 18.0;
+    const lineCol = Color(0xFFE8ECF3);
+
+    Widget cell({
+      required Widget child,
+      bool rightLine = true,
+      bool bottomLine = true,
+      Color bg = const Color(0xFFF8FAFE),
+      VoidCallback? onTap,
+    }) {
+      final w = Container(
+        height: 45.25,
+        width: double.infinity,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: bg,
+          border: Border(
+            right: rightLine
+                ? const BorderSide(color: lineCol, width: 1)
+                : BorderSide.none,
+            bottom: bottomLine
+                ? const BorderSide(color: lineCol, width: 1)
+                : BorderSide.none,
+          ),
+        ),
+        child: child,
+      );
+      return onTap == null
+          ? w
+          : GestureDetector(
+              behavior: HitTestBehavior.opaque, onTap: onTap, child: w);
+    }
+
+    Widget digit(String d, {bool rightLine = true, bool bottomLine = true}) =>
+        cell(
+          rightLine: rightLine,
+          bottomLine: bottomLine,
+          onTap: () => _input(int.parse(d)),
+          child: Text(d,
+              style: const TextStyle(
+                  fontSize: 23,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF111111),
+                  height: 1.0,
+                  fontFamily: 'AlipayNumber')),
+        );
+
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFE6EEFC), Color(0xFFF0F2FD), Color(0xFFF6F3FA)],
+          stops: [0, 0.55, 1],
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // × 关闭（中心距顶 23.7dp）
+          SizedBox(
+            height: 47.4,
+            child: Stack(
+              children: [
+                Positioned(
+                  left: 12.7,
+                  top: 12.7,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => Navigator.pop(context),
+                    child: SizedBox(
+                      width: 22,
+                      height: 22,
+                      child: Center(
+                        child: Image.asset(RImg.iconAliClose,
+                            width: 10,
+                            height: 10,
+                            fit: BoxFit.contain,
+                            color: const Color(0xFF444444),
+                            colorBlendMode: BlendMode.srcIn),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(
+            height: 20,
+            child: Center(
+              child: Text(widget.subtitle,
+                  style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF1A1A1A),
+                      fontFamily: 'SourceHanSans',
+                      height: 1.0)),
+            ),
+          ),
+          SizedBox(
+            height: 44,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 5),
+                  child: Text('¥',
+                      style: const TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF111111),
+                          height: 1.0,
+                          fontFamily: 'AlipayNumber')),
+                ),
+                const SizedBox(width: 2),
+                Text(widget.money,
+                    style: const TextStyle(
+                        fontSize: 40,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF111111),
+                        height: 1.0,
+                        fontFamily: 'AlipayNumber')),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16.6),
+          // 支付方式卡：白底 r11，高 204.7dp
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 13),
+            padding: const EdgeInsets.only(top: 5.3),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFBFCFE),
+              borderRadius: BorderRadius.circular(11),
+            ),
+            child: Column(
+              children: [
+                for (var r = 0; r < visibleRows; r++)
+                  _androidMethodRow(_expanded ? r : _method, methods),
+                Container(
+                  height: 33.3,
+                  alignment: Alignment.center,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => _expanded = !_expanded),
+                    child: SizedBox(
+                      width: 44,
+                      height: 33.3,
+                      child: Center(
+                        child: Transform.rotate(
+                          angle: 3.14159 / 2,
+                          child: Image.asset(RImg.iconArrawRight,
+                              width: 11,
+                              height: 18,
+                              fit: BoxFit.contain,
+                              color: const Color(0xFF333333),
+                              colorBlendMode: BlendMode.srcIn),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16.3),
+          // 6 个独立密码框：45.3dp 高、9.3dp 间距、r9、当前格深蓝描边
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 17),
+            child: Row(
+              children: [
+                for (var i = 0; i < 6; i++) ...[
+                  if (i > 0) const SizedBox(width: 9.3),
+                  Expanded(
+                    child: Container(
+                      height: 45.3,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFAFAFD),
+                        borderRadius: BorderRadius.circular(9),
+                        border: i == _pwd.length
+                            ? Border.all(
+                                color: const Color(0xFF4D5486), width: 1.4)
+                            : null,
+                      ),
+                      child: i < _pwd.length
+                          ? Container(
+                              width: 10,
+                              height: 10,
+                              decoration: const BoxDecoration(
+                                  color: Color(0xFF111111),
+                                  shape: BoxShape.circle),
+                            )
+                          : null,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          // 数字键盘：3 列 × 4 行，行高 45.25dp，底部右格浅灰
+          Row(children: [
+            Expanded(child: digit('1')),
+            Expanded(child: digit('2')),
+            Expanded(child: digit('3', rightLine: false)),
+          ]),
+          Row(children: [
+            Expanded(child: digit('4')),
+            Expanded(child: digit('5')),
+            Expanded(child: digit('6', rightLine: false)),
+          ]),
+          Row(children: [
+            Expanded(child: digit('7')),
+            Expanded(child: digit('8')),
+            Expanded(child: digit('9', rightLine: false)),
+          ]),
+          Row(children: [
+            Expanded(child: cell(bottomLine: false, child: const SizedBox())),
+            Expanded(
+                child: cell(
+                    bottomLine: false,
+                    onTap: () => _input(0),
+                    child: const Text('0',
+                        style: TextStyle(
+                            fontSize: 23,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF111111),
+                            height: 1.0,
+                            fontFamily: 'AlipayNumber')))),
+            Expanded(
+                child: cell(
+              rightLine: false,
+              bottomLine: false,
+              bg: const Color(0xFFE3E6F0),
+              onTap: _delete,
+              child: Image.asset(RImg.iconAliKeyboardDelete,
+                  width: 25, height: 25, fit: BoxFit.contain),
+            )),
+          ]),
+          SizedBox(height: padB),
+        ],
+      ),
+    );
+  }
+
   static const double _kbRowH = 51.3; // 原版实测 172px ÷ 3.35
 
   Widget _kbKey(String label) {
@@ -778,6 +1196,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.android) return _buildAndroid(context);
     final visibleRows = _expanded ? _methods().length : 1;
     final bottomInset = MediaQuery.of(context).padding.bottom;
     final showPwd = !widget.android || _pwdStage;
@@ -958,43 +1377,46 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
           ] else ...[
             // 原IPA：卡区底→密码框顶 58pt
             SizedBox(height: widget.android ? 19 : 58),
-            // 6 格密码框：原版实测每格 62×50dp、紧贴无间距，整行圆角 8，
-            // 当前格 1pt 蓝边，已输入显示实心黑点
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (var i = 0; i < 6; i++)
-                    Container(
-                      width: 62,
-                      height: 50,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        border: Border(
-                          right: i == 5
-                              ? BorderSide.none
-                              : const BorderSide(
-                                  color: Color(0xFFEDEDED), width: 0.5),
+            // 6 格密码框：原版样式紧贴无间距，整行圆角 8；按屏宽自适应避免窄屏溢出
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < 6; i++)
+                      Expanded(
+                        child: Container(
+                          height: 50,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            border: Border(
+                              right: i == 5
+                                  ? BorderSide.none
+                                  : const BorderSide(
+                                      color: Color(0xFFEDEDED), width: 0.5),
+                            ),
+                          ),
+                          foregroundDecoration: i == _pwd.length
+                              ? BoxDecoration(
+                                  border: Border.all(color: _blue, width: 1),
+                                  borderRadius: BorderRadius.circular(4),
+                                )
+                              : null,
+                          child: i < _pwd.length
+                              ? Container(
+                                  width: 10,
+                                  height: 10,
+                                  decoration: const BoxDecoration(
+                                      color: Colors.black,
+                                      shape: BoxShape.circle),
+                                )
+                              : null,
                         ),
                       ),
-                      foregroundDecoration: i == _pwd.length
-                          ? BoxDecoration(
-                              border: Border.all(color: _blue, width: 1),
-                              borderRadius: BorderRadius.circular(4),
-                            )
-                          : null,
-                      child: i < _pwd.length
-                          ? Container(
-                              width: 10,
-                              height: 10,
-                              decoration: const BoxDecoration(
-                                  color: Colors.black, shape: BoxShape.circle),
-                            )
-                          : null,
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
             SizedBox(height: widget.android ? 16 : 30),
@@ -1526,7 +1948,7 @@ Future<void> showZfbMoneyEdit(
   required String hint,
   required ValueChanged<int> onSure, // 分
 }) async {
-  final r = await showWxEditTextDialog(
+  final r = await showZfbEditDialog(
     context,
     title: title,
     hint: hint,
@@ -1558,7 +1980,7 @@ Future<void> showZfbIntEdit(
   required String hint,
   required ValueChanged<int> onSure,
 }) async {
-  final r = await showWxEditTextDialog(
+  final r = await showZfbEditDialog(
     context,
     title: title,
     hint: hint,

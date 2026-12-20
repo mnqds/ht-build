@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/zfb_bill_store.dart';
 import '../../data/zfb_theme_store.dart';
-import '../../widgets/common/wx_edit_dialog.dart' show showWxEditTextDialog;
+import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_bill_detail_page.dart';
 import 'zfb_scale.dart';
 
@@ -137,7 +137,7 @@ Future<void> showZfbBillActionSheet(BuildContext context, int billIndex) async {
     );
   } else if (action == 'tag') {
     if (!context.mounted) return;
-    final r = await showWxEditTextDialog(
+    final r = await showZfbEditDialog(
       context,
       title: '编辑标签',
       initial: store.bills[billIndex].tag,
@@ -149,7 +149,7 @@ Future<void> showZfbBillActionSheet(BuildContext context, int billIndex) async {
     }
   } else if (action == 'note') {
     if (!context.mounted) return;
-    final r = await showWxEditTextDialog(
+    final r = await showZfbEditDialog(
       context,
       title: '编辑备注',
       initial: store.bills[billIndex].remark,
@@ -183,7 +183,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
 
   Future<String?> _askText(String title, String initial,
       {TextInputType? keyboard, String? hint}) {
-    return showWxEditTextDialog(
+    return showZfbEditDialog(
       context,
       title: title,
       initial: initial,

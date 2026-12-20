@@ -10,17 +10,17 @@ class WxWalletStore extends ChangeNotifier {
   WxWalletStore._();
   static final WxWalletStore instance = WxWalletStore._();
 
-  /// 零钱余额（分）
-  int changeBalance = 0;
+  /// 零钱余额（分）：原版星图初始 ¥522.24
+  int changeBalance = 52224;
 
-  /// 零钱「免费开通零钱通」描述文案
-  String changeDescribe = '免费开通零钱通给自己加加薪';
+  /// 零钱描述文案（原版星图初始文案）
+  String changeDescribe = '转入零钱通，能赚又能花';
 
   /// 零钱通余额（分）
   int throughBalance = 0;
 
-  /// 7日年化收益率（百分比数值，如 1.66，默认 0）
-  double throughYield = 0.0;
+  /// 7日年化收益率（百分比数值，原版星图初始 0.90%）
+  double throughYield = 0.9;
 
   /// 累计收益（分）
   int throughEarnings = 0;

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
+import '../../widgets/common/ui.dart';
 
 /// 小支首页 → 出行（新版星图）
 ///
@@ -22,6 +23,7 @@ class ZfbChuxingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final u = MediaQuery.sizeOf(context).width / 1206;
+    final extraTop = iosTopExtra(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -35,15 +37,23 @@ class ZfbChuxingPage extends StatelessWidget {
           padding: EdgeInsets.zero,
           child: SizedBox(
             width: double.infinity,
-            height: 2622 * u,
+            height: 2622 * u + extraTop,
             child: Stack(
               children: [
                 Positioned.fill(child: _background()),
-                _topBar(context, u),
-                _serviceCard(u),
-                _emptyState(u),
-                _navBar(u),
-                Positioned.fill(child: IgnorePointer(child: _Watermarks(u: u))),
+                Positioned.fill(
+                  top: extraTop,
+                  child: Stack(
+                    children: [
+                      _topBar(context, u),
+                      _serviceCard(u),
+                      _emptyState(u),
+                      _navBar(u),
+                      Positioned.fill(
+                          child: IgnorePointer(child: _Watermarks(u: u))),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
@@ -649,7 +659,7 @@ class _Watermarks extends StatelessWidget {
                     borderRadius: BorderRadius.circular(28 * u),
                   ),
                   child: Text(
-                    '星图 · 模拟页面',
+                    '幻图模拟页面',
                     style: TextStyle(
                       fontSize: 24 * u,
                       height: 1.0,

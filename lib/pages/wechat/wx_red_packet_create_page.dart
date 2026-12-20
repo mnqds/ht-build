@@ -9,6 +9,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/pay_verify_sheet.dart';
 import 'wx_money_input_page.dart';
+import 'wx_trans_money_success_page.dart';
 import '../../res/app_transitions.dart';
 
 /// 发红包结果：金额 + 祝福语（对应 et_money / et_desc）
@@ -117,7 +118,11 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
       await Future.delayed(const Duration(milliseconds: 1500));
       if (mounted) {
         Navigator.of(context).pop(); // 关闭加载动画
-        Navigator.of(context).pop(WxRedPacketDraft(amount, greeting));
+        // 原版：支付完成后进入「支付成功」页，点完成才回到聊天并落地红包气泡
+        Navigator.of(context).pushReplacement<void, WxRedPacketDraft>(
+          wxSuccessSlideRoute<void>(WxRedPacketSuccessPage(amount: amount)),
+          result: WxRedPacketDraft(amount, greeting),
+        );
       }
     }
   }
@@ -132,11 +137,11 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
   Widget build(BuildContext context) {
     return PageAnnotated(
       child: Scaffold(
-        backgroundColor: dc(0xFFEFEFEF),
+        backgroundColor: dc(0xFFEDEDED),
         resizeToAvoidBottomInset: false,
         body: Column(
           children: [
-            StatusBarSpacer(color: dc(0xFFEFEFEF)),
+            StatusBarSpacer(color: dc(0xFFEAEAEA)),
             _titleBar(),
             Expanded(
               child: Column(
@@ -144,17 +149,17 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
                   _moneyCard(),
                   _greetingCard(),
                   _coverCard(),
-                  // 原 ll_money marginTop=42dp，紧跟封面卡下方
-                  const SizedBox(height: 42),
+                  // 原版实测：封面卡底部到底部大金额约 65dp
+                  const SizedBox(height: 59),
                   _bottomMoney(),
                   _createBtn(),
                   const Spacer(),
                   Padding(
                     padding: EdgeInsets.only(bottom: 15),
-                    child: Text('可直接使用收到的零钱发红包',
+                    child: Text('未领取的红包，将于24小时后发起退款',
                         style: TextStyle(
-                            fontSize: 12,
-                            color: dc(0xFF7C7C7C),
+                            fontSize: 13,
+                            color: dc(0xFF666666),
                             fontFamily: 'SourceHanSans')),
                   ),
                 ],
@@ -192,7 +197,7 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
           Center(
             child: Text('发红包',
                 style: TextStyle(
-                    fontSize: 17,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: dc(0xFF171717),
                     fontFamily: 'WeChatSans',
@@ -228,8 +233,8 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
       behavior: HitTestBehavior.opaque,
       onTap: _showMoneyKeyboard,
       child: Container(
-        height: 50,
-        margin: const EdgeInsets.fromLTRB(15, 15, 15, 0),
+        height: 54,
+        margin: const EdgeInsets.fromLTRB(18, 24, 18, 0),
         decoration: BoxDecoration(
           color: dcCard,
           borderRadius: BorderRadius.circular(8),
@@ -237,10 +242,11 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
         child: Row(
           children: [
             const SizedBox(width: 10),
-            Text('单个金额',
+            Text('金额',
                 style: TextStyle(
-                    fontSize: 15,
-                    color: dc(0xFF333333),
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: dc(0xFF191919),
                     fontFamily: 'SourceHanSans')),
             Expanded(
               child: Padding(
@@ -249,8 +255,10 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
                   _amount.isEmpty ? '¥0.00' : '¥$_moneyText',
                   textAlign: TextAlign.end,
                   style: TextStyle(
-                      fontSize: 15,
-                      color: dc(0xFF333333),
+                      fontSize: 17,
+                      color: _amount.isEmpty
+                          ? dc(0xFFA0A0A0)
+                          : dc(0xFF191919),
                       fontFamily: 'WeChatSans',
                       fontFamilyFallback: ['SourceHanSans']),
                 ),
@@ -269,6 +277,8 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
       context: context,
       backgroundColor: Colors.transparent,
       barrierColor: Colors.transparent,
+      showDragHandle: false,
+      useSafeArea: false,
       builder: (_) => WxMoneyKeyboard(
         onKey: _onKey,
         onDone: _onKeyDone,
@@ -280,31 +290,31 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
   // 祝福语卡：65dp 高，marginH15 marginTop15，圆角8 白底 + emoji 图标
   Widget _greetingCard() {
     return Container(
-      height: 65,
-      margin: const EdgeInsets.fromLTRB(15, 15, 15, 0),
+      height: 68,
+      margin: const EdgeInsets.fromLTRB(18, 16, 18, 0),
       decoration: BoxDecoration(
         color: dcCard,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
         children: [
-          const SizedBox(width: 10),
+          const SizedBox(width: 14),
           Expanded(
             child: TextField(
               controller: _greeting,
               maxLines: 1,
               style: TextStyle(
-                  fontSize: 15,
+                  fontSize: 17,
                   color: dc(0xFF333333),
                   fontFamily: 'WeChatSans',
                   fontFamilyFallback: ['SourceHanSans']),
               decoration: InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
-                contentPadding: EdgeInsets.symmetric(vertical: 20),
+                contentPadding: EdgeInsets.symmetric(vertical: 22),
                 hintText: '恭喜发财，大吉大利',
                 hintStyle: TextStyle(
-                    fontSize: 15,
+                    fontSize: 17,
                     color: dc(0xFFA7A7A7),
                     fontFamily: 'WeChatSans',
                     fontFamilyFallback: ['SourceHanSans']),
@@ -314,7 +324,7 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
           Padding(
             padding: const EdgeInsets.only(right: 14),
             child: Image.asset(da(RImg.icWechatRedPacketEmojiTipBg),
-                width: 23, height: 22, fit: BoxFit.contain),
+                width: 24, height: 24, fit: BoxFit.contain),
           ),
         ],
       ),
@@ -325,8 +335,8 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
   // （原布局封面行无 id、无点击事件，纯展示）
   Widget _coverCard() {
     return Container(
-      height: 50,
-      margin: const EdgeInsets.fromLTRB(15, 15, 15, 0),
+      height: 54,
+      margin: const EdgeInsets.fromLTRB(18, 15, 18, 0),
       decoration: BoxDecoration(
         color: dcCard,
         borderRadius: BorderRadius.circular(8),
@@ -336,8 +346,9 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
           const SizedBox(width: 10),
           Text('红包封面',
               style: TextStyle(
-                  fontSize: 15,
-                  color: dc(0xFF333333),
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: dc(0xFF191919),
                   fontFamily: 'SourceHanSans')),
           const Spacer(),
           Padding(
@@ -360,18 +371,18 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
       children: [
         Text('¥',
             style: TextStyle(
-                fontSize: 28,
+                fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: dc(0xFF333333),
+                color: dc(0xFF191919),
                 fontFamily: 'WeChatSans',
                 fontFamilyFallback: ['SourceHanSans'])),
-        const SizedBox(width: 5),
+        const SizedBox(width: 2),
         Text(text,
             style: TextStyle(
-                fontSize: 43,
+                fontSize: 42,
                 height: 1.05,
                 fontWeight: FontWeight.bold,
-                color: dc(0xFF333333),
+                color: dc(0xFF191919),
                 fontFamily: 'WeChatSans',
                 fontFamilyFallback: ['SourceHanSans'])),
       ],
@@ -383,20 +394,121 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
     return GestureDetector(
       onTap: _submit,
       child: Container(
-        width: 165,
-        height: 43,
-        margin: const EdgeInsets.only(top: 20),
+        width: 195,
+        height: 48,
+        margin: const EdgeInsets.only(top: 24),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: const Color(0xFFF35A52),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: const Text('塞钱进红包',
             style: TextStyle(
-                fontSize: 17,
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
                 color: Colors.white,
                 fontFamily: 'WeChatSans',
                 fontFamilyFallback: ['SourceHanSans'])),
+      ),
+    );
+  }
+}
+
+/// 微信红包支付成功页（原版实测：白底，顶部绿勾+支付成功、微信红包、金额、完成按钮）
+class WxRedPacketSuccessPage extends StatelessWidget {
+  final String amount;
+  const WxRedPacketSuccessPage({super.key, required this.amount});
+
+  @override
+  Widget build(BuildContext context) {
+    return PageAnnotated(
+      darkIcons: true,
+      child: Scaffold(
+        backgroundColor: dcCard,
+        body: Stack(
+          children: [
+            Column(
+          children: [
+            StatusBarSpacer(color: dcCard),
+            const SizedBox(height: 28),
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image(
+                    image: AssetImage('assets/img/icon_wechat_pay_succeed.webp'),
+                    width: 20,
+                    height: 20),
+                SizedBox(width: 4),
+                Text('支付成功',
+                    style: TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF1DC160),
+                        fontFamily: 'SourceHanSans')),
+              ],
+            ),
+            const SizedBox(height: 72),
+            Text('微信红包',
+                style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: dc(0xFF18191A),
+                    fontFamily: 'SourceHanSans')),
+            const SizedBox(height: 26),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text('¥',
+                    style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        color: dc(0xFF18191A),
+                        fontFamily: 'WeChatSans',
+                        fontFamilyFallback: ['SourceHanSans'])),
+                const SizedBox(width: 6),
+                Text(amount,
+                    style: TextStyle(
+                        fontSize: 36,
+                        letterSpacing: -0.5,
+                        fontWeight: FontWeight.bold,
+                        color: dc(0xFF18191A),
+                        fontFamily: 'WeChatSans',
+                        fontFamilyFallback: ['SourceHanSans'])),
+              ],
+            ),
+            const Spacer(),
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 57),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => Navigator.of(context).pop(),
+                  child: Container(
+                    width: 170,
+                    height: 36,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: dc(0xFFF2F2F2),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: const Text('完成',
+                        style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF07C160),
+                            fontFamily: 'SourceHanSans')),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+            WxWechatPayToast(amount: amount),
+          ],
+        ),
       ),
     );
   }
@@ -616,7 +728,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
               child: Container(
                 width: 25,
                 height: 25,
-                margin: const EdgeInsets.only(left: 15, top: 15),
+                margin: const EdgeInsets.only(left: 15, top: 18),
                 padding: const EdgeInsets.all(5),
                 child: ColorFiltered(
                   colorFilter:
@@ -627,37 +739,42 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
               ),
             ),
           ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text('微信红包',
-                  style: TextStyle(
-                      fontSize: 17,
-                      color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
-              const SizedBox(width: 6),
-              Text('¥',
-                  style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: dc(0xFF333333),
-                      fontFamily: 'WeChatSans',
-                      fontFamilyFallback: ['SourceHanSans'])),
-              const SizedBox(width: 3),
-              Text(widget.amount,
-                  style: TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.bold,
-                      color: dc(0xFF333333),
-                      fontFamily: 'WeChatSans',
-                      fontFamilyFallback: ['SourceHanSans'])),
-            ],
+          const SizedBox(height: 15),
+          Text('微信红包',
+              style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: dc(0xFF333333),
+                  fontFamily: 'SourceHanSans')),
+          const SizedBox(height: 0),
+          SizedBox(
+            height: 50,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text('¥',
+                    style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: dc(0xFF333333),
+                        fontFamily: 'WeChatSans',
+                        fontFamilyFallback: ['SourceHanSans'])),
+                const SizedBox(width: 4),
+                Text(widget.amount,
+                    style: TextStyle(
+                        fontSize: 35,
+                        height: 1.15,
+                        fontWeight: FontWeight.bold,
+                        color: dc(0xFF333333),
+                        fontFamily: 'WeChatSans',
+                        fontFamilyFallback: ['SourceHanSans'])),
+              ],
+            ),
           ),
           Container(
-            margin: const EdgeInsets.only(left: 20, right: 20, top: 18),
+            margin: const EdgeInsets.only(left: 20, right: 20, top: 8),
             height: 0.5,
             color: dc(0xFFE2E2E2),
           ),
@@ -665,24 +782,58 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
             padding: const EdgeInsets.only(left: 20, right: 20, top: 13),
             child: Row(
               children: [
-                Text('支付方式',
+                Text('付款方式',
                     style: TextStyle(
                         fontSize: 13,
                         color: dc(0xFF707070),
                         fontFamily: 'SourceHanSans')),
-                Spacer(),
+                const Spacer(),
+                Text('更改',
+                    style: TextStyle(
+                        fontSize: 13,
+                        color: dc(0xFF707070),
+                        fontFamily: 'SourceHanSans')),
+                const SizedBox(width: 7),
+                Transform.rotate(
+                  angle: 3.1415926 / 2,
+                  child: Image.asset(RImg.iconArrawRight,
+                      width: 6, height: 12, fit: BoxFit.contain),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            margin: const EdgeInsets.only(left: 20, right: 20, top: 2),
+            padding: const EdgeInsets.symmetric(vertical: 13.5),
+            decoration: BoxDecoration(
+              color: dc(0xFFFFF9E5),
+              borderRadius: BorderRadius.circular(4),
+            ),
+            child: Row(
+              children: [
+                const SizedBox(width: 12),
+                Image.asset(RImg.iconWechatLooseChange,
+                    width: 19, height: 19, fit: BoxFit.contain),
+                const SizedBox(width: 6),
                 Text('零钱',
                     style: TextStyle(
-                        fontSize: 13,
-                        color: dc(0xFF707070),
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                        color: dc(0xFF333333),
                         fontFamily: 'SourceHanSans')),
+                const Spacer(),
+                Padding(
+                  padding: const EdgeInsets.only(right: 18),
+                  child: Image.asset(RImg.iconWechatPayTypeSelectTipBg,
+                      width: 20, height: 20, fit: BoxFit.contain),
+                ),
               ],
             ),
           ),
           // 6 格密码
           Container(
             height: 45,
-            margin: const EdgeInsets.only(left: 50, right: 50, top: 18),
+            margin: const EdgeInsets.only(left: 50, right: 50, top: 21.5),
             child: Row(
               children: List.generate(6, (i) {
                 final filled = i < _pwd.length;
@@ -709,11 +860,8 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
               }),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(top: 20),
-            child: WxPwdLetterKeyboard(onKey: _onKey),
-          ),
-          SafeArea(top: false, child: const SizedBox.shrink()),
+          const SizedBox(height: 12),
+          WxPwdLetterKeyboard(onKey: _onKey),
         ],
       ),
     );

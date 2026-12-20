@@ -36,6 +36,7 @@ import 'wx_create_wechat_detail_link_page.dart';
 import 'wx_virtual_video_page.dart';
 import 'wx_video_call_page.dart';
 import 'wx_voice_call_page.dart';
+import 'wx_favorites_send_page.dart';
 
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -64,6 +65,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
   final FocusNode _focus = FocusNode();
   final ScrollController _scroll = ScrollController();
   _Panel _panel = _Panel.none;
+  int _morePage = 0;
   _EmojiTab _emojiTab = _EmojiTab.emoji;
   bool _voiceMode = false;
   int _seq = 0;
@@ -90,6 +92,11 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
 
   /// 切换角色：true=以对方身份发送（原 changeSendUser，点击头像切换）
   bool _peerRole = false;
+
+  /// 标题菜单「消息互换」选择态与「好友自动回复」文案
+  bool _swapMode = false;
+  ChatMessage? _swapSource;
+  String _autoReply = '';
 
   /// 群聊角色：当前选中的发送成员 id（群聊切角色=选群内成员，
   /// 不是换成整个群聊；null 时回退会话 contactId 无意义，不会用到）
@@ -517,6 +524,26 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                 : widget.session.contactId)
             : WxData.self.id);
     final isSelf = actualSender == WxData.self.id;
+    // 原版发送消息：与上一条时间条间隔超过 5 分钟时自动插入当前时间条
+    if (m.type != MsgType.timeTip && m.type != MsgType.system) {
+      DateTime? lastTip;
+      for (final x in store.messagesOf(widget.session.id).reversed) {
+        if (x.type == MsgType.timeTip) {
+          lastTip = _parseWxTimeText(x.text);
+          break;
+        }
+      }
+      final now = DateTime.now();
+      if (lastTip == null || now.difference(lastTip).inMinutes >= 5) {
+        store.addMessage(
+            widget.session.id,
+            ChatMessage(
+              id: 'local_time_${_seq++}',
+              type: MsgType.timeTip,
+              text: _weChatTimeFormat2(now),
+            ));
+      }
+    }
     // 对标原 WechatDetailActivity：被对方删除(IS_DELETE_FRIEND)/拉黑(IS_UNFRIEND)时，
     // 本人发出的消息（postType != 8）插入后标记 IS_FAILED=1（气泡侧红色感叹号）
     final blocked = isSelf &&
@@ -642,6 +669,497 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
     return _peer.displayName;
   }
 
+  /// 点击聊天标题弹出的底部菜单（原版 10 项 + 取消，白底黑字、分组灰缝）
+  void _showChatTitleMenu() {
+    HapticFeedback.selectionClick();
+    final actions = <(String, VoidCallback)>[
+      (
+        '好友资料',
+        () => Navigator.of(context).push(AppPageRoute(
+              builder: (_) => WxFriendProfilePage(contact: _peer),
+            ))
+      ),
+      ('消息互换', _startSwapMode),
+      ('切换发送人', _toggleRole),
+      ('好友自动回复', _openAutoReplyDialog),
+      ('修改时间', _openChatTimeEditor),
+      ('系统消息', _openSystemMessage),
+      ('调节字体大小', _openFontSizeSheet),
+      ('排序聊天内容', _openSortMessages),
+      ('所有时间记录往前推移', () => _shiftAllTimes(const Duration(days: -1))),
+      ('所有时间记录往后推移', () => _shiftAllTimes(const Duration(days: 1))),
+    ];
+    showAppDialog<void>(
+      context: context,
+      barrierColor: const Color(0x80000000),
+      builder: (ctx) => Dialog(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        insetPadding: EdgeInsets.zero,
+        alignment: Alignment.bottomCenter,
+        child: ClipRRect(
+          borderRadius:
+              const BorderRadius.vertical(top: Radius.circular(10)),
+          child: Container(
+            color: dc(0xFFEDEDED),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  color: dcCard,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var i = 0; i < actions.length; i++) ...[
+                        GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () {
+                            Navigator.pop(ctx);
+                            actions[i].$2();
+                          },
+                          child: Container(
+                            width: double.infinity,
+                            height: 56,
+                            alignment: Alignment.center,
+                            child: Text(actions[i].$1,
+                                style: TextStyle(
+                                    fontSize: 19,
+                                    color: dc(0xFF191919),
+                                    fontFamily: 'SourceHanSans')),
+                          ),
+                        ),
+                        if (i != actions.length - 1)
+                          Container(
+                            height: 0.5,
+                            margin: const EdgeInsets.only(left: 12),
+                            color: dc(0xFFE5E5E5),
+                          ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => Navigator.pop(ctx),
+                  child: Container(
+                    width: double.infinity,
+                    height: 56,
+                    color: dcCard,
+                    alignment: Alignment.center,
+                    child: Text('取消',
+                        style: TextStyle(
+                            fontSize: 19,
+                            color: dc(0xFF191919),
+                            fontFamily: 'SourceHanSans')),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _startSwapMode() {
+    setState(() {
+      _swapMode = true;
+      _swapSource = null;
+      _panel = _Panel.none;
+    });
+    _toast('请点击要互换的两条消息');
+  }
+
+  Future<void> _openAutoReplyDialog() async {
+    final v = await showWxEditTextDialog(
+      context,
+      title: '好友自动回复',
+      initial: _autoReply,
+      hint: '请输入自动回复内容',
+    );
+    if (v == null || !mounted) return;
+    setState(() => _autoReply = v.trim());
+    _toast(_autoReply.isEmpty ? '已关闭好友自动回复' : '已设置好友自动回复');
+  }
+
+  void _openChatTimeEditor() {
+    final list = WxChatStore.instance.messagesOf(widget.session.id);
+    ChatMessage? target;
+    for (final m in list.reversed) {
+      if (m.type == MsgType.timeTip) {
+        target = m;
+        break;
+      }
+    }
+    if (target == null) {
+      for (final m in list.reversed) {
+        if (m.transTime != null) {
+          target = m;
+          break;
+        }
+      }
+    }
+    if (target == null) {
+      _toast('暂无可修改的时间记录');
+      return;
+    }
+    final msg = target;
+    showWxTimeSelect(context, title: '修改时间', onSelected: (dt) {
+      if (msg.type == MsgType.timeTip) {
+        WxChatStore.instance.updateMessage(widget.session.id, msg.id,
+            msg.copyWith(text: _weChatTimeFormat2(dt)));
+      } else {
+        WxChatStore.instance
+            .updateMessage(widget.session.id, msg.id, msg.copyWith(transTime: dt));
+      }
+      _toast('修改时间成功');
+    });
+  }
+
+  /// 点击聊天时间条 → 原版「修改时间」底部弹层（中文时间/删除此时间/
+  /// 所有时间记录往前推移/所有时间记录往后推移/排序聊天内容/取消）
+  void _showTimeTipSheet(ChatMessage m) {
+    HapticFeedback.selectionClick();
+    final sid = widget.session.id;
+    Widget row(String label, VoidCallback onTap, {bool last = false}) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: SizedBox(
+              height: 49.7,
+              child: Center(
+                child: Text(label,
+                    style: TextStyle(
+                        fontSize: 18.5,
+                        fontWeight: FontWeight.w500,
+                        color: dc(0xFF111111),
+                        fontFamily: 'SourceHanSans')),
+              ),
+            ),
+          ),
+          if (!last)
+            Container(
+                height: 0.5,
+                margin: const EdgeInsets.symmetric(horizontal: 16),
+                color: dc(0xFFEEEEEE)),
+        ],
+      );
+    }
+
+    showAppDialog<void>(
+      context: context,
+      barrierColor: const Color(0x66000000),
+      builder: (ctx) => Dialog(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        insetPadding: EdgeInsets.zero,
+        alignment: Alignment.bottomCenter,
+        child: ClipRRect(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
+          child: Container(
+            color: dcCard,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 15),
+                  child: Text('修改时间',
+                      style: TextStyle(
+                          fontSize: 18,
+                          height: 1.25,
+                          fontWeight: FontWeight.w500,
+                          color: dc(0xFF111111),
+                          fontFamily: 'SourceHanSans')),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 4, bottom: 14),
+                  child: Text('推荐使用这个，修改快速便捷',
+                      style: TextStyle(
+                          fontSize: 13,
+                          height: 1.2,
+                          color: dc(0xFF999999),
+                          fontFamily: 'SourceHanSans')),
+                ),
+                row('中文时间', () {
+                  Navigator.pop(ctx);
+                  showWxTimeSelect(context, title: '修改时间', onSelected: (dt) {
+                    WxChatStore.instance.updateMessage(
+                        sid, m.id, m.copyWith(text: _weChatTimeFormat2(dt)));
+                    _toast('修改时间成功');
+                  });
+                }),
+                row('删除此时间', () {
+                  Navigator.pop(ctx);
+                  WxChatStore.instance.deleteMessage(sid, m.id);
+                  _toast('已删除此时间');
+                }),
+                row('所有时间记录往前推移', () {
+                  Navigator.pop(ctx);
+                  _shiftAllTimes(const Duration(days: -1));
+                }),
+                row('所有时间记录往后推移', () {
+                  Navigator.pop(ctx);
+                  _shiftAllTimes(const Duration(days: 1));
+                }),
+                row('排序聊天内容', () {
+                  Navigator.pop(ctx);
+                  _openSortMessages();
+                }, last: true),
+                Container(height: 8, color: dc(0xFFEDEDED)),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => Navigator.pop(ctx),
+                  child: Container(
+                    width: double.infinity,
+                    height: 50,
+                    alignment: Alignment.center,
+                    child: Text('取消',
+                        style: TextStyle(
+                            fontSize: 18.5,
+                            fontWeight: FontWeight.w500,
+                            color: dc(0xFF111111),
+                            fontFamily: 'SourceHanSans')),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openFontSizeSheet() {
+    double v = FontScaleStore.instance.value;
+    showAppDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        backgroundColor: dcCard,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        child: StatefulBuilder(
+          builder: (ctx, setSt) => Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('调节字体大小',
+                    style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: dc(0xFF191919),
+                        fontFamily: 'SourceHanSans')),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Text('A',
+                        style: TextStyle(
+                            fontSize: 14,
+                            color: dc(0xFF666666),
+                            fontFamily: 'SourceHanSans')),
+                    Expanded(
+                      child: Slider(
+                        value: v,
+                        min: FontScaleStore.min,
+                        max: FontScaleStore.max,
+                        divisions: 6,
+                        activeColor: const Color(0xFF07C160),
+                        onChanged: (x) {
+                          setSt(() => v = x);
+                          FontScaleStore.instance.setScale(x);
+                        },
+                      ),
+                    ),
+                    Text('A',
+                        style: TextStyle(
+                            fontSize: 22,
+                            color: dc(0xFF666666),
+                            fontFamily: 'SourceHanSans')),
+                  ],
+                ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () => Navigator.pop(ctx),
+                    child: const Text('完成',
+                        style: TextStyle(
+                            fontSize: 16,
+                            color: Color(0xFF07C160),
+                            fontFamily: 'SourceHanSans')),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  String _msgSummary(ChatMessage m) {
+    switch (m.type) {
+      case MsgType.text:
+        return m.text.replaceAll(RegExp(r'<[^>]+>'), '');
+      case MsgType.transfer:
+        return '[转账] ¥${m.amount}';
+      case MsgType.redPacket:
+        return '[红包] ${m.redPacketGreeting ?? '恭喜发财，大吉大利'}';
+      case MsgType.image:
+        return '[图片]';
+      case MsgType.voice:
+        return '[语音] ${m.voiceSeconds}"';
+      case MsgType.location:
+        return '[位置] ${m.locationName ?? ''}';
+      case MsgType.timeTip:
+        return '[时间] ${m.text}';
+      case MsgType.system:
+        return '[系统] ${m.text.replaceAll(RegExp(r'<[^>]+>'), '')}';
+      default:
+        return '[${m.type.name}]';
+    }
+  }
+
+  void _openSortMessages() {
+    final sid = widget.session.id;
+    showAppDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        backgroundColor: dcCard,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        child: SizedBox(
+          height: 460,
+          child: StatefulBuilder(
+            builder: (ctx, setSt) {
+              final msgs = WxChatStore.instance.messagesOf(sid);
+              return Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Text('排序聊天内容（拖动调整顺序）',
+                        style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: dc(0xFF191919),
+                            fontFamily: 'SourceHanSans')),
+                  ),
+                  Expanded(
+                    child: ReorderableListView.builder(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      itemCount: msgs.length,
+                      onReorder: (o, n) {
+                        WxChatStore.instance.reorderMessages(sid, o, n);
+                        setSt(() {});
+                      },
+                      itemBuilder: (_, i) {
+                        final m = msgs[i];
+                        return Container(
+                          key: ValueKey(m.id),
+                          height: 44,
+                          alignment: Alignment.centerLeft,
+                          decoration: BoxDecoration(
+                            border: Border(
+                              bottom: BorderSide(
+                                  color: dc(0xFFEEEEEE), width: 0.5),
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(_msgSummary(m),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                        fontSize: 15,
+                                        color: dc(0xFF333333),
+                                        fontFamily: 'SourceHanSans')),
+                              ),
+                              Icon(Icons.drag_handle,
+                                  size: 20, color: dc(0xFF999999)),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      _toast('排序已保存');
+                    },
+                    child: const Text('完成',
+                        style: TextStyle(
+                            fontSize: 16,
+                            color: Color(0xFF07C160),
+                            fontFamily: 'SourceHanSans')),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  DateTime? _parseWxTimeText(String text) {
+    final now = DateTime.now();
+    RegExpMatch? m;
+    m = RegExp(r'^(\d{4})年(\d{1,2})月(\d{1,2})日 (\d{1,2}):(\d{2})$')
+        .firstMatch(text);
+    if (m != null) {
+      return DateTime(int.parse(m[1]!), int.parse(m[2]!), int.parse(m[3]!),
+          int.parse(m[4]!), int.parse(m[5]!));
+    }
+    m = RegExp(r'^(\d{1,2})月(\d{1,2})日 (\d{1,2}):(\d{2})$').firstMatch(text);
+    if (m != null) {
+      return DateTime(now.year, int.parse(m[1]!), int.parse(m[2]!),
+          int.parse(m[3]!), int.parse(m[4]!));
+    }
+    m = RegExp(r'^(\d{1,2}):(\d{2})$').firstMatch(text);
+    if (m != null) {
+      return DateTime(now.year, now.month, now.day, int.parse(m[1]!),
+          int.parse(m[2]!));
+    }
+    m = RegExp(r'^昨天 (\d{1,2}):(\d{2})$').firstMatch(text);
+    if (m != null) {
+      final d = now.subtract(const Duration(days: 1));
+      return DateTime(
+          d.year, d.month, d.day, int.parse(m[1]!), int.parse(m[2]!));
+    }
+    m = RegExp(r'^周[一二三四五六日] (\d{1,2}):(\d{2})$').firstMatch(text);
+    if (m != null) {
+      return DateTime(now.year, now.month, now.day, int.parse(m[1]!),
+          int.parse(m[2]!));
+    }
+    return null;
+  }
+
+  void _shiftAllTimes(Duration delta) {
+    final sid = widget.session.id;
+    final list = [...WxChatStore.instance.messagesOf(sid)];
+    var n = 0;
+    for (final m in list) {
+      if (m.type == MsgType.timeTip) {
+        final dt = _parseWxTimeText(m.text);
+        if (dt != null) {
+          WxChatStore.instance.updateMessage(sid, m.id,
+              m.copyWith(text: _weChatTimeFormat2(dt.add(delta))));
+          n++;
+        }
+      } else if (m.transTime != null) {
+        WxChatStore.instance.updateMessage(
+            sid, m.id, m.copyWith(transTime: m.transTime!.add(delta)));
+        n++;
+      }
+    }
+    _toast(n > 0 ? '已推移 $n 条时间记录' : '暂无时间记录');
+  }
+
   Widget _navBar(ChatSession session) {
     return Container(
       decoration: const BoxDecoration(
@@ -654,14 +1172,14 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
         children: [
           StatusBarSpacer(color: C.wxTopBar),
           SizedBox(
-            height: 50,
+            height: 40,
             child: Stack(
               children: [
                 Center(
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    // 点击顶部名字切换发送角色，再点一下切回自己
-                    onTap: _toggleRole,
+                    // 原版：点击顶部名字弹出聊天功能菜单（好友资料/消息互换/切换发送人…）
+                    onTap: _showChatTitleMenu,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 70),
                       child: Text(
@@ -812,7 +1330,11 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
               if (_showRoleBar && i == 0) return _roleBar();
               final m = messages[i - (_showRoleBar ? 1 : 0)];
               if (m.type == MsgType.timeTip) {
-                return ChatTimeTip(m.text);
+                return GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _showTimeTipSheet(m),
+                  child: ChatTimeTip(m.text),
+                );
               }
               if (m.type == MsgType.system) {
                 return ChatSystemTip(m.text);
@@ -1262,8 +1784,214 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
     );
   }
 
+  /// 原版星图：点击自己发出的红包/转账气泡 → 底部修改面板
+  /// （白底黑字 19sp 粗体行 + 顶部灰色提示行 + ×；取消行上方 8dp 灰条）
+  void _showBubbleModifySheet({
+    required String hint,
+    required List<(String, VoidCallback)> actions,
+  }) {
+    HapticFeedback.selectionClick();
+    showAppDialog<void>(
+      context: context,
+      barrierColor: const Color(0x66000000),
+      builder: (ctx) => Dialog(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        insetPadding: EdgeInsets.zero,
+        alignment: Alignment.bottomCenter,
+        child: ClipRRect(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
+          child: Container(
+            color: dcCard,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // 提示行：14sp #888888 + 右侧 ×
+                SizedBox(
+                  height: 50,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(hint,
+                          style: const TextStyle(
+                              fontSize: 14,
+                              color: Color(0xFF888888),
+                              fontFamily: 'SourceHanSans')),
+                      const SizedBox(width: 8),
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => Navigator.pop(ctx),
+                        child: const Icon(Icons.close,
+                            size: 16, color: Color(0xFF888888)),
+                      ),
+                    ],
+                  ),
+                ),
+                for (final a in actions)
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      a.$2();
+                    },
+                    child: Container(
+                      width: double.infinity,
+                      height: 46,
+                      alignment: Alignment.center,
+                      child: Text(a.$1,
+                          style: const TextStyle(
+                              fontSize: 19,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF111111),
+                              fontFamily: 'SourceHanSans')),
+                    ),
+                  ),
+                Container(height: 8, color: const Color(0xFFEDEDED)),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => Navigator.pop(ctx),
+                  child: Container(
+                    width: double.infinity,
+                    height: 52,
+                    alignment: Alignment.center,
+                    child: const Text('取消',
+                        style: TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF111111),
+                            fontFamily: 'SourceHanSans')),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 自己发的红包：修改展示状态（原版实测菜单）
+  void _showRedPacketActionSheet(ChatMessage m) {
+    final isSelf = m.senderId == WxData.self.id;
+    final sender = WxChatStore.instance.contactOf(m.senderId ?? '');
+    final fromName = isSelf ? WxProfileStore.instance.name : sender.displayName;
+    final fromAvatar = isSelf ? WxProfileStore.instance.avatar : sender.avatar;
+    _showBubbleModifySheet(
+      hint: '可修改已发送红包的展示状态',
+      actions: [
+        (
+          '查看详情',
+          () => Navigator.of(context).push(AppPageRoute(
+                builder: (_) => WxRedPacketDetailPage(
+                  greeting: m.redPacketGreeting ?? '恭喜发财，大吉大利',
+                  amount: m.amount,
+                  fromName: fromName,
+                  fromAvatar: fromAvatar,
+                ),
+              ))
+        ),
+        (
+          '待领取',
+          () => WxChatStore.instance.updateMessage(widget.session.id, m.id,
+              m.copyWith(redState: RedPacketState.unopened))
+        ),
+        (
+          '对方领取',
+          () {
+            WxChatStore.instance.updateMessage(widget.session.id, m.id,
+                m.copyWith(redState: RedPacketState.opened));
+            WxChatStore.instance.addMessage(widget.session.id, ChatMessage(
+              id: '',
+              type: MsgType.system,
+              text: '${_peer.displayName}领取了你的红包',
+            ));
+            WidgetsBinding.instance.addPostFrameCallback((_) => _jumpBottom());
+          }
+        ),
+        (
+          '设置为已过期',
+          () => WxChatStore.instance.updateMessage(widget.session.id, m.id,
+              m.copyWith(redState: RedPacketState.expired))
+        ),
+      ],
+    );
+  }
+
+  /// 自己发的转账：修改状态（原版实测菜单）
+  void _showTransferActionSheet(ChatMessage m) {
+    String receiverName = _peer.displayName;
+    if (_peer.memberIds.isNotEmpty) {
+      for (final mid in _peer.memberIds) {
+        if (mid != WxData.self.id) {
+          receiverName = WxChatStore.instance.contactOf(mid).displayName;
+          break;
+        }
+      }
+    }
+    void openDetail() {
+      Navigator.of(context).push(AppPageRoute(
+        builder: (_) => WxTransferDetailPage(
+          amount: m.amount,
+          fromName: receiverName,
+          initCollected: m.transState == TransferState.collected,
+          selfSent: true,
+          state: m.transState,
+          transTime: m.transTime,
+        ),
+      ));
+    }
+
+    _showBubbleModifySheet(
+      hint: '可长按红包/转账等消息，进行修改',
+      actions: [
+        ('查看详情', openDetail),
+        (
+          '对方领取',
+          () {
+            if (m.transState != TransferState.uncollected) return;
+            WxChatStore.instance.updateMessage(widget.session.id, m.id,
+                m.copyWith(transState: TransferState.collected, duration: 1));
+            _insertTransferMirror(widget.session.contactId, m.amount,
+                transState: TransferState.collected, duration: 1);
+          }
+        ),
+        (
+          '对方拒收',
+          () {
+            WxChatStore.instance.updateMessage(widget.session.id, m.id,
+                m.copyWith(transState: TransferState.returned, duration: 1));
+            _insertTransferMirror(widget.session.contactId, m.amount,
+                transState: TransferState.returned, duration: 1);
+          }
+        ),
+        (
+          '设置为已过期',
+          () => WxChatStore.instance.updateMessage(widget.session.id, m.id,
+              m.copyWith(transState: TransferState.expired, duration: 1))
+        ),
+      ],
+    );
+  }
+
   Future<void> _onMessageTap(ChatMessage m) async {
     HapticFeedback.selectionClick();
+    if (_swapMode) {
+      if (_swapSource == null) {
+        setState(() => _swapSource = m);
+        _toast('请选择第二条要互换的消息');
+      } else if (_swapSource!.id == m.id) {
+        _toast('请选择另一条消息');
+      } else {
+        WxChatStore.instance
+            .swapMessages(widget.session.id, _swapSource!.id, m.id);
+        setState(() {
+          _swapMode = false;
+          _swapSource = null;
+        });
+        _toast('消息已互换');
+      }
+      return;
+    }
     if (m.type == MsgType.voice) {
       // 语音气泡点击 → 播放（对标 jy0.l.onClick：有在播则先取消，否则 audioPlay + 动画）
       await _onVoiceTap(m);
@@ -1276,6 +2004,11 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
       // 否则取发送者联系人头像（避免一直显示 WxData.self 默认头像）
       final fromName = isSelf ? WxProfileStore.instance.name : sender.displayName;
       final fromAvatar = isSelf ? WxProfileStore.instance.avatar : sender.avatar;
+      if (isSelf) {
+        // 原版：自己发的红包点击 → 底部修改状态面板（查看详情/待领取/对方领取/设置为已过期）
+        _showRedPacketActionSheet(m);
+        return;
+      }
       if (!isSelf && m.redState == RedPacketState.unopened) {
         // 对方发来且未拆：点击 → 弹拆包弹窗（对标 sz0/dialog_wechat_red_package），
         // 点开红包图时回写已领取（onImageClick）+ 零钱入账，1s 后进红包详情页
@@ -1376,39 +2109,9 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
       }
     } else if (m.type == MsgType.transfer &&
         m.senderId == WxData.self.id) {
-      if (m.transState != TransferState.collected &&
-          m.transState != TransferState.expired) {
-        // 本人发出的待收款转账：原消息置 collected + duration=1（本人侧显「已被接收」），
-        // 同时新建一条对方侧 collected + duration=1 镜像消息（显「已收款」）。
-        // 发送时已扣款，不再记账；仅 uncollected 分支执行，保证幂等。
-        WxChatStore.instance.updateMessage(
-            widget.session.id,
-            m.id,
-            m.copyWith(
-                transState: TransferState.collected, duration: 1));
-        _insertTransferMirror(widget.session.contactId, m.amount);
-      } else {
-        // 已被接收 → 转账详情页（对标 TransMoneyDetailActivity：
-        // 「{对方}已收款」+ 图标 detail_3 + 右上···，无零钱通区块）
-        // 群聊时显示实际收款成员名（非群名）：取群内首个非己成员
-        String receiverName = _peer.displayName;
-        if (_peer.memberIds.isNotEmpty) {
-          for (final mid in _peer.memberIds) {
-            if (mid != WxData.self.id) {
-              receiverName = WxChatStore.instance.contactOf(mid).displayName;
-              break;
-            }
-          }
-        }
-        Navigator.of(context).push(AppPageRoute(
-          builder: (_) => WxTransferDetailPage(
-            amount: m.amount,
-            fromName: receiverName,
-            initCollected: true,
-            selfSent: true,
-          ),
-        ));
-      }
+      // 原版：自己发的转账点击 → 底部修改状态面板
+      // （查看详情/对方领取/对方拒收/设置为已过期）
+      _showTransferActionSheet(m);
     } else if (m.type == MsgType.location) {
       // 查看位置（原点击进 LocationActivity 查看地图）
       Navigator.of(context).push(AppPageRoute(
@@ -1428,40 +2131,37 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
   // ---------------- 输入栏 ----------------
   Widget _inputBar() {
     final canSend = _input.text.trim().isNotEmpty;
+    // 原版：输入栏高 63dp（40dp 输入框+上下 11.5dp），收起面板时占位「可按住 转文字」居中
+    final showHint = _input.text.isEmpty && _panel == _Panel.none;
     return Container(
       color: C.wxInputBg,
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 11.5),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const SizedBox(width: 10),
+          const SizedBox(width: 13),
           GestureDetector(
             onTap: _toggleVoice,
             child: Image.asset(da(RImg.iconWechatInputbarRecord),
-                width: 24, height: 24, fit: BoxFit.contain),
+                width: 28, height: 28, fit: BoxFit.contain),
           ),
-          // edt_input marginLeft 9
-          const SizedBox(width: 9),
+          const SizedBox(width: 14),
           Expanded(
             child: _voiceMode
                 ? Listener(
                     onPointerDown: (e) => _startVoice(e.position),
                     onPointerMove: (e) {
-                      // 上滑取消：dx<-100 && dy<-150（对标 r2 action==2）
                       final d = e.position - _voiceStart;
-                      final cancel =
-                          d.dx < -100 && d.dy < -150;
+                      final cancel = d.dx < -100 && d.dy < -150;
                       if (cancel != _cancelVoice) {
                         setState(() => _cancelVoice = cancel);
                       }
                     },
                     onPointerUp: (_) => _endVoice(),
-                    // 指针被系统打断（如权限弹窗）→ 只停止录音不发送
                     onPointerCancel: (_) => _endVoice(send: false),
                     child: Container(
-                      height: 36,
+                      height: 40,
                       alignment: Alignment.center,
-                      // tv_text_voice marginEnd7（marginStart9 由外层间距提供）
                       margin: const EdgeInsets.only(right: 7),
                       decoration: BoxDecoration(
                         color: Colors.white,
@@ -1469,49 +2169,69 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                       ),
                       child: const Text('按住 说话',
                           style: TextStyle(
-                              fontSize: 13,
+                              fontSize: 14,
                               color: Color(0xFF1A1A1A),
                               fontFamily: 'SourceHanSans')),
                     ),
                   )
                 : Container(
-                    // edt_input minHeight36 maxHeight129，padding L8 T9 R8 B9
                     constraints: const BoxConstraints(
-                        minHeight: 36, maxHeight: 129),
+                        minHeight: 40, maxHeight: 129),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(4),
                     ),
-                    padding: const EdgeInsets.fromLTRB(8, 9, 8, 9),
-                    child: TextField(
-                      controller: _input,
-                      focusNode: _focus,
-                      minLines: 1,
-                      maxLines: 4,
-                      style: const TextStyle(
-                          fontSize: 13, fontFamily: 'SourceHanSans'),
-                      decoration: const InputDecoration(
-                        isCollapsed: true,
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.zero,
-                      ),
+                    padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        TextField(
+                          controller: _input,
+                          focusNode: _focus,
+                          minLines: 1,
+                          maxLines: 4,
+                          textAlignVertical: TextAlignVertical.center,
+                          onChanged: (_) => setState(() {}),
+                          style: const TextStyle(
+                              fontSize: 16,
+                              color: Color(0xFF191919),
+                              fontFamily: 'SourceHanSans'),
+                          decoration: const InputDecoration(
+                            isCollapsed: true,
+                            border: InputBorder.none,
+                            contentPadding: EdgeInsets.zero,
+                          ),
+                        ),
+                        if (showHint)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: Center(
+                                child: Text('可按住 转文字',
+                                    maxLines: 1,
+                                    style: const TextStyle(
+                                        fontSize: 14,
+                                        color: Color(0xFFBFBFBF),
+                                        fontFamily: 'SourceHanSans')),
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
           ),
-          // edt_input marginRight 7
-          const SizedBox(width: 7),
+          const SizedBox(width: 11),
           if (!canSend)
             GestureDetector(
               onTap: () => _switchPanel(_Panel.emoji),
               child: Image.asset(da(RImg.iconWechatInputbarFaces),
-                  width: 24, height: 24, fit: BoxFit.contain),
+                  width: 28, height: 28, fit: BoxFit.contain),
             )
           else
             GestureDetector(
               onTap: _sendText,
               child: Container(
                 width: 50,
-                height: 26,
+                height: 28,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: C.wxGreen,
@@ -1520,22 +2240,20 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                 child: const Text('发送',
                     style: TextStyle(
                         color: Colors.white,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontFamily: 'SourceHanSans')),
               ),
             ),
-          // img_faces marginRight 7
-          const SizedBox(width: 7),
+          const SizedBox(width: 13),
           if (!canSend)
             GestureDetector(
               onTap: () => _switchPanel(_Panel.more),
               child: Image.asset(da(RImg.iconWechatInputbarMore),
-                  width: 26, height: 24, fit: BoxFit.contain),
+                  width: 30, height: 28, fit: BoxFit.contain),
             )
           else
-            const SizedBox(width: 26, height: 24),
-          // fl_right marginRight 9
-          const SizedBox(width: 9),
+            const SizedBox(width: 30, height: 28),
+          const SizedBox(width: 13),
         ],
       ),
     );
@@ -1805,61 +2523,123 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
 
   // ---------------- 更多面板 ----------------
   Widget _morePanel() {
+    // 原版星图实测（2026-12-19）：两页各 8 项，白圆角方块 54dp + 黑色图标
     final page1 = <_MoreItem>[
-      _MoreItem(RImg.iconWechatMoreboardPhoto, '照片', _pickPhoto),
-      _MoreItem(RImg.iconWechatMoreboardTakePhoto, '拍摄', _pickPhoto),
-      _MoreItem(RImg.iconWechatChatingsVideocall, '视频通话', _videoCall),
-      _MoreItem(RImg.iconWechatMoreboardLocation, '位置', _openLocation),
-      _MoreItem(RImg.iconWechatMoreboardRedPackage, '红包', _openRedPacket),
-      _MoreItem(RImg.iconWechatMoreboardGift, '礼物', _pickSendTime),
-      _MoreItem(RImg.iconWechatMoreboardTransMoney, '转账', _openTransfer),
-      _MoreItem(RImg.iconWechatMoreboardVoice, '语音输入', _toggleVoice),
+      _MoreItem(RImg.wxActAlbum, '照片', _pickPhoto),
+      _MoreItem(RImg.wxActCamera, '拍摄', _pickPhoto),
+      _MoreItem(RImg.wxActVideoCall, '视频通话', _videoCall),
+      _MoreItem(RImg.wxActLocation, '位置', _openLocation),
+      _MoreItem(RImg.wxActRedPacket, '红包', _openRedPacket),
+      _MoreItem(RImg.wxActGift, '礼物', _pickSendTime),
+      _MoreItem(RImg.wxActTransfer, '转账', _openTransfer),
+      _MoreItem(RImg.wxActVoiceInput, '语音输入', _toggleVoice),
     ];
     final page2 = <_MoreItem>[
-      _MoreItem(RImg.iconWechatMoreboardPersion, '个人名片', _openCard),
-      _MoreItem(RImg.iconWechatChatingsWithdraw, '消息撤回', _recall),
-      _MoreItem(RImg.iconWechatMoreboardFile, '发送文件', _openFile),
-      _MoreItem(RImg.iconWechatChatingsSystemAlert, '系统消息', _openSystemMessage),
-      _MoreItem(RImg.iconWechatChatingsLinks, '链接', _openLink),
-      _MoreItem(RImg.iconWechatMoreboardTransMoneyFast, '快捷转账', _openQuickTrans),
-      _MoreItem(RImg.iconWechatMoreboardTimestamp, '发送时间', _pickSendTime),
-      _MoreItem(RImg.iconWechatVirtualVideo, '虚拟视频', _openVirtualVideo),
+      _MoreItem(RImg.wxActFavorite, '收藏', _openFavorites),
+      _MoreItem(RImg.wxActContactCard, '个人名片', _openCard),
+      _MoreItem(RImg.wxActFile, '文件', _openFile),
+      _MoreItem(RImg.wxActAutoReply, '自动回复', _openAutoReplyDialog),
+      _MoreItem(RImg.wxActMessageSwap, '消息互换', _startSwapMode),
+      _MoreItem(RImg.wxActAddTime, '修改时间', _openChatTimeEditor),
+      _MoreItem(RImg.wxActSystemMessage, '系统消息', _openSystemMessage),
+      _MoreItem(RImg.wxActOtherMessage, '其他消息', _openOtherMessages,
+          sub: '内含10种消息类型'),
     ];
     return Container(
-      height: 300,
+      height: 237,
       color: C.wxBoardBg,
-      child: PageView(
-        children: [_moreGrid(page1), _moreGrid(page2)],
+      child: Stack(
+        children: [
+          PageView(
+            onPageChanged: (i) => setState(() => _morePage = i),
+            children: [_moreGrid(page1), _moreGrid(page2)],
+          ),
+          // 底部两页指示点（原版实测：直径约 5.7dp，#6E6E6E / #CFCFCF）
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 4,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < 2; i++)
+                  Container(
+                    width: 5.7,
+                    height: 5.7,
+                    margin: const EdgeInsets.symmetric(horizontal: 4),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: _morePage == i
+                          ? const Color(0xFF6E6E6E)
+                          : const Color(0xFFCFCFCF),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
 
   Widget _moreGrid(List<_MoreItem> items) {
     return Padding(
-      padding: const EdgeInsets.only(top: 15, left: 20, right: 20),
-      child: GridView.count(
-        crossAxisCount: 4,
-        mainAxisSpacing: 14,
-        childAspectRatio: 0.92,
+      padding: const EdgeInsets.only(top: 19, left: 26, right: 26),
+      child: GridView.builder(
+        padding: EdgeInsets.zero,
+        itemCount: items.length,
         physics: const NeverScrollableScrollPhysics(),
-        children: items
-            .map((it) => GestureDetector(
-                  onTap: it.onTap,
-                  child: Column(
-                    children: [
-                      it.iconWidget ??
-                          Image.asset(da(it.icon),
-                              width: 50, height: 50, fit: BoxFit.contain),
-                      const SizedBox(height: 3),
-                      Text(it.label,
-                          style: const TextStyle(
-                              fontSize: 10,
-                              color: C.wxGroupLabel,
-                              fontFamily: 'SourceHanSans')),
-                    ],
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 4,
+          mainAxisExtent: 101,
+          crossAxisSpacing: 30.67,
+          mainAxisSpacing: 0,
+        ),
+        itemBuilder: (_, i) {
+          final it = items[i];
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: it.onTap,
+            child: Column(
+              children: [
+                // 原版：54dp 白色圆角方块（圆角 10dp）+ 27dp 黑色图标（略下移）
+                Container(
+                  width: 54,
+                  height: 54,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                ))
-            .toList(),
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.only(top: 3),
+                  child: it.iconWidget ??
+                      Image.asset(it.icon,
+                          width: 27, height: 27, fit: BoxFit.contain),
+                ),
+                const SizedBox(height: 10),
+                Text(it.label,
+                    style: const TextStyle(
+                        fontSize: 12,
+                        height: 1.0,
+                        color: Color(0xFF333333),
+                        fontFamily: 'SourceHanSans')),
+                if (it.sub != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(it.sub!,
+                        maxLines: 1,
+                        softWrap: false,
+                        overflow: TextOverflow.visible,
+                        style: const TextStyle(
+                            fontSize: 8.5,
+                            height: 1.0,
+                            color: Color(0xFF6B7B99),
+                            fontFamily: 'SourceHanSans')),
+                  ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -1924,6 +2704,192 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
     );
   }
 
+  /// 原版「更多-收藏」→ 发送收藏页（最近使用/图片与视频/链接/文件/聊天记录）
+  Future<void> _openFavorites() async {
+    setState(() => _panel = _Panel.none);
+    final item = await Navigator.of(context).push<WxFavoriteItem>(
+      AppPageRoute(builder: (_) => const WxFavoritesSendPage()),
+    );
+    if (item == null || !mounted) return;
+    switch (item.kind) {
+      case WxFavoriteKind.image:
+      case WxFavoriteKind.video:
+        _insertMessage(ChatMessage(
+          id: '',
+          type: MsgType.image,
+          image: item.image,
+        ));
+        break;
+      case WxFavoriteKind.note:
+        _insertMessage(ChatMessage(
+          id: '',
+          type: MsgType.text,
+          text: '${item.title}\n${item.desc}',
+        ));
+        break;
+      case WxFavoriteKind.link:
+        _insertMessage(ChatMessage(
+          id: '',
+          type: MsgType.link,
+          text: item.title,
+          linkTitle: item.title,
+          linkDesc: item.desc,
+          linkImage: item.image,
+        ));
+        break;
+      case WxFavoriteKind.chatRecord:
+        _insertMessage(ChatMessage(
+          id: '',
+          type: MsgType.text,
+          text: '${item.title}\n${item.desc}',
+        ));
+        break;
+    }
+  }
+
+  /// 原版「更多-其他消息」→ 选择你要发送的消息（10 种）
+  void _openOtherMessages() {
+    setState(() => _panel = _Panel.none);
+    const items = <String>[
+      '分享收藏',
+      '分享小程序',
+      '分享链接消息',
+      '分享公众号名片',
+      '分享服务号名片',
+      '分享企业微信名片',
+      '分享客服名片',
+      '分享小店名片',
+      '分享视频号名片',
+      '分享视频号视频',
+    ];
+    showAppDialog<void>(
+      context: context,
+      barrierColor: const Color(0x66000000),
+      builder: (ctx) => Dialog(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        insetPadding: EdgeInsets.zero,
+        alignment: Alignment.bottomCenter,
+        child: ClipRRect(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
+          child: Container(
+            color: dcCard,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  height: 56,
+                  child: Center(
+                    child: Text('选择你要发送的消息',
+                        style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                            color: dc(0xFF444444),
+                            fontFamily: 'SourceHanSans')),
+                  ),
+                ),
+                Container(height: 0.5, color: dc(0xFFE5E5E5)),
+                for (var r = 0; r < 5; r++)
+                  Row(
+                    children: [
+                      for (var c = 0; c < 2; c++)
+                        Expanded(
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () {
+                              Navigator.pop(ctx);
+                              _onOtherMessageSelected(items[r * 2 + c]);
+                            },
+                            child: Container(
+                              height: 56.7,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(
+                                      color: dc(0xFFE5E5E5), width: 0.5),
+                                  right: c == 0
+                                      ? BorderSide(
+                                          color: dc(0xFFE5E5E5), width: 0.5)
+                                      : BorderSide.none,
+                                ),
+                              ),
+                              child: Text(items[r * 2 + c],
+                                  style: const TextStyle(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xFF111111),
+                                      fontFamily: 'SourceHanSans')),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                Container(height: 8, color: const Color(0xFFEDEDED)),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => Navigator.pop(ctx),
+                  child: Container(
+                    width: double.infinity,
+                    height: 52,
+                    alignment: Alignment.center,
+                    child: const Text('取消',
+                        style: TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF111111),
+                            fontFamily: 'SourceHanSans')),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _onOtherMessageSelected(String label) {
+    if (label == '分享收藏') {
+      _openFavorites();
+      return;
+    }
+    if (label == '分享链接消息') {
+      _insertMessage(ChatMessage(
+        id: '',
+        type: MsgType.link,
+        linkTitle: '新手手冲咖啡入门指南',
+        linkDesc: 'example.com/coffee/guide',
+        linkImage: RImg.wxFavItem2,
+      ));
+      return;
+    }
+    if (label == '分享小程序') {
+      _insertMessage(ChatMessage(
+        id: '',
+        type: MsgType.miniApp,
+        linkTitle: '星图星选',
+        linkDesc: '发现更多好玩有趣的模拟功能',
+      ));
+      return;
+    }
+    if (label.contains('名片')) {
+      final name = label.replaceAll('分享', '').replaceAll('名片', '');
+      _insertMessage(ChatMessage(
+        id: '',
+        type: MsgType.businessCard,
+        cardName: name,
+      ));
+      return;
+    }
+    // 视频号相关：发送文本+链接卡片模拟
+    _insertMessage(ChatMessage(
+      id: '',
+      type: MsgType.link,
+      linkTitle: label == '分享视频号视频' ? '视频号视频' : '星图视频号',
+      linkDesc: '点击查看',
+    ));
+  }
+
   void _openRedPacket() {
     if (_isGroup) {
       // 群红包：对标 wei_act_create_red_packet + sendRedpacket（postType 14，
@@ -1962,6 +2928,14 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
         ));
         WxWalletStore.instance
             .redPacketOut(_toCents(draft.amount), _peer.displayName);
+        // 同步生成一条微信支付凭证记录（微信支付页 / 账单）
+        WxChatStore.instance.addPayMessage(WxPayMsg(
+          type: 4,
+          transferTime: DateTime.now(),
+          money: _toCents(draft.amount).toString(),
+          billTitle: '微信红包',
+          payeeName: _peer.displayName,
+        ));
         setState(() => _panel = _Panel.none);
       }
     });
@@ -2018,6 +2992,14 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
         ));
         WxWalletStore.instance.transMoneyOut(
             _toCents(r.amount), _peer.displayName, _peer.avatar);
+        // 同步生成一条微信支付凭证记录（微信支付页 / 账单）
+        WxChatStore.instance.addPayMessage(WxPayMsg(
+          type: 4,
+          transferTime: DateTime.now(),
+          money: _toCents(r.amount).toString(),
+          billTitle: '转账',
+          payeeName: _peer.displayName,
+        ));
       }
       setState(() => _panel = _Panel.none);
     });
@@ -2251,7 +3233,8 @@ class _MoreItem {
   final String label;
   final VoidCallback onTap;
   final Widget? iconWidget;
-  _MoreItem(this.icon, this.label, this.onTap, {this.iconWidget});
+  final String? sub;
+  _MoreItem(this.icon, this.label, this.onTap, {this.iconWidget, this.sub});
 }
 
 /// 聊天图片大图查看（原 ShowImageActivity：全屏黑底 + 可缩放/拖动，点击返回）

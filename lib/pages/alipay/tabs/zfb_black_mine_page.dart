@@ -11,11 +11,13 @@ import '../zfb_balance_page.dart';
 import '../zfb_bank_cards_page.dart';
 import '../zfb_bill_list_page.dart';
 import '../zfb_borrow_money_page.dart';
+import '../zfb_id_cards_page.dart';
 import '../zfb_merchant_service_page.dart';
 import '../zfb_total_assets_new_page.dart';
 import '../zfb_vip_grade_page.dart';
 import '../zfb_yuebao_page.dart';
 import '../zfb_zhima_credit_page.dart';
+import 'zfb_black_licai_page.dart' show showZfbBlackLevelMenu;
 import '../../../res/app_transitions.dart';
 
 /// 设计稿基准宽度（1206px @3x = 402dp），页面内所有尺寸均按 402dp 等比缩放
@@ -75,11 +77,12 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
     return '188******88';
   }
 
-  /// 会员行角标：随财富黑卡等级切换（V1/V1先享→V1，V3→V3，V2及S1/S2/蓝→V2）
+  /// 会员行角标：随财富黑卡等级切换（原版实测：V1先享版→成长版，V1→V1，V3→V3，V2及S1/S2→V2）
   String get _wealthBadge {
     final lv = store.blackLevel;
+    if (lv == 1) return 'assets/img/xingtu_ali_wealth_badge-v0.png';
     if (lv == 3) return 'assets/img/xingtu_ali_wealth_badge-v3.png';
-    if (lv == 0 || lv == 1) return 'assets/img/xingtu_ali_wealth_badge-v1.png';
+    if (lv == 0) return 'assets/img/xingtu_ali_wealth_badge-v1.png';
     return 'assets/img/xingtu_ali_wealth_badge-v2.png';
   }
 
@@ -92,6 +95,9 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
       listenable: store,
       builder: (context, _) {
         _k = MediaQuery.sizeOf(context).width / _designW;
+        // 异形屏/刘海屏安全区比模拟器状态栏(24dp)更高，内容整体下移差额
+        final extraTop =
+            (MediaQuery.paddingOf(context).top - 24.0).clamp(0.0, 999.0);
         // 原版灰区顶 = 156dp（原版截图实测 420px / 1080 * 402）
         final grayTop = _s(150.4);
         return SizedBox.expand(
@@ -114,9 +120,9 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                 ),
               ),
               // 用户区固定在背景上，灰区上滑到 106dp 后停住并覆盖用户区
-              _userBlock(),
+              _userBlock(extraTop),
               Positioned(
-                top: grayTop - _headerShift,
+                top: grayTop + extraTop - _headerShift,
                 left: 0,
                 right: 0,
                 bottom: 0,
@@ -127,7 +133,9 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     color: _cGray,
                     child: SingleChildScrollView(
                       controller: _scroll,
-                      padding: EdgeInsets.only(bottom: _s(20) + 59),
+                      padding: EdgeInsets.only(
+                          bottom:
+                              _s(20) + 59 + MediaQuery.paddingOf(context).bottom),
                       physics: const ClampingScrollPhysics(),
                       child: _graySection(),
                     ),
@@ -135,7 +143,8 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                 ),
               ),
               // 悬浮图标行（客服 / 设置，无「返回旧版」胶囊）
-              Positioned(top: 0, left: 0, right: 0, child: _titleRow()),
+              Positioned(
+                  top: extraTop, left: 0, right: 0, child: _titleRow()),
           ],
           ),
         );
@@ -182,12 +191,12 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
   }
 
   /// 点击用户区 → 用户信息编辑弹窗
-  Widget _userBlock() {
+  Widget _userBlock(double extraTop) {
     final grayTop = _s(185);
     if (store.blackIsNew) {
       // 新版：头像 66.7dp@(12.7,106) + 昵称 + 「卡包 ›」胶囊
       return Positioned(
-        top: 0,
+        top: extraTop,
         left: 0,
         right: 0,
         height: grayTop,
@@ -196,21 +205,23 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           onTap: _showUserInfoDialog,
           child: Stack(
             children: [
+              // 原版实测（1080×2344 UI dump）：头像 [34,191]-[215,372] → 67.3D
               Positioned(
-                left: _s(12.3),
-                top: _s(72.6),
+                left: _s(12.65),
+                top: _s(71.1),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(_s(7.5)),
+                  borderRadius: BorderRadius.circular(_s(8)),
                   child: store.blackMineHead.isEmpty
                       ? Image.asset(RImg.iconWechatDefaultHeadImage,
-                          width: _s(65.1), height: _s(65.1), fit: BoxFit.cover)
+                          width: _s(67.3), height: _s(67.3), fit: BoxFit.cover)
                       : avatarImage(store.blackMineHead,
-                          width: _s(65.1), height: _s(65.1)),
+                          width: _s(67.3), height: _s(67.3)),
                 ),
               ),
+              // 原版实测：昵称文字左上 256px/191px，字形顶 217px
               Positioned(
-                left: _s(96),
-                top: _s(82),
+                left: _s(95.3),
+                top: _s(77.2),
                 child: Text(store.blackMineName,
                     style: TextStyle(
                         fontSize: _s(18.5),
@@ -219,18 +230,18 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                         color: Colors.white,
                         fontFamily: 'SourceHanSans')),
               ),
-              // 证件 / 银行卡 胶囊
+              // 证件 / 银行卡 胶囊（原版实测：证件 [256,287]-[456,352]，银行卡 [472,287]-[656,352]）
               Positioned(
-                left: _s(96.5),
-                top: _s(107.5),
+                left: _s(95.29),
+                top: _s(106.83),
                 child: Row(
                   children: [
                     _mineHeaderPill(
                       '证件',
-                      onTap: () => showAppToast(context, '证件 暂未开放'),
+                      onTap: () => _push(const ZfbIdCardsPage()),
                       withCardIcon: true,
                     ),
-                    SizedBox(width: _s(11.5)),
+                    SizedBox(width: _s(5.96)),
                     _mineHeaderPill(
                       '银行卡',
                       onTap: () => _push(const ZfbBankCardsPage()),
@@ -245,7 +256,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
     }
     // 旧版：头像 + 昵称 + 手机号 / 证件 胶囊 + 右箭头
     return Positioned(
-      top: 0,
+      top: extraTop,
       left: 0,
       right: 0,
       height: grayTop,
@@ -341,30 +352,25 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        height: _s(29.5),
-        padding: EdgeInsets.symmetric(horizontal: _s(7.5)),
+        // 原版实测：胶囊高 65px（24.2D）、全圆角；纯白 16% 平铺（非高光渐变）
+        height: _s(24.2),
+        padding: EdgeInsets.only(left: _s(8.2), right: _s(7.8)),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Colors.white.withValues(alpha: 0.42),
-              Colors.white.withValues(alpha: 0.30),
-            ],
-          ),
-          borderRadius: BorderRadius.circular(_s(15)),
+          color: Colors.white.withValues(alpha: 0.16),
+          borderRadius: BorderRadius.circular(_s(12.1)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (withCardIcon) ...[
+              // 原版证件图标 43×43px（16D）
               ColorFiltered(
                 colorFilter:
                     const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-                child: Image.asset(RImg.meCardbag,
-                    width: _s(14.8), height: _s(14.8), fit: BoxFit.contain),
+                child: Image.asset('assets/img/ali_certificate.png',
+                    width: _s(16), height: _s(16), fit: BoxFit.contain),
               ),
-              SizedBox(width: _s(5.2)),
+              SizedBox(width: _s(3.2)),
             ],
             Text(label,
                 style: TextStyle(
@@ -373,12 +379,13 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
                     fontFamily: 'PingFangSC')),
-            SizedBox(width: _s(3)),
+            SizedBox(width: _s(4)),
+            // 原版箭头 19×30px（7×11.2D），约 60% 白
             Image.asset(RImg.saiSetChevron,
-                width: _s(4),
-                height: _s(9),
-                fit: BoxFit.contain,
-                color: const Color(0xE6FFFFFF)),
+                width: _s(7),
+                height: _s(11.2),
+                fit: BoxFit.fill,
+                color: const Color(0x99FFFFFF)),
           ],
         ),
       ),
@@ -395,6 +402,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => _push(const ZfbVipGradePage()),
+            onLongPress: () => showZfbBlackLevelMenu(context),
             child: _vipRow(),
           ),
         ),

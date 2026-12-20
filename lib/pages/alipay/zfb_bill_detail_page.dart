@@ -6,7 +6,7 @@ import '../../data/zfb_theme_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart' show showWxTimeSelect;
-import '../../widgets/common/wx_edit_dialog.dart' show showWxEditTextDialog;
+import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
 import '../../res/app_transitions.dart';
@@ -151,7 +151,7 @@ class _ZfbBillDetailPageState extends State<ZfbBillDetailPage> {
   }
 
   Future<void> _editAccount() async {
-    final r = await showWxEditTextDialog(context,
+    final r = await showZfbEditDialog(context,
         title: '对方账户', initial: _account, hint: '请输入对方账户', appendColon: false);
     if (r != null && r.isNotEmpty) {
       setState(() => _account = r);
@@ -259,7 +259,7 @@ class _ZfbBillDetailPageState extends State<ZfbBillDetailPage> {
           const SizedBox(height: 18),
           // 转账备注（H0 点击编辑备注）
           _kvTap('转账备注', _remark, onTap: () async {
-            final r = await showWxEditTextDialog(context,
+            final r = await showZfbEditDialog(context,
                 title: '备注',
                 initial: _remark,
                 hint: '请输入备注',

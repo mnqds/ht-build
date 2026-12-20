@@ -616,7 +616,7 @@ void showWxTimeSelect(
 }) {
   showAppDialog<void>(
     context: context,
-    barrierColor: const Color(0x00000000),
+    barrierColor: const Color(0x66000000),
     builder: (ctx) => _WxTimeSelectDialog(
       title: title,
       mode: mode,
@@ -670,121 +670,149 @@ class _WxTimeSelectDialogState extends State<_WxTimeSelectDialog> {
     if (_day > max) _day = max;
   }
 
-  String get _preview {
-    String p(int v, [int w = 2]) => v.toString().padLeft(w, '0');
-    return '${p(_year, 4)}-${p(_month)}-${p(_day)} '
-        '${p(_hour)}:${p(_minute)}:${p(_second)}';
-  }
-
+  // 原版星图实测（2026-12-19，MuMu 原版长按时间→中文时间）：
+  // 白色底部弹层高 314.7dp，顶部圆角 10；标题 16sp #111 左 15 上 22；
+  // 6 列中文滚轮（2026年/12月/19日/18时/48分/36秒），行距 36.3dp，
+  // 选中行 #F7F7F7 圆角 6 高 41.3dp、左右 13.7dp；选中字 16sp w500 #111，其余 #999；
+  // 底部绿色「确定」按钮左右 14.7、高 40.7、圆角 5、#07C160，白字 16sp。
   @override
   Widget build(BuildContext context) {
     final days = DateTime(_year, _month + 1, 0).day;
     return Dialog(
-      backgroundColor: dcCard,
+      backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       insetPadding: EdgeInsets.zero,
       alignment: Alignment.bottomCenter,
       child: Container(
         width: double.infinity,
-        height: 275,
-        color: dcCard,
+        height: 314.7,
+        decoration: BoxDecoration(
+          color: dcCard,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // 表头：黄底标题 + 时间预览 + 完成
-            Container(
-              width: 87,
-              height: 42,
-              color: const Color(0xFFFFDA43),
-              alignment: Alignment.center,
+            Padding(
+              padding: const EdgeInsets.only(left: 15, top: 22),
               child: Text(widget.title,
-                  style: const TextStyle(
-                      fontSize: 11,
-                      color: Color(0xFF000000),
+                  style: TextStyle(
+                      fontSize: 16,
+                      height: 1.25,
+                      fontWeight: FontWeight.w500,
+                      color: dc(0xFF111111),
                       fontFamily: kWxSans)),
             ),
-            Padding(
-              padding: const EdgeInsets.only(top: 5, left: 17, right: 17),
-              child: Row(
+            const SizedBox(height: 14),
+            SizedBox(
+              height: 181.5,
+              child: Stack(
                 children: [
-                  Expanded(
-                    child: Text(_preview,
-                        style: TextStyle(
-                            fontSize: 13,
-                            color: dc(0xFF000000),
-                            fontFamily: kWxSans)),
-                  ),
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => widget.onDone(DateTime(
-                        _year, _month, _day, _hour, _minute, _second)),
+                  Positioned(
+                    left: 13.7,
+                    right: 13.7,
+                    top: 72.6,
+                    height: 41.3,
                     child: Container(
-                      width: 55,
-                      height: 23,
-                      alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFDA43),
-                        borderRadius: BorderRadius.circular(12),
+                        color: dc(0xFFF7F7F7),
+                        borderRadius: BorderRadius.circular(6),
                       ),
-                      child: const Text('完成',
-                          style: TextStyle(
-                              fontSize: 13,
-                              color: Color(0xFF000000),
-                              fontFamily: kWxSans)),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Row(
+                      children: [
+                        Expanded(
+                            flex: 68,
+                            child: _wheel(
+                                count: _maxYear - _minYear + 1,
+                                initial: _year - _minYear,
+                                labels: List.generate(
+                                    _maxYear - _minYear + 1,
+                                    (i) => '${_minYear + i}年'),
+                                onChanged: (i) {
+                              setState(() => _year = _minYear + i);
+                              _fixDay();
+                            })),
+                        if (widget.mode != 'y')
+                          Expanded(
+                              flex: 52,
+                              child: _wheel(
+                                  count: 12,
+                                  initial: _month - 1,
+                                  labels: List.generate(
+                                      12, (i) => '${i + 1}月'),
+                                  onChanged: (i) {
+                                setState(() => _month = i + 1);
+                                _fixDay();
+                              })),
+                        if (widget.mode == 'all') ...[
+                          Expanded(
+                              flex: 52,
+                              child: _wheel(
+                                  count: days,
+                                  initial: _day - 1,
+                                  labels: List.generate(
+                                      days, (i) => '${i + 1}日'),
+                                  onChanged: (i) =>
+                                      setState(() => _day = i + 1))),
+                          Expanded(
+                              flex: 52,
+                              child: _wheel(
+                                  count: 24,
+                                  initial: _hour,
+                                  labels: List.generate(24, (i) => '${i}时'),
+                                  onChanged: (i) => setState(() => _hour = i))),
+                          Expanded(
+                              flex: 52,
+                              child: _wheel(
+                                  count: 60,
+                                  initial: _minute,
+                                  labels: List.generate(60, (i) => '${i}分'),
+                                  onChanged: (i) =>
+                                      setState(() => _minute = i))),
+                          Expanded(
+                              flex: 52,
+                              child: _wheel(
+                                  count: 60,
+                                  initial: _second,
+                                  labels: List.generate(60, (i) => '${i}秒'),
+                                  onChanged: (i) =>
+                                      setState(() => _second = i))),
+                        ],
+                      ],
                     ),
                   ),
                 ],
               ),
             ),
-            // 滚轮：mode='all' 6 列 / 'ym' 年+月 / 'y' 仅年
-            Container(
-              height: 200,
-              margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
-              child: Row(
-                children: [
-                  _wheel(
-                      count: _maxYear - _minYear + 1,
-                      initial: _year - _minYear,
-                      labels: List.generate(
-                          _maxYear - _minYear + 1, (i) => '${_minYear + i}'),
-                      onChanged: (i) {
-                    setState(() => _year = _minYear + i);
-                    _fixDay();
-                  }),
-                  if (widget.mode != 'y')
-                    _wheel(
-                        count: 12,
-                        initial: _month - 1,
-                        labels: List.generate(12, (i) => '${i + 1}'),
-                        onChanged: (i) {
-                      setState(() => _month = i + 1);
-                      _fixDay();
-                    }),
-                  if (widget.mode == 'all') ...[
-                    _wheel(
-                        count: days,
-                        initial: _day - 1,
-                        labels: List.generate(days, (i) => '${i + 1}'),
-                        onChanged: (i) => setState(() => _day = i + 1)),
-                    _wheel(
-                        count: 24,
-                        initial: _hour,
-                        labels: List.generate(24, (i) => p2(i)),
-                        onChanged: (i) => setState(() => _hour = i)),
-                    _wheel(
-                        count: 60,
-                        initial: _minute,
-                        labels: List.generate(60, (i) => p2(i)),
-                        onChanged: (i) => setState(() => _minute = i)),
-                    _wheel(
-                        count: 60,
-                        initial: _second,
-                        labels: List.generate(60, (i) => p2(i)),
-                        onChanged: (i) => setState(() => _second = i)),
-                  ],
-                ],
+            const Spacer(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14.7),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => widget.onDone(DateTime(
+                    _year, _month, _day, _hour, _minute, _second)),
+                child: Container(
+                  height: 40.7,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF07C160),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  child: const Text('确定',
+                      style: TextStyle(
+                          fontSize: 16,
+                          height: 1.0,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.white,
+                          fontFamily: kWxSans)),
+                ),
               ),
             ),
+            const SizedBox(height: 15),
           ],
         ),
       ),
@@ -799,26 +827,33 @@ class _WxTimeSelectDialogState extends State<_WxTimeSelectDialog> {
     required List<String> labels,
     required ValueChanged<int> onChanged,
   }) {
-    return Expanded(
-      child: ListWheelScrollView.useDelegate(
-        controller: FixedExtentScrollController(initialItem: initial),
-        itemExtent: 40,
-        diameterRatio: 1.0,
-        perspective: 0.003,
-        physics: const FixedExtentScrollPhysics(),
-        onSelectedItemChanged: (i) {
-          if (i >= 0 && i < count) onChanged(i);
-        },
-        childDelegate: ListWheelChildBuilderDelegate(
-          childCount: count,
-          builder: (context, i) => Center(
+    return ListWheelScrollView.useDelegate(
+      controller: FixedExtentScrollController(initialItem: initial),
+      itemExtent: 36.3,
+      diameterRatio: 1.6,
+      perspective: 0.002,
+      physics: const FixedExtentScrollPhysics(),
+      onSelectedItemChanged: (i) {
+        if (i >= 0 && i < count) onChanged(i);
+      },
+      childDelegate: ListWheelChildBuilderDelegate(
+        childCount: count,
+        builder: (context, i) {
+          final selected = i == initial;
+          return Center(
             child: Text(labels[i],
+                maxLines: 1,
+                softWrap: false,
                 style: TextStyle(
-                    fontSize: 15,
-                    color: dc(0xFF000000),
+                    fontSize: 16,
+                    height: 1.0,
+                    fontWeight: selected ? FontWeight.w500 : FontWeight.w400,
+                    color: selected
+                        ? dc(0xFF111111)
+                        : dc(0xFF999999),
                     fontFamily: kWxSans)),
-          ),
-        ),
+          );
+        },
       ),
     );
   }

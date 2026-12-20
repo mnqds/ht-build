@@ -74,6 +74,13 @@ class Contact {
   /// 视频号名称（参考图「视频号名称」输入行）
   final String? videoAccountName;
 
+  /// 朋友资料页可编辑字段（原版星图）
+  final String? remarkTag; // 标签
+  final String? memo; // 备忘
+  final String? source; // 来源
+  final String? addTime; // 添加时间
+  final String? permScope; // 权限
+
   const Contact({
     required this.id,
     required this.name,
@@ -104,6 +111,11 @@ class Contact {
     this.showMoment = true,
     this.showVideoAccount = false,
     this.videoAccountName,
+    this.remarkTag,
+    this.memo,
+    this.source,
+    this.addTime,
+    this.permScope,
   });
 
   /// 全局展示名：nickName 优先，为空回落 name（原 initData 的三目逻辑）
@@ -141,6 +153,11 @@ class Contact {
         'showMoment': showMoment,
         'showVideoAccount': showVideoAccount,
         'videoAccountName': videoAccountName,
+        'remarkTag': remarkTag,
+        'memo': memo,
+        'source': source,
+        'addTime': addTime,
+        'permScope': permScope,
       };
 
   factory Contact.fromJson(Map<String, dynamic> m) => Contact(
@@ -173,6 +190,11 @@ class Contact {
         showMoment: m['showMoment'] as bool? ?? true,
         showVideoAccount: m['showVideoAccount'] as bool? ?? false,
         videoAccountName: m['videoAccountName'] as String?,
+        remarkTag: m['remarkTag'] as String?,
+        memo: m['memo'] as String?,
+        source: m['source'] as String?,
+        addTime: m['addTime'] as String?,
+        permScope: m['permScope'] as String?,
       );
 
   Contact copyWith({
@@ -205,6 +227,11 @@ class Contact {
     bool? showMoment,
     bool? showVideoAccount,
     String? videoAccountName,
+    String? remarkTag,
+    String? memo,
+    String? source,
+    String? addTime,
+    String? permScope,
   }) {
     return Contact(
       id: id,
@@ -236,6 +263,11 @@ class Contact {
       showMoment: showMoment ?? this.showMoment,
       showVideoAccount: showVideoAccount ?? this.showVideoAccount,
       videoAccountName: videoAccountName ?? this.videoAccountName,
+      remarkTag: remarkTag ?? this.remarkTag,
+      memo: memo ?? this.memo,
+      source: source ?? this.source,
+      addTime: addTime ?? this.addTime,
+      permScope: permScope ?? this.permScope,
     );
   }
 }

@@ -75,8 +75,12 @@ class _WxFriendStatePageState extends State<WxFriendStatePage> {
         backgroundColor: Colors.white,
         body: Column(
           children: [
-            // 原布局无 StatusView，标题栏 marginTop=45dp 固定
-            const SizedBox(height: 45),
+            // 原布局无 StatusView，标题栏 marginTop=45dp 固定；
+            // iOS 异形屏沿用安全区高度，避免标题压进状态栏
+            SizedBox(
+                height: MediaQuery.paddingOf(context).top > 45
+                    ? MediaQuery.paddingOf(context).top
+                    : 45),
             _titleBar(),
             Expanded(
               child: SingleChildScrollView(

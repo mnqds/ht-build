@@ -2,8 +2,8 @@ import 'package:flutter/widgets.dart';
 
 /// 支付宝模块统一屏幕适配。
 ///
-/// 模块内 1dp = 设计宽 `designWidth` 的一份；Transform.scale 把这个设计画布
-/// 完整铺满屏幕。默认 360dp 设计宽（大部分模块），账单页传 392dp。
+/// 模块内 1dp = 设计宽 `designWidth` 的一份；FittedBox 把这个设计画布
+/// 完整铺满屏幕（同时保留正确的命中测试）。默认 360dp 设计宽（大部分模块），账单页传 392dp。
 class ZfbScale extends StatelessWidget {
   final Widget child;
   final double designWidth;
@@ -21,8 +21,8 @@ class ZfbScale extends StatelessWidget {
     final scale = mq.size.width / designWidth;
     // 设计坐标系下的屏幕高度（状态栏/底部安全区已通过 MediaQuery.padding 表达）
     final designHeight = (mq.size.height - mq.viewInsets.bottom) / scale;
-    return Transform.scale(
-      scale: scale,
+    return FittedBox(
+      fit: BoxFit.fill,
       alignment: Alignment.topLeft,
       child: SizedBox(
         width: designWidth,

@@ -27,6 +27,7 @@ class _ZfbGengduoPageState extends State<ZfbGengduoPage> {
     final u = MediaQuery.sizeOf(context).width / 1206;
     double d(double px) => px * (1206 / 1080) * u;
     final statusTop = MediaQuery.paddingOf(context).top;
+    final headerTop = statusTop > d(60) ? statusTop : d(60);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -64,12 +65,12 @@ class _ZfbGengduoPageState extends State<ZfbGengduoPage> {
                 children: [
                   // ======== 标题栏 ========
                   SizedBox(
-                    height: (statusTop > d(60) ? statusTop : d(60)) + d(116),
+                    height: headerTop + d(116),
                     child: Stack(
                       children: [
                         Positioned(
                           left: d(34),
-                          top: d(60),
+                          top: headerTop,
                           height: d(116),
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
@@ -83,7 +84,7 @@ class _ZfbGengduoPageState extends State<ZfbGengduoPage> {
                         Positioned(
                           left: 0,
                           right: 0,
-                          top: d(60),
+                          top: headerTop,
                           height: d(116),
                           child: Center(
                             child: Text('更多服务',
@@ -97,7 +98,7 @@ class _ZfbGengduoPageState extends State<ZfbGengduoPage> {
                         ),
                         Positioned(
                           right: d(30),
-                          top: d(60),
+                          top: headerTop,
                           height: d(116),
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
@@ -115,7 +116,7 @@ class _ZfbGengduoPageState extends State<ZfbGengduoPage> {
                         ),
                         Positioned(
                           right: d(176),
-                          top: d(60),
+                          top: headerTop,
                           height: d(116),
                           child: Center(
                             child: Icon(Icons.search,
