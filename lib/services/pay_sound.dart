@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:audioplayers/audioplayers.dart';
 
 /// 支付到账语音播报
@@ -108,8 +110,19 @@ class PaySound {
     ];
     try {
       for (final seg in segs) {
-        await _player.play(AssetSource('audio/payment_sound/$dir/$seg.wav'));
-        await _player.onPlayerComplete.first;
+        // 先订阅完成事件再播放：iOS 上 play() 的完成事件可能早于 .first 订阅到达，
+        // 导致只播了第一段（第一个数字）就卡住
+        final done = Completer<void>();
+        final sub = _player.onPlayerComplete.listen((_) {
+          if (!done.isCompleted) done.complete();
+        });
+        try {
+          await _player.play(AssetSource('audio/payment_sound/$dir/$seg.wav'));
+          await done.future.timeout(const Duration(seconds: 12),
+              onTimeout: () {});
+        } finally {
+          await sub.cancel();
+        }
       }
     } finally {
       _playing = false;

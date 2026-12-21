@@ -276,18 +276,18 @@ class _SessionRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(width: 14.3),
-                // 头像 + 角标（48.7dp）
+                // 头像 + 角标（46.7dp，略收小与视觉一致）
                 SizedBox(
-                  width: 48.7,
-                  height: 48.7,
+                  width: 46.7,
+                  height: 46.7,
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
                       Positioned.fill(
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(3.8),
                           child: session.isGroup && avatars.length > 1
-                              ? WxNineGridAvatar(avatars: avatars, size: 48.7)
+                              ? WxNineGridAvatar(avatars: avatars, size: 46.7)
                               : avatarImage(c.avatar, fit: BoxFit.cover),
                         ),
                       ),
@@ -328,14 +328,11 @@ class _SessionRow extends StatelessWidget {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      fontSize: 18,
+                                      fontSize: 17.5,
                                       height: 1.2,
                                       fontWeight: FontWeight.w500,
                                       color: dc(0xFF111111),
-                                      fontFamily: 'WeChatSans',
-                                      fontFamilyFallback: const [
-                                        'SourceHanSans'
-                                      ],
+                                      fontFamily: 'SourceHanSans',
                                     ),
                                   ),
                                 ),
