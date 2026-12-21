@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 import '../../data/wx_chat_store.dart';
 import '../../res/colors.dart';
@@ -83,7 +85,10 @@ class _WxMainPageState extends State<WxMainPage> {
       ),
       child: SafeArea(
         top: false,
-        child: SizedBox(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
           height: 61.7,
           // 对标 qb2：tab 角标随未读数重算（1-9 小红圈 / 10-99 大圈 / 100+ 胶囊）
           child: ListenableBuilder(
@@ -167,6 +172,10 @@ class _WxMainPageState extends State<WxMainPage> {
               );
             },
           ),
+            ),
+            // iOS 底部横条：整栏略抬一点，避免图标/文字贴着屏幕底部
+            if (Platform.isIOS) const SizedBox(height: 11),
+          ],
         ),
       ),
     );

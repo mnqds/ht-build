@@ -44,16 +44,17 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
     return v.toStringAsFixed(2);
   }
 
-  /// 播报时若已勾选到账通知：按原版样式发系统通知
-  /// （仅安卓原版 APK 行为；iOS 上不弹系统通知）
+  /// 播报时若已勾选到账通知：按原版样式发系统通知（Android 通知栏 / iOS 本地通知）
   Future<void> _postArrivalNotify(String amt) async {
     if (!_notifyOn) return;
-    if (!Platform.isAndroid) return;
+    if (!Platform.isAndroid && !Platform.isIOS) return;
     try {
-      final status = await Permission.notification.status;
-      if (!status.isGranted) {
-        final r = await Permission.notification.request();
-        if (!r.isGranted) return;
+      if (Platform.isAndroid) {
+        final status = await Permission.notification.status;
+        if (!status.isGranted) {
+          final r = await Permission.notification.request();
+          if (!r.isGranted) return;
+        }
       }
       final String title;
       final String text;

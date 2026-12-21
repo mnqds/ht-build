@@ -435,7 +435,7 @@ class _ZfbCreditLoanPageState extends State<ZfbCreditLoanPage> {
       child: Stack(
         children: [
           Positioned(
-            top: 96 * u,
+            top: 112 * u,
             left: 0,
             right: 0,
             child: Center(
@@ -451,7 +451,7 @@ class _ZfbCreditLoanPageState extends State<ZfbCreditLoanPage> {
             ),
           ),
           Positioned(
-            top: 154 * u,
+            top: 172 * u,
             left: 0,
             right: 0,
             child: GestureDetector(
@@ -472,7 +472,7 @@ class _ZfbCreditLoanPageState extends State<ZfbCreditLoanPage> {
             ),
           ),
           Positioned(
-            top: 212 * u,
+            top: 238 * u,
             left: 0,
             right: 0,
             child: GestureDetector(
@@ -506,7 +506,7 @@ class _ZfbCreditLoanPageState extends State<ZfbCreditLoanPage> {
             ),
           ),
           Positioned(
-            top: 258 * u,
+            top: 304 * u,
             left: 0,
             right: 0,
             child: Center(

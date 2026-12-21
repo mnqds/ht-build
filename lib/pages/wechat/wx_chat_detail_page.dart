@@ -641,7 +641,8 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
           Container(
             color: C.wxInputBg,
             padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).padding.bottom),
+                bottom: MediaQuery.of(context).padding.bottom +
+                    (Platform.isIOS ? 8.5 : 0)),
             child: _inputBar(),
           ),
           if (_panel == _Panel.emoji) _emojiPanel(),

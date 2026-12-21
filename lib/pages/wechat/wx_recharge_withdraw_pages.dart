@@ -668,7 +668,7 @@ class _WxRwPageState extends State<_WxRwPage>
                 TextSpan(
                     text: '全部提现',
                     style: TextStyle(
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w500,
                         fontSize: 18.7,
                         color: dc(0xFF576B95))),
               ],
@@ -938,7 +938,7 @@ class _PayPasswordPanelState extends State<_PayPasswordPanel> {
                         child: Text('¥',
                             style: _cn(55.8,
                                 height: 1.0,
-                                weight: FontWeight.w700)),
+                                weight: FontWeight.w400)),
                       ),
                     ),
                     Transform.translate(

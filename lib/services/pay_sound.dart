@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/services.dart' show rootBundle;
 
 /// 支付到账语音播报
 ///
@@ -23,6 +24,39 @@ class PaySound {
 
   static final AudioPlayer _player = AudioPlayer();
   static bool _playing = false;
+  static final Map<String, int> _durCache = {};
+
+  /// 读取 wav 素材时长（毫秒）：解析 RIFF 头字节率与 data 长度，
+  /// 不依赖 onPlayerComplete 事件（iOS 上短音频偶发不回调，会只播第一段）
+  static Future<int> _wavDurationMs(String asset) async {
+    final cached = _durCache[asset];
+    if (cached != null) return cached;
+    try {
+      final data = await rootBundle.load(asset);
+      final b = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+      int pos = 12;
+      int byteRate = 0;
+      int dataSize = 0;
+      while (pos + 8 <= b.length) {
+        final id = String.fromCharCodes(b.sublist(pos, pos + 4));
+        final size = b[pos + 4] | (b[pos + 5] << 8) | (b[pos + 6] << 16) | (b[pos + 7] << 24);
+        if (id == 'fmt ' && pos + 20 <= b.length) {
+          byteRate = b[pos + 16] | (b[pos + 17] << 8) | (b[pos + 18] << 16) | (b[pos + 19] << 24);
+        } else if (id == 'data') {
+          dataSize = size;
+          break;
+        }
+        pos += 8 + size + (size.isOdd ? 1 : 0);
+      }
+      final ms = (byteRate > 0 && dataSize > 0)
+          ? (dataSize * 1000 / byteRate).round()
+          : 900;
+      _durCache[asset] = ms;
+      return ms;
+    } catch (_) {
+      return 900;
+    }
+  }
 
   /// 把金额文本拆成素材文件名序列（不含 .wav）
   ///
@@ -110,19 +144,11 @@ class PaySound {
     ];
     try {
       for (final seg in segs) {
-        // 先订阅完成事件再播放：iOS 上 play() 的完成事件可能早于 .first 订阅到达，
-        // 导致只播了第一段（第一个数字）就卡住
-        final done = Completer<void>();
-        final sub = _player.onPlayerComplete.listen((_) {
-          if (!done.isCompleted) done.complete();
-        });
-        try {
-          await _player.play(AssetSource('audio/payment_sound/$dir/$seg.wav'));
-          await done.future.timeout(const Duration(seconds: 12),
-              onTimeout: () {});
-        } finally {
-          await sub.cancel();
-        }
+        final asset = 'audio/payment_sound/$dir/$seg.wav';
+        final ms = await _wavDurationMs(asset);
+        await _player.play(AssetSource(asset));
+        // 按素材真实时长等待播完再播下一段，保证整串金额完整播报
+        await Future.delayed(Duration(milliseconds: ms + 70));
       }
     } finally {
       _playing = false;
