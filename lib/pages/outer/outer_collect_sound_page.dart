@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -44,8 +45,10 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
   }
 
   /// 播报时若已勾选到账通知：按原版样式发系统通知
+  /// （仅安卓原版 APK 行为；iOS 上不弹系统通知）
   Future<void> _postArrivalNotify(String amt) async {
     if (!_notifyOn) return;
+    if (!Platform.isAndroid) return;
     try {
       final status = await Permission.notification.status;
       if (!status.isGranted) {

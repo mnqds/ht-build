@@ -218,7 +218,7 @@ class WxWalletPage extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 17,
                           height: 1.4,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FontWeight.w400,
                           color: dc(0xFF191919),
                           fontFamily: 'SourceHanSans')),
                   if (yieldText != null) ...[
@@ -227,7 +227,7 @@ class WxWalletPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 12,
                             height: 1.4,
-                            fontWeight: FontWeight.w500,
+                            fontWeight: FontWeight.w400,
                             color: dc(0xFFFA9E3F),
                             fontFamily: 'SourceHanSans')),
                   ],

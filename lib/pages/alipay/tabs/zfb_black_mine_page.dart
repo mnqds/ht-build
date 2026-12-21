@@ -378,7 +378,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     height: 1.0,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
-                    fontFamily: 'PingFangSC')),
+                    fontFamily: 'SourceHanSans')),
             SizedBox(width: _s(4)),
             // 原版箭头 19×30px（7×11.2D），约 60% 白
             Image.asset(RImg.saiSetChevron,
@@ -468,7 +468,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               style: TextStyle(
                   fontSize: _s(18),
                   color: _cText,
-                  fontFamily: 'PingFangSC')),
+                  fontFamily: 'SourceHanSans')),
           SizedBox(width: _s(4.3)),
           Image.asset(_wealthBadge,
               width: _s(68.7), height: _s(14.7), fit: BoxFit.fill),
@@ -477,7 +477,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               style: TextStyle(
                   fontSize: _s(16.5),
                   color: _cHint,
-                  fontFamily: 'PingFangSC')),
+                  fontFamily: 'SourceHanSans')),
           SizedBox(width: _s(4)),
           Image.asset(RImg.iconAlipayMineBackBlack,
               width: _s(7.8), height: _s(13.4), fit: BoxFit.contain),
@@ -509,7 +509,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     style: TextStyle(
                         fontSize: _s(18),
                         color: _cText,
-                        fontFamily: 'PingFangSC')),
+                        fontFamily: 'SourceHanSans')),
                 const Spacer(),
                 Image.asset(RImg.iconAlipayMineBackBlack,
                     width: _s(7.8), height: _s(13.4), fit: BoxFit.contain),
@@ -559,7 +559,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                   fontSize: _s(17),
                   color: _cText,
                   height: 1.2,
-                  fontFamily: 'PingFangSC')),
+                  fontFamily: 'SourceHanSans')),
         ],
       ),
     );
@@ -796,7 +796,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                   fontSize: _s(16),
                   color: _cText,
                   height: 1.2,
-                  fontFamily: 'PingFangSC')),
+                  fontFamily: 'SourceHanSans')),
           if (sub != null) ...[
             SizedBox(height: _s(1)),
             Text(sub,
@@ -806,7 +806,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     fontSize: _s(11.5),
                     color: subColor ?? const Color(0xFF569CFF),
                     height: 1.2,
-                    fontFamily: 'PingFangSC')),
+                    fontFamily: 'SourceHanSans')),
           ],
         ],
       ),
@@ -1057,14 +1057,14 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               style: TextStyle(
                   fontSize: _s(18),
                   color: _cText,
-                  fontFamily: 'PingFangSC')),
+                  fontFamily: 'SourceHanSans')),
           const Spacer(),
           if (hint != null)
             Text(hint,
                 style: TextStyle(
                     fontSize: _s(16.5),
                     color: hintColor ?? _cHint,
-                    fontFamily: 'PingFangSC')),
+                    fontFamily: 'SourceHanSans')),
           SizedBox(width: _s(4)),
           Image.asset(RImg.iconAlipayMineBackBlack,
               width: _s(7.8), height: _s(13.4), fit: BoxFit.contain),

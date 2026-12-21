@@ -32,8 +32,12 @@ class AppScale extends StatelessWidget {
             data: mq.copyWith(
               size: Size(designWidth, designHeight),
               devicePixelRatio: targetDpr,
-              padding: mq.padding / scale,
-              viewPadding: mq.viewPadding / scale,
+              // 底部安全区（iPhone 横条 34pt）不参与布局：否则微信底部导航栏、
+              // 聊天输入栏等会额外垫高一大截，与安卓原版高度不一致
+              padding: EdgeInsets.fromLTRB(
+                  mq.padding.left / scale, mq.padding.top / scale, 0, 0),
+              viewPadding: EdgeInsets.fromLTRB(mq.viewPadding.left / scale,
+                  mq.viewPadding.top / scale, 0, 0),
               viewInsets: EdgeInsets.zero,
               // 锁定系统字体缩放，保持各机型显示一致
               // （App 内「字体大小」设置只作用于微信聊天页消息气泡，见 wx_chat_detail_page）
