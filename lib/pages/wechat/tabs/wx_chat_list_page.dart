@@ -276,18 +276,18 @@ class _SessionRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(width: 14.3),
-                // 头像 + 角标（46.7dp，略收小与视觉一致）
+                // 头像 + 角标（原版 MuMu 实测 146px = 48.7dp）
                 SizedBox(
-                  width: 46.7,
-                  height: 46.7,
+                  width: 48.7,
+                  height: 48.7,
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
                       Positioned.fill(
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(3.8),
+                          borderRadius: BorderRadius.circular(4),
                           child: session.isGroup && avatars.length > 1
-                              ? WxNineGridAvatar(avatars: avatars, size: 46.7)
+                              ? WxNineGridAvatar(avatars: avatars, size: 48.7)
                               : avatarImage(c.avatar, fit: BoxFit.cover),
                         ),
                       ),
@@ -314,7 +314,7 @@ class _SessionRow extends StatelessWidget {
                       // tv_time 11sp 独立约束右上（marginEnd14）→ Row+Spacer 在
                       // 部分机型上未贴右，改 Stack+Positioned 物理钉死右对齐
                       Padding(
-                        padding: const EdgeInsets.only(top: 2.4),
+                        padding: const EdgeInsets.only(top: 4.0),
                         child: Stack(
                         children: [
                           // 名字区右侧预留 80 避让时间文字
@@ -328,7 +328,7 @@ class _SessionRow extends StatelessWidget {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      fontSize: 17.5,
+                                      fontSize: 18,
                                       height: 1.2,
                                       fontWeight: FontWeight.w500,
                                       color: dc(0xFF111111),
@@ -354,7 +354,7 @@ class _SessionRow extends StatelessWidget {
                           ),
                           Positioned(
                             right: 14,
-                            top: 0,
+                            top: -4.0,
                             bottom: 0,
                             child: Center(
                               child: Text(
@@ -375,7 +375,7 @@ class _SessionRow extends StatelessWidget {
                         ],
                         ),
                       ),
-                      const SizedBox(height: 7.0),
+                      const SizedBox(height: 4.7),
                       // tv_content：12sp marginEnd20 singleLine；
                       // 转账摘要「[转账]」前缀为红色（对标原版列表）
                       Padding(
