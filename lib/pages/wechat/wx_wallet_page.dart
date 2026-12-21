@@ -49,7 +49,7 @@ class WxWalletPage extends StatelessWidget {
                         Center(
                           child: Text('钱包',
                               style: TextStyle(
-                                  fontSize: 18,
+                                  fontSize: 17,
                                   height: 1.4,
                                   fontWeight: FontWeight.w500,
                                   color: dc(0xFF191919),
@@ -90,7 +90,7 @@ class WxWalletPage extends StatelessWidget {
                               padding: const EdgeInsets.only(left: 10, right: 8),
                               child: Text('账单',
                                   style: TextStyle(
-                                      fontSize: 15.5,
+                                      fontSize: 14.5,
                                       height: 1.4,
                                       color: dc(0xFF191919),
                                       fontFamily: 'SourceHanSans')),
@@ -212,11 +212,11 @@ class WxWalletPage extends StatelessWidget {
               child: Row(
                 children: [
                   Image.asset(icon,
-                      width: 22, height: 22, fit: BoxFit.contain),
+                      width: 20, height: 20, fit: BoxFit.contain),
                   const SizedBox(width: 13),
                   Text(title,
                       style: TextStyle(
-                          fontSize: 17,
+                          fontSize: 15.5,
                           height: 1.4,
                           fontWeight: FontWeight.w400,
                           color: dc(0xFF191919),
@@ -225,7 +225,7 @@ class WxWalletPage extends StatelessWidget {
                     const SizedBox(width: 8.7),
                     Text(yieldText,
                         style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 11.5,
                             height: 1.4,
                             fontWeight: FontWeight.w400,
                             color: dc(0xFFFA9E3F),
@@ -233,21 +233,17 @@ class WxWalletPage extends StatelessWidget {
                   ],
                   const Spacer(),
                   if (amount != null) ...[
-                    Transform.translate(
-                      offset: const Offset(0, -3),
-                      child: Text(amount,
-                          style: TextStyle(
-                              fontSize: 15.5,
-                              height: 1.4,
-                              fontWeight: FontWeight.w500,
-                              color: dc(0xFF191919),
-                              fontFamily: 'WeChatSans',
-                              fontFamilyFallback: const ['SourceHanSans'])),
-                    ),
+                    Text(amount,
+                        style: TextStyle(
+                            fontSize: 15.5,
+                            height: 1.4,
+                            fontWeight: FontWeight.w400,
+                            color: dc(0xFF191919),
+                            fontFamily: 'SourceHanSans')),
                     const SizedBox(width: 8.3),
                   ],
                   Icon(Icons.chevron_right,
-                      size: 17, color: dc(0xFFB2B2B2)),
+                      size: 15.5, color: dc(0xFFB2B2B2)),
                 ],
               ),
             ),

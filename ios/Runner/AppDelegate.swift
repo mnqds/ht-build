@@ -3,6 +3,7 @@ import UIKit
 import CommonCrypto
 import Darwin
 import QMapKit
+import UserNotifications
 
 // 主动反调试：进程被调试器附着即被内核暂停（防 lldb 动态分析）
 // 仅 release 生效（#if DEBUG 下跳过，不影响开发调试）
@@ -32,6 +33,55 @@ let PT_DENY_ATTACH: Int32 = 31
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     AppIconPlugin.register(with: engineBridge.pluginRegistry.registrar(forPlugin: "AppIconPlugin")!)
     LicensePlugin.register(with: engineBridge.pluginRegistry.registrar(forPlugin: "LicensePlugin")!)
+    PayNotifyPlugin.register(with: engineBridge.pluginRegistry.registrar(forPlugin: "PayNotifyPlugin")!)
+  }
+}
+
+// ============================================================
+// 到账通知（模拟收款声音）：iOS 本地通知
+// ============================================================
+class PayNotifyPlugin: NSObject, FlutterPlugin, UNUserNotificationCenterDelegate {
+  static let shared = PayNotifyPlugin()
+  static func register(with registrar: FlutterPluginRegistrar) {
+    UNUserNotificationCenter.current().delegate = shared
+    let channel = FlutterMethodChannel(name: "pay_notify", binaryMessenger: registrar.messenger())
+    registrar.addMethodCallDelegate(shared, channel: channel)
+  }
+  func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    let center = UNUserNotificationCenter.current()
+    if call.method == "cancel" {
+      center.removePendingNotificationRequests(withIdentifiers: ["sai-payment-sound"])
+      center.removeDeliveredNotifications(withIdentifiers: ["sai-payment-sound"])
+      result(nil)
+      return
+    }
+    guard call.method == "notify" else { result(FlutterMethodNotImplemented); return }
+    let args = call.arguments as? [String: Any] ?? [:]
+    let title = args["title"] as? String ?? ""
+    let text = args["text"] as? String ?? ""
+    center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+      guard granted else {
+        DispatchQueue.main.async { result(false) }
+        return
+      }
+      let content = UNMutableNotificationContent()
+      content.title = title
+      content.body = text
+      content.sound = .default
+      let req = UNNotificationRequest(identifier: "sai-payment-sound", content: content, trigger: nil)
+      center.add(req) { error in
+        DispatchQueue.main.async { result(error == nil) }
+      }
+    }
+  }
+  func userNotificationCenter(_ center: UNUserNotificationCenter,
+                              willPresent notification: UNNotification,
+                              withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+    if #available(iOS 14.0, *) {
+      completionHandler([.banner, .list, .sound, .badge])
+    } else {
+      completionHandler([.alert, .sound, .badge])
+    }
   }
 }
 
