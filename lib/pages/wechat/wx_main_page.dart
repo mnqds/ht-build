@@ -89,7 +89,7 @@ class _WxMainPageState extends State<WxMainPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             SizedBox(
-          height: 65.0,
+          height: 61.7,
           // 对标 qb2：tab 角标随未读数重算（1-9 小红圈 / 10-99 大圈 / 100+ 胶囊）
           child: ListenableBuilder(
             listenable: WxChatStore.instance,

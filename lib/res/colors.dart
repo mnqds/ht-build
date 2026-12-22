@@ -12,7 +12,7 @@ class C {
   static const Color wxBg = Color(0xFFEDEDED); // 全局背景/导航栏
   static const Color wxTopBar = Color(0xFFEAEAEA); // 首页/聊天页导航栏（原版实测 #EAEAEA）
   static const Color wxWhite = Color(0xFFFFFFFF);
-  static const Color wxInputBg = Color(0xFFF7F7F7); // 输入栏底色
+  static const Color wxInputBg = Color(0xFFF6F6F6); // 输入栏底色
   static const Color wxBoardBg = Color(0xFFF6F6F6); // 更多/表情面板底色
   static const Color wxStateBarBg = Color(0xFFF7F7F7); // 顶部状态提示条
   static const Color wxLine = Color(0xFFE0E0E0); // 会话列表分割线

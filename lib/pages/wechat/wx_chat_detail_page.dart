@@ -609,8 +609,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
   Widget build(BuildContext context) {
     return PageAnnotated(
       child: Scaffold(
-        // 与顶部导航栏同色 #EAEAEA，聊天区背景无色差
-        backgroundColor: C.wxTopBar,
+        backgroundColor: C.wxBg,
         resizeToAvoidBottomInset: true,
         body: ListenableBuilder(
           listenable: WxChatStore.instance,
@@ -2135,11 +2134,11 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
   // ---------------- 输入栏 ----------------
   Widget _inputBar() {
     final canSend = _input.text.trim().isNotEmpty;
-    // 输入栏高度略微抬高（43dp 输入框 + 上下 12dp），收起面板时占位「可按住 转文字」居中
+    // 原版：输入栏总高 63dp，输入框 40.7dp，上 12.3dp / 下 10dp（对齐原版像素位置）
     final showHint = _input.text.isEmpty && _panel == _Panel.none;
     return Container(
       color: C.wxInputBg,
-      padding: const EdgeInsets.symmetric(vertical: 12),
+      padding: const EdgeInsets.only(top: 12.3, bottom: 10.0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -2164,7 +2163,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                     onPointerUp: (_) => _endVoice(),
                     onPointerCancel: (_) => _endVoice(send: false),
                     child: Container(
-                      height: 43,
+                      height: 40.7,
                       alignment: Alignment.center,
                       margin: const EdgeInsets.only(right: 7),
                       decoration: BoxDecoration(
@@ -2180,7 +2179,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                   )
                 : Container(
                     constraints: const BoxConstraints(
-                        minHeight: 43, maxHeight: 132),
+                        minHeight: 40.7, maxHeight: 129.7),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(4),
@@ -2223,7 +2222,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                     ),
                   ),
           ),
-          const SizedBox(width: 11),
+          const SizedBox(width: 11.5),
           if (!canSend)
             GestureDetector(
               onTap: () => _switchPanel(_Panel.emoji),
@@ -2248,7 +2247,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         fontFamily: 'SourceHanSans')),
               ),
             ),
-          const SizedBox(width: 13),
+          const SizedBox(width: 12),
           if (!canSend)
             GestureDetector(
               onTap: () => _switchPanel(_Panel.more),
@@ -2257,7 +2256,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
             )
           else
             const SizedBox(width: 30, height: 28),
-          const SizedBox(width: 13),
+          const SizedBox(width: 12.5),
         ],
       ),
     );
