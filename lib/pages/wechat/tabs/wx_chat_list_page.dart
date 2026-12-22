@@ -32,9 +32,9 @@ class WxChatListPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageAnnotated(
-      // 整页底色与顶部导航/登录状态条同色 #EAEAEA，避免列表空白处出现色差
+      // 列表下方空白区域与好友行同为白色（对标原版星图）
       child: ColoredBox(
-        color: dc(0xFFEAEAEA),
+        color: dcCard,
         child: Column(
         children: [
           // ===== 导航栏 =====
@@ -61,8 +61,8 @@ class WxChatListPage extends StatelessWidget {
                               return Text(
                                 totalUnread > 0 ? '微信($totalUnread)' : '微信',
                                 style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
+                                  fontSize: 17.5,
+                                  fontWeight: FontWeight.w400,
                                   color: dc(0xFF111111),
                                   fontFamily: 'SourceHanSans',
                                 ),
@@ -182,19 +182,19 @@ class WxChatListPage extends StatelessWidget {
     };
     final text = texts[state];
     if (text == null) return const SizedBox.shrink();
-    // 底色与顶部导航栏保持同一灰色 #EAEAEA；高度略微收紧
+    // 原版星图实测：高 50dp，底色 #EAEAEA，图标+文案整体左 31dp，#666666 15.2sp
     return Container(
-      height: 42.0,
+      height: 50.0,
       color: dc(0xFFEAEAEA),
       child: Row(
         children: [
           const SizedBox(width: 31),
-          Image.asset(RImg.iconComputer, width: 18, height: 18),
-          const SizedBox(width: 20),
+          Image.asset(RImg.iconComputer, width: 19.7, height: 19.7),
+          const SizedBox(width: 22),
           Text(
             text,
             style: TextStyle(
-              fontSize: 14.5,
+              fontSize: 15.0,
               fontWeight: FontWeight.w400,
               color: dc(0xFF888888),
               fontFamily: 'SourceHanSans',
@@ -268,21 +268,22 @@ class _SessionRow extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       onLongPress: () => _showLongMenu(context),
-      // 条目高约 68dp：头像 46dp，左边距 12.5dp，头像与文字间距 9.5dp
+      // 原版星图实测：条目高 72.3dp，头像 48.7dp 左 14.3dp 垂直居中，
+      // 头像与文字间距 11.5dp，分割线自文字左缘（73.7dp）起
       child: Container(
         color: bg,
-        padding: const EdgeInsets.symmetric(vertical: 11.0),
+        padding: const EdgeInsets.symmetric(vertical: 11.83),
         child: Stack(
           clipBehavior: Clip.none,
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(width: 12.5),
+                const SizedBox(width: 14.3),
                 // 头像 + 角标
                 SizedBox(
-                  width: 46.0,
-                  height: 46.0,
+                  width: 48.7,
+                  height: 48.7,
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
@@ -290,7 +291,7 @@ class _SessionRow extends StatelessWidget {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(4),
                           child: session.isGroup && avatars.length > 1
-                              ? WxNineGridAvatar(avatars: avatars, size: 46.0)
+                              ? WxNineGridAvatar(avatars: avatars, size: 48.7)
                               : avatarImage(c.avatar, fit: BoxFit.cover),
                         ),
                       ),
@@ -306,7 +307,7 @@ class _SessionRow extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 9.5),
+                const SizedBox(width: 11.5),
                 // 文本列（约束到头像上下缘垂直居中）
                 Expanded(
                   child: Column(
@@ -333,7 +334,7 @@ class _SessionRow extends StatelessWidget {
                                     style: TextStyle(
                                       fontSize: 18,
                                       height: 1.2,
-                                      fontWeight: FontWeight.w500,
+                                      fontWeight: FontWeight.w400,
                                       color: dc(0xFF111111),
                                       fontFamily: 'SourceHanSans',
                                     ),
@@ -393,9 +394,9 @@ class _SessionRow extends StatelessWidget {
             // 底部分割线（line：1px marginStart8 自头像右缘起 = 12+43+8=63，
             // 约束条目真实底部 → bottom:-10 补回 padding 偏移）
             Positioned(
-              left: 68.0,
+              left: 73.7,
               right: 0,
-              bottom: -11.0,
+              bottom: -11.83,
               child: SizedBox(height: 0.5, child: ColoredBox(color: dc(0xFFF0F0F0))),
             ),
           ],
