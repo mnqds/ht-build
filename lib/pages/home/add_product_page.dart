@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 添加商品页，对应 home_act_add_product.xml。
 class AddProductPage extends StatelessWidget {
@@ -43,7 +44,7 @@ class AddProductPage extends StatelessWidget {
                         margin: const EdgeInsets.only(top: 13, left: 23),
                         decoration: BoxDecoration(
                           image: DecorationImage(
-                              image: AssetImage(RImg.iconAddProductTwo),
+                              image: SecureAssetImage(RImg.iconAddProductTwo),
                               fit: BoxFit.fill),
                         ),
                       ),
@@ -102,7 +103,7 @@ class AddProductPage extends StatelessWidget {
                     onTap: () => Navigator.maybePop(context),
                     child: Padding(
                       padding: const EdgeInsets.all(10),
-                      child: Image.asset(RImg.iconBackWhite,
+                      child: SecureImage.asset(RImg.iconBackWhite,
                           width: 20, height: 20, fit: BoxFit.contain),
                     ),
                   ),

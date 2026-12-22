@@ -11,6 +11,7 @@ import 'tabs/wx_chat_list_page.dart';
 import 'tabs/wx_contacts_page.dart';
 import 'tabs/wx_discover_page.dart';
 import 'tabs/wx_mine_page.dart';
+import '../../res/secure_assets.dart';
 
 class WxMainPage extends StatefulWidget {
   const WxMainPage({super.key});
@@ -117,7 +118,7 @@ class _WxMainPageState extends State<WxMainPage> {
                                 SizedBox(
                                   width: 27,
                                   height: 27,
-                                  child: Image.asset(
+                                  child: SecureImage.asset(
                                     da(_index == i
                                         ? _tabs[i].$2
                                         : _tabs[i].$1),

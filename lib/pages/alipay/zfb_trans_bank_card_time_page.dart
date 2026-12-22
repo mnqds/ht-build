@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 选择到账时间（zfb_act_trans_bank_card_time.xml）
 class ZfbTransBankCardTimePage extends StatelessWidget {
@@ -44,7 +45,7 @@ class ZfbTransBankCardTimePage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.icBack,
+                child: SecureImage.asset(RImg.icBack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),

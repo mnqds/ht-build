@@ -11,6 +11,7 @@ import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
 import 'zfb_select_address_book_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 添加账单（zfb_act_bill_create.xml + ZfbBillCreateActivity）：
 /// 选择类型/图片(好友/相册)/标题/时间/金额(行内直输)/收支类型/账单类型(Spinner 20项)/
@@ -309,7 +310,7 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(13),
-                child: Image.asset(RImg.iconWechatClose,
+                child: SecureImage.asset(RImg.iconWechatClose,
                     width: 18, height: 18, fit: BoxFit.contain),
               ),
             ),
@@ -354,7 +355,7 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
               ClipOval(child: avatarImage(head, width: 30, height: 30)),
             ],
             const SizedBox(width: 12),
-            Image.asset(RImg.iconAlipayMineBackBlack,
+            SecureImage.asset(RImg.iconAlipayMineBackBlack,
                 width: 7.38, height: 12.89, fit: BoxFit.contain),
             const SizedBox(width: 12),
           ],
@@ -393,7 +394,7 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
             ),
           ),
           const SizedBox(width: 12),
-          Image.asset(RImg.iconAlipayMineBackBlack,
+          SecureImage.asset(RImg.iconAlipayMineBackBlack,
               width: 7.38, height: 12.89, fit: BoxFit.contain),
           const SizedBox(width: 12),
         ],
@@ -439,7 +440,7 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
             ),
           ),
           const SizedBox(width: 12),
-          Image.asset(RImg.iconAlipayMineBackBlack,
+          SecureImage.asset(RImg.iconAlipayMineBackBlack,
               width: 7.38, height: 12.89, fit: BoxFit.contain),
           const SizedBox(width: 12),
         ],
@@ -477,7 +478,7 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
               ),
             ),
           ),
-          Image.asset(RImg.iconAlipayMineBackBlack,
+          SecureImage.asset(RImg.iconAlipayMineBackBlack,
               width: 7.38, height: 12.89, fit: BoxFit.contain),
           const SizedBox(width: 12),
         ],
@@ -520,7 +521,7 @@ class _ZfbBillCreatePageState extends State<ZfbBillCreatePage> {
               alignment: Alignment.centerRight,
               child: Padding(
                 padding: const EdgeInsets.only(right: 12),
-                child: Image.asset(RImg.iconAlipayMineBackBlack,
+                child: SecureImage.asset(RImg.iconAlipayMineBackBlack,
                     width: 7.38, height: 12.89, fit: BoxFit.contain),
               ),
             ),

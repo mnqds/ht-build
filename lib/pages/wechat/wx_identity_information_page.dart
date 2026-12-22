@@ -1,10 +1,11 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_new_edit_dialog.dart';
+import '../../res/secure_assets.dart';
 
 /// 身份信息（原版星图 MuMu 实测 2026-12-19）：
 /// 导航 #EAEAEA 高 71.7 标题「身份信息」18sp Medium；页面 bg #EDEDED；
@@ -146,7 +147,7 @@ class _WxIdentityInformationPageState extends State<WxIdentityInformationPage> {
                               width: 52,
                               alignment: Alignment.centerLeft,
                               padding: const EdgeInsets.only(left: 16),
-                              child: Image.asset(RImg.wxNavBack,
+                              child: SecureImage.asset(RImg.wxNavBack,
                                   width: 21, height: 21, fit: BoxFit.contain),
                             ),
                           ),

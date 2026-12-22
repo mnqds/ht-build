@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信"通讯录详情信息"页（对应 wei_act_address_book_detail_info.xml）
 class WxAddressBookDetailInfoPage extends StatelessWidget {
@@ -62,7 +63,7 @@ class WxAddressBookDetailInfoPage extends StatelessWidget {
                         const SizedBox(width: 14),
                         Padding(
                           padding: const EdgeInsets.only(right: 16),
-                          child: Image.asset(RImg.iconArrawRight,
+                          child: SecureImage.asset(RImg.iconArrawRight,
                               width: 6, height: 12, fit: BoxFit.contain),
                         ),
                       ],
@@ -118,7 +119,7 @@ class WxAddressBookDetailInfoPage extends StatelessWidget {
               alignment: Alignment.centerRight,
               child: Padding(
                 padding: const EdgeInsets.only(right: 16),
-                child: Image.asset(RImg.iconArrawRight,
+                child: SecureImage.asset(RImg.iconArrawRight,
                     width: 6, height: 12, fit: BoxFit.contain),
               ),
             ),

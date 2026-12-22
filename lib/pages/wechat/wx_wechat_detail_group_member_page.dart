@@ -3,6 +3,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「群成员」页（对应 wei_act_wechat_detail_group_member.xml）
 class WxWechatDetailGroupMemberPage extends StatelessWidget {
@@ -31,7 +32,7 @@ class WxWechatDetailGroupMemberPage extends StatelessWidget {
                         height: 30,
                         margin: const EdgeInsets.only(left: 10),
                         padding: const EdgeInsets.all(5),
-                        child: Image.asset(da(RImg.icBack),
+                        child: SecureImage.asset(da(RImg.icBack),
                             width: 20, height: 20, fit: BoxFit.contain),
                       ),
                     ),
@@ -57,7 +58,7 @@ class WxWechatDetailGroupMemberPage extends StatelessWidget {
               child: Row(
                 children: [
                   const SizedBox(width: 18),
-                  Image.asset(RImg.iconGroupMemberSearch,
+                  SecureImage.asset(RImg.iconGroupMemberSearch,
                       width: 17, height: 17, fit: BoxFit.contain),
                   const SizedBox(width: 9),
                   Text('搜索',
@@ -98,7 +99,7 @@ class WxWechatDetailGroupMemberPage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(icon, width: 40, height: 40, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 40, height: 40, fit: BoxFit.contain),
         Padding(
           padding: const EdgeInsets.only(top: 6),
           child: Text(label,

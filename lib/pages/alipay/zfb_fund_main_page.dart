@@ -5,6 +5,7 @@ import '../../widgets/common/ui.dart';
 import 'zfb_fund_sector_pages.dart';
 import 'zfb_fund_sub_pages.dart';
 import 'zfb_gold_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 理财页 → 基金（原版「基金市场」，对照 1080×2344 实跑截图）
 class ZfbFundMainPage extends StatefulWidget {
@@ -213,7 +214,7 @@ class _ZfbFundMainPageState extends State<ZfbFundMainPage> {
                             padding: const EdgeInsets.symmetric(horizontal: 12),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(10),
-                              child: Image.asset('${_img}mk-event.jpg',
+                              child: SecureImage.asset('${_img}mk-event.jpg',
                                   width: double.infinity,
                                   height: 122,
                                   fit: BoxFit.cover),
@@ -255,7 +256,7 @@ class _ZfbFundMainPageState extends State<ZfbFundMainPage> {
                             padding: const EdgeInsets.symmetric(horizontal: 12),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(10),
-                              child: Image.asset('${_img}mk-xinren.jpg',
+                              child: SecureImage.asset('${_img}mk-xinren.jpg',
                                   width: double.infinity, fit: BoxFit.fitWidth),
                             ),
                           ),
@@ -267,7 +268,7 @@ class _ZfbFundMainPageState extends State<ZfbFundMainPage> {
                               onTap: () => showAppToast(context, '模拟页面'),
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(10),
-                                child: Image.asset('${_img}mk-banner.jpg',
+                                child: SecureImage.asset('${_img}mk-banner.jpg',
                                     width: double.infinity,
                                     fit: BoxFit.fitWidth),
                               ),
@@ -445,7 +446,7 @@ class _ZfbFundMainPageState extends State<ZfbFundMainPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('$_img$icon', width: 28, height: 28,
+            SecureImage.asset('$_img$icon', width: 28, height: 28,
                 fit: BoxFit.contain),
             const SizedBox(height: 5),
             Text(label,
@@ -538,7 +539,7 @@ class _ZfbFundMainPageState extends State<ZfbFundMainPage> {
           const SizedBox(height: 10),
           Row(
             children: [
-              Image.asset('${_img}mk-laoyou-gift.png',
+              SecureImage.asset('${_img}mk-laoyou-gift.png',
                   width: 18, height: 18),
               const SizedBox(width: 6),
               Expanded(
@@ -676,7 +677,7 @@ class _ZfbFundMainPageState extends State<ZfbFundMainPage> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.asset('$_img${icons[i]}',
+                        SecureImage.asset('$_img${icons[i]}',
                             width: 22,
                             height: 22,
                             fit: BoxFit.contain,

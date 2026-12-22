@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 小支首页 → 生活缴费（原版 1080px 截图实测坐标重建）
 class ZfbShenghuoJfPage extends StatefulWidget {
@@ -110,7 +111,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Image.asset(RImg.AliUtilitiesEnergyIcon,
+                            SecureImage.asset(RImg.AliUtilitiesEnergyIcon,
                                 width: d(50), height: d(50),
                                 fit: BoxFit.contain),
                             SizedBox(width: d(6)),
@@ -167,7 +168,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => showAppToast(context, '生活缴费得能量'),
-                child: Image.asset(RImg.AliUtilitiesBanner, fit: BoxFit.fill),
+                child: SecureImage.asset(RImg.AliUtilitiesBanner, fit: BoxFit.fill),
               ),
             ),
 
@@ -365,7 +366,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                                   onTap: () => showAppToast(context, '缴电费领红包'),
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(d(20)),
-                                    child: Image.asset(
+                                    child: SecureImage.asset(
                                         RImg.AliUtilitiesAbaoBanner,
                                         width: double.infinity,
                                         height: d(257),
@@ -580,7 +581,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Image.asset(icon, width: d(54), height: d(54), fit: BoxFit.contain),
+            SecureImage.asset(icon, width: d(54), height: d(54), fit: BoxFit.contain),
             SizedBox(width: d(32)),
             Expanded(
               child: Column(
@@ -630,7 +631,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(icon, width: d(76), height: d(76), fit: BoxFit.contain),
+            SecureImage.asset(icon, width: d(76), height: d(76), fit: BoxFit.contain),
             SizedBox(height: d(16)),
             Text(label,
                 style: TextStyle(
@@ -703,7 +704,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(icon, width: d(54), height: d(54), fit: BoxFit.contain),
+            SecureImage.asset(icon, width: d(54), height: d(54), fit: BoxFit.contain),
             SizedBox(height: d(8)),
             Text(label,
                 style: TextStyle(

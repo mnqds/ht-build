@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 九宫格截图页，对应 home_act_sudoku.xml。
 class SudokuPage extends StatelessWidget {
@@ -30,7 +31,7 @@ class SudokuPage extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         image: DecorationImage(
-                            image: AssetImage(RImg.btnSudokuBg),
+                            image: SecureAssetImage(RImg.btnSudokuBg),
                             fit: BoxFit.fill),
                       ),
                       child: const Text('从相册选择',
@@ -47,7 +48,7 @@ class SudokuPage extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         image: DecorationImage(
-                            image: AssetImage(RImg.btnSudokuBg),
+                            image: SecureAssetImage(RImg.btnSudokuBg),
                             fit: BoxFit.fill),
                       ),
                       child: const Text('相机',

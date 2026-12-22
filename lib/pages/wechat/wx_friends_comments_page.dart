@@ -7,6 +7,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart';
 import 'wx_select_address_book_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 新建评论返回结果
 class FriendsCommentResult {
@@ -134,7 +135,7 @@ class _WxFriendsCommentsPageState extends State<WxFriendsCommentsPage> {
                             height: 30,
                             padding: const EdgeInsets.all(5),
                             margin: const EdgeInsets.only(left: 5),
-                            child: Image.asset(RImg.iconWechatInputbarFaces,
+                            child: SecureImage.asset(RImg.iconWechatInputbarFaces,
                                 fit: BoxFit.contain),
                           ),
                         ],

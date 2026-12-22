@@ -3,6 +3,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「搜索」列表页（对应 wei_act_wechat_search_list.xml）
 class WxWechatSearchListPage extends StatelessWidget {
@@ -34,7 +35,7 @@ class WxWechatSearchListPage extends StatelessWidget {
                         ),
                         child: Row(
                           children: [
-                            Image.asset(da(RImg.iconBottomSearch),
+                            SecureImage.asset(da(RImg.iconBottomSearch),
                                 width: 16, height: 16, fit: BoxFit.contain),
                             const SizedBox(width: 7),
                             Text('搜索',
@@ -45,7 +46,7 @@ class WxWechatSearchListPage extends StatelessWidget {
                             const Spacer(),
                             Padding(
                               padding: const EdgeInsets.only(right: 12),
-                              child: Image.asset(da(RImg.iconWechatSearchCloseTipBg),
+                              child: SecureImage.asset(da(RImg.iconWechatSearchCloseTipBg),
                                   width: 17, height: 17, fit: BoxFit.contain),
                             ),
                           ],

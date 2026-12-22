@@ -10,11 +10,12 @@ import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 根据路径加载图片：assets 路径走 Image.asset，本地文件路径走 Image.file
 Widget _hebaoImg(String path, {BoxFit fit = BoxFit.cover}) {
   if (path.isEmpty) return Container(color: const Color(0xFFCCCCCC));
-  if (path.startsWith('assets/')) return Image.asset(path, fit: fit);
+  if (path.startsWith('assets/')) return SecureImage.asset(path, fit: fit);
   return Image.file(File(path), fit: fit);
 }
 
@@ -71,7 +72,7 @@ class _ZfbXiaoHeBaoPageState extends State<ZfbXiaoHeBaoPage> {
                   onTap: () => Navigator.maybePop(context),
                   child: Padding(
                     padding: const EdgeInsets.all(10),
-                    child: Image.asset(RImg.iconAlipayTitlebarBackBtnWhite,
+                    child: SecureImage.asset(RImg.iconAlipayTitlebarBackBtnWhite,
                         width: 20,
                         height: 20,
                         color: const Color(0xFF333333),
@@ -97,7 +98,7 @@ class _ZfbXiaoHeBaoPageState extends State<ZfbXiaoHeBaoPage> {
                   onTap: () => _onMore(context),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: Image.asset(RImg.alipayCommonGengduo,
+                    child: SecureImage.asset(RImg.alipayCommonGengduo,
                         width: 22,
                         height: 12,
                         color: const Color(0xFF333333),
@@ -109,7 +110,7 @@ class _ZfbXiaoHeBaoPageState extends State<ZfbXiaoHeBaoPage> {
                   onTap: () => _onMore(context),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: Image.asset(RImg.alipayCommonFanhui,
+                    child: SecureImage.asset(RImg.alipayCommonFanhui,
                         width: 20,
                         height: 20,
                         color: const Color(0xFF333333),
@@ -307,7 +308,7 @@ class _ZfbXiaoHeBaoPageState extends State<ZfbXiaoHeBaoPage> {
   }
 
   Widget _heart() {
-    return Image.asset(RImg.xhbAixin, width: 12, height: 12, fit: BoxFit.contain);
+    return SecureImage.asset(RImg.xhbAixin, width: 12, height: 12, fit: BoxFit.contain);
   }
 
   Widget _circleBtn(String asset, {required VoidCallback onTap}) {
@@ -322,7 +323,7 @@ class _ZfbXiaoHeBaoPageState extends State<ZfbXiaoHeBaoPage> {
           shape: BoxShape.circle,
         ),
         alignment: Alignment.center,
-        child: Image.asset(asset,
+        child: SecureImage.asset(asset,
             width: 18,
             height: 18,
             color: const Color(0xFF333333),
@@ -443,7 +444,7 @@ class _ZfbXiaoHeBaoPageState extends State<ZfbXiaoHeBaoPage> {
                 },
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(6),
-                  child: Image.asset(kHebaoBgOptions[i], fit: BoxFit.cover),
+                  child: SecureImage.asset(kHebaoBgOptions[i], fit: BoxFit.cover),
                 ),
               ),
             ),
@@ -489,7 +490,7 @@ class _ZfbXiaoHeBaoPageState extends State<ZfbXiaoHeBaoPage> {
                   Navigator.pop(context);
                 },
                 child: ClipOval(
-                  child: Image.asset(kHebaoAvatarOptions[i], fit: BoxFit.cover),
+                  child: SecureImage.asset(kHebaoAvatarOptions[i], fit: BoxFit.cover),
                 ),
               ),
             ),
@@ -560,7 +561,7 @@ class _ZfbXiaoHeBaoPageState extends State<ZfbXiaoHeBaoPage> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(RImg.xhbFujinhb, width: 200, fit: BoxFit.contain),
+          SecureImage.asset(RImg.xhbFujinhb, width: 200, fit: BoxFit.contain),
           const SizedBox(height: 16),
           const Text('荷包付',
               style: TextStyle(
@@ -608,7 +609,7 @@ class _ZfbXiaoHeBaoPageState extends State<ZfbXiaoHeBaoPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(icon,
+            SecureImage.asset(icon,
                 width: 28,
                 height: 28,
                 color: sel ? null : color,

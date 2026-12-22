@@ -9,6 +9,7 @@
 import 'package:flutter/material.dart';
 
 import 'license_repository.dart';
+import '../res/secure_assets.dart';
 
 enum AuthMode { login, register, changePassword }
 
@@ -64,10 +65,22 @@ class _AuthPageState extends State<AuthPage> {
     });
     final r = await _doSubmit();
     if (!mounted) return;
+    final ok = r['ok'] == true;
+    final rawMsg = (r['msg'] as String?)?.trim() ?? '';
+    String msg;
+    if (ok) {
+      // 服务端成功只返回 "ok"，转换为友好文案
+      final fallback = _mode == AuthMode.register
+          ? '注册成功，已自动登录'
+          : (_mode == AuthMode.login ? '登录成功' : '修改成功');
+      msg = (rawMsg.isEmpty || rawMsg.toLowerCase() == 'ok') ? fallback : rawMsg;
+    } else {
+      msg = rawMsg.isEmpty ? '操作失败' : rawMsg;
+    }
     setState(() {
       _loading = false;
-      _ok = r['ok'] == true;
-      _msg = r['msg'] as String? ?? (_ok ? '操作成功' : '操作失败');
+      _ok = ok;
+      _msg = msg;
     });
     if (_ok) {
       await Future.delayed(const Duration(milliseconds: 600));
@@ -291,7 +304,7 @@ class _AuthPageState extends State<AuthPage> {
           padding: const EdgeInsets.all(8),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Image.asset('assets/img/huantu_logo.png', fit: BoxFit.contain),
+            child: SecureImage.asset('assets/img/huantu_logo.png', fit: BoxFit.contain),
           ),
         ),
         const SizedBox(width: 14),

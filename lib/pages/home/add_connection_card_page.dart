@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 编辑名片页，对应 home_act_add_connection_card.xml。
 class AddConnectionCardPage extends StatelessWidget {
@@ -43,7 +44,7 @@ class AddConnectionCardPage extends StatelessWidget {
                         margin: const EdgeInsets.only(top: 13),
                         decoration: BoxDecoration(
                           image: DecorationImage(
-                              image: AssetImage(RImg.iconAddProductTwo),
+                              image: SecureAssetImage(RImg.iconAddProductTwo),
                               fit: BoxFit.fill),
                         ),
                       ),
@@ -57,7 +58,7 @@ class AddConnectionCardPage extends StatelessWidget {
                               _photoBox(),
                               _photoBox(),
                               _photoBox(),
-                              Image.asset(RImg.iconAddProduct,
+                              SecureImage.asset(RImg.iconAddProduct,
                                   width: 84, height: 84, fit: BoxFit.contain),
                             ],
                           ),
@@ -117,7 +118,7 @@ class AddConnectionCardPage extends StatelessWidget {
                     onTap: () => Navigator.maybePop(context),
                     child: Padding(
                       padding: const EdgeInsets.all(10),
-                      child: Image.asset(RImg.iconBackWhite,
+                      child: SecureImage.asset(RImg.iconBackWhite,
                           width: 20, height: 20, fit: BoxFit.contain),
                     ),
                   ),

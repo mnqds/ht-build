@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 支付宝「设置」页（我的页右上角齿轮进入）
 class ZfbAlipaySettingsPage extends StatelessWidget {
@@ -143,7 +144,7 @@ class ZfbAlipaySettingsPage extends StatelessWidget {
         child: Row(
           children: [
             const SizedBox(width: 13),
-            Image.asset('$_img$icon', width: 25, height: 25, fit: BoxFit.contain),
+            SecureImage.asset('$_img$icon', width: 25, height: 25, fit: BoxFit.contain),
             const SizedBox(width: 12.5),
             Text(label,
                 style: const TextStyle(
@@ -161,7 +162,7 @@ class ZfbAlipaySettingsPage extends StatelessWidget {
                       color: Color(0xFF9A9A9A),
                       fontFamily: 'SourceHanSans')),
             const SizedBox(width: 4),
-            Image.asset('${_img}row-chevron.png',
+            SecureImage.asset('${_img}row-chevron.png',
                 width: 5.5, height: 10, fit: BoxFit.contain),
             const SizedBox(width: 13),
           ],

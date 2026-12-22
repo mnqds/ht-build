@@ -127,7 +127,7 @@ class LicenseRepository extends ChangeNotifier with WidgetsBindingObserver {
   bool _gateOff = false; // 服务器端关闭了邀请码门禁 → 直接放行
   int _inviteEpoch = 0;
 
-  /// true = 显示邀请码门禁页（拦截一切功能）
+  /// true = 弹出邀请码门禁弹窗（拦截一切功能）
   bool get inviteGateOn => !_inviteOk && !_gateOff;
 
   // ------- 生命周期 -------

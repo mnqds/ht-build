@@ -7,6 +7,7 @@ import '../../data/wx_profile_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/fake_code.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 const Color _wxGreen = Color(0xFF07C160);
 const Color _wxPageBg = Color(0xFFEDEDED);
@@ -50,7 +51,7 @@ class _WxNavBar extends StatelessWidget {
                         height: 35 * k,
                         padding: EdgeInsets.symmetric(
                             horizontal: 9.5 * k, vertical: 7 * k),
-                        child: Image.asset(RImg.icBack,
+                        child: SecureImage.asset(RImg.icBack,
                             fit: BoxFit.contain,
                             color: fg,
                             colorBlendMode: BlendMode.srcIn),
@@ -156,7 +157,7 @@ class _WxScanPageState extends State<WxScanPage> {
                                 height: 35 * k,
                                 padding: EdgeInsets.symmetric(
                                     horizontal: 9.5 * k, vertical: 7 * k),
-                                child: Image.asset(RImg.icBack,
+                                child: SecureImage.asset(RImg.icBack,
                                     fit: BoxFit.contain,
                                     color: Colors.white,
                                     colorBlendMode: BlendMode.srcIn),

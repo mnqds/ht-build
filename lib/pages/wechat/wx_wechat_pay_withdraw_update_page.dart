@@ -6,6 +6,7 @@ import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-提现编辑（对标 wei_act_wechat_pay_withdraw_update.xml + WechatPayWithdrawUpdateActivity）
 ///  - edt_money 预填 money/100（BigDecimal(long).divide(100) 原样拼接）
@@ -248,7 +249,7 @@ class _rowArrow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(right: 12),
-      child: Image.asset(RImg.iconAlipayMineBackBlack,
+      child: SecureImage.asset(RImg.iconAlipayMineBackBlack,
           width: 7.38, height: 12.89, fit: BoxFit.contain),
     );
   }

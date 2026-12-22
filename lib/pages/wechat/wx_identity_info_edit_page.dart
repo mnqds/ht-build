@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-个人信息（对标 wei_act_identity_info_edit.xml）
 class WxIdentityInfoEditPage extends StatelessWidget {
@@ -111,7 +112,7 @@ class WxIdentityInfoEditPage extends StatelessWidget {
           if (arrow)
             Padding(
               padding: const EdgeInsets.only(right: 30),
-              child: Image.asset(RImg.iconArrawRight,
+              child: SecureImage.asset(RImg.iconArrawRight,
                   width: 7, height: 12, fit: BoxFit.contain),
             ),
         ],
@@ -135,7 +136,7 @@ class WxIdentityInfoEditPage extends StatelessWidget {
                   height: 50,
                   padding: const EdgeInsets.all(2),
                   alignment: Alignment.centerLeft,
-                  child: Image.asset(RImg.iconWechatClose,
+                  child: SecureImage.asset(RImg.iconWechatClose,
                       width: 24, height: 24, fit: BoxFit.contain),
                 ),
               ),

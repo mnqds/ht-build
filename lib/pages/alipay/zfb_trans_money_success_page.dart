@@ -3,6 +3,7 @@ import '../../models/chat.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 转账成功页（对标原版 Android 当前版本：
 /// 蓝色渐变背景 + 回首页 + 转账成功 + 大金额 + 收款方/付款方式 +
@@ -296,7 +297,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                                 color: Color(0xFF999999),
                                 fontFamily: 'SourceHanSans')),
                         const SizedBox(width: 2),
-                        Image.asset(RImg.iconArrawRight,
+                        SecureImage.asset(RImg.iconArrawRight,
                             width: 6,
                             height: 10,
                             fit: BoxFit.contain,

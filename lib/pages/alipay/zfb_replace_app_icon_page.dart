@@ -4,6 +4,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 修改应用图标（zfb_act_replace_app_icon.xml）
 /// 三套图标可切换：微信（绿）/ 支付宝（黑金）/ 支付宝（蓝）
@@ -83,7 +84,7 @@ class _ZfbReplaceAppIconPageState extends State<ZfbReplaceAppIconPage> {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(13),
-                child: Image.asset(RImg.iconBackMomentsBlack,
+                child: SecureImage.asset(RImg.iconBackMomentsBlack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -120,7 +121,7 @@ class _ZfbReplaceAppIconPageState extends State<ZfbReplaceAppIconPage> {
                       : Colors.transparent,
                   width: 2),
             ),
-            child: Image.asset(opt.icon,
+            child: SecureImage.asset(opt.icon,
                 width: 76, height: 76, fit: BoxFit.contain),
           ),
           const SizedBox(height: 8),

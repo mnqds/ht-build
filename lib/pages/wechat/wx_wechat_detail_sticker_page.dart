@@ -3,6 +3,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「添加的单个表情」页（对应 wei_act_wechat_detail_sticker.xml）
 class WxWechatDetailStickerPage extends StatelessWidget {
@@ -31,7 +32,7 @@ class WxWechatDetailStickerPage extends StatelessWidget {
                         height: 35,
                         margin: const EdgeInsets.only(left: 5),
                         padding: const EdgeInsets.all(10),
-                        child: Image.asset(da(RImg.icBack),
+                        child: SecureImage.asset(da(RImg.icBack),
                             width: 15, height: 15, fit: BoxFit.contain),
                       ),
                     ),

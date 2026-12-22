@@ -7,6 +7,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 通讯录黑名单（原版星图实测 2026-12-19）：
 /// 导航「通讯录黑名单」18sp Medium，整体 #EDEDED；空态「暂无黑名单好友」16sp #666，
@@ -49,7 +50,7 @@ class WxBlacklistPage extends StatelessWidget {
                         width: 52,
                         alignment: Alignment.centerLeft,
                         padding: const EdgeInsets.only(left: 16),
-                        child: Image.asset(da(RImg.wxNavBack),
+                        child: SecureImage.asset(da(RImg.wxNavBack),
                             width: 17, height: 17, fit: BoxFit.contain),
                       ),
                     ),

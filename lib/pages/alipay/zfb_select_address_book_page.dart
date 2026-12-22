@@ -4,6 +4,7 @@ import '../../models/chat.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 选择好友（zfb_act_select_address_book.xml + kn2 适配器）：
 /// 白底标题栏（返回 / 选择好友 / 右侧「选择」#3484FF）+ A-Z 分组列表（type=1 单选）
@@ -97,7 +98,7 @@ class _ZfbSelectAddressBookPageState extends State<ZfbSelectAddressBookPage> {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(13),
-                child: Image.asset(RImg.iconBackMomentsBlack,
+                child: SecureImage.asset(RImg.iconBackMomentsBlack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -171,7 +172,7 @@ class _ZfbSelectAddressBookPageState extends State<ZfbSelectAddressBookPage> {
         child: Row(
           children: [
             const SizedBox(width: 15),
-            Image.asset(
+            SecureImage.asset(
               checked
                   ? RImg.iconWechatChattingsSelector
                   : RImg.iconWeChatListNotCheck,

@@ -8,6 +8,7 @@ import 'wx_add_friend_form_page.dart';
 import 'wx_create_dialogs.dart';
 import 'wx_pay_qrcode_page.dart';
 import 'wx_pay_sub_pages.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信右上角 ⊕ 气泡菜单（原版星图实测）：
 /// 深灰 #424242 面板 x 右 7.7 / 宽 172 / 顶部 76.3dp（含 5.3dp 小三角指向 ⊕），
@@ -37,7 +38,7 @@ Future<void> showWxPlusMenu(BuildContext context) async {
                   top: 0,
                   bottom: 0,
                   child: Center(
-                      child: Image.asset(icon,
+                      child: SecureImage.asset(icon,
                           width: 32, height: 32, fit: BoxFit.contain)),
                 ),
                 Positioned(

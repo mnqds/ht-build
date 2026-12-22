@@ -7,6 +7,7 @@ import 'zfb_balance_withdraw_success_page.dart';
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 余额提现（zfb_act_balance_withdraw.xml）
 class ZfbBalanceWithdrawPage extends StatefulWidget {
@@ -98,7 +99,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.iconBackBlack,
+                child: SecureImage.asset(RImg.iconBackBlack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -114,7 +115,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
             alignment: Alignment.centerRight,
             child: Padding(
               padding: const EdgeInsets.all(15),
-              child: Image.asset(RImg.iconMoreBlack,
+              child: SecureImage.asset(RImg.iconMoreBlack,
                   width: 20, height: 20, fit: BoxFit.contain),
             ),
           ),
@@ -150,7 +151,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                   onTap: _showBankSheet,
                   child: Row(
                     children: [
-                      Image.asset(bank.$1,
+                      SecureImage.asset(bank.$1,
                           width: 18, height: 18, fit: BoxFit.contain),
                       const SizedBox(width: 7),
                       Text('${bank.$2}(', style: nameStyle),
@@ -174,7 +175,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                   onTap: _showBankSheet,
                   child: Padding(
                     padding: const EdgeInsets.only(right: 28),
-                    child: Image.asset(RImg.iconArrawRight,
+                    child: SecureImage.asset(RImg.iconArrawRight,
                         width: 6, height: 9, fit: BoxFit.contain),
                   ),
                 ),
@@ -248,7 +249,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Row(
                     children: [
-                      Image.asset(_banks[i].$1,
+                      SecureImage.asset(_banks[i].$1,
                           width: 22, height: 22, fit: BoxFit.contain),
                       const SizedBox(width: 12),
                       Text('${_banks[i].$2}(${_numOf(i)})',
@@ -391,7 +392,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                         color: Color(0xFF999999),
                         fontFamily: 'AlipayNumber')),
                 const SizedBox(width: 5),
-                Image.asset(RImg.iconAlipayBalanceWithdrawFeedTipBg,
+                SecureImage.asset(RImg.iconAlipayBalanceWithdrawFeedTipBg,
                     width: 13, height: 13, fit: BoxFit.contain),
               ],
             ),

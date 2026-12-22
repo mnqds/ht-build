@@ -3,6 +3,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信"通讯录详情-我的"页（对应 wei_act_address_book_detail_by_me.xml）
 class WxAddressBookDetailByMePage extends StatelessWidget {
@@ -64,7 +65,7 @@ class WxAddressBookDetailByMePage extends StatelessWidget {
                 height: 43,
                 padding: const EdgeInsets.only(left: 14, right: 10),
                 alignment: Alignment.centerLeft,
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -96,7 +97,7 @@ class WxAddressBookDetailByMePage extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
-            child: Image.asset(RImg.iconWechatDefaultHeadImage,
+            child: SecureImage.asset(RImg.iconWechatDefaultHeadImage,
                 width: 55, height: 55, fit: BoxFit.cover),
           ),
           const SizedBox(width: 20),
@@ -113,7 +114,7 @@ class WxAddressBookDetailByMePage extends StatelessWidget {
                             color: dc(0xFF000000),
                             fontFamily: 'SourceHanSans')),
                     const SizedBox(width: 5),
-                    Image.asset(RImg.iconMan,
+                    SecureImage.asset(RImg.iconMan,
                         width: 13, height: 13, fit: BoxFit.contain),
                   ],
                 ),
@@ -156,7 +157,7 @@ class WxAddressBookDetailByMePage extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: Padding(
               padding: const EdgeInsets.only(right: 16),
-              child: Image.asset(RImg.iconArrawRight,
+              child: SecureImage.asset(RImg.iconArrawRight,
                   width: 6, height: 12, fit: BoxFit.contain),
             ),
           ),

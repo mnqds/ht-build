@@ -8,6 +8,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../services/pay_sound.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 模拟收款声音：对标原版「小支收款 / 小微收款」自定义到账语音播报页。
 class OuterCollectSoundPage extends StatefulWidget {
@@ -429,7 +430,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
                                 child: SizedBox(
                                   width: 34 * k,
                                   child: Center(
-                                    child: Image.asset(
+                                    child: SecureImage.asset(
                                         'assets/img/ps_back.png',
                                         height: 16 * k,
                                         fit: BoxFit.contain),
@@ -456,7 +457,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
                                 child: SizedBox(
                                   width: 30 * k,
                                   child: Center(
-                                    child: Image.asset(
+                                    child: SecureImage.asset(
                                         'assets/img/ps_clock.png',
                                         height: 17 * k,
                                         fit: BoxFit.contain),
@@ -584,7 +585,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
                               ),
                               child: Row(
                                 children: [
-                                  Image.asset(
+                                  SecureImage.asset(
                                     _notifyOn
                                         ? (_tab == 0
                                             ? 'assets/img/ps_checked_ali.png'
@@ -657,7 +658,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.asset(
+                        SecureImage.asset(
                             _infinite
                                 ? 'assets/img/ps_smile_active.png'
                                 : 'assets/img/ps_smile.png',
@@ -774,7 +775,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
               _amount.clear();
               _stopAll();
             }),
-            child: Image.asset('assets/img/ps_clear.png',
+            child: SecureImage.asset('assets/img/ps_clear.png',
                 width: 18.3 * k, height: 18.3 * k, fit: BoxFit.contain),
           ),
         ],
@@ -796,7 +797,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset('assets/img/ps_speaker.png',
+            SecureImage.asset('assets/img/ps_speaker.png',
                 height: 16 * k, fit: BoxFit.contain),
             SizedBox(width: 7 * k),
             Text('播报一次',

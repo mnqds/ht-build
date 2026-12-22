@@ -10,6 +10,7 @@ import '../../../res/dark_colors.dart';
 import '../../../res/r_img.dart';
 import '../../../widgets/common/ui.dart';
 import '../wx_moments_page.dart';
+import '../../../res/secure_assets.dart';
 
 class WxDiscoverPage extends StatelessWidget {
   const WxDiscoverPage({super.key});
@@ -53,14 +54,14 @@ class WxDiscoverPage extends StatelessWidget {
                                   height: 27,
                                   padding: const EdgeInsets.all(5),
                                   margin: const EdgeInsets.only(right: 10),
-                                  child: Image.asset(da(RImg.iconSearch),
+                                  child: SecureImage.asset(da(RImg.iconSearch),
                                       fit: BoxFit.contain),
                                 ),
                                 Container(
                                   width: 27,
                                   height: 27,
                                   padding: const EdgeInsets.all(5),
-                                  child: Image.asset(RImg.iconAdd,
+                                  child: SecureImage.asset(RImg.iconAdd,
                                       fit: BoxFit.contain),
                                 ),
                               ],
@@ -169,7 +170,7 @@ class _DiscoverRow extends StatelessWidget {
                   const Icon(Icons.music_note,
                       size: 20, color: Color(0xFFFA5151))
                 else
-                  Image.asset(data.icon,
+                  SecureImage.asset(data.icon,
                       width: 18, height: 18, fit: BoxFit.contain),
                 const SizedBox(width: 15),
                 Expanded(
@@ -200,7 +201,7 @@ class _DiscoverRow extends StatelessWidget {
                 if (data.showArrow)
                   Padding(
                     padding: const EdgeInsets.only(right: 14),
-                    child: Image.asset(RImg.iconArrawRight,
+                    child: SecureImage.asset(RImg.iconArrawRight,
                         width: 6, height: 12, fit: BoxFit.contain),
                   )
                 else

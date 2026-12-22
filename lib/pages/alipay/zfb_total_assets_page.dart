@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 总资产（zfb_act_total_assets.xml）
 class ZfbTotalAssetsPage extends StatelessWidget {
@@ -60,7 +61,7 @@ class ZfbTotalAssetsPage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.iconAlipayTitlebarBackBtnWhite,
+                child: SecureImage.asset(RImg.iconAlipayTitlebarBackBtnWhite,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -97,12 +98,12 @@ class ZfbTotalAssetsPage extends StatelessWidget {
       child: Stack(
         children: [
           Positioned.fill(
-            child: Image.asset(RImg.iconAlipayTotalAssetsBg, fit: BoxFit.fill),
+            child: SecureImage.asset(RImg.iconAlipayTotalAssetsBg, fit: BoxFit.fill),
           ),
           Positioned(
             left: 15,
             top: 5,
-            child: Image.asset(RImg.iconAlipayTotalAssetsTop,
+            child: SecureImage.asset(RImg.iconAlipayTotalAssetsTop,
                 width: 211, height: 53, fit: BoxFit.fill),
           ),
         ],
@@ -136,17 +137,17 @@ class ZfbTotalAssetsPage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 12, color: Color(0xFF24A499), fontFamily: 'SourceHanSans')),
                 const SizedBox(width: 6),
-                Image.asset(RImg.iconAlipayLeftTotalAssetsGreen,
+                SecureImage.asset(RImg.iconAlipayLeftTotalAssetsGreen,
                     width: 5, height: 9, fit: BoxFit.contain),
                 const Spacer(),
-                Image.asset(RImg.iconAlipayTotalAssetsThree,
+                SecureImage.asset(RImg.iconAlipayTotalAssetsThree,
                     width: 16, height: 15, fit: BoxFit.contain),
                 const SizedBox(width: 4),
                 const Text('三笔钱新概念',
                     style: TextStyle(
                         fontSize: 15, color: Color(0xFF000001), fontFamily: 'SourceHanSans')),
                 const SizedBox(width: 6),
-                Image.asset(RImg.iconAlipayLeftTotalAssets,
+                SecureImage.asset(RImg.iconAlipayLeftTotalAssets,
                     width: 5, height: 9, fit: BoxFit.contain),
               ],
             ),
@@ -160,7 +161,7 @@ class ZfbTotalAssetsPage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 15, color: Color(0xFF999999), fontFamily: 'SourceHanSans')),
                 const SizedBox(width: 3),
-                Image.asset(RImg.iconAlipayTotalAssetsEye,
+                SecureImage.asset(RImg.iconAlipayTotalAssetsEye,
                     width: 16, height: 11, fit: BoxFit.contain),
                 const Spacer(),
                 const Text('昨日收益',
@@ -209,7 +210,7 @@ class ZfbTotalAssetsPage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 15, color: _sub, fontFamily: 'SourceHanSans')),
                 const SizedBox(width: 7),
-                Image.asset(RImg.iconAlipayLeftTotalAssets,
+                SecureImage.asset(RImg.iconAlipayLeftTotalAssets,
                     width: 7, height: 13, fit: BoxFit.contain),
               ],
             ),

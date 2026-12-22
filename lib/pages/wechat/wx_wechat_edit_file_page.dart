@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 文件结果（原 WechatEditFileActivity setResult：name + label + fileType + size + senderInfo）
 class WxFileResult {
@@ -195,7 +196,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
           ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
-            child: Image.asset(_previewIcon,
+            child: SecureImage.asset(_previewIcon,
                 width: 43, height: 57, fit: BoxFit.contain),
           ),
         ],
@@ -230,7 +231,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Image.asset(t.icon,
+                      SecureImage.asset(t.icon,
                           width: 28, height: 36, fit: BoxFit.contain),
                       const SizedBox(height: 2),
                       Text(t.ext,
@@ -244,7 +245,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                     Positioned(
                       right: 0,
                       top: 0,
-                      child: Image.asset(RImg.iconFileTypeChose,
+                      child: SecureImage.asset(RImg.iconFileTypeChose,
                           width: 17, height: 17, fit: BoxFit.contain),
                     ),
                 ],
@@ -392,7 +393,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                                   color: const Color(0xFF3484FF), width: 2),
                               borderRadius: BorderRadius.circular(4),
                             ),
-                      child: Image.asset(RImg.iconAddImage,
+                      child: SecureImage.asset(RImg.iconAddImage,
                           width: 50, height: 50, fit: BoxFit.contain),
                     ),
                     const SizedBox(height: 2),
@@ -420,7 +421,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                               borderRadius: BorderRadius.circular(4),
                             )
                           : null,
-                      child: Image.asset(RImg.iconWechatDefaultHeadImage,
+                      child: SecureImage.asset(RImg.iconWechatDefaultHeadImage,
                           width: 50, height: 50, fit: BoxFit.contain),
                     ),
                     const SizedBox(height: 2),

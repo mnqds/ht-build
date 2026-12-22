@@ -12,6 +12,7 @@ import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_new_edit_dialog.dart';
 import 'wx_create_dialogs.dart';
 import 'wx_friend_profile_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 添加朋友（原版星图 MuMu 实测 2026-12-19）：
 /// 白底；导航「添加朋友」18sp Medium 居中，右「批量添加」17sp，返回箭头同 wxNavBack；
@@ -498,7 +499,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                         width: 52,
                         alignment: Alignment.centerLeft,
                         padding: const EdgeInsets.only(left: 16),
-                        child: Image.asset(RImg.wxNavBack,
+                        child: SecureImage.asset(RImg.wxNavBack,
                             width: 17, height: 17, fit: BoxFit.contain),
                       ),
                     ),

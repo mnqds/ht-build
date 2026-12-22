@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 一键去水印页，对应 home_act_video_watermark.xml。
 class VideoWatermarkPage extends StatelessWidget {
@@ -19,7 +20,7 @@ class VideoWatermarkPage extends StatelessWidget {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    Image.asset(RImg.iconVideoWatermark,
+                    SecureImage.asset(RImg.iconVideoWatermark,
                         width: double.infinity, height: 150, fit: BoxFit.fill),
                     Padding(
                       padding: const EdgeInsets.only(top: 15),
@@ -97,7 +98,7 @@ class VideoWatermarkPage extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Image.asset(RImg.iconVideoWatermarkBottom,
+                    SecureImage.asset(RImg.iconVideoWatermarkBottom,
                         width: double.infinity, height: 500, fit: BoxFit.fill),
                   ],
                 ),

@@ -4,6 +4,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「设置」页（对应 wei_act_wei_setting.xml）
 class WxWeiSettingPage extends StatelessWidget {
@@ -44,7 +45,7 @@ class WxWeiSettingPage extends StatelessWidget {
                 height: 30,
                 margin: const EdgeInsets.only(left: 10),
                 padding: const EdgeInsets.all(5),
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),

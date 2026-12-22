@@ -9,7 +9,6 @@ import 'data/ios_preview_flag.dart';
 import 'data/wx_dark_store.dart';
 import 'data/zfb_theme_store.dart';
 import 'license/auth_page.dart';
-import 'license/invite_gate_page.dart';
 import 'license/license_repository.dart';
 import 'license/watermark_overlay.dart';
 import 'pages/home_page.dart';

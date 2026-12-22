@@ -10,6 +10,7 @@ import '../../widgets/common/wx_dialogs.dart';
 import '../../widgets/common/wx_edit_dialog.dart';
 import 'zfb_scale.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 转账-账单详情（zfb_act_trans_money_detail.xml + ZfbTransMoneyDetailActivity）
 class ZfbTransMoneyDetailPage extends StatefulWidget {
@@ -198,7 +199,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.icAlipayLeftArrow,
+                child: SecureImage.asset(RImg.icAlipayLeftArrow,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -251,7 +252,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                       color: ZfbTransMoneyDetailPage._black,
                       fontFamily: 'SourceHanSans')),
               const SizedBox(width: 3),
-              Image.asset(RImg.iconArrawRight,
+              SecureImage.asset(RImg.iconArrawRight,
                   width: 6, height: 10, fit: BoxFit.contain),
             ],
           ),
@@ -346,7 +347,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                 color: ZfbTransMoneyDetailPage._black,
                 fontFamily: 'SourceHanSans')),
         const SizedBox(width: 8),
-        Image.asset(RImg.iconArrawRight,
+        SecureImage.asset(RImg.iconArrawRight,
             width: 10, height: 12, fit: BoxFit.contain),
       ],
     );
@@ -381,7 +382,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
               ),
               Padding(
                 padding: const EdgeInsets.only(right: 12),
-                child: Image.asset(RImg.iconArrawRight,
+                child: SecureImage.asset(RImg.iconArrawRight,
                     width: 10, height: 10, fit: BoxFit.contain),
               ),
             ],
@@ -430,7 +431,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                 ),
                 Padding(
                   padding: const EdgeInsets.only(right: 12),
-                  child: Image.asset(RImg.iconArrawRight,
+                  child: SecureImage.asset(RImg.iconArrawRight,
                       width: 10, height: 10, fit: BoxFit.contain),
                 ),
               ],
@@ -471,7 +472,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                   color: ZfbTransMoneyDetailPage._gray,
                   fontFamily: 'SourceHanSans')),
           const SizedBox(width: 5),
-          Image.asset(RImg.iconArrawRight,
+          SecureImage.asset(RImg.iconArrawRight,
               width: 10, height: 12, fit: BoxFit.contain),
         ],
       ),
@@ -493,7 +494,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                       color: ZfbTransMoneyDetailPage._black,
                       fontFamily: 'SourceHanSans')),
             ),
-            Image.asset(
+            SecureImage.asset(
               _isInclude
                   ? RImg.icAlipayBillDetailIncludeSwitchOpen
                   : RImg.icAlipayBillDetailIncludeSwitchClose,
@@ -539,7 +540,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
         final n = items[i];
         return Row(
           children: [
-            Image.asset(icons[n]!, width: 15, height: 15, fit: BoxFit.contain),
+            SecureImage.asset(icons[n]!, width: 15, height: 15, fit: BoxFit.contain),
             const SizedBox(width: 8),
             Text(texts[n]!,
                 style: const TextStyle(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「图片查看」页（对应 wei_act_wechat_picture.xml）
 class WxWechatPicturePage extends StatelessWidget {
@@ -36,7 +37,7 @@ class WxWechatPicturePage extends StatelessWidget {
   Widget _mag(String icon) {
     return Padding(
       padding: const EdgeInsets.only(right: 10),
-      child: Image.asset(icon, width: 29, height: 29, fit: BoxFit.contain),
+      child: SecureImage.asset(icon, width: 29, height: 29, fit: BoxFit.contain),
     );
   }
 }

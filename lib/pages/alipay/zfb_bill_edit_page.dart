@@ -8,6 +8,7 @@ import '../../data/zfb_theme_store.dart';
 import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_bill_detail_page.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 const _blue = Color(0xFF1677FF);
 const _ink = Color(0xFF222222);
@@ -538,7 +539,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
           ? 'assets/img/ali_bl_avatar_testbz.png'
           : 'assets/img/ali_bl_avatar_testbz2.png';
     }
-    return Image.asset(path,
+    return SecureImage.asset(path,
         width: D(82),
         height: D(82),
         fit: BoxFit.fill,

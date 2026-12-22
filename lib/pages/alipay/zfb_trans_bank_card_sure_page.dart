@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 确认转账信息（zfb_act_trans_bank_card_sure.xml）
 class ZfbTransBankCardSurePage extends StatelessWidget {
@@ -32,7 +33,7 @@ class ZfbTransBankCardSurePage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 17),
                 child: Center(
-                  child: Image.asset(RImg.iconBtnAliConfirm,
+                  child: SecureImage.asset(RImg.iconBtnAliConfirm,
                       width: 340, height: 49, fit: BoxFit.fill),
                 ),
               ),
@@ -55,7 +56,7 @@ class ZfbTransBankCardSurePage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.icBack,
+                child: SecureImage.asset(RImg.icBack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),

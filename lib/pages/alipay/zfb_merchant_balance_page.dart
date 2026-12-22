@@ -13,6 +13,7 @@ import 'zfb_merchant_transfer_page.dart';
 import 'zfb_merchant_xiaohebao_page.dart';
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 我的余额（原版 星图自媒体 · 商家版余额，ali-balance 资源）
 /// 实测：顶部蓝色渐变 + 余额卡（保障条/金额/提现充值）+ 五入口卡 + 余额变动明细
@@ -187,7 +188,7 @@ class _ZfbMerchantBalancePageState extends State<ZfbMerchantBalancePage> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image.asset(RImg.mbAnquan, width: 15, height: 16),
+                  SecureImage.asset(RImg.mbAnquan, width: 15, height: 16),
                   const SizedBox(width: 4),
                   const Text('资金安全有保障',
                       style: TextStyle(
@@ -197,7 +198,7 @@ class _ZfbMerchantBalancePageState extends State<ZfbMerchantBalancePage> {
                           color: _blue,
                           fontFamily: _font)),
                   const SizedBox(width: 3),
-                  Image.asset(RImg.mbArrowBlue, width: 5, height: 9),
+                  SecureImage.asset(RImg.mbArrowBlue, width: 5, height: 9),
                 ],
               ),
             ),
@@ -222,7 +223,7 @@ class _ZfbMerchantBalancePageState extends State<ZfbMerchantBalancePage> {
                   height: 22,
                   child: Center(
                     child: Image(
-                      image: AssetImage(RImg.mbEye),
+                      image: SecureAssetImage(RImg.mbEye),
                       width: 24.3,
                       height: 18.7,
                     ),
@@ -395,7 +396,7 @@ class _ZfbMerchantBalancePageState extends State<ZfbMerchantBalancePage> {
               Center(
                 child: Column(
                   children: [
-                    Image.asset(icon,
+                    SecureImage.asset(icon,
                         width: 26, height: 26, fit: BoxFit.contain),
                     const SizedBox(height: 8),
                     Text(label,

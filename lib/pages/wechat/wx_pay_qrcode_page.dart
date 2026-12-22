@@ -8,6 +8,7 @@ import '../../widgets/common/fake_code.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_qr_receive_page.dart';
 import 'wx_pay_sub_pages.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「收付款」页（实测对标原版 1080×2344 @3x 截图）
 /// 绿底 #2AAE67 + 白色卡片（付款码标题行/轻触提示/条形码/二维码/优先付款方式）
@@ -167,7 +168,7 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                 width: 30 * k,
                 height: 35 * k,
                 padding: EdgeInsets.symmetric(horizontal: 9.5 * k, vertical: 7 * k),
-                child: Image.asset(RImg.icBack,
+                child: SecureImage.asset(RImg.icBack,
                     fit: BoxFit.contain,
                     color: Colors.white,
                     colorBlendMode: BlendMode.srcIn),

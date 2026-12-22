@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../res/r_img.dart';
 import '../../../widgets/common/ui.dart';
+import '../../../res/secure_assets.dart';
 
 /// 「我的」页新版各区块（我的民生保障 / 企业服务 / 我的订单 / 更多服务），
 /// 黑卡版与普通版共用。
@@ -20,7 +21,7 @@ Widget zfbMineGridItem(
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(icon, width: 27, height: 27, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 27, height: 27, fit: BoxFit.contain),
         const SizedBox(height: 6),
         Text(name,
             maxLines: 1,
@@ -165,7 +166,7 @@ Widget zfbMineMoreServices() {
                           color: Color(0xFF9A9A9A),
                           fontFamily: 'SourceHanSans')),
                   const SizedBox(height: 12),
-                  Image.asset(RImg.meGuardPlus,
+                  SecureImage.asset(RImg.meGuardPlus,
                       width: 26, height: 26, fit: BoxFit.contain),
                   const SizedBox(height: 8),
                   _arrowText('开启防诈骗功能'),
@@ -193,7 +194,7 @@ Widget zfbMineMoreServices() {
                           color: Color(0xFF9A9A9A),
                           fontFamily: 'SourceHanSans')),
                   const SizedBox(height: 10),
-                  Image.asset(RImg.meCharityDemo,
+                  SecureImage.asset(RImg.meCharityDemo,
                       height: 44,
                       fit: BoxFit.contain,
                       alignment: Alignment.centerLeft),
@@ -216,7 +217,7 @@ Widget zfbMineMoreServices() {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: Image.asset(RImg.meSkinPreview,
+                  child: SecureImage.asset(RImg.meSkinPreview,
                       width: 62, height: 62, fit: BoxFit.cover),
                 ),
                 const SizedBox(width: 10),

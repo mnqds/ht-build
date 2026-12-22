@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 名片信息页，对应 home_act_connection_info.xml。
 class ConnectionInfoPage extends StatelessWidget {
@@ -86,7 +87,7 @@ class ConnectionInfoPage extends StatelessWidget {
                     onTap: () => Navigator.maybePop(context),
                     child: Padding(
                       padding: const EdgeInsets.all(10),
-                      child: Image.asset(RImg.iconBackWhite,
+                      child: SecureImage.asset(RImg.iconBackWhite,
                           width: 20, height: 20, fit: BoxFit.contain),
                     ),
                   ),
@@ -108,7 +109,7 @@ class ConnectionInfoPage extends StatelessWidget {
         margin: const EdgeInsets.symmetric(horizontal: 4),
         decoration: BoxDecoration(
           image: DecorationImage(
-              image: AssetImage(RImg.iconConnectionCardWhite),
+              image: SecureAssetImage(RImg.iconConnectionCardWhite),
               fit: BoxFit.fill),
         ),
         child: Row(
@@ -166,7 +167,7 @@ class ConnectionInfoPage extends StatelessWidget {
       padding: EdgeInsets.only(left: 9, top: top),
       child: Row(
         children: [
-          Image.asset(icon, width: 16, height: 16, fit: BoxFit.contain),
+          SecureImage.asset(icon, width: 16, height: 16, fit: BoxFit.contain),
           const Padding(
             padding: EdgeInsets.only(left: 7),
             child: Text('',

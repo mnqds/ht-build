@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「设置自动回复」页（对应 wei_act_auto_reply_edit.xml）
 class WxAutoReplyEditPage extends StatelessWidget {
@@ -119,7 +120,7 @@ class WxAutoReplyEditPage extends StatelessWidget {
             alignment: Alignment.bottomRight,
             child: Padding(
               padding: const EdgeInsets.only(right: 10),
-              child: Image.asset(RImg.iconWechatInputbarFaces,
+              child: SecureImage.asset(RImg.iconWechatInputbarFaces,
                   width: 34, height: 34, fit: BoxFit.contain),
             ),
           ),
@@ -132,7 +133,7 @@ class WxAutoReplyEditPage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(icon, width: 38, height: 38, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 38, height: 38, fit: BoxFit.contain),
         Padding(
           padding: const EdgeInsets.only(top: 7),
           child: Text(label,

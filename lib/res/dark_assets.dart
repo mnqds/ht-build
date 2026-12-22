@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/wx_dark_store.dart';
+import 'secure_assets.dart';
 
 /// 深色资源切换层（对标 22.apk drawable-night 资源系统）。
 /// 原版夜间模式由 Android 资源系统自动换 drawable-night 同名资源；
@@ -124,7 +125,7 @@ const Set<String> _nightAssets = {
 /// 深色资源路径切换：深色开且夜间目录存在同名文件 → assets/img/night/。
 /// 匹配规则：先按完整文件名（含扩展）匹配；未命中再按主文件名匹配
 ///（原 APK 浅色 png / 夜间 webp 同名不同扩展的情况，如 ic_back/icon_more/icon_search）。
-/// 用法：Image.asset(da(RImg.iconSearch))。
+/// 用法：SecureImage.asset(da(RImg.iconSearch))。
 String da(String asset) {
   if (!WxDarkStore.instance.isDark) return asset;
   final name = asset.split('/').last;

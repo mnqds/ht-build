@@ -4,6 +4,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「字体大小」页（对应 wei_act_set_font.xml）
 class WxSetFontPage extends StatefulWidget {
@@ -93,7 +94,7 @@ class _WxSetFontPageState extends State<WxSetFontPage> {
                 height: 30,
                 margin: const EdgeInsets.only(left: 10),
                 padding: const EdgeInsets.all(5),
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),

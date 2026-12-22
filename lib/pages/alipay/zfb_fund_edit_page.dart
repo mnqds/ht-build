@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 基金编辑（zfb_act_fund_edit.xml）
 class ZfbFundEditPage extends StatefulWidget {
@@ -127,7 +128,7 @@ class _ZfbFundEditPageState extends State<ZfbFundEditPage> {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.icBack,
+                child: SecureImage.asset(RImg.icBack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),

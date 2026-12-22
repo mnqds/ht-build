@@ -12,6 +12,7 @@ import 'wx_bill_detail_page.dart';
 import 'wx_wechat_pay_create_page.dart';
 import 'wx_wechat_pay_withdraw_update_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 原 APK 常量：nc2 中用于判定提现/商家消费卡片底部行显隐的时间分界
 final DateTime _kPayCutoff = DateTime(2025, 5, 27, 17, 0, 0);
@@ -227,7 +228,7 @@ class WxWechatPayPage extends StatelessWidget {
                             fontFamily: kWxSans,
                             color: _kPayTime)),
                     const SizedBox(width: 7),
-                    Image.asset(RImg.iconArrawRight,
+                    SecureImage.asset(RImg.iconArrawRight,
                         width: 16, height: 16, fit: BoxFit.contain),
                   ],
                 ),
@@ -329,7 +330,7 @@ class WxWechatPayPage extends StatelessWidget {
 
   Widget _imgPay(String? billHead) {
     if (billHead == null || billHead.isEmpty) {
-      return Image.asset(RImg.iconWechatPayDetailTop,
+      return SecureImage.asset(RImg.iconWechatPayDetailTop,
           width: 22, height: 22, fit: BoxFit.contain);
     }
     return ClipOval(
@@ -368,7 +369,7 @@ class WxWechatPayPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 15, fontFamily: kWxSans, color: _kPayText)),
             ),
-            Image.asset(RImg.iconArrawRight,
+            SecureImage.asset(RImg.iconArrawRight,
                 width: 16, height: 16, fit: BoxFit.contain),
           ],
         ),
@@ -390,7 +391,7 @@ class WxWechatPayPage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 15, fontFamily: kWxSans, color: _kPayText)),
                 const SizedBox(width: 7),
-                Image.asset(RImg.iconArrawRight,
+                SecureImage.asset(RImg.iconArrawRight,
                     width: 16, height: 16, fit: BoxFit.contain),
               ],
             ),
@@ -556,7 +557,7 @@ class WxWechatPayPage extends StatelessWidget {
         children: [
           Container(
             margin: const EdgeInsets.only(left: 12, top: 13, right: 12),
-            child: Image.asset(da(RImg.icInputPayTwo),
+            child: SecureImage.asset(da(RImg.icInputPayTwo),
                 width: iconSize, height: iconSize, fit: BoxFit.contain),
           ),
           Container(
@@ -640,7 +641,7 @@ class WxWechatPayPage extends StatelessWidget {
                     height: 35,
                     padding: const EdgeInsets.all(10),
                     alignment: Alignment.center,
-                    child: Image.asset(da(RImg.icBack),
+                    child: SecureImage.asset(da(RImg.icBack),
                         width: 18, height: 18, fit: BoxFit.contain),
                   ),
                 ),
@@ -650,7 +651,7 @@ class WxWechatPayPage extends StatelessWidget {
                 top: 0,
                 bottom: 0,
                 child: Center(
-                  child: Image.asset(da(RImg.iconSearch),
+                  child: SecureImage.asset(da(RImg.iconSearch),
                       width: searchSize,
                       height: searchSize,
                       fit: BoxFit.contain),
@@ -668,7 +669,7 @@ class WxWechatPayPage extends StatelessWidget {
                     width: 50,
                     padding: const EdgeInsets.all(15),
                     alignment: Alignment.center,
-                    child: Image.asset(da(RImg.setting),
+                    child: SecureImage.asset(da(RImg.setting),
                         width: 20, height: 20, fit: BoxFit.contain),
                   ),
                 ),
@@ -723,7 +724,7 @@ class _PayOperationsDialog extends StatelessWidget {
                   child: Row(
                     children: [
                       const SizedBox(width: 20),
-                      Image.asset(op.$2, width: 30, height: 30),
+                      SecureImage.asset(op.$2, width: 30, height: 30),
                       const SizedBox(width: 16),
                       Text(op.$1,
                           style: TextStyle(

@@ -7,6 +7,7 @@ import '../../widgets/common/wx_dialogs.dart';
 import '../../widgets/common/wx_edit_dialog.dart';
 import 'wx_bill_month_ranking_list_create_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-收支统计（对标 wei_act_bill_statistics.xml，含 wei_fm_bill_month / wei_fm_bill_year）。
 /// 业务逻辑对标 BillMonthFragment / BillMonthFragment 的 na/ka/ma 适配器。
@@ -42,7 +43,7 @@ class _WxBillStatisticsPageState extends State<WxBillStatisticsPage> {
                       height: 38,
                       padding: const EdgeInsets.all(15),
                       alignment: Alignment.center,
-                      child: Image.asset(RImg.icClose,
+                      child: SecureImage.asset(RImg.icClose,
                           width: 15, height: 15, fit: BoxFit.contain),
                     ),
                   ),
@@ -159,7 +160,7 @@ Widget _billHeadZone({
                     const SizedBox(width: 3),
                     Transform.rotate(
                       angle: 4.71239,
-                      child: Image.asset(RImg.iconBackWhite,
+                      child: SecureImage.asset(RImg.iconBackWhite,
                           width: 13, height: 13, fit: BoxFit.contain),
                     ),
                   ],
@@ -183,7 +184,7 @@ Widget _billHeadZone({
         child: Stack(
           children: [
             Positioned.fill(
-              child: Image.asset(RImg.iconWeChatMonthBillBg,
+              child: SecureImage.asset(RImg.iconWeChatMonthBillBg,
                   fit: BoxFit.fill),
             ),
             // tv_expenditure_num + ll_money（其他态 billType=0 时均 gone）
@@ -352,7 +353,7 @@ Widget _constituteItem(
       child: Row(
         children: [
           const SizedBox(width: 4),
-          Image.asset(style.icon, width: 18, height: 18, fit: BoxFit.contain),
+          SecureImage.asset(style.icon, width: 18, height: 18, fit: BoxFit.contain),
           const SizedBox(width: 10),
           SizedBox(
             width: 80,
@@ -396,7 +397,7 @@ Widget _constituteItem(
                   fontFamily: 'WeChatSans',
                   fontWeight: FontWeight.w500)),
           const SizedBox(width: 8),
-          Image.asset(RImg.iconArrawRight, width: 5, height: 10,
+          SecureImage.asset(RImg.iconArrawRight, width: 5, height: 10,
               fit: BoxFit.contain),
         ],
       ),
@@ -422,7 +423,7 @@ Widget _yearConstituteItem(
       child: Row(
         children: [
           const SizedBox(width: 25),
-          Image.asset(style.icon, width: 20, height: 20, fit: BoxFit.contain),
+          SecureImage.asset(style.icon, width: 20, height: 20, fit: BoxFit.contain),
           const SizedBox(width: 10),
           SizedBox(
             width: 70,
@@ -468,7 +469,7 @@ Widget _yearConstituteItem(
           const SizedBox(width: 8),
           Padding(
             padding: const EdgeInsets.only(right: 18),
-            child: Image.asset(RImg.iconArrawRight,
+            child: SecureImage.asset(RImg.iconArrawRight,
                 width: 5, height: 10, fit: BoxFit.contain),
           ),
         ],
@@ -513,7 +514,7 @@ Widget _rankingItem(BuildContext context, int position, String title,
                   ? ClipOval(
                       child: avatarImage(headUrl,
                           width: 20, height: 20, fit: BoxFit.cover))
-                  : Image.asset(style!.icon,
+                  : SecureImage.asset(style!.icon,
                       width: 20, height: 20, fit: BoxFit.contain),
             ),
           ),
@@ -542,7 +543,7 @@ Widget _rankingItem(BuildContext context, int position, String title,
                         fontFamily: 'WeChatSans',
                         fontWeight: FontWeight.w500)),
                 const SizedBox(width: 8),
-                Image.asset(RImg.iconArrawRight,
+                SecureImage.asset(RImg.iconArrawRight,
                     width: 5, height: 10, fit: BoxFit.contain),
               ],
             ),
@@ -794,7 +795,7 @@ class _MonthBillState extends State<_MonthBill> {
                     child: Row(
                       children: [
                         const SizedBox(width: 17),
-                        Image.asset(RImg.iconAccountBook,
+                        SecureImage.asset(RImg.iconAccountBook,
                             width: 19, height: 19, fit: BoxFit.contain),
                         const SizedBox(width: 13),
                         Expanded(
@@ -806,7 +807,7 @@ class _MonthBillState extends State<_MonthBill> {
                         ),
                         Padding(
                           padding: const EdgeInsets.only(right: 18),
-                          child: Image.asset(RImg.iconArrawRight,
+                          child: SecureImage.asset(RImg.iconArrawRight,
                               width: 5, height: 10, fit: BoxFit.contain),
                         ),
                       ],

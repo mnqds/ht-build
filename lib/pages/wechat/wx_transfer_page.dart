@@ -5,6 +5,7 @@ import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart' show showWxTimeSelect;
+import '../../res/secure_assets.dart';
 
 /// 微信转账详情（按原版星图 APK 实测重排）
 /// - 自己发出待收款：蓝色时钟 wait + 「待{对方}收款」+ 提示行 + 转账时间
@@ -150,7 +151,7 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
                             height: 35,
                             margin: const EdgeInsets.only(left: 5),
                             padding: const EdgeInsets.all(10),
-                            child: Image.asset(RImg.wxNavBack,
+                            child: SecureImage.asset(RImg.wxNavBack,
                                 fit: BoxFit.contain),
                           ),
                         ),
@@ -164,7 +165,7 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
                             width: 50,
                             height: 50,
                             padding: const EdgeInsets.all(15),
-                            child: Image.asset(RImg.wxNavMore,
+                            child: SecureImage.asset(RImg.wxNavMore,
                                 fit: BoxFit.contain),
                           ),
                         ),
@@ -176,7 +177,7 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
             ),
             // 状态图标：原版顶部 94.3dp → 50 顶栏后 20.3dp
             const SizedBox(height: 20.3),
-            Image.asset(statusIcon, width: 46.7, height: 46.7),
+            SecureImage.asset(statusIcon, width: 46.7, height: 46.7),
             const SizedBox(height: 35),
             // 标题 17sp w600 #1F1F1F
             Padding(

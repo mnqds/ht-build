@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 添加案例页，对应 home_act_add_example.xml。
 class AddExamplePage extends StatelessWidget {
@@ -106,7 +107,7 @@ class AddExamplePage extends StatelessWidget {
                     onTap: () => Navigator.maybePop(context),
                     child: Padding(
                       padding: const EdgeInsets.all(10),
-                      child: Image.asset(RImg.iconBackWhite,
+                      child: SecureImage.asset(RImg.iconBackWhite,
                           width: 20, height: 20, fit: BoxFit.contain),
                     ),
                   ),

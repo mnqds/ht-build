@@ -7,6 +7,7 @@ import '../res/r_img.dart';
 import '../widgets/common/ui.dart';
 import 'home/home_setting_page.dart';
 import '../res/app_transitions.dart';
+import '../res/secure_assets.dart';
 
 /// 个人中心页（登录后），对应 home_fm_mine.xml。
 /// 顶部 280dp 背景 + 头像/昵称/手机号，下方“我的钱包”与“解封水印”卡片 + 功能列表。
@@ -44,7 +45,7 @@ class MinePage extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset(RImg.iconMineBgNeedLoginBg, fit: BoxFit.fill),
+          SecureImage.asset(RImg.iconMineBgNeedLoginBg, fit: BoxFit.fill),
           Column(
             children: [
               const SizedBox(height: 45),
@@ -55,7 +56,7 @@ class MinePage extends StatelessWidget {
                       color: Color(0xFF191919),
                       fontFamily: 'SourceHanSans')),
               const SizedBox(height: 25),
-              Image.asset(RImg.iconMainLoginDefaultImage,
+              SecureImage.asset(RImg.iconMainLoginDefaultImage,
                   width: 60, height: 60, fit: BoxFit.contain),
               const SizedBox(height: 10),
               Text(loggedIn ? username : '未登录',
@@ -184,7 +185,7 @@ class MinePage extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.only(right: 10),
-              child: Image.asset(RImg.iconMineRight,
+              child: SecureImage.asset(RImg.iconMineRight,
                   width: 7, height: 13, fit: BoxFit.contain),
             ),
           ],
@@ -213,7 +214,7 @@ class MinePage extends StatelessWidget {
     return Row(
       children: [
         const SizedBox(width: 7),
-        Image.asset(RImg.iconRectangleMine,
+        SecureImage.asset(RImg.iconRectangleMine,
             width: 2, height: 20, fit: BoxFit.fill),
         const SizedBox(width: 5),
         const Expanded(
@@ -223,7 +224,7 @@ class MinePage extends StatelessWidget {
                   color: Color(0xFF000511),
                   fontFamily: 'SourceHanSans')),
         ),
-        Image.asset(RImg.iconAuthorizationCodeMine,
+        SecureImage.asset(RImg.iconAuthorizationCodeMine,
             width: 70, height: 18, fit: BoxFit.contain),
       ],
     );
@@ -344,7 +345,7 @@ class MinePage extends StatelessWidget {
         child: Row(
           children: [
             const SizedBox(width: 15),
-            Image.asset(icon, width: 22, height: 22, fit: BoxFit.contain),
+            SecureImage.asset(icon, width: 22, height: 22, fit: BoxFit.contain),
             const SizedBox(width: 12),
             Expanded(
               child: Row(
@@ -370,7 +371,7 @@ class MinePage extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.only(right: 15),
-              child: Image.asset(RImg.iconArrawRight,
+              child: SecureImage.asset(RImg.iconArrawRight,
                   width: 6, height: 12, fit: BoxFit.contain),
             ),
           ],

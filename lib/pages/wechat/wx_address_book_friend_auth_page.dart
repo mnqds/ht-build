@@ -3,6 +3,7 @@ import '../../res/colors.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信"朋友权限"页（对应 wei_act_address_book_friend_auth.xml）
 class WxAddressBookFriendAuthPage extends StatelessWidget {
@@ -102,7 +103,7 @@ class WxAddressBookFriendAuthPage extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.only(right: 14),
               child: selected
-                  ? Image.asset(RImg.iconWechatPayTypeSelectTipBg,
+                  ? SecureImage.asset(RImg.iconWechatPayTypeSelectTipBg,
                       width: 20, height: 20, fit: BoxFit.contain)
                   : const SizedBox(width: 20, height: 20),
             ),

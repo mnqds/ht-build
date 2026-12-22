@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 黑金支付宝首页 → 转账
 /// 全部尺寸取自 MuMu 实跑原版 1080×2344 截图像素实测；P(v) 把 1080 基准像素换算到当前屏。
@@ -215,7 +216,7 @@ class ZfbTransferPage extends StatelessWidget {
           top: P(237),
           width: P(43),
           height: P(48),
-          child: Image.asset(RImg.aliTrShield, fit: BoxFit.fill),
+          child: SecureImage.asset(RImg.aliTrShield, fit: BoxFit.fill),
         ),
         _t(P, '转账保障中', 41, _dark, left: 99, top: 248),
         Positioned(
@@ -253,7 +254,7 @@ class ZfbTransferPage extends StatelessWidget {
           top: P(241),
           width: P(39),
           height: P(39),
-          child: Image.asset(RImg.aliTrRecord, fit: BoxFit.fill),
+          child: SecureImage.asset(RImg.aliTrRecord, fit: BoxFit.fill),
         ),
         _t(P, '转账记录', 43, _dark, left: 842, top: 247, w: FontWeight.w600),
       ],
@@ -302,7 +303,7 @@ class ZfbTransferPage extends StatelessWidget {
           top: P(525),
           width: P(58),
           height: P(58),
-          child: Image.asset(RImg.aliTrToAccount, fit: BoxFit.fill),
+          child: SecureImage.asset(RImg.aliTrToAccount, fit: BoxFit.fill),
         ),
         _t(P, '转到支付宝', 40, Colors.white, left: 141, top: 540,
             w: FontWeight.w600),
@@ -313,7 +314,7 @@ class ZfbTransferPage extends StatelessWidget {
           top: P(530),
           width: P(60),
           height: P(48),
-          child: Image.asset(RImg.aliTrToCard, fit: BoxFit.fill),
+          child: SecureImage.asset(RImg.aliTrToCard, fit: BoxFit.fill),
         ),
         _t(P, '转到银行卡', 40, Colors.white, left: 502, top: 540,
             w: FontWeight.w600),
@@ -324,7 +325,7 @@ class ZfbTransferPage extends StatelessWidget {
           top: P(523),
           width: P(59),
           height: P(59),
-          child: Image.asset(RImg.aliTrQrCode, fit: BoxFit.fill),
+          child: SecureImage.asset(RImg.aliTrQrCode, fit: BoxFit.fill),
         ),
         _t(P, '二维码转账', 40, Colors.white, left: 836, top: 540,
             w: FontWeight.w600),
@@ -333,7 +334,7 @@ class ZfbTransferPage extends StatelessWidget {
           top: P(597),
           width: P(114),
           height: P(46),
-          child: Image.asset(RImg.aliTrChannels, fit: BoxFit.fill),
+          child: SecureImage.asset(RImg.aliTrChannels, fit: BoxFit.fill),
         ),
       ],
     );
@@ -375,35 +376,35 @@ class ZfbTransferPage extends StatelessWidget {
           top: P(773),
           width: P(67),
           height: P(67),
-          child: Image.asset(RImg.aliTrToolSchedule, fit: BoxFit.fill),
+          child: SecureImage.asset(RImg.aliTrToolSchedule, fit: BoxFit.fill),
         ),
         Positioned(
           left: P(306),
           top: P(773),
           width: P(67),
           height: P(67),
-          child: Image.asset(RImg.aliTrToolMulti, fit: BoxFit.fill),
+          child: SecureImage.asset(RImg.aliTrToolMulti, fit: BoxFit.fill),
         ),
         Positioned(
           left: P(507),
           top: P(774),
           width: P(67),
           height: P(67),
-          child: Image.asset(RImg.aliTrToolAa, fit: BoxFit.fill),
+          child: SecureImage.asset(RImg.aliTrToolAa, fit: BoxFit.fill),
         ),
         Positioned(
           left: P(708),
           top: P(773),
           width: P(67),
           height: P(67),
-          child: Image.asset(RImg.aliTrQinqingka, fit: BoxFit.fill),
+          child: SecureImage.asset(RImg.aliTrQinqingka, fit: BoxFit.fill),
         ),
         Positioned(
           left: P(910),
           top: P(785),
           width: P(62),
           height: P(54),
-          child: Image.asset(RImg.aliTrPocket, fit: BoxFit.fill),
+          child: SecureImage.asset(RImg.aliTrPocket, fit: BoxFit.fill),
         ),
         // 标签行
         Positioned(
@@ -522,7 +523,7 @@ class ZfbTransferPage extends StatelessWidget {
           width: P(46),
           height: P(46),
           child: ClipOval(
-            child: Image.asset(RImg.aliTrAvatar, fit: BoxFit.cover),
+            child: SecureImage.asset(RImg.aliTrAvatar, fit: BoxFit.cover),
           ),
         ),
         _t(P, 'TestBZ(**思)', 39, _ink, left: 314, top: 1271, w: FontWeight.w600),
@@ -578,7 +579,7 @@ class ZfbTransferPage extends StatelessWidget {
           top: P(1411),
           width: P(60),
           height: P(60),
-          child: Image.asset(RImg.aliTrEye, fit: BoxFit.fill),
+          child: SecureImage.asset(RImg.aliTrEye, fit: BoxFit.fill),
         ),
       ],
     );
@@ -606,7 +607,7 @@ class ZfbTransferPage extends StatelessWidget {
           width: P(110),
           height: P(110),
           child: ClipOval(
-            child: Image.asset(RImg.aliTrAvatar, fit: BoxFit.cover),
+            child: SecureImage.asset(RImg.aliTrAvatar, fit: BoxFit.cover),
           ),
         ),
         _t(P, 'TestBZ(**思)', 46, _ink, left: 220, top: 1561, w: FontWeight.w600),

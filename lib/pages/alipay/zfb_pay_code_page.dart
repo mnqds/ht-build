@@ -6,6 +6,7 @@ import '../../widgets/common/ui.dart';
 import 'zfb_merchant_service_page.dart';
 import 'zfb_merchant_transfer_page.dart';
 import 'zfb_wealth_parts.dart';
+import '../../res/secure_assets.dart';
 
 /// 小支首页 → 收付款。
 /// 所有坐标均取自 MuMu 原版 1080×2344 截图与 UI dump。
@@ -134,7 +135,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
                     top: P(28),
                     width: P(45),
                     height: P(65),
-                    child: Image.asset(RImg.AliPayCodeBack, fit: BoxFit.fill),
+                    child: SecureImage.asset(RImg.AliPayCodeBack, fit: BoxFit.fill),
                   ),
                 ],
               ),
@@ -288,7 +289,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
         top: P(238),
         width: P(1010),
         height: P(931),
-        child: Image.asset(RImg.AliPayCodeCover, fit: BoxFit.fill),
+        child: SecureImage.asset(RImg.AliPayCodeCover, fit: BoxFit.fill),
       ),
       Positioned(
         left: P(35),
@@ -350,7 +351,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
         top: P(1991),
         width: P(1080),
         height: P(280),
-        child: Image.asset(RImg.AliPayCodeHiddenFooter, fit: BoxFit.fill),
+        child: SecureImage.asset(RImg.AliPayCodeHiddenFooter, fit: BoxFit.fill),
       ),
     ];
   }
@@ -396,7 +397,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
               top: P((row[4] as double) - top),
               width: P(row[5] as double),
               height: P(row[6] as double),
-              child: Image.asset(row[1] as String, fit: BoxFit.fill),
+              child: SecureImage.asset(row[1] as String, fit: BoxFit.fill),
             ),
             Positioned(
               left: P(128),
@@ -417,7 +418,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
               top: P(41),
               width: P(33),
               height: P(49),
-              child: Image.asset(RImg.AliPayCodeArrow, fit: BoxFit.fill),
+              child: SecureImage.asset(RImg.AliPayCodeArrow, fit: BoxFit.fill),
             ),
           ],
         ),
@@ -447,14 +448,14 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
                   top: 0,
                   width: P(1036),
                   height: P(108),
-                  child: Image.asset(RImg.AliPayCodeHeader, fit: BoxFit.fill),
+                  child: SecureImage.asset(RImg.AliPayCodeHeader, fit: BoxFit.fill),
                 ),
                 Positioned(
                   left: P(36),
                   top: P(114),
                   width: P(44),
                   height: P(44),
-                  child: Image.asset(RImg.AliPayCodeMerchant, fit: BoxFit.fill),
+                  child: SecureImage.asset(RImg.AliPayCodeMerchant, fit: BoxFit.fill),
                 ),
                 _text(P, '向商家付款', 45, const Color(0xFF616161),
                     left: 124, top: 116, weight: FontWeight.w500),
@@ -463,7 +464,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
                   top: P(216),
                   width: P(902),
                   height: P(213),
-                  child: Image.asset(RImg.AliPayCodeBarcode, fit: BoxFit.fill),
+                  child: SecureImage.asset(RImg.AliPayCodeBarcode, fit: BoxFit.fill),
                 ),
                 Positioned(
                   left: P(60),
@@ -501,14 +502,14 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
                   top: P(554),
                   width: P(410),
                   height: P(410),
-                  child: Image.asset(RImg.AliPayCodeQrcode, fit: BoxFit.fill),
+                  child: SecureImage.asset(RImg.AliPayCodeQrcode, fit: BoxFit.fill),
                 ),
                 Positioned(
                   left: P(481),
                   top: P(721),
                   width: P(74),
                   height: P(75),
-                  child: Image.asset(RImg.AliPayCodeQrLogo, fit: BoxFit.fill),
+                  child: SecureImage.asset(RImg.AliPayCodeQrLogo, fit: BoxFit.fill),
                 ),
                 Positioned(
                   left: 0,
@@ -526,7 +527,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
                   top: P(1079),
                   width: P(59),
                   height: P(58),
-                  child: Image.asset(method.icon, fit: BoxFit.fill),
+                  child: SecureImage.asset(method.icon, fit: BoxFit.fill),
                 ),
                 _text(P, method.name, 42, const Color(0xFF333333),
                     left: 124, top: 1068, weight: FontWeight.w500),
@@ -537,7 +538,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
                   top: P(1084),
                   width: P(36),
                   height: P(47),
-                  child: Image.asset(RImg.AliPayCodeMethodArrow,
+                  child: SecureImage.asset(RImg.AliPayCodeMethodArrow,
                       fit: BoxFit.fill),
                 ),
                 Positioned(
@@ -552,7 +553,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
                   top: P(1212),
                   width: P(60),
                   height: P(60),
-                  child: Image.asset(RImg.AliPayCodePromo, fit: BoxFit.fill),
+                  child: SecureImage.asset(RImg.AliPayCodePromo, fit: BoxFit.fill),
                 ),
                 _text(P, '碰一下支付 2元无门槛红包', 35,
                     const Color(0xFF3881AA),
@@ -610,7 +611,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
         top: P(1916),
         width: P(1080),
         height: P(322),
-        child: Image.asset(RImg.AliPayCodeFooter, fit: BoxFit.fill),
+        child: SecureImage.asset(RImg.AliPayCodeFooter, fit: BoxFit.fill),
       ),
     ];
   }
@@ -652,7 +653,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
                       : 29),
               width: P(index == 1 ? 71 : index == 0 ? 65 : 63),
               height: P(index == 1 ? 45 : index == 0 ? 61 : 66),
-              child: Image.asset(icons[index], fit: BoxFit.fill),
+              child: SecureImage.asset(icons[index], fit: BoxFit.fill),
             ),
             Positioned(
               left: P(127),
@@ -705,7 +706,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
                       : 37),
               width: P(33),
               height: P(49),
-              child: Image.asset(RImg.AliPayCodeArrow, fit: BoxFit.fill),
+              child: SecureImage.asset(RImg.AliPayCodeArrow, fit: BoxFit.fill),
             ),
           ],
         ),
@@ -779,7 +780,7 @@ class _ZfbPayCodePageState extends State<ZfbPayCodePage> {
                                   bottom: 0,
                                   width: P(66),
                                   child: Center(
-                                    child: Image.asset(
+                                    child: SecureImage.asset(
                                       _methods[i].icon,
                                       width: P(66),
                                       height: P(66),

@@ -4,6 +4,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信搜索页，对应 wei_act_wechat_search.xml（空白态：搜索栏 + AI搜索 + 页面设置）。
 class WxSearchPage extends StatelessWidget {
@@ -80,7 +81,7 @@ class WxSearchPage extends StatelessWidget {
       child: Row(
         children: [
           const SizedBox(width: 7),
-          Image.asset(da(RImg.iconBottomSearch), width: 16, height: 16, fit: BoxFit.contain),
+          SecureImage.asset(da(RImg.iconBottomSearch), width: 16, height: 16, fit: BoxFit.contain),
           const SizedBox(width: 7),
           Expanded(
             child: Text('搜索',
@@ -91,7 +92,7 @@ class WxSearchPage extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
-            child: Image.asset(RImg.iconWechatSearchVoiceBg,
+            child: SecureImage.asset(RImg.iconWechatSearchVoiceBg,
                 width: 17, height: 17, fit: BoxFit.contain),
           ),
         ],
@@ -117,7 +118,7 @@ class WxSearchPage extends StatelessWidget {
                     color: dc(0xFF7C7C7C),
                     fontFamily: 'SourceHanSans')),
             const SizedBox(width: 6),
-            Image.asset(RImg.icBillRight, width: 7, height: 10, fit: BoxFit.contain),
+            SecureImage.asset(RImg.icBillRight, width: 7, height: 10, fit: BoxFit.contain),
           ],
         ),
       ),

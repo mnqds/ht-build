@@ -12,6 +12,7 @@ import 'zfb_friend_search_page.dart';
 import 'zfb_scale.dart';
 import 'zfb_select_address_book_page.dart' show zfbPinyinFirstLetter;
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 通讯录（zfb_act_address_book.xml + ZfbAddressBookActivity）：
 /// 标题栏「朋友」→ BottomMenuDialog（添加朋友/批量添加朋友）；
@@ -261,7 +262,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.iconAlipayTitlebarBackBtnBlue,
+                child: SecureImage.asset(RImg.iconAlipayTitlebarBackBtnBlue,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -312,7 +313,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
         ),
         child: Row(
           children: [
-            Image.asset(RImg.iconAlipayAddressBookSearch,
+            SecureImage.asset(RImg.iconAlipayAddressBookSearch,
                 width: 12, height: 12, fit: BoxFit.contain),
             const SizedBox(width: 7),
             const Text('搜索',
@@ -332,7 +333,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
       child: Row(
         children: [
           const SizedBox(width: 10),
-          Image.asset(icon, width: 36, height: 36, fit: BoxFit.contain),
+          SecureImage.asset(icon, width: 36, height: 36, fit: BoxFit.contain),
           const SizedBox(width: 10),
           Text(title,
               style: const TextStyle(

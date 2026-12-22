@@ -3,6 +3,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「群发助手」页（对应 wei_act_group_assistant.xml）
 class WxGroupAssistantPage extends StatelessWidget {
@@ -64,7 +65,7 @@ class WxGroupAssistantPage extends StatelessWidget {
                 height: 35,
                 margin: const EdgeInsets.only(left: 5),
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 15, height: 15, fit: BoxFit.contain),
               ),
             ),
@@ -80,7 +81,7 @@ class WxGroupAssistantPage extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: Padding(
               padding: const EdgeInsets.all(10),
-              child: Image.asset(RImg.setting,
+              child: SecureImage.asset(RImg.setting,
                   width: 20, height: 20, fit: BoxFit.contain),
             ),
           ),

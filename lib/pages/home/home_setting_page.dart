@@ -11,6 +11,7 @@ import '../alipay/zfb_scale.dart';
 import '../outer/outer_option_sheet.dart';
 import '../outer/outer_settings_dialogs.dart';
 import '../outer/outer_simple_pages.dart';
+import '../../res/secure_assets.dart';
 
 /// APP设置页（对标原版 570_more_settings）。
 /// 页面坐标按 360dp 设计宽（外层 AppScale 已统一到 360，这里不能再设 402，
@@ -169,7 +170,7 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
                 child: Center(
                   child: Transform.rotate(
                     angle: 3.141592653589793,
-                    child: Image.asset(RImg.saiSetChevron,
+                    child: SecureImage.asset(RImg.saiSetChevron,
                         width: 11,
                         height: 19,
                         fit: BoxFit.contain,
@@ -206,7 +207,7 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
         child: Row(
           children: [
             const SizedBox(width: 15.5),
-            Image.asset(icon, width: 22, height: 22, fit: BoxFit.contain),
+            SecureImage.asset(icon, width: 22, height: 22, fit: BoxFit.contain),
             const SizedBox(width: 10),
             Expanded(
               child: Text(label,
@@ -218,7 +219,7 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
             if (appIcon != null)
               ClipRRect(
                 borderRadius: BorderRadius.circular(5),
-                child: Image.asset(appIcon, width: 24, height: 24),
+                child: SecureImage.asset(appIcon, width: 24, height: 24),
               )
             else if (value != null)
               Text(value,
@@ -227,7 +228,7 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
                       color: _value,
                       fontFamily: 'SourceHanSans')),
             const SizedBox(width: 6),
-            Image.asset(RImg.saiSetChevron,
+            SecureImage.asset(RImg.saiSetChevron,
                 width: 7, height: 12, fit: BoxFit.contain),
             const SizedBox(width: 13),
           ],
@@ -308,7 +309,7 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(7),
-                        child: Image.asset(_iconAsset(i),
+                        child: SecureImage.asset(_iconAsset(i),
                             width: 34, height: 34, fit: BoxFit.cover),
                       ),
                       const SizedBox(width: 12),

@@ -11,6 +11,7 @@ import '../../widgets/pay_verify_sheet.dart';
 import 'wx_money_input_page.dart';
 import 'wx_trans_money_success_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 发红包结果：金额 + 祝福语（对应 et_money / et_desc）
 class WxRedPacketDraft {
@@ -189,7 +190,7 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
                   width: 30,
                   height: 35,
                   padding: const EdgeInsets.all(10),
-                  child: Image.asset(da(RImg.icBack), fit: BoxFit.contain),
+                  child: SecureImage.asset(da(RImg.icBack), fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -323,7 +324,7 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
           ),
           Padding(
             padding: const EdgeInsets.only(right: 14),
-            child: Image.asset(da(RImg.icWechatRedPacketEmojiTipBg),
+            child: SecureImage.asset(da(RImg.icWechatRedPacketEmojiTipBg),
                 width: 24, height: 24, fit: BoxFit.contain),
           ),
         ],
@@ -353,7 +354,7 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
           const Spacer(),
           Padding(
             padding: const EdgeInsets.only(right: 15),
-            child: Image.asset(RImg.iconArrawRight,
+            child: SecureImage.asset(RImg.iconArrawRight,
                 width: 6, height: 12, fit: BoxFit.contain),
           ),
         ],
@@ -435,7 +436,7 @@ class WxRedPacketSuccessPage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Image(
-                    image: AssetImage('assets/img/icon_wechat_pay_succeed.webp'),
+                    image: SecureAssetImage('assets/img/icon_wechat_pay_succeed.webp'),
                     width: 20,
                     height: 20),
                 SizedBox(width: 4),
@@ -567,7 +568,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                 child: ColorFiltered(
                   colorFilter:
                       ColorFilter.mode(dc(0xFF333333), BlendMode.srcIn),
-                  child: Image.asset(RImg.iconDialogTransMoneyClose,
+                  child: SecureImage.asset(RImg.iconDialogTransMoneyClose,
                       fit: BoxFit.contain),
                 ),
               ),
@@ -631,7 +632,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                 const SizedBox(width: 5),
                 Transform.rotate(
                   angle: 3.1415926 / 2, // rotation 90°
-                  child: Image.asset(RImg.iconArrawRight,
+                  child: SecureImage.asset(RImg.iconArrawRight,
                       width: 5, height: 10, fit: BoxFit.contain),
                 ),
               ],
@@ -648,7 +649,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
             child: Row(
               children: [
                 const SizedBox(width: 14.5),
-                Image.asset(RImg.iconWechatLooseChange,
+                SecureImage.asset(RImg.iconWechatLooseChange,
                     width: 17, height: 17, fit: BoxFit.contain),
                 const SizedBox(width: 10),
                 Text('零钱',
@@ -659,7 +660,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                 const Spacer(),
                 Padding(
                   padding: const EdgeInsets.only(right: 22),
-                  child: Image.asset(RImg.iconWechatPayTypeSelectTipBg,
+                  child: SecureImage.asset(RImg.iconWechatPayTypeSelectTipBg,
                       width: 11, height: 11, fit: BoxFit.contain),
                 ),
               ],
@@ -733,7 +734,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                 child: ColorFiltered(
                   colorFilter:
                       ColorFilter.mode(dc(0xFF333333), BlendMode.srcIn),
-                  child: Image.asset(RImg.iconDialogTransMoneyClose,
+                  child: SecureImage.asset(RImg.iconDialogTransMoneyClose,
                       fit: BoxFit.contain),
                 ),
               ),
@@ -796,7 +797,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                 const SizedBox(width: 7),
                 Transform.rotate(
                   angle: 3.1415926 / 2,
-                  child: Image.asset(RImg.iconArrawRight,
+                  child: SecureImage.asset(RImg.iconArrawRight,
                       width: 6, height: 12, fit: BoxFit.contain),
                 ),
               ],
@@ -812,7 +813,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
             child: Row(
               children: [
                 const SizedBox(width: 12),
-                Image.asset(RImg.iconWechatLooseChange,
+                SecureImage.asset(RImg.iconWechatLooseChange,
                     width: 19, height: 19, fit: BoxFit.contain),
                 const SizedBox(width: 6),
                 Text('零钱',
@@ -824,7 +825,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                 const Spacer(),
                 Padding(
                   padding: const EdgeInsets.only(right: 18),
-                  child: Image.asset(RImg.iconWechatPayTypeSelectTipBg,
+                  child: SecureImage.asset(RImg.iconWechatPayTypeSelectTipBg,
                       width: 20, height: 20, fit: BoxFit.contain),
                 ),
               ],

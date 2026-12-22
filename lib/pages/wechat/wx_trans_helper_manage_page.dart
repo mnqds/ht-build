@@ -9,6 +9,7 @@ import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart';
 import 'wx_trans_helper_upload_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信转账助手管理页（对标竞品截图复刻）：
 /// 导航「微信转账助手」+ 右上人形图标（弹加数据菜单）；
@@ -46,7 +47,7 @@ class _WxTransHelperManagePageState extends State<WxTransHelperManagePage> {
                     height: 43,
                     padding: const EdgeInsets.only(left: 10, right: 15),
                     alignment: Alignment.centerRight,
-                    child: Image.asset(RImg.thNavPerson, width: 18, height: 17),
+                    child: SecureImage.asset(RImg.thNavPerson, width: 18, height: 17),
                   ),
                 ),
               ],
@@ -185,7 +186,7 @@ class _BottomTabBar extends StatelessWidget {
           child: Row(
             children: [
               const SizedBox(width: 12),
-              Image.asset(RImg.thDial, width: 24, height: 26),
+              SecureImage.asset(RImg.thDial, width: 24, height: 26),
               const SizedBox(width: 6),
               for (final t in _tabs)
                 Expanded(
@@ -268,7 +269,7 @@ class _SummaryCard extends StatelessWidget {
               children: [
                 Text('查看详情', style: _s(15, dc(0xFF000000))),
                 const Spacer(),
-                Image.asset(RImg.thChevron, width: 8, height: 12.5),
+                SecureImage.asset(RImg.thChevron, width: 8, height: 12.5),
               ],
             ),
           ),
@@ -315,14 +316,14 @@ class _ReportCard extends StatelessWidget {
             child: Row(
               children: [
                 // 橙色转出图标（截图抠图）
-                Image.asset(RImg.thDisc, width: 19, height: 19),
+                SecureImage.asset(RImg.thDisc, width: 19, height: 19),
                 const SizedBox(width: 8),
                 Text('转账助手', style: _s(15, dc(0xFF000000))),
                 const Spacer(),
-                Image.asset(RImg.thMiniProgram, width: 15.5, height: 15.5),
+                SecureImage.asset(RImg.thMiniProgram, width: 15.5, height: 15.5),
                 const SizedBox(width: 3),
                 Text('小程序', style: _s(14, dc(0xFF576B95))),
-                Image.asset(RImg.thChevron, width: 8, height: 12.5),
+                SecureImage.asset(RImg.thChevron, width: 8, height: 12.5),
               ],
             ),
           ),

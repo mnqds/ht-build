@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 添加银行卡（银行卡页右上角「添加卡」进入）
 class ZfbAddBankCardPage extends StatelessWidget {
@@ -296,7 +297,7 @@ class ZfbAddBankCardPage extends StatelessWidget {
     return SizedBox(
       width: 17.5,
       height: 17.5,
-      child: Image.asset('$_img$icon', fit: BoxFit.contain),
+      child: SecureImage.asset('$_img$icon', fit: BoxFit.contain),
     );
   }
 }

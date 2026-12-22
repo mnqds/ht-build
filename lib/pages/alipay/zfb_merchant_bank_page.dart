@@ -7,6 +7,7 @@ import '../../widgets/common/wx_dialogs.dart';
 import '../../widgets/common/wx_edit_dialog.dart';
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 银行卡（原版 星图自媒体 · 商家版「银行卡」页，实测 1080×2344 @3x）
 /// 深色渐变背景 + 推荐银行服务 + 26 张卡总览卡（三列/通知/卡堆/操作条）+
@@ -254,7 +255,7 @@ class _ZfbMerchantBankPageState extends State<ZfbMerchantBankPage> {
               decoration: const BoxDecoration(
                   color: Colors.white, shape: BoxShape.circle),
               child: ClipOval(
-                child: Image.asset(logo, width: 26, height: 26),
+                child: SecureImage.asset(logo, width: 26, height: 26),
               ),
             ),
             const SizedBox(height: 6),
@@ -601,7 +602,7 @@ class _ZfbMerchantBankPageState extends State<ZfbMerchantBankPage> {
               alignment: Alignment.center,
               decoration: const BoxDecoration(
                   color: Colors.white, shape: BoxShape.circle),
-              child: ClipOval(child: Image.asset(logo, width: 19, height: 19)),
+              child: ClipOval(child: SecureImage.asset(logo, width: 19, height: 19)),
             ),
             const SizedBox(width: 8),
             Text(name,

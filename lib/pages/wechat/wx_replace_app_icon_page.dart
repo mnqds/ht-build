@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「修改应用图标」页（对应 wei_act_replace_app_icon.xml）
 class WxReplaceAppIconPage extends StatelessWidget {
@@ -64,7 +65,7 @@ class WxReplaceAppIconPage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(icon, width: 133, height: 109, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 133, height: 109, fit: BoxFit.contain),
         Padding(
           padding: const EdgeInsets.only(top: 12),
           child: Text(label,

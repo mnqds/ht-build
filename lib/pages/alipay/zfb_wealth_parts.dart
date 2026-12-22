@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../res/r_img.dart';
+import '../../res/secure_assets.dart';
 
 /// 星图黑金页通用底纹：斜纹布料贴图 + 纵向压暗。
 ///
@@ -35,7 +36,7 @@ class ZfbWealthBg extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage(RImg.AliPayCodeWeave),
+                image: SecureAssetImage(RImg.AliPayCodeWeave),
                 scale: 3,
                 repeat: ImageRepeat.repeat,
                 fit: BoxFit.none,

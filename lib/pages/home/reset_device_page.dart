@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 重置设备页，对应 home_act_reset_device.xml。
 class ResetDevicePage extends StatelessWidget {
@@ -15,7 +16,7 @@ class ResetDevicePage extends StatelessWidget {
         body: Stack(
           children: [
             Positioned.fill(
-              child: Image.asset(RImg.icResetDeviceBg, fit: BoxFit.fill),
+              child: SecureImage.asset(RImg.icResetDeviceBg, fit: BoxFit.fill),
             ),
             Positioned(
               top: MediaQuery.of(context).padding.top,
@@ -25,7 +26,7 @@ class ResetDevicePage extends StatelessWidget {
                 onTap: () => Navigator.maybePop(context),
                 child: Padding(
                   padding: const EdgeInsets.all(12),
-                  child: Image.asset(RImg.iconBackWhite,
+                  child: SecureImage.asset(RImg.iconBackWhite,
                       width: 20, height: 20, fit: BoxFit.contain),
                 ),
               ),
@@ -67,7 +68,7 @@ class ResetDevicePage extends StatelessWidget {
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        Image.asset(RImg.icResetDeviceTipBg,
+                        SecureImage.asset(RImg.icResetDeviceTipBg,
                             width: 150, height: 150, fit: BoxFit.fill),
                         const Column(
                           mainAxisSize: MainAxisSize.min,
@@ -110,7 +111,7 @@ class ResetDevicePage extends StatelessWidget {
                     width: 240,
                     height: 50,
                     margin: const EdgeInsets.only(top: 10, bottom: 40),
-                    child: Image.asset(RImg.icResetDeviceBuyBg,
+                    child: SecureImage.asset(RImg.icResetDeviceBuyBg,
                         fit: BoxFit.fill),
                   ),
                 ],

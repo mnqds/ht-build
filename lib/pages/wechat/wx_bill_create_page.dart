@@ -12,6 +12,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-添加账单（对标 wei_act_bill_create.xml + BillCreateActivity）
 ///
@@ -453,7 +454,7 @@ class _WxBillCreatePageState extends State<WxBillCreatePage> {
                           color: _valueDark,
                           fontFamily: kWxSans)),
                   const SizedBox(width: 8),
-                  Image.asset(RImg.iconArrawRight,
+                  SecureImage.asset(RImg.iconArrawRight,
                       width: 14, height: 14, fit: BoxFit.contain),
                 ],
               ),
@@ -489,13 +490,13 @@ class _WxBillCreatePageState extends State<WxBillCreatePage> {
                     ? ColoredBox(color: dc(0xFFEEEEEE))
                     : Image(
                         image: _billHead!.startsWith('assets/')
-                            ? AssetImage(_billHead!)
+                            ? SecureAssetImage(_billHead!)
                             : FileImage(File(_billHead!)) as ImageProvider,
                         fit: BoxFit.cover,
                       ),
               ),
             ),
-            Image.asset(RImg.iconArrawRight,
+            SecureImage.asset(RImg.iconArrawRight,
                 width: 14, height: 14, fit: BoxFit.contain),
           ],
         ),
@@ -601,7 +602,7 @@ class _WxBillCreatePageState extends State<WxBillCreatePage> {
                     fontFamily: kWxSans)),
           ),
           const SizedBox(width: 24),
-          Image.asset(RImg.iconArrawRight,
+          SecureImage.asset(RImg.iconArrawRight,
               width: 14, height: 14, fit: BoxFit.contain),
         ],
       ),
@@ -821,7 +822,7 @@ class _WxBillCreatePageState extends State<WxBillCreatePage> {
                     Navigator.pop(ctx);
                     setState(() => _billHead = ic);
                   },
-                  child: Image.asset(ic, width: 48, height: 48, fit: BoxFit.contain),
+                  child: SecureImage.asset(ic, width: 48, height: 48, fit: BoxFit.contain),
                 ),
             ],
           ),

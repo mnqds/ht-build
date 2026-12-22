@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 发红包（zfb_act_create_red_packet.xml）
 class ZfbCreateRedPacketPage extends StatelessWidget {
@@ -43,7 +44,7 @@ class ZfbCreateRedPacketPage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(13),
-                child: Image.asset(RImg.iconBackMomentsBlack,
+                child: SecureImage.asset(RImg.iconBackMomentsBlack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -163,11 +164,11 @@ class ZfbCreateRedPacketPage extends StatelessWidget {
         Stack(
           clipBehavior: Clip.none,
           children: [
-            Image.asset(icon, width: 50, height: 50, fit: BoxFit.cover),
+            SecureImage.asset(icon, width: 50, height: 50, fit: BoxFit.cover),
             Positioned(
               top: -2,
               right: 8,
-              child: Image.asset(
+              child: SecureImage.asset(
                 checked ? RImg.icMediaBtnSelected : RImg.icMediaBtnUnselected,
                 width: 16,
                 height: 16,

@@ -14,6 +14,7 @@ import 'zfb_scale.dart';
 import 'zfb_trans_money_success_page.dart';
 import 'zfb_transfer_personalize_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 转账（zfb_act_create_trans_money_1.xml + ZfbCreateTransMoney1Activity）
 /// 页面展示的是【接收者】：默认显示对方，点头像切给自己，转账时镜像。
@@ -416,7 +417,7 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
                   left: 0,
                   right: 0,
                   bottom: 50,
-                  child: Image.asset(RImg.iconAlipayChatTransBottomTipBg,
+                  child: SecureImage.asset(RImg.iconAlipayChatTransBottomTipBg,
                       width: double.infinity, height: 50, fit: BoxFit.fill),
                 ),
             ],
@@ -443,7 +444,7 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
                 height: 50,
                 child: Padding(
                   padding: const EdgeInsets.all(10),
-                  child: Image.asset(RImg.icBack, fit: BoxFit.contain),
+                  child: SecureImage.asset(RImg.icBack, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -510,7 +511,7 @@ class _ZfbCreateTransMoney1PageState extends State<ZfbCreateTransMoney1Page> {
                   Positioned(
                     left: 32,
                     top: 28,
-                    child: Image.asset(gradeImg,
+                    child: SecureImage.asset(gradeImg,
                         width: 24, height: 24, fit: BoxFit.contain),
                   ),
               ],

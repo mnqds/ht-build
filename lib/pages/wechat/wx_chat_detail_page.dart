@@ -44,6 +44,7 @@ import 'package:record/record.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:path_provider/path_provider.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 enum _Panel { none, emoji, more }
 
@@ -451,7 +452,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
               left: 0,
               right: 0,
               bottom: 0,
-              child: Image.asset(
+              child: SecureImage.asset(
                   _cancelVoice
                       ? RImg.iconWechatVoiceBottomBgClose2
                       : RImg.iconWechatVoiceBottomBg2,
@@ -470,10 +471,10 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                   padding: const EdgeInsets.only(bottom: 8),
                   decoration: const BoxDecoration(
                     image: DecorationImage(
-                        image: AssetImage(RImg.iconWechatVoiceCenter),
+                        image: SecureAssetImage(RImg.iconWechatVoiceCenter),
                         fit: BoxFit.fill),
                   ),
-                  child: Image.asset(RImg.iconWechatVoiceGifCenter,
+                  child: SecureImage.asset(RImg.iconWechatVoiceGifCenter,
                       width: 100, height: 50),
                 ),
               ),
@@ -488,10 +489,10 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(
                     image: DecorationImage(
-                        image: AssetImage(RImg.iconWechatVoiceClose),
+                        image: SecureAssetImage(RImg.iconWechatVoiceClose),
                         fit: BoxFit.fill),
                   ),
-                  child: Image.asset(RImg.iconWechatVoiceGifClose,
+                  child: SecureImage.asset(RImg.iconWechatVoiceGifClose,
                       width: 100, height: 50),
                 ),
               ),
@@ -1212,7 +1213,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         // 对齐原版返回箭头实测墨迹 34×63px（约 11.3×21dp）
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8.75, vertical: 5.5),
-                        child: Image.asset(da(RImg.icBack),
+                        child: SecureImage.asset(da(RImg.icBack),
                             fit: BoxFit.contain),
                       ),
                     ),
@@ -2073,7 +2074,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
           barrierDismissible: false,
           barrierColor: const Color(0x66000000),
           builder: (_) => Center(
-            child: Image.asset(RImg.gifWechatLoadingPay,
+            child: SecureImage.asset(RImg.gifWechatLoadingPay,
                 width: 122, height: 122),
           ),
         );
@@ -2146,7 +2147,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
           const SizedBox(width: 13),
           GestureDetector(
             onTap: _toggleVoice,
-            child: Image.asset(da(RImg.iconWechatInputbarRecord),
+            child: SecureImage.asset(da(RImg.iconWechatInputbarRecord),
                 width: 28, height: 28, fit: BoxFit.contain),
           ),
           const SizedBox(width: 14),
@@ -2227,7 +2228,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
           if (!canSend)
             GestureDetector(
               onTap: () => _switchPanel(_Panel.emoji),
-              child: Image.asset(da(RImg.iconWechatInputbarFaces),
+              child: SecureImage.asset(da(RImg.iconWechatInputbarFaces),
                   width: 28, height: 28, fit: BoxFit.contain),
             )
           else
@@ -2252,7 +2253,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
           if (!canSend)
             GestureDetector(
               onTap: () => _switchPanel(_Panel.more),
-              child: Image.asset(da(RImg.iconWechatInputbarMore),
+              child: SecureImage.asset(da(RImg.iconWechatInputbarMore),
                   width: 30, height: 28, fit: BoxFit.contain),
             )
           else
@@ -2314,7 +2315,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                       HapticFeedback.selectionClick();
                       setState(() => _emojiTab = _EmojiTab.emoji);
                     },
-                    child: Image.asset(
+                    child: SecureImage.asset(
                         da(stickerTab
                             ? RImg.iconBottomSmilingFaceNo
                             : RImg.iconBottomSmilingFace),
@@ -2328,7 +2329,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                       HapticFeedback.selectionClick();
                       setState(() => _emojiTab = _EmojiTab.sticker);
                     },
-                    child: Image.asset(
+                    child: SecureImage.asset(
                         da(stickerTab
                             ? RImg.iconBottomHeart
                             : RImg.iconBottomHeartNo),
@@ -2432,7 +2433,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                       height: 80,
                       alignment: Alignment.center,
                       padding: const EdgeInsets.all(10),
-                      child: Image.asset(da(RImg.icWechatDetailFaceAddBg),
+                      child: SecureImage.asset(da(RImg.icWechatDetailFaceAddBg),
                           width: 60, height: 60, fit: BoxFit.contain),
                     ),
                   );
@@ -2617,7 +2618,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                   alignment: Alignment.center,
                   padding: const EdgeInsets.only(top: 3),
                   child: it.iconWidget ??
-                      Image.asset(it.icon,
+                      SecureImage.asset(it.icon,
                           width: 27, height: 27, fit: BoxFit.contain),
                 ),
                 const SizedBox(height: 10),
@@ -3249,7 +3250,7 @@ class _ImageBigView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final image = src.startsWith('assets/')
-        ? Image.asset(src, fit: BoxFit.contain)
+        ? SecureImage.asset(src, fit: BoxFit.contain)
         : Image.file(File(src), fit: BoxFit.contain);
     return PageAnnotated(
       darkIcons: true,

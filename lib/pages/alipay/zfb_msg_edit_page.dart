@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../data/zfb_service_msg_store.dart';
+import '../../res/secure_assets.dart';
 
 // 原版「修改支付/服务消息」整页设置：分组行 + 开关 + 删除/添加行 + 删除消息
 // 全部尺寸/字号/颜色按原版截图逐像素量测（1080x2344, density 3.0 → 1dp=3px）：
@@ -286,7 +287,7 @@ class _ZfbMsgEditPageState extends State<ZfbMsgEditPage> {
       return const Icon(Icons.swap_horiz, size: 36, color: _cBlue);
     }
     return ClipOval(
-      child: Image.asset(a,
+      child: SecureImage.asset(a,
           width: 36,
           height: 36,
           fit: BoxFit.cover,

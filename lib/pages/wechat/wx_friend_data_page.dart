@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../data/wx_chat_store.dart';
@@ -9,6 +9,7 @@ import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_new_edit_dialog.dart';
+import '../../res/secure_assets.dart';
 
 /// 好友「朋友资料」页（原版星图 MuMu 实测 2026-12-19）：
 /// 导航 #EAEAEA 高 71.7；分组标题条 #EDEDED（备注 36 / 权限 35.5 / 更多信息 30）；
@@ -160,7 +161,7 @@ class _WxFriendDataPageState extends State<WxFriendDataPage> {
                               width: 52,
                               alignment: Alignment.centerLeft,
                               padding: const EdgeInsets.only(left: 16),
-                              child: Image.asset(da(RImg.wxNavBack),
+                              child: SecureImage.asset(da(RImg.wxNavBack),
                                   width: 17, height: 17, fit: BoxFit.contain),
                             ),
                           ),

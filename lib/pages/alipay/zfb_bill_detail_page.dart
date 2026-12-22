@@ -10,6 +10,7 @@ import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 账单详情（zfb_act_bill_detail.xml + ZfbBillDetailActivity）
 /// 收入：时间标签=创建时间、隐藏付款方式行、金额前缀+；支出：支付时间、显示付款方式、前缀-
@@ -132,7 +133,7 @@ class _ZfbBillDetailPageState extends State<ZfbBillDetailPage> {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.icAlipayLeftArrow,
+                child: SecureImage.asset(RImg.icAlipayLeftArrow,
                     width: 10, height: 30, fit: BoxFit.contain),
               ),
             ),
@@ -174,7 +175,7 @@ class _ZfbBillDetailPageState extends State<ZfbBillDetailPage> {
           const SizedBox(height: 20),
           // P：type1→hongbao；type2→billHead 圆形（空→默认图）
           b.type == 1
-              ? Image.asset(
+              ? SecureImage.asset(
                   _income
                       ? 'assets/img/ali_bl_icon_rp_green.png'
                       : RImg.iconAlipayBillDetailHead,
@@ -182,7 +183,7 @@ class _ZfbBillDetailPageState extends State<ZfbBillDetailPage> {
                   height: 38,
                   fit: BoxFit.contain)
               : (b.head.isEmpty
-                  ? Image.asset(RImg.iconMainLoginDefaultImage,
+                  ? SecureImage.asset(RImg.iconMainLoginDefaultImage,
                       width: 38, height: 38, fit: BoxFit.contain)
                   : ClipOval(
                       child: avatarImage(b.head, width: 38, height: 38))),
@@ -200,7 +201,7 @@ class _ZfbBillDetailPageState extends State<ZfbBillDetailPage> {
                         fontFamily: 'SourceHanSans')),
                 if (widget.bill.showNameArrow) ...[
                   const SizedBox(width: 4),
-                  Image.asset(RImg.iconArrawRight,
+                  SecureImage.asset(RImg.iconArrawRight,
                       width: 6, height: 10, color: _gray),
                 ],
               ],
@@ -234,7 +235,7 @@ class _ZfbBillDetailPageState extends State<ZfbBillDetailPage> {
                       fontFamily: 'SourceHanSans')),
               if (widget.bill.showStatusArrow) ...[
                 const SizedBox(width: 4),
-                Image.asset(RImg.iconArrawRight,
+                SecureImage.asset(RImg.iconArrawRight,
                     width: 6, height: 10, color: _gray),
               ],
             ],
@@ -291,7 +292,7 @@ class _ZfbBillDetailPageState extends State<ZfbBillDetailPage> {
                 const SizedBox(width: 5),
                 Transform.rotate(
                   angle: _more ? -1.5708 : 1.5708,
-                  child: Image.asset(RImg.iconArrawRight,
+                  child: SecureImage.asset(RImg.iconArrawRight,
                       width: 7, height: 10, color: _gray),
                 ),
               ],
@@ -353,7 +354,7 @@ class _ZfbBillDetailPageState extends State<ZfbBillDetailPage> {
           const SizedBox(width: 5),
           Padding(
             padding: const EdgeInsets.only(top: 3),
-            child: Image.asset(RImg.iconArrawRight,
+            child: SecureImage.asset(RImg.iconArrawRight,
                 width: 10, height: 10, fit: BoxFit.contain),
           ),
         ],
@@ -403,10 +404,10 @@ class _ZfbBillDetailPageState extends State<ZfbBillDetailPage> {
                                 color: Color(0xFF333333),
                                 fontFamily: 'SourceHanSans')),
                         const SizedBox(width: 8),
-                        Image.asset('assets/img/ali_bd_sticker.png',
+                        SecureImage.asset('assets/img/ali_bd_sticker.png',
                             width: 15, height: 15),
                         const SizedBox(width: 8),
-                        Image.asset(RImg.iconArrawRight,
+                        SecureImage.asset(RImg.iconArrawRight,
                             width: 7,
                             height: 11,
                             color: const Color(0xFF333333)),
@@ -479,7 +480,7 @@ class _ZfbBillDetailPageState extends State<ZfbBillDetailPage> {
                             color: _black,
                             fontFamily: 'SourceHanSans')),
                   ),
-                  Image.asset(
+                  SecureImage.asset(
                       _include
                           ? RImg.icAlipayBillDetailIncludeSwitchOpen
                           : RImg.icAlipayBillDetailIncludeSwitchClose,
@@ -508,7 +509,7 @@ class _ZfbBillDetailPageState extends State<ZfbBillDetailPage> {
                       height: 34,
                       child: Row(
                         children: [
-                          Image.asset(s.$1,
+                          SecureImage.asset(s.$1,
                               width: 15, height: 15, fit: BoxFit.contain),
                           const SizedBox(width: 8),
                           Text(s.$2,
@@ -647,7 +648,7 @@ class _ZfbBillDetailPageState extends State<ZfbBillDetailPage> {
               style: const TextStyle(
                   fontSize: 13, color: _gray, fontFamily: 'SourceHanSans')),
           const SizedBox(width: 5),
-          Image.asset(RImg.iconArrawRight,
+          SecureImage.asset(RImg.iconArrawRight,
               width: 10, height: 12, fit: BoxFit.contain),
           const SizedBox(width: 12),
         ],

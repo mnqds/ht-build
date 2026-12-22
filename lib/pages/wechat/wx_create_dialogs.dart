@@ -11,6 +11,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_official_icon_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 原 App 的「创建单聊 / 创建群聊 / 批量新建好友」弹窗。
 /// 对标 dialog_wechat_create_single_chat.xml / create_group.xml / create_friend_num.xml。
@@ -945,7 +946,7 @@ class _AvatarPickerState extends State<_AvatarPicker> {
               shape: BoxShape.circle,
             ),
             child:
-                Image.asset(icon, width: 23, height: 23, fit: BoxFit.contain),
+                SecureImage.asset(icon, width: 23, height: 23, fit: BoxFit.contain),
           ),
           const SizedBox(height: 2),
           Text(label,

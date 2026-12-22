@@ -4,6 +4,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-服务页（对标 wei_act_mine_pay.xml）
 class WxMinePayPage extends StatelessWidget {
@@ -44,7 +45,7 @@ class WxMinePayPage extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Image.asset(RImg.bgWechatMinePayBottomComp2,
+                    SecureImage.asset(RImg.bgWechatMinePayBottomComp2,
                         width: double.infinity, fit: BoxFit.fitWidth),
                   ],
                 ),
@@ -62,7 +63,7 @@ class WxMinePayPage extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const SizedBox(height: 36),
-          Image.asset(icon, width: 30, height: 25, fit: BoxFit.contain),
+          SecureImage.asset(icon, width: 30, height: 25, fit: BoxFit.contain),
           const SizedBox(height: 13),
           Text(title,
               style: const TextStyle(
@@ -110,7 +111,7 @@ class WxMinePayPage extends StatelessWidget {
                     width: 40,
                     padding: const EdgeInsets.all(10),
                     alignment: Alignment.centerLeft,
-                    child: Image.asset(da(RImg.icBack),
+                    child: SecureImage.asset(da(RImg.icBack),
                         height: 18, fit: BoxFit.contain),
                   ),
                 ),
@@ -126,7 +127,7 @@ class WxMinePayPage extends StatelessWidget {
                     width: 50,
                     padding: const EdgeInsets.all(15),
                     alignment: Alignment.center,
-                    child: Image.asset(da(RImg.iconMore),
+                    child: SecureImage.asset(da(RImg.iconMore),
                         width: 20, height: 20, fit: BoxFit.contain),
                   ),
                 ),

@@ -1,8 +1,9 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 黑金支付宝首页 → 手机营业厅
 /// 全部尺寸取自 MuMu 实跑原版 1080×2344 截图像素实测，1u = 屏宽/360（3x 下 1u = 3px）。
@@ -70,7 +71,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
               top: 721 * u,
               width: 65 * u,
               height: 65 * u,
-              child: Image.asset(RImg.aliMobilehallDuckFloat,
+              child: SecureImage.asset(RImg.aliMobilehallDuckFloat,
                   fit: BoxFit.contain),
             ),
           ],
@@ -277,7 +278,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
             onTap: () => Navigator.maybePop(context),
             child: Align(
               alignment: Alignment.centerLeft,
-              child: Image.asset(RImg.aliMobilehallBack,
+              child: SecureImage.asset(RImg.aliMobilehallBack,
                   width: 12.8 * u, height: 19.3 * u, fit: BoxFit.contain),
             ),
           ),
@@ -312,7 +313,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
               padding: EdgeInsets.only(top: 1.2 * u),
               child: Row(
                 children: [
-                  Image.asset(RImg.aliMobilehallTagDrop,
+                  SecureImage.asset(RImg.aliMobilehallTagDrop,
                       width: 9.3 * u, height: 9.3 * u, fit: BoxFit.contain),
                   SizedBox(width: 2.7 * u),
                   Text(
@@ -348,7 +349,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
                   top: 6 * u,
                   width: 21.3 * u,
                   height: 10.7 * u,
-                  child: Image.asset(RImg.aliMobilehallCapMore,
+                  child: SecureImage.asset(RImg.aliMobilehallCapMore,
                       fit: BoxFit.contain),
                 ),
                 Positioned(
@@ -363,7 +364,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
                   top: 2.7 * u,
                   width: 18.3 * u,
                   height: 18.3 * u,
-                  child: Image.asset(RImg.aliMobilehallCapClose,
+                  child: SecureImage.asset(RImg.aliMobilehallCapClose,
                       fit: BoxFit.contain),
                 ),
               ],
@@ -432,7 +433,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
               top: 46.5 * u,
               width: 15.6 * u,
               height: 15.6 * u,
-              child: Image.asset(RImg.aliMobilehallContact,
+              child: SecureImage.asset(RImg.aliMobilehallContact,
                   fit: BoxFit.contain),
             ),
             // 查余额
@@ -564,7 +565,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Image.asset(RImg.aliMobilehallUnicom,
+                    SecureImage.asset(RImg.aliMobilehallUnicom,
                         width: 18 * u, height: 18 * u, fit: BoxFit.contain),
                     SizedBox(width: 2.6 * u),
                     Text(
@@ -600,7 +601,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
               top: 169.5 * u,
               width: 19.5 * u,
               height: 19.5 * u,
-              child: Image.asset(RImg.aliMobilehallRedpacket,
+              child: SecureImage.asset(RImg.aliMobilehallRedpacket,
                   fit: BoxFit.contain),
             ),
             Positioned(
@@ -651,7 +652,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
                     ),
                   ),
                   SizedBox(width: 3.3 * u),
-                  Image.asset(RImg.aliMobilehallRpArrow,
+                  SecureImage.asset(RImg.aliMobilehallRpArrow,
                       width: 9.3 * u, height: 12.7 * u, fit: BoxFit.contain),
                 ],
               ),
@@ -690,7 +691,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
               top: 345.7 * u,
               width: 19.3 * u,
               height: 19.3 * u,
-              child: Image.asset(RImg.aliMobilehallAutoIcon,
+              child: SecureImage.asset(RImg.aliMobilehallAutoIcon,
                   fit: BoxFit.contain),
             ),
             Positioned(
@@ -743,7 +744,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
                     ),
                   ),
                   SizedBox(width: 2 * u),
-                  Image.asset(RImg.aliMobilehallAutoArrow,
+                  SecureImage.asset(RImg.aliMobilehallAutoArrow,
                       width: 9.3 * u, height: 12.7 * u, fit: BoxFit.contain),
                 ],
               ),
@@ -1061,7 +1062,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
               width: 24.7 * u,
               height: 24.7 * u,
               child:
-                  Image.asset(RImg.aliMobilehallCoin, fit: BoxFit.contain),
+                  SecureImage.asset(RImg.aliMobilehallCoin, fit: BoxFit.contain),
             ),
             Positioned(
               left: 64 * u,
@@ -1083,7 +1084,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
               width: 45.3 * u,
               height: 42 * u,
               child:
-                  Image.asset(RImg.aliMobilehallDuckSmall, fit: BoxFit.contain),
+                  SecureImage.asset(RImg.aliMobilehallDuckSmall, fit: BoxFit.contain),
             ),
             Positioned(
               left: 29.7 * u,
@@ -1124,7 +1125,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
               left: 0,
               right: 0,
               child: Center(
-                child: Image.asset(RImg.aliMobilehallSignCoin,
+                child: SecureImage.asset(RImg.aliMobilehallSignCoin,
                     width: 36.7 * u, height: 36.7 * u, fit: BoxFit.contain),
               ),
             ),
@@ -1168,7 +1169,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
             Positioned(
               right: 0,
               top: -13.3 * u,
-              child: Image.asset(RImg.aliMobilehallRedBadge,
+              child: SecureImage.asset(RImg.aliMobilehallRedBadge,
                   width: 36.7 * u, height: 37.3 * u, fit: BoxFit.contain),
             ),
             Positioned(
@@ -1205,7 +1206,7 @@ class _ZfbMobileHallPageState extends State<ZfbMobileHallPage> {
             top: iconTop * u,
             width: iconW * u,
             height: iconH * u,
-            child: Image.asset(icon, fit: BoxFit.contain),
+            child: SecureImage.asset(icon, fit: BoxFit.contain),
           ),
           Positioned(
             left: (centerX - 45) * u,

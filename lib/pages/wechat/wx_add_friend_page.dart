@@ -7,6 +7,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_create_dialogs.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信"新的朋友"页（对标 wei_act_add_friend.xml + AddFriendActivity）
 class WxAddFriendPage extends StatelessWidget {
@@ -72,7 +73,7 @@ class WxAddFriendPage extends StatelessWidget {
                 width: 50,
                 height: 50,
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 24, height: 24, fit: BoxFit.contain),
               ),
             ),
@@ -119,7 +120,7 @@ class WxAddFriendPage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(RImg.iconWechatAddFriendFind,
+          SecureImage.asset(RImg.iconWechatAddFriendFind,
               width: 15, height: 15, fit: BoxFit.contain),
           const SizedBox(width: 8),
           Text('搜索 账号/手机号',
@@ -143,7 +144,7 @@ class WxAddFriendPage extends StatelessWidget {
         child: Row(
           children: [
             const SizedBox(width: 15),
-            Image.asset(RImg.iconWechatAddFriendAd,
+            SecureImage.asset(RImg.iconWechatAddFriendAd,
                 width: 18, height: 18, fit: BoxFit.contain),
             const SizedBox(width: 17),
             Expanded(
@@ -155,7 +156,7 @@ class WxAddFriendPage extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.only(right: 15),
-              child: Image.asset(RImg.iconArrawRight,
+              child: SecureImage.asset(RImg.iconArrawRight,
                   width: 6, height: 12, fit: BoxFit.contain),
             ),
           ],
@@ -230,7 +231,7 @@ class WxAddFriendPage extends StatelessWidget {
         padding: EdgeInsets.only(left: 16, right: 16, bottom: bottom),
         child: Row(
           children: [
-            Image.asset(icon, width: 24, height: 24, fit: BoxFit.contain),
+            SecureImage.asset(icon, width: 24, height: 24, fit: BoxFit.contain),
             const SizedBox(width: 12),
             Expanded(
               child: Text(title,
@@ -337,7 +338,7 @@ class _FriendRow extends StatelessWidget {
           if (contact.isMeAdd)
             Padding(
               padding: const EdgeInsets.only(right: 10),
-              child: Image.asset(RImg.iconWechatAddFriendByMeBg,
+              child: SecureImage.asset(RImg.iconWechatAddFriendByMeBg,
                   width: 12, height: 12, fit: BoxFit.contain),
             ),
           Text('已添加',
@@ -354,7 +355,7 @@ class _FriendRow extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(right: 10),
-            child: Image.asset(RImg.iconWechatAddFriendByMeBg,
+            child: SecureImage.asset(RImg.iconWechatAddFriendByMeBg,
                 width: 12, height: 12, fit: BoxFit.contain),
           ),
           Text('等待验证',

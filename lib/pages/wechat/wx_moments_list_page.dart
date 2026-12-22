@@ -8,6 +8,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_moments_detail_page.dart';
 import 'wx_moments_edit_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「朋友圈相册」页（对标 wei_act_moments_list.xml + yx0 适配器）
 /// 结构：head(封面+名字+签名) → 年份头(70dp「2026年」) → 动态条目(日期+内容) → 相机块
@@ -92,7 +93,7 @@ class WxMomentsListPage extends StatelessWidget {
                   width: 43,
                   height: 43,
                   padding: const EdgeInsets.all(10),
-                  child: Image.asset(RImg.iconBackWhite,
+                  child: SecureImage.asset(RImg.iconBackWhite,
                       width: 23, height: 23, fit: BoxFit.contain),
                 ),
               ),
@@ -138,7 +139,7 @@ class WxMomentsListPage extends StatelessWidget {
           OverflowBox(
             maxHeight: 450,
             alignment: Alignment.bottomCenter,
-            child: Image.asset('assets/img/wx_moments_cover.jpg',
+            child: SecureImage.asset('assets/img/wx_moments_cover.jpg',
                 width: double.infinity,
                 height: 450,
                 fit: BoxFit.cover,
@@ -174,7 +175,7 @@ class WxMomentsListPage extends StatelessWidget {
                 top: 0,
                 height: 324,
                 child: WxMomentsStore.instance.coverPath != null && !isOwnerView
-                    ? Image.asset(WxMomentsStore.instance.coverPath!,
+                    ? SecureImage.asset(WxMomentsStore.instance.coverPath!,
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) =>
                             Container(color: dc(0xFF808080)))
@@ -267,7 +268,7 @@ class WxMomentsListPage extends StatelessWidget {
               height: 79,
               margin: const EdgeInsets.only(left: 75),
               color: dc(0xFFF7F7F7),
-              child: Image.asset(da(RImg.iconWechatMomentAddCametaBg),
+              child: SecureImage.asset(da(RImg.iconWechatMomentAddCametaBg),
                   fit: BoxFit.contain),
             ),
           ),
@@ -282,7 +283,7 @@ class WxMomentsListPage extends StatelessWidget {
     return Container(
       height: 75,
       alignment: Alignment.center,
-      child: Image.asset(da(RImg.icMomentListBottomBg),
+      child: SecureImage.asset(da(RImg.icMomentListBottomBg),
           width: 70, height: 13, fit: BoxFit.fill),
     );
   }

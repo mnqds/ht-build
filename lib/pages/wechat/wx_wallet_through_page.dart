@@ -5,6 +5,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart';
 import '../../widgets/common/wx_edit_dialog.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-零钱通（对标 wei_act_wallet_through.xml）
 class WxWalletThroughPage extends StatefulWidget {
@@ -108,7 +109,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
             return Stack(
               children: [
                 Positioned.fill(
-                  child: Image.asset(RImg.iconBgChangeThrough2,
+                  child: SecureImage.asset(RImg.iconBgChangeThrough2,
                       fit: BoxFit.cover),
                 ),
                 Column(
@@ -121,7 +122,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                           children: [
                             const SizedBox(height: 10),
                             Center(
-                              child: Image.asset(RImg.iconChangeThroughTitle,
+                              child: SecureImage.asset(RImg.iconChangeThroughTitle,
                                   width: 38, height: 38, fit: BoxFit.contain),
                             ),
                             const SizedBox(height: 4),
@@ -137,7 +138,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Image.asset(RImg.icWalletThroughTipPic1Bg,
+                                SecureImage.asset(RImg.icWalletThroughTipPic1Bg,
                                     width: 13,
                                     height: 14,
                                     fit: BoxFit.contain),
@@ -150,7 +151,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                                 const SizedBox(width: 5),
                                 Transform.rotate(
                                   angle: 3.14159,
-                                  child: Image.asset(RImg.iconFriendBackWhite,
+                                  child: SecureImage.asset(RImg.iconFriendBackWhite,
                                       width: 5,
                                       height: 12,
                                       fit: BoxFit.contain),
@@ -179,7 +180,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Image.asset(RImg.iconMoneySymbol2,
+                                      SecureImage.asset(RImg.iconMoneySymbol2,
                                           width: 22,
                                           height: 40,
                                           fit: BoxFit.contain),
@@ -244,7 +245,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Image.asset(
+                                      SecureImage.asset(
                                           RImg.icWalletThroughTipPic2Bg,
                                           width: 15,
                                           height: 15,
@@ -259,7 +260,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                                       Padding(
                                         padding:
                                             const EdgeInsets.only(right: 16),
-                                        child: Image.asset(
+                                        child: SecureImage.asset(
                                             RImg.iconChangeThroughArrowsGrey,
                                             width: 5,
                                             height: 10,
@@ -297,7 +298,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                                     child: Row(
                                       children: [
                                         const SizedBox(width: 15),
-                                        Image.asset(RImg.iconChangeThroughLicai,
+                                        SecureImage.asset(RImg.iconChangeThroughLicai,
                                             width: 16,
                                             height: 16,
                                             fit: BoxFit.contain),
@@ -311,7 +312,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                                         Padding(
                                           padding:
                                               const EdgeInsets.only(right: 15),
-                                          child: Image.asset(
+                                          child: SecureImage.asset(
                                               RImg.iconChangeThroughArrowsGrey,
                                               width: 5,
                                               height: 9,
@@ -348,7 +349,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                                         color: Colors.white,
                                         fontFamily: 'SourceHanSans')),
                                 const SizedBox(width: 5),
-                                Image.asset(RImg.iconChangeThroughRight,
+                                SecureImage.asset(RImg.iconChangeThroughRight,
                                     width: 4, height: 8, fit: BoxFit.contain),
                                 const SizedBox(width: 15),
                                 const Text('常见问题',
@@ -358,7 +359,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                                         color: Colors.white,
                                         fontFamily: 'SourceHanSans')),
                                 const SizedBox(width: 5),
-                                Image.asset(RImg.iconChangeThroughRight,
+                                SecureImage.asset(RImg.iconChangeThroughRight,
                                     width: 4, height: 8, fit: BoxFit.contain),
                               ],
                             ),
@@ -405,7 +406,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                 height: 45,
                 padding: const EdgeInsets.all(15),
                 alignment: Alignment.center,
-                child: Image.asset(RImg.iconFriendBackWhite,
+                child: SecureImage.asset(RImg.iconFriendBackWhite,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -422,7 +423,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                 height: 35,
                 padding: const EdgeInsets.all(15),
                 alignment: Alignment.center,
-                child: Image.asset(RImg.iconPointWhite,
+                child: SecureImage.asset(RImg.iconPointWhite,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -447,7 +448,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                       color: dc(0xFF7E7F80),
                       fontFamily: 'SourceHanSans')),
               const SizedBox(width: 5),
-              Image.asset(RImg.iconArrawRight,
+              SecureImage.asset(RImg.iconArrawRight,
                   width: 5, height: 9, fit: BoxFit.contain),
             ],
           ),
@@ -495,7 +496,7 @@ class _WxWalletThroughPageState extends State<WxWalletThroughPage> {
                       color: dc(0xFF7E7F80),
                       fontFamily: 'SourceHanSans')),
               const SizedBox(width: 5),
-              Image.asset(RImg.iconArrawRight,
+              SecureImage.asset(RImg.iconArrawRight,
                   width: 5, height: 9, fit: BoxFit.contain),
             ],
           ),

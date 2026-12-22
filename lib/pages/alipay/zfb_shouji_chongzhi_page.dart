@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 黑金支付宝首页 → 手机充值子页面
 /// 原版实测: 深蓝底 rgb(12,29,68) + 白色状态栏横条 y90..y170
@@ -41,7 +42,7 @@ class ZfbShoujiChongzhiPage extends StatelessWidget {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => Navigator.maybePop(context),
-                child: Image.asset(RImg.AliMobileBack, fit: BoxFit.contain),
+                child: SecureImage.asset(RImg.AliMobileBack, fit: BoxFit.contain),
               ),
             ),
 
@@ -60,12 +61,12 @@ class ZfbShoujiChongzhiPage extends StatelessWidget {
                 decoration: BoxDecoration(color: const Color(0xFFE8F4FE), borderRadius: BorderRadius.circular(16 * u)),
                 child: Row(
                   children: [
-                    Image.asset(RImg.AliMobileUnicom, width: 60 * u, height: 60 * u),
+                    SecureImage.asset(RImg.AliMobileUnicom, width: 60 * u, height: 60 * u),
                     SizedBox(width: 20 * u),
                     Text('中国联通', style: TextStyle(fontSize: 30 * u, color: const Color(0xFF222222))),
                     const Spacer(),
                     Text('话费充值', style: TextStyle(fontSize: 26 * u, color: const Color(0xFF666666))),
-                    Image.asset(RImg.AliMobileRpArrow, width: 20 * u, height: 20 * u),
+                    SecureImage.asset(RImg.AliMobileRpArrow, width: 20 * u, height: 20 * u),
                   ],
                 ),
               ),
@@ -100,11 +101,11 @@ class ZfbShoujiChongzhiPage extends StatelessWidget {
                 decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16 * u)),
                 child: Row(
                   children: [
-                    Image.asset(RImg.AliMobileAutoIcon, width: 48 * u, height: 48 * u),
+                    SecureImage.asset(RImg.AliMobileAutoIcon, width: 48 * u, height: 48 * u),
                     SizedBox(width: 16 * u),
                     Text('自动充值', style: TextStyle(fontSize: 30 * u)),
                     const Spacer(),
-                    Image.asset(RImg.AliMobileAutoArrow, width: 20 * u, height: 20 * u),
+                    SecureImage.asset(RImg.AliMobileAutoArrow, width: 20 * u, height: 20 * u),
                   ],
                 ),
               ),
@@ -139,7 +140,7 @@ class ZfbShoujiChongzhiPage extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Image.asset(icon, width: 48 * u, height: 48 * u, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 48 * u, height: 48 * u, fit: BoxFit.contain),
         SizedBox(height: 6 * u),
         Text(label, style: TextStyle(color: const Color(0xFF999999), fontSize: 22 * u)),
       ],

@@ -3,6 +3,7 @@ import '../../models/chat.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 红包详情2（zfb_act_red_packet_detail_2.xml + ZfbRedPackageDetail2Activity）
 /// 他人发来的红包：白卡（头像/金额/祝福语）+ 展开收起交互 + 底部「领取」图。
@@ -59,7 +60,7 @@ class _ZfbRedPacketDetail2PageState extends State<ZfbRedPacketDetail2Page> {
                 left: 0,
                 right: 0,
                 bottom: 126,
-                child: Image.asset(RImg.iconAliRedPackageDetailBg,
+                child: SecureImage.asset(RImg.iconAliRedPackageDetailBg,
                     fit: BoxFit.cover),
               ),
               Positioned.fill(
@@ -83,7 +84,7 @@ class _ZfbRedPacketDetail2PageState extends State<ZfbRedPacketDetail2Page> {
                   child: SizedBox(
                     width: double.infinity,
                     height: 29,
-                    child: Image.asset(RImg.iconAliRedPackageClose,
+                    child: SecureImage.asset(RImg.iconAliRedPackageClose,
                         fit: BoxFit.fill),
                   ),
                 ),
@@ -130,7 +131,7 @@ class _ZfbRedPacketDetail2PageState extends State<ZfbRedPacketDetail2Page> {
                                   children: [
                                     Padding(
                                       padding: const EdgeInsets.only(top: 22),
-                                      child: Image.asset(
+                                      child: SecureImage.asset(
                                           RImg.iconAliRedPackageDetailSymbol,
                                           width: 17,
                                           height: 23,
@@ -195,7 +196,7 @@ class _ZfbRedPacketDetail2PageState extends State<ZfbRedPacketDetail2Page> {
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: _collapse,
-                          child: Image.asset(RImg.iconAliRedPackageDetailUnfold,
+                          child: SecureImage.asset(RImg.iconAliRedPackageDetailUnfold,
                               width: 24, height: 26, fit: BoxFit.contain),
                         ),
                       ),
@@ -208,7 +209,7 @@ class _ZfbRedPacketDetail2PageState extends State<ZfbRedPacketDetail2Page> {
                 right: 0,
                 bottom: 0,
                 height: 155,
-                child: Image.asset(RImg.iconAliRedPackageDetailBottom,
+                child: SecureImage.asset(RImg.iconAliRedPackageDetailBottom,
                     fit: BoxFit.fill),
               ),
               // img_acknowledge：180×65（gif），mb45 居中
@@ -217,7 +218,7 @@ class _ZfbRedPacketDetail2PageState extends State<ZfbRedPacketDetail2Page> {
                 right: 0,
                 bottom: 45,
                 child: Center(
-                  child: Image.asset(RImg.iconRedPackageAcknowledge,
+                  child: SecureImage.asset(RImg.iconRedPackageAcknowledge,
                       width: 180, height: 65, fit: BoxFit.contain),
                 ),
               ),

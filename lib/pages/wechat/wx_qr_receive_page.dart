@@ -7,6 +7,7 @@ import '../../data/wx_profile_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/fake_code.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「二维码收款」页（对标原版 MuMu 实跑截图：橙底 #EFB600）
 /// 个人收款码卡片（账号昵称 + 头像二维码 + 收款设置/保存收款码/更多设置 + 收款小账本）
@@ -77,7 +78,7 @@ class _WxQrReceivePageState extends State<WxQrReceivePage> {
                 width: 30 * k,
                 height: 35 * k,
                 padding: EdgeInsets.symmetric(horizontal: 9.5 * k, vertical: 7 * k),
-                child: Image.asset(RImg.icBack,
+                child: SecureImage.asset(RImg.icBack,
                     fit: BoxFit.contain,
                     color: Colors.white,
                     colorBlendMode: BlendMode.srcIn),

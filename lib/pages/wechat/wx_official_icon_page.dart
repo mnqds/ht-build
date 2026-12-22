@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 公众号「常用图标」选择页（原 OfficialIconActivity：wei_act_official_icon）。
 /// 5 个 tab（系统/餐饮/快递/娱乐/其他），对标 o61 清单，共 59 个图标。
@@ -159,7 +160,7 @@ class WxOfficialIconPage extends StatelessWidget {
                 width: 50,
                 height: 50,
                 padding: const EdgeInsets.all(12),
-                child: Image.asset(RImg.iconBackMomentsBlack,
+                child: SecureImage.asset(RImg.iconBackMomentsBlack,
                     width: 22, height: 22, fit: BoxFit.contain),
               ),
             ),
@@ -189,7 +190,7 @@ class _IconList extends StatelessWidget {
             child: Row(
               children: [
                 const SizedBox(width: 10),
-                Image.asset(asset, width: 30, height: 30, fit: BoxFit.contain),
+                SecureImage.asset(asset, width: 30, height: 30, fit: BoxFit.contain),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(title,

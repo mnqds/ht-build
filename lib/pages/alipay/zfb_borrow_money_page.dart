@@ -5,6 +5,7 @@ import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart' show showWxSaveMoneyDialog;
 import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 借呗（zfb_act_borrow_money.xml 数据驱动布局）
 /// 标题栏 50dp #1478fc（左：返回+「借呗」；右：查询/设置）
@@ -55,7 +56,7 @@ class _ZfbBorrowMoneyPageState extends State<ZfbBorrowMoneyPage> {
                         top: 0,
                         left: 0,
                         right: 0,
-                        child: Image.asset(RImg.icLoanBg,
+                        child: SecureImage.asset(RImg.icLoanBg,
                             width: double.infinity,
                             height: 294,
                             fit: BoxFit.fill),
@@ -98,7 +99,7 @@ class _ZfbBorrowMoneyPageState extends State<ZfbBorrowMoneyPage> {
                         bottom: 0,
                         left: 0,
                         right: 0,
-                        child: Image.asset(RImg.icLoanBottom,
+                        child: SecureImage.asset(RImg.icLoanBottom,
                             width: double.infinity,
                             height: 62,
                             fit: BoxFit.fill),
@@ -132,7 +133,7 @@ class _ZfbBorrowMoneyPageState extends State<ZfbBorrowMoneyPage> {
                 height: 50,
                 child: Padding(
                   padding: const EdgeInsets.all(10),
-                  child: Image.asset(RImg.icCreditBack, fit: BoxFit.contain),
+                  child: SecureImage.asset(RImg.icCreditBack, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -158,7 +159,7 @@ class _ZfbBorrowMoneyPageState extends State<ZfbBorrowMoneyPage> {
             child: SizedBox(
               width: 22,
               height: 50,
-              child: Image.asset(RImg.iconAlipayQuery, fit: BoxFit.contain),
+              child: SecureImage.asset(RImg.iconAlipayQuery, fit: BoxFit.contain),
             ),
           ),
           // img_right 50×50 padding15 ic_setting
@@ -171,7 +172,7 @@ class _ZfbBorrowMoneyPageState extends State<ZfbBorrowMoneyPage> {
               height: 50,
               child: Padding(
                 padding: const EdgeInsets.all(15),
-                child: Image.asset(RImg.icSetting, fit: BoxFit.contain),
+                child: SecureImage.asset(RImg.icSetting, fit: BoxFit.contain),
               ),
             ),
           ),
@@ -188,7 +189,7 @@ class _ZfbBorrowMoneyPageState extends State<ZfbBorrowMoneyPage> {
       padding: const EdgeInsets.only(left: 13, right: 12),
       child: Row(
         children: [
-          Image.asset(RImg.icHuabeiNotice,
+          SecureImage.asset(RImg.icHuabeiNotice,
               width: 16, height: 15, fit: BoxFit.contain),
           const SizedBox(width: 8),
           const Expanded(
@@ -204,7 +205,7 @@ class _ZfbBorrowMoneyPageState extends State<ZfbBorrowMoneyPage> {
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => setState(() => _showNotice = false),
-            child: Image.asset(RImg.icHuabeiClose,
+            child: SecureImage.asset(RImg.icHuabeiClose,
                 width: 12, height: 13, fit: BoxFit.contain),
           ),
         ],
@@ -279,7 +280,7 @@ class _ZfbBorrowMoneyPageState extends State<ZfbBorrowMoneyPage> {
       child: Stack(
         children: [
           Positioned.fill(
-            child: Image.asset(RImg.icLoanNewcomerWelfare, fit: BoxFit.fill),
+            child: SecureImage.asset(RImg.icLoanNewcomerWelfare, fit: BoxFit.fill),
           ),
           // 顶部文案链：tv_newcomer mt34 → tv1 mt21 → 副标题 mt9
           Positioned(
@@ -359,7 +360,7 @@ class _ZfbBorrowMoneyPageState extends State<ZfbBorrowMoneyPage> {
                         color: Color(0xFFCBFCFF),
                         fontFamily: 'SourceHanSans')),
                 const SizedBox(width: 2),
-                Image.asset(RImg.icSmallArrow,
+                SecureImage.asset(RImg.icSmallArrow,
                     width: 4, height: 6, fit: BoxFit.contain),
               ],
             ),
@@ -395,7 +396,7 @@ class _ZfbBorrowMoneyPageState extends State<ZfbBorrowMoneyPage> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(icon, width: 22, height: 24, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 22, height: 24, fit: BoxFit.contain),
         const SizedBox(height: 12),
         Text(text,
             style: const TextStyle(

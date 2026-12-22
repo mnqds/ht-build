@@ -12,6 +12,7 @@ import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_location_web_view_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 腾讯位置服务 WebService Key（与 AndroidManifest TencentMapSDK / iOS QMapServices
 /// 用同一个 key；去 https://lbs.qq.com/ 申请，需开通「WebServiceAPI」能力）
@@ -224,7 +225,7 @@ class _WxLocationSearchPageState extends State<WxLocationSearchPage> {
                   Center(
                     child: Transform.translate(
                       offset: const Offset(0, -21),
-                      child: Image.asset(RImg.marker,
+                      child: SecureImage.asset(RImg.marker,
                           width: 31, height: 49, fit: BoxFit.contain),
                     ),
                   ),
@@ -241,9 +242,9 @@ class _WxLocationSearchPageState extends State<WxLocationSearchPage> {
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
-                            Image.asset(RImg.iconWechatLocationMapNavbg,
+                            SecureImage.asset(RImg.iconWechatLocationMapNavbg,
                                 width: 42, height: 42, fit: BoxFit.contain),
-                            Image.asset(RImg.iconWechatLocationMapNav,
+                            SecureImage.asset(RImg.iconWechatLocationMapNav,
                                 width: 18, height: 18, fit: BoxFit.contain),
                           ],
                         ),
@@ -258,10 +259,10 @@ class _WxLocationSearchPageState extends State<WxLocationSearchPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Image.asset(RImg.iconWechatLocationMapScale,
+                        SecureImage.asset(RImg.iconWechatLocationMapScale,
                             width: 48, height: 6, fit: BoxFit.contain),
                         const SizedBox(height: 4),
-                        Image.asset(RImg.iconWechatLocationMapLogo,
+                        SecureImage.asset(RImg.iconWechatLocationMapLogo,
                             width: 64, height: 16, fit: BoxFit.contain),
                       ],
                     ),
@@ -355,7 +356,7 @@ class _WxLocationSearchPageState extends State<WxLocationSearchPage> {
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Image.asset(RImg.icWxSearch,
+                                  SecureImage.asset(RImg.icWxSearch,
                                       width: 18,
                                       height: 18,
                                       fit: BoxFit.contain),
@@ -455,7 +456,7 @@ class _WxLocationSearchPageState extends State<WxLocationSearchPage> {
                                         Padding(
                                           padding:
                                               const EdgeInsets.only(right: 15),
-                                          child: Image.asset(
+                                          child: SecureImage.asset(
                                               RImg.iconSelectChange,
                                               width: 22,
                                               height: 17,

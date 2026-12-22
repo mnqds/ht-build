@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 提现页，对应 home_act_withdraw_deposit.xml。
 class WithdrawDepositPage extends StatelessWidget {
@@ -92,7 +93,7 @@ class WithdrawDepositPage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(RImg.iconWithdrawDepositAddAccount,
+          SecureImage.asset(RImg.iconWithdrawDepositAddAccount,
               width: 22, height: 22, fit: BoxFit.contain),
           const Text('添加提现账户',
               style: TextStyle(

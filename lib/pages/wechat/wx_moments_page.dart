@@ -14,6 +14,7 @@ import 'wx_moments_dialogs.dart';
 import 'wx_moments_edit_page.dart';
 import 'wx_virtual_video_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 class WxMomentsPage extends StatefulWidget {
   const WxMomentsPage({super.key});
@@ -151,7 +152,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Row(
           children: [
-            Image.asset(icon, width: 20, height: 20, fit: BoxFit.contain),
+            SecureImage.asset(icon, width: 20, height: 20, fit: BoxFit.contain),
             const SizedBox(width: 16),
             Text(label,
                 style: TextStyle(
@@ -243,7 +244,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
               child: cover != null
                   ? Image.file(File(cover),
                       width: width, height: _coverH, fit: BoxFit.cover)
-                  : Image.asset(RImg.wxMomentsCoverPhoto,
+                  : SecureImage.asset(RImg.wxMomentsCoverPhoto,
                       width: width, height: _coverH, fit: BoxFit.cover),
             ),
           ),
@@ -403,7 +404,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                                 child: SizedBox(
                                   width: 27,
                                   height: 22,
-                                  child: Image.asset(
+                                  child: SecureImage.asset(
                                       RImg.iconWechatMomentDeleteNormalBg,
                                       fit: BoxFit.contain),
                                 ),
@@ -414,7 +415,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                               child: SizedBox(
                                 width: 30,
                                 height: 28,
-                                child: Image.asset(da(RImg.iconWechatOperations),
+                                child: SecureImage.asset(da(RImg.iconWechatOperations),
                                     fit: BoxFit.contain),
                               ),
                             ),
@@ -438,7 +439,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                             children: [
                               Padding(
                                 padding: const EdgeInsets.only(top: 2, right: 6),
-                                child: Image.asset(RImg.iconMomentPraise,
+                                child: SecureImage.asset(RImg.iconMomentPraise,
                                     width: 13,
                                     height: 13,
                                     color: dc(0xFF576B95),
@@ -583,7 +584,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                           colorFilter: ColorFilter.mode(
                               dark ? const Color(0xFF1A1A1A) : Colors.white,
                               BlendMode.srcIn),
-                          child: Image.asset(da(RImg.icBack),
+                          child: SecureImage.asset(da(RImg.icBack),
                               height: 18, fit: BoxFit.contain),
                         ),
                       ),
@@ -613,7 +614,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                         colorFilter: ColorFilter.mode(
                             dark ? const Color(0xFF1A1A1A) : Colors.white,
                             BlendMode.srcIn),
-                        child: Image.asset(RImg.icWxMineCamera,
+                        child: SecureImage.asset(RImg.icWxMineCamera,
                             width: 24, height: 24, fit: BoxFit.contain),
                       ),
                     ),

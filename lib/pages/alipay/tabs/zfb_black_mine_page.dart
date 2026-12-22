@@ -19,6 +19,7 @@ import '../zfb_yuebao_page.dart';
 import '../zfb_zhima_credit_page.dart';
 import 'zfb_black_licai_page.dart' show showZfbBlackLevelMenu;
 import '../../../res/app_transitions.dart';
+import '../../../res/secure_assets.dart';
 
 /// 设计稿基准宽度（1206px @3x = 402dp），页面内所有尺寸均按 402dp 等比缩放
 const double _designW = 402;
@@ -111,7 +112,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     SizedBox(
                       width: double.infinity,
                       height: _s(240),
-                      child: Image.asset(RImg.iconAlipayBlackMineMyBg,
+                      child: SecureImage.asset(RImg.iconAlipayBlackMineMyBg,
                           fit: BoxFit.fill,
                           alignment: Alignment.topCenter),
                     ),
@@ -171,7 +172,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               child: SizedBox(
                 width: size,
                 height: size,
-                child: Image.asset(RImg.iconSettingAli, fit: BoxFit.contain),
+                child: SecureImage.asset(RImg.iconSettingAli, fit: BoxFit.contain),
               ),
             ),
           ),
@@ -181,7 +182,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
             child: SizedBox(
               width: size,
               height: size,
-              child: Image.asset(RImg.iconAlipayMineServiceBg,
+              child: SecureImage.asset(RImg.iconAlipayMineServiceBg,
                   fit: BoxFit.contain),
             ),
           ),
@@ -212,7 +213,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(_s(8)),
                   child: store.blackMineHead.isEmpty
-                      ? Image.asset(RImg.iconWechatDefaultHeadImage,
+                      ? SecureImage.asset(RImg.iconWechatDefaultHeadImage,
                           width: _s(67.3), height: _s(67.3), fit: BoxFit.cover)
                       : avatarImage(store.blackMineHead,
                           width: _s(67.3), height: _s(67.3)),
@@ -271,7 +272,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(6),
                 child: store.blackMineHead.isEmpty
-                    ? Image.asset(RImg.iconWechatDefaultHeadImage,
+                    ? SecureImage.asset(RImg.iconWechatDefaultHeadImage,
                         width: 55, height: 55, fit: BoxFit.cover)
                     : avatarImage(store.blackMineHead, width: 55, height: 55),
               ),
@@ -317,7 +318,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Image.asset(RImg.meCardbag,
+                        SecureImage.asset(RImg.meCardbag,
                             width: 9, height: 9, fit: BoxFit.contain),
                         const SizedBox(width: 2),
                         const Text('证件',
@@ -326,7 +327,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                                 color: Colors.white,
                                 fontFamily: 'SourceHanSans')),
                         const SizedBox(width: 3),
-                        Image.asset(RImg.iconAlipayMineBackWhite,
+                        SecureImage.asset(RImg.iconAlipayMineBackWhite,
                             width: 5.5, height: 9.5, fit: BoxFit.contain),
                       ],
                     ),
@@ -337,7 +338,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
             Positioned(
               right: 24,
               top: 36,
-              child: Image.asset(RImg.iconAlipayMineBackWhite,
+              child: SecureImage.asset(RImg.iconAlipayMineBackWhite,
                   width: 6.76, height: 12.4, fit: BoxFit.contain),
             ),
           ],
@@ -367,7 +368,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               ColorFiltered(
                 colorFilter:
                     const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-                child: Image.asset('assets/img/ali_certificate.png',
+                child: SecureImage.asset('assets/img/ali_certificate.png',
                     width: _s(16), height: _s(16), fit: BoxFit.contain),
               ),
               SizedBox(width: _s(3.2)),
@@ -381,7 +382,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     fontFamily: 'SourceHanSans')),
             SizedBox(width: _s(4)),
             // 原版箭头 19×30px（7×11.2D），约 60% 白
-            Image.asset(RImg.saiSetChevron,
+            SecureImage.asset(RImg.saiSetChevron,
                 width: _s(7),
                 height: _s(11.2),
                 fit: BoxFit.fill,
@@ -461,7 +462,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           SizedBox(
             width: _s(24),
             height: _s(24),
-            child: Image.asset(RImg.meMember, fit: BoxFit.contain),
+            child: SecureImage.asset(RImg.meMember, fit: BoxFit.contain),
           ),
           SizedBox(width: _s(14.7)),
           Text('支付宝会员',
@@ -470,7 +471,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                   color: _cText,
                   fontFamily: 'SourceHanSans')),
           SizedBox(width: _s(4.3)),
-          Image.asset(_wealthBadge,
+          SecureImage.asset(_wealthBadge,
               width: _s(68.7), height: _s(14.7), fit: BoxFit.fill),
           const Spacer(),
           Text('${store.blackJifen}积分待领取',
@@ -479,7 +480,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                   color: _cHint,
                   fontFamily: 'SourceHanSans')),
           SizedBox(width: _s(4)),
-          Image.asset(RImg.iconAlipayMineBackBlack,
+          SecureImage.asset(RImg.iconAlipayMineBackBlack,
               width: _s(7.8), height: _s(13.4), fit: BoxFit.contain),
           SizedBox(width: _s(20)),
         ],
@@ -502,7 +503,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                 SizedBox(
                   width: _s(24),
                   height: _s(24),
-                  child: Image.asset(RImg.meMerchant, fit: BoxFit.contain),
+                  child: SecureImage.asset(RImg.meMerchant, fit: BoxFit.contain),
                 ),
                 SizedBox(width: _s(14.7)),
                 Text('商家服务',
@@ -511,7 +512,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                         color: _cText,
                         fontFamily: 'SourceHanSans')),
                 const Spacer(),
-                Image.asset(RImg.iconAlipayMineBackBlack,
+                SecureImage.asset(RImg.iconAlipayMineBackBlack,
                     width: _s(7.8), height: _s(13.4), fit: BoxFit.contain),
                 SizedBox(width: _s(20)),
               ],
@@ -690,7 +691,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
         ),
         Padding(
           padding: EdgeInsets.symmetric(vertical: _s(34)),
-          child: Image.asset(RImg.iconAliMineBottom,
+          child: SecureImage.asset(RImg.iconAliMineBottom,
               width: _s(89), height: _s(13), fit: BoxFit.contain),
         ),
       ],
@@ -787,7 +788,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           SizedBox(
               width: _s(iconSize),
               height: _s(iconSize),
-              child: Image.asset(icon, fit: BoxFit.contain)),
+              child: SecureImage.asset(icon, fit: BoxFit.contain)),
           SizedBox(height: _s(4.5)),
           Text(name,
               maxLines: 1,
@@ -930,7 +931,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
         SizedBox(
             width: _s(26),
             height: _s(26),
-            child: Image.asset(RImg.meGuardPlus, fit: BoxFit.contain)),
+            child: SecureImage.asset(RImg.meGuardPlus, fit: BoxFit.contain)),
         SizedBox(height: _s(8)),
         Row(
           children: [
@@ -966,7 +967,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                 color: const Color(0xFF9A9A9A),
                 fontFamily: 'SourceHanSans')),
         SizedBox(height: _s(10)),
-        Image.asset(RImg.meCharityDemo,
+        SecureImage.asset(RImg.meCharityDemo,
             height: _s(44), fit: BoxFit.contain,
             alignment: Alignment.centerLeft),
         SizedBox(height: _s(8)),
@@ -996,7 +997,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(_s(12)),
-              child: Image.asset(RImg.meSkinPreview,
+              child: SecureImage.asset(RImg.meSkinPreview,
                   width: _s(62), height: _s(62), fit: BoxFit.cover),
             ),
             SizedBox(width: _s(10)),
@@ -1051,7 +1052,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           SizedBox(
               width: _s(24),
               height: _s(24),
-              child: Image.asset(icon, fit: BoxFit.contain)),
+              child: SecureImage.asset(icon, fit: BoxFit.contain)),
           SizedBox(width: _s(14.7)),
           Text(title,
               style: TextStyle(
@@ -1066,7 +1067,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     color: hintColor ?? _cHint,
                     fontFamily: 'SourceHanSans')),
           SizedBox(width: _s(4)),
-          Image.asset(RImg.iconAlipayMineBackBlack,
+          SecureImage.asset(RImg.iconAlipayMineBackBlack,
               width: _s(7.8), height: _s(13.4), fit: BoxFit.contain),
           SizedBox(width: _s(20)),
         ],
@@ -1192,7 +1193,7 @@ class _UserInfoDialogState extends State<_UserInfoDialog> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(6),
                           child: _head.isEmpty
-                              ? Image.asset(
+                              ? SecureImage.asset(
                                   RImg.iconWechatDefaultHeadImage,
                                   width: 80,
                                   height: 80,
@@ -1217,7 +1218,7 @@ class _UserInfoDialogState extends State<_UserInfoDialog> {
                                   color: Color(0xFFF1F1F1),
                                   shape: BoxShape.circle,
                                 ),
-                                child: Image.asset(
+                                child: SecureImage.asset(
                                     RImg.iconWechatCompilePersonalNetImage,
                                     fit: BoxFit.contain),
                               ),
@@ -1248,7 +1249,7 @@ class _UserInfoDialogState extends State<_UserInfoDialog> {
                                   color: Color(0xFFF1F1F1),
                                   shape: BoxShape.circle,
                                 ),
-                                child: Image.asset(
+                                child: SecureImage.asset(
                                     RImg.iconWechatCompilePersonalLocalImage,
                                     fit: BoxFit.contain),
                               ),

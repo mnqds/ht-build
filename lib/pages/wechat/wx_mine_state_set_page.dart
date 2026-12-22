@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「设置状态」页（对应 wei_act_mine_state_set.xml）
 class WxMineStateSetPage extends StatelessWidget {
@@ -21,7 +22,7 @@ class WxMineStateSetPage extends StatelessWidget {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => Navigator.maybePop(context),
-                child: Image.asset(RImg.iconStateLeftWhite,
+                child: SecureImage.asset(RImg.iconStateLeftWhite,
                     width: 27, height: 27, fit: BoxFit.contain),
               ),
             ),
@@ -42,7 +43,7 @@ class WxMineStateSetPage extends StatelessWidget {
                           color: Colors.white,
                           fontFamily: 'SourceHanSans')),
                   const SizedBox(width: 8),
-                  Image.asset(RImg.iconMineStateArrows,
+                  SecureImage.asset(RImg.iconMineStateArrows,
                       width: 6, height: 11, fit: BoxFit.contain),
                 ],
               ),
@@ -86,7 +87,7 @@ class WxMineStateSetPage extends StatelessWidget {
                 height: 120,
                 decoration: const BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage(RImg.iconMineStateBottomBlackTwo),
+                    image: SecureAssetImage(RImg.iconMineStateBottomBlackTwo),
                     fit: BoxFit.fill,
                   ),
                 ),
@@ -130,7 +131,7 @@ class WxMineStateSetPage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(icon, width: w, height: h, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: w, height: h, fit: BoxFit.contain),
         SizedBox(
           height: label == '位置' ? 3 : 5,
         ),

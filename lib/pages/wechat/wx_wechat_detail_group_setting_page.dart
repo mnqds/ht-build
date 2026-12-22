@@ -4,6 +4,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「群聊详情」页（对应 wei_act_wechat_detail_group_setting.xml）
 class WxWechatDetailGroupSettingPage extends StatelessWidget {
@@ -71,7 +72,7 @@ class WxWechatDetailGroupSettingPage extends StatelessWidget {
                 height: 30,
                 margin: const EdgeInsets.only(left: 10),
                 padding: const EdgeInsets.all(5),
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -93,7 +94,7 @@ class WxWechatDetailGroupSettingPage extends StatelessWidget {
               alignment: Alignment.center,
               decoration: const BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage(RImg.iconButtonBgYellow),
+                  image: SecureAssetImage(RImg.iconButtonBgYellow),
                   fit: BoxFit.fill,
                 ),
               ),
@@ -129,7 +130,7 @@ class WxWechatDetailGroupSettingPage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(icon, width: 40, height: 40, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 40, height: 40, fit: BoxFit.contain),
         Padding(
           padding: const EdgeInsets.only(top: 6),
           child: Text(label,
@@ -216,7 +217,7 @@ class WxWechatDetailGroupSettingPage extends StatelessWidget {
           if (showArrow)
             Padding(
               padding: const EdgeInsets.only(right: 13),
-              child: Image.asset(RImg.iconArrawRight,
+              child: SecureImage.asset(RImg.iconArrawRight,
                   width: 6, height: 12, fit: BoxFit.contain),
             ),
         ],

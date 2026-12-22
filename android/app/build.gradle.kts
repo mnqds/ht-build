@@ -45,12 +45,19 @@ android {
     }
 
     signingConfigs {
+        // 口令不入库：优先环境变量（KEYSTORE_PASS / KEYSTORE_ALIAS / KEYSTORE_KEY_PASS），
+        // 其次本地 android/key.properties（已 gitignore）
+        val kp = java.util.Properties()
+        val kpFile = rootProject.file("key.properties")
+        if (kpFile.exists()) kpFile.inputStream().use { kp.load(it) }
+        fun secret(key: String, env: String): String =
+            System.getenv(env) ?: kp.getProperty(key) ?: ""
         // keystore 放在项目内，避免写入 Android SDK 目录被拒绝
         create("local") {
             storeFile = file("../keystore/local.jks")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
+            storePassword = secret("storePassword", "KEYSTORE_PASS")
+            keyAlias = secret("keyAlias", "KEYSTORE_ALIAS")
+            keyPassword = secret("keyPassword", "KEYSTORE_KEY_PASS")
         }
     }
 

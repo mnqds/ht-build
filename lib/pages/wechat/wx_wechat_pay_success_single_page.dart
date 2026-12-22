@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-支付成功（对标 wei_act_wechat_pay_success_single.xml）
 class WxWechatPaySuccessSinglePage extends StatelessWidget {
@@ -19,7 +20,7 @@ class WxWechatPaySuccessSinglePage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset(RImg.iconWechatPaySucceed,
+                SecureImage.asset(RImg.iconWechatPaySucceed,
                     width: 20, height: 20, fit: BoxFit.contain),
                 const SizedBox(width: 9),
                 const Text('支付成功',
@@ -32,7 +33,7 @@ class WxWechatPaySuccessSinglePage extends StatelessWidget {
             ),
             const SizedBox(height: 80),
             Center(
-              child: Image.asset(RImg.iconMainLoginDefaultImage,
+              child: SecureImage.asset(RImg.iconMainLoginDefaultImage,
                   width: 50, height: 50, fit: BoxFit.cover),
             ),
             const SizedBox(height: 15),
@@ -48,7 +49,7 @@ class WxWechatPaySuccessSinglePage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Image.asset(RImg.iconMoneySymbol,
+                SecureImage.asset(RImg.iconMoneySymbol,
                     width: 25, height: 47, fit: BoxFit.contain),
                 Padding(
                   padding: EdgeInsets.only(top: 2),

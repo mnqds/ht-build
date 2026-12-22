@@ -10,6 +10,7 @@ import '../../models/chat.dart';
 import '../../res/colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 好友状态设置页（严格对标 wei_act_add_friend_state.xml + AddFriendStateActivity：
 /// 5 列状态网格 28 项 / 说点什么 100dp / 添加位置 / 相册背景图 / 保存校验）
@@ -131,7 +132,7 @@ class _WxFriendStatePageState extends State<WxFriendStatePage> {
                   width: 36,
                   height: 36,
                   padding: const EdgeInsets.all(5),
-                  child: Image.asset(RImg.iconStateLeft, fit: BoxFit.contain),
+                  child: SecureImage.asset(RImg.iconStateLeft, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -158,7 +159,7 @@ class _WxFriendStatePageState extends State<WxFriendStatePage> {
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(
                     image: DecorationImage(
-                      image: AssetImage(RImg.iconButtonBgYellow),
+                      image: SecureAssetImage(RImg.iconButtonBgYellow),
                       fit: BoxFit.fill,
                     ),
                   ),
@@ -211,7 +212,7 @@ class _WxFriendStatePageState extends State<WxFriendStatePage> {
                     color: selected ? const Color(0xFFD1D1D1) : Colors.transparent,
                     borderRadius: BorderRadius.circular(5),
                   ),
-                  child: Image.asset(kStateEmojiAssets[emojiPos],
+                  child: SecureImage.asset(kStateEmojiAssets[emojiPos],
                       width: 39, height: 39, fit: BoxFit.contain),
                 ),
                 const SizedBox(height: 2),
@@ -277,7 +278,7 @@ class _WxFriendStatePageState extends State<WxFriendStatePage> {
       ),
       child: Row(
         children: [
-          Image.asset(RImg.iconLocationState,
+          SecureImage.asset(RImg.iconLocationState,
               width: 17, height: 21, fit: BoxFit.contain),
           const SizedBox(width: 18),
           Expanded(
@@ -315,7 +316,7 @@ class _WxFriendStatePageState extends State<WxFriendStatePage> {
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: _pickPhoto,
-            child: Image.asset(RImg.iconPhotographState,
+            child: SecureImage.asset(RImg.iconPhotographState,
                 width: 22, height: 18, fit: BoxFit.contain),
           ),
           const SizedBox(width: 20),

@@ -9,12 +9,13 @@ import '../../res/fonts.dart';
 import '../../res/r_img.dart';
 import '../../res/app_transitions.dart';
 import '../../res/motion.dart';
+import '../../res/secure_assets.dart';
 
 /// 头像图片：内置 asset 或相册选择的本地文件路径均支持
-Image avatarImage(String path,
+Widget avatarImage(String path,
     {double? width, double? height, BoxFit fit = BoxFit.cover}) {
   if (path.startsWith('assets/')) {
-    return Image.asset(path, width: width, height: height, fit: fit);
+    return SecureImage.asset(path, width: width, height: height, fit: fit);
   }
   return Image.file(File(path), width: width, height: height, fit: fit);
 }
@@ -360,7 +361,7 @@ class WxNavBar extends StatelessWidget {
                         height: height,
                         padding: const EdgeInsets.only(left: 6, right: 14),
                         alignment: Alignment.centerLeft,
-                        child: Image.asset(
+                        child: SecureImage.asset(
                           da(RImg.icBack),
                           height: 18,
                           fit: BoxFit.contain,
@@ -495,7 +496,7 @@ class CellRow extends StatelessWidget {
               children: [
                 SizedBox(width: iconLeft),
                 if (icon != null)
-                  Image.asset(icon!,
+                  SecureImage.asset(icon!,
                       width: iconSize, height: iconSize, fit: BoxFit.contain),
                 SizedBox(width: iconSize == 18 ? 15 : 16),
                 Expanded(
@@ -515,7 +516,7 @@ class CellRow extends StatelessWidget {
                 if (showArrow)
                   Padding(
                     padding: EdgeInsets.only(right: arrowRight),
-                    child: Image.asset(RImg.iconArrawRight,
+                    child: SecureImage.asset(RImg.iconArrawRight,
                         width: 6, height: 12, fit: BoxFit.contain),
                   )
                 else
@@ -602,7 +603,7 @@ class ChatSystemTip extends StatelessWidget {
           ? Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Image.asset(RImg.iconWechatCommonsRedPackage,
+                SecureImage.asset(RImg.iconWechatCommonsRedPackage,
                     width: 16, height: 16, fit: BoxFit.contain),
                 const SizedBox(width: 6),
                 Flexible(child: _tipText()),
@@ -803,7 +804,7 @@ class AppTitleBar extends StatelessWidget {
                       width: 44,
                       height: 44,
                       child: Center(
-                        child: Image.asset(
+                        child: SecureImage.asset(
                           backIcon ??
                               (backWhite
                                   ? RImg.iconBackWhite
@@ -826,7 +827,7 @@ class AppTitleBar extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 15, vertical: 8),
                         child: rightIcon != null
-                            ? Image.asset(rightIcon!,
+                            ? SecureImage.asset(rightIcon!,
                                 width: 22, height: 22, fit: BoxFit.contain)
                             : Text(
                                 rightText!,

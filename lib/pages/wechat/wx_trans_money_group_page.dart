@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../res/dark_colors.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「群转账」页（wei_act_create_trans_money_group.xml）
 class WxTransMoneyGroupPage extends StatelessWidget {
@@ -42,7 +43,7 @@ class WxTransMoneyGroupPage extends StatelessWidget {
                 onTap: () => Navigator.maybePop(context),
                 child: Padding(
                   padding: const EdgeInsets.all(13),
-                  child: Image.asset(RImg.iconBackMomentsBlack,
+                  child: SecureImage.asset(RImg.iconBackMomentsBlack,
                       width: 20, height: 20, fit: BoxFit.contain),
                 ),
               ),
@@ -150,7 +151,7 @@ class WxTransMoneyGroupPage extends StatelessWidget {
             onTap: () => _toast(context, '选择其他'),
             child: Column(
               children: [
-                Image.asset(RImg.iconAlipayAddImage,
+                SecureImage.asset(RImg.iconAlipayAddImage,
                     width: 50, height: 50, fit: BoxFit.contain),
                 Text('选择其他',
                     style: TextStyle(
@@ -186,7 +187,7 @@ class WxTransMoneyGroupPage extends StatelessWidget {
             onTap: () => _toast(context, '接收人'),
             child: Column(
               children: [
-                Image.asset(RImg.iconAlipayAddImage,
+                SecureImage.asset(RImg.iconAlipayAddImage,
                     width: 50, height: 50, fit: BoxFit.contain),
                 Text('接收人',
                     style: TextStyle(

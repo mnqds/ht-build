@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../alipay/zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 const _pageBg = Color(0xFFF5F6F8);
 const _ink = Color(0xFF171717);
@@ -36,7 +37,7 @@ class OuterAboutPage extends StatelessWidget {
           Center(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: Image.asset('assets/img/huantu_logo.png',
+              child: SecureImage.asset('assets/img/huantu_logo.png',
                   width: 44, height: 44),
             ),
           ),
@@ -80,7 +81,7 @@ class OuterAboutPage extends StatelessWidget {
                         color: _ink,
                         fontFamily: 'SourceHanSans')),
               ),
-              Image.asset(RImg.saiSetChevron, width: 6, height: 11),
+              SecureImage.asset(RImg.saiSetChevron, width: 6, height: 11),
               const SizedBox(width: 12),
             ],
           ),
@@ -194,7 +195,7 @@ class _OuterBackupPageState extends State<OuterBackupPage> {
                             color: _ink,
                             fontFamily: 'SourceHanSans')),
                   ),
-                  Image.asset(RImg.saiSetChevron, width: 6, height: 11),
+                  SecureImage.asset(RImg.saiSetChevron, width: 6, height: 11),
                 ],
               ),
             ),
@@ -299,7 +300,7 @@ Widget _page(BuildContext context,
                         child: Center(
                           child: Transform.rotate(
                             angle: 3.141592653589793,
-                            child: Image.asset(RImg.saiSetChevron,
+                            child: SecureImage.asset(RImg.saiSetChevron,
                                 width: 9, height: 15, color: _ink),
                           ),
                         ),

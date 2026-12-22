@@ -3,6 +3,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-支付（关怀版，对标 wei_act_wechat_pay_care.xml）
 class WxPayCarePage extends StatelessWidget {
@@ -57,7 +58,7 @@ class WxPayCarePage extends StatelessWidget {
                       width: 32,
                       height: 35,
                       padding: const EdgeInsets.all(9),
-                      child: Image.asset(da(RImg.icBack),
+                      child: SecureImage.asset(da(RImg.icBack),
                           width: 14, height: 17, fit: BoxFit.contain),
                     ),
                   ),
@@ -70,12 +71,12 @@ class WxPayCarePage extends StatelessWidget {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(right: 42),
-                        child: Image.asset(da(RImg.iconSearch),
+                        child: SecureImage.asset(da(RImg.iconSearch),
                             width: 20, height: 20, fit: BoxFit.contain),
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 13),
-                        child: Image.asset(RImg.setting,
+                        child: SecureImage.asset(RImg.setting,
                             width: 24, height: 24, fit: BoxFit.contain),
                       ),
                     ],
@@ -97,7 +98,7 @@ class WxPayCarePage extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 13, 12, 0),
-            child: Image.asset(RImg.icInputPayTwo,
+            child: SecureImage.asset(RImg.icInputPayTwo,
                 width: 29, height: 29, fit: BoxFit.contain),
           ),
           Container(

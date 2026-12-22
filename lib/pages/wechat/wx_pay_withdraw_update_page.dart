@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-提现编辑（对标 wei_act_wechat_pay_withdraw_update.xml）
 class WxPayWithdrawUpdatePage extends StatelessWidget {
@@ -71,7 +72,7 @@ class WxPayWithdrawUpdatePage extends StatelessWidget {
                   color: dc(0xFF000000),
                   fontFamily: 'SourceHanSans')),
           const SizedBox(width: 12),
-          Image.asset(RImg.iconAlipayMineBackBlack,
+          SecureImage.asset(RImg.iconAlipayMineBackBlack,
               width: 7.4, height: 12.9, fit: BoxFit.contain),
         ],
       ),
@@ -97,7 +98,7 @@ class WxPayWithdrawUpdatePage extends StatelessWidget {
                     fontFamily: 'SourceHanSans')),
           ),
           const SizedBox(width: 12),
-          Image.asset(RImg.iconAlipayMineBackBlack,
+          SecureImage.asset(RImg.iconAlipayMineBackBlack,
               width: 7.4, height: 12.9, fit: BoxFit.contain),
         ],
       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 兑换VIP页，对应 home_act_exchange_vip.xml（背景 bg_exchange_vip，edge-to-edge）。
 class ExchangeVipPage extends StatelessWidget {
@@ -15,7 +16,7 @@ class ExchangeVipPage extends StatelessWidget {
         body: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(RImg.bgExchangeVip, fit: BoxFit.fill),
+            SecureImage.asset(RImg.bgExchangeVip, fit: BoxFit.fill),
             Positioned(
               top: MediaQuery.of(context).padding.top + 40,
               left: 10,
@@ -24,7 +25,7 @@ class ExchangeVipPage extends StatelessWidget {
                 onTap: () => Navigator.maybePop(context),
                 child: Padding(
                   padding: const EdgeInsets.all(10),
-                  child: Image.asset(RImg.iconBackWhite,
+                  child: SecureImage.asset(RImg.iconBackWhite,
                       width: 20, height: 20, fit: BoxFit.contain),
                 ),
               ),

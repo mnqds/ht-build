@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 我的 → 证件 页（对照原版 1080×2344：
 /// 证件照片(0) 占位卡 + 户口簿上传提示 + 电子证件（医保码/社保卡/公积金）+
@@ -214,7 +215,7 @@ class _ZfbIdCardsPageState extends State<ZfbIdCardsPage> {
                         width: 40,
                         height: 44,
                         child: Center(
-                          child: Image.asset(RImg.icBack,
+                          child: SecureImage.asset(RImg.icBack,
                               width: 11,
                               height: 20,
                               fit: BoxFit.contain,

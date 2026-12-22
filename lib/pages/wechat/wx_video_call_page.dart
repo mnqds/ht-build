@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_edit_dialog.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「视频通话」页（对应 wei_act_video_call.xml + VideoCallActivity）
 /// 返回 int 类型通话秒数（对标 setResult extra "time"）
@@ -60,12 +61,12 @@ class _WxVideoCallPageState extends State<WxVideoCallPage> {
         body: Stack(
           children: [
             Positioned.fill(
-              child: Image.asset(RImg.iconVideoCallBg, fit: BoxFit.cover),
+              child: SecureImage.asset(RImg.iconVideoCallBg, fit: BoxFit.cover),
             ),
             Positioned(
               top: 40,
               left: 13,
-              child: Image.asset(RImg.icWechatVideocallTopBg,
+              child: SecureImage.asset(RImg.icWechatVideocallTopBg,
                   width: 22, height: 22, fit: BoxFit.contain),
             ),
             Positioned(
@@ -94,7 +95,7 @@ class _WxVideoCallPageState extends State<WxVideoCallPage> {
             ),
             Center(
               child: widget.peerAvatar.isEmpty
-                  ? Image.asset(RImg.iconPlusSign,
+                  ? SecureImage.asset(RImg.iconPlusSign,
                       width: 100, height: 100, fit: BoxFit.contain)
                   : ClipRRect(
                       borderRadius: BorderRadius.circular(8),
@@ -146,17 +147,17 @@ class _WxVideoCallPageState extends State<WxVideoCallPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Image.asset(RImg.icWechatVideocallLeftBg,
+                      SecureImage.asset(RImg.icWechatVideocallLeftBg,
                           width: 26, height: 26, fit: BoxFit.contain),
                       const SizedBox(width: 30),
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: _hangUp,
-                        child: Image.asset(RImg.iconHangUp,
+                        child: SecureImage.asset(RImg.iconHangUp,
                             width: 70, height: 70, fit: BoxFit.contain),
                       ),
                       const SizedBox(width: 30),
-                      Image.asset(RImg.icWechatVideocallRightBg,
+                      SecureImage.asset(RImg.icWechatVideocallRightBg,
                           width: 25, height: 20, fit: BoxFit.contain),
                     ],
                   ),
@@ -176,7 +177,7 @@ class _WxVideoCallPageState extends State<WxVideoCallPage> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(icon, width: 40, height: 40, fit: BoxFit.contain),
+          SecureImage.asset(icon, width: 40, height: 40, fit: BoxFit.contain),
           Padding(
             padding: const EdgeInsets.only(top: 10),
             child: Text(label,

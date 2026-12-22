@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 转到银行卡（zfb_act_trans_bank_card.xml）
 class ZfbTransBankCardPage extends StatelessWidget {
@@ -24,7 +25,7 @@ class ZfbTransBankCardPage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 30),
                 child: Center(
-                  child: Image.asset(RImg.iconBtnNextAli,
+                  child: SecureImage.asset(RImg.iconBtnNextAli,
                       width: 340, height: 49, fit: BoxFit.fill),
                 ),
               ),
@@ -47,7 +48,7 @@ class ZfbTransBankCardPage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.icBack,
+                child: SecureImage.asset(RImg.icBack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -65,7 +66,7 @@ class ZfbTransBankCardPage extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: Padding(
               padding: const EdgeInsets.all(15),
-              child: Image.asset(RImg.iconAliQuestionMark,
+              child: SecureImage.asset(RImg.iconAliQuestionMark,
                   width: 20, height: 20, fit: BoxFit.contain),
             ),
           ),
@@ -110,7 +111,7 @@ class ZfbTransBankCardPage extends StatelessWidget {
           if (icon != null)
             Padding(
               padding: const EdgeInsets.only(right: 27),
-              child: Image.asset(icon, width: 21, height: 21, fit: BoxFit.contain),
+              child: SecureImage.asset(icon, width: 21, height: 21, fit: BoxFit.contain),
             ),
         ],
       ),
@@ -133,7 +134,7 @@ class ZfbTransBankCardPage extends StatelessWidget {
           const SizedBox(width: 12),
           Padding(
             padding: const EdgeInsets.only(right: 27),
-            child: Image.asset(RImg.iconAlipayMineBackBlack,
+            child: SecureImage.asset(RImg.iconAlipayMineBackBlack,
                 width: 7.38, height: 12.89, fit: BoxFit.contain),
           ),
         ],

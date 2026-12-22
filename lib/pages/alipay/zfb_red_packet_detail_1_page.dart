@@ -5,6 +5,7 @@ import '../../models/chat.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 红包详情1（zfb_act_red_packet_detail_1.xml + ZfbRedPackageDetail1Activity）
 /// 本人发出的红包：顶部发送者信息 + 领取记录行 + 红包编号。
@@ -114,7 +115,7 @@ class ZfbRedPacketDetail1Page extends StatelessWidget {
       height: 170 + extraTop,
       child: Stack(
         children: [
-          Image.asset(RImg.iconAliRedPackageTop,
+          SecureImage.asset(RImg.iconAliRedPackageTop,
               width: double.infinity, height: 138 + extraTop, fit: BoxFit.fill),
           Positioned(
             top: extraTop,
@@ -136,7 +137,7 @@ class ZfbRedPacketDetail1Page extends StatelessWidget {
               child: SizedBox(
                 width: double.infinity,
                 height: 29,
-                child: Image.asset(RImg.iconAliRedPackageClose,
+                child: SecureImage.asset(RImg.iconAliRedPackageClose,
                     fit: BoxFit.fill),
               ),
             ),

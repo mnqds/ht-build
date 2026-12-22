@@ -12,6 +12,7 @@ import '../../widgets/common/ui.dart';
 import '../../widgets/pay_verify_sheet.dart';
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 发红包（zfb_act_chat_red_packet_create.xml + ZfbChatRedPacketCreateActivity）
 /// 页面展示的是【接收者】：默认显示对方，点头像切给自己，发送时镜像。
@@ -302,7 +303,7 @@ class _ZfbChatRedPacketCreatePageState
                 height: 35,
                 child: Padding(
                   padding: const EdgeInsets.all(10),
-                  child: Image.asset(RImg.icAlipayLeftArrow,
+                  child: SecureImage.asset(RImg.icAlipayLeftArrow,
                       width: 10, height: 15, fit: BoxFit.contain),
                 ),
               ),
@@ -403,7 +404,7 @@ class _ZfbChatRedPacketCreatePageState
             ),
           ),
           const SizedBox(width: 16),
-          Image.asset(RImg.iconAlipayRedPackageCreateEditBg,
+          SecureImage.asset(RImg.iconAlipayRedPackageCreateEditBg,
               width: 20, height: 20, fit: BoxFit.contain),
         ],
       ),
@@ -437,7 +438,7 @@ class _ZfbChatRedPacketCreatePageState
                   width: 36, height: 55, fit: BoxFit.cover),
             ),
             const SizedBox(width: 6),
-            Image.asset(RImg.iconAlipayRedPackageCreateRightBg,
+            SecureImage.asset(RImg.iconAlipayRedPackageCreateRightBg,
                 width: 9, height: 9, fit: BoxFit.contain),
             const SizedBox(width: 17),
           ],
@@ -560,7 +561,7 @@ class _RedPacketCoverPickerPage extends StatelessWidget {
                       height: 50,
                       child: Padding(
                         padding: const EdgeInsets.all(10),
-                        child: Image.asset(RImg.icBack, fit: BoxFit.contain),
+                        child: SecureImage.asset(RImg.icBack, fit: BoxFit.contain),
                       ),
                     ),
                   ),

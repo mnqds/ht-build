@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 黑金支付宝首页 → 借呗（原版标题「信用贷」）
 class ZfbCreditLoanPage extends StatefulWidget {
@@ -377,7 +378,7 @@ class _ZfbCreditLoanPageState extends State<ZfbCreditLoanPage> {
             behavior: HitTestBehavior.opaque,
             onTap: () => Navigator.maybePop(context),
             child: Center(
-              child: Image.asset(
+              child: SecureImage.asset(
                 RImg.aliJiebeiBackDark,
                 width: 17 * u,
                 height: 17 * u,
@@ -408,14 +409,14 @@ class _ZfbCreditLoanPageState extends State<ZfbCreditLoanPage> {
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => showAppToast(context, '模拟页面'),
-                child: Image.asset(RImg.aliJiebeiKefu,
+                child: SecureImage.asset(RImg.aliJiebeiKefu,
                     width: 27.5 * u, height: 27.5 * u, fit: BoxFit.contain),
               ),
               SizedBox(width: 8.5 * u),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => showAppToast(context, '模拟页面'),
-                child: Image.asset(RImg.aliJiebeiYonghu,
+                child: SecureImage.asset(RImg.aliJiebeiYonghu,
                     width: 27.5 * u, height: 27.5 * u, fit: BoxFit.contain),
               ),
             ],
@@ -500,6 +501,7 @@ class _ZfbCreditLoanPageState extends State<ZfbCreditLoanPage> {
                   ),
                   SizedBox(width: 2.6 * u),
                   SvgPicture.asset(RImg.aliJiebeiInfoSvg,
+                      bundle: SecureAssets.bundle,
                       width: 10.8 * u, height: 10.8 * u),
                 ],
               ),

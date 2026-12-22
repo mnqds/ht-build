@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../widgets/common/ui.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信支付到账通知条（原版实测：左右 15dp、顶 24dp、高 55dp、圆角 12 #F5F5F5，
 /// 绿色圆角图标 38dp + 白色气泡绿勾，标题「微信支付」17sp #111、副标题「已支付¥xx」13sp #888）
@@ -67,7 +68,7 @@ class _WxWechatPayToastState extends State<WxWechatPayToast> {
                   ),
                   alignment: Alignment.center,
                   // 原版图标：绿色圆角方块 + 白色气泡绿勾（由原包 payment-service 反色生成）
-                  child: Image.asset(RImg.wxPayIcon,
+                  child: SecureImage.asset(RImg.wxPayIcon,
                       width: 23, height: 23, fit: BoxFit.contain),
                 ),
                 const SizedBox(width: 9),
@@ -149,7 +150,7 @@ class WxTransMoneySuccessPage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image(
-                image: AssetImage('assets/img/icon_wechat_pay_succeed.webp'),
+                image: SecureAssetImage('assets/img/icon_wechat_pay_succeed.webp'),
                 width: 18,
                 height: 18),
             SizedBox(width: 3),

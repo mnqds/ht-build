@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-添加支出（对标 wei_act_bill_month_ranking_list_create.xml）
 class WxBillMonthRankingListCreatePage extends StatelessWidget {
@@ -25,7 +26,7 @@ class WxBillMonthRankingListCreatePage extends StatelessWidget {
                   width: 44,
                   height: 44,
                   alignment: Alignment.center,
-                  child: Image.asset(RImg.iconWechatClose,
+                  child: SecureImage.asset(RImg.iconWechatClose,
                       width: 20, height: 20, fit: BoxFit.contain),
                 ),
               ),
@@ -91,7 +92,7 @@ class WxBillMonthRankingListCreatePage extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 2),
-              Image.asset(RImg.iconAlipayMineBackBlack,
+              SecureImage.asset(RImg.iconAlipayMineBackBlack,
                   width: 7.4, height: 12.9, fit: BoxFit.contain),
               const SizedBox(width: 12),
             ],
@@ -121,7 +122,7 @@ class WxBillMonthRankingListCreatePage extends StatelessWidget {
                         color: dc(0xFFB2B2B2),
                         fontFamily: 'SourceHanSans')),
               const SizedBox(width: 32),
-              Image.asset(RImg.iconAlipayMineBackBlack,
+              SecureImage.asset(RImg.iconAlipayMineBackBlack,
                   width: 7.4, height: 12.9, fit: BoxFit.contain),
               const SizedBox(width: 12),
             ],

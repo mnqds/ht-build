@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 提现成功（zfb_act_balance_withdraw_success.xml）
 class ZfbBalanceWithdrawSuccessPage extends StatelessWidget {
@@ -40,7 +41,7 @@ class ZfbBalanceWithdrawSuccessPage extends StatelessWidget {
                 children: [
                   // 图标 marginTop 85（从屏幕顶）
                   SizedBox(height: 85 + extraTop),
-                  Image.asset(RImg.iconAliSuccessfulPay,
+                  SecureImage.asset(RImg.iconAliSuccessfulPay,
                       width: 21, height: 21, fit: BoxFit.contain),
                   const SizedBox(height: 10),
                   const Text('提现成功',
@@ -55,7 +56,7 @@ class ZfbBalanceWithdrawSuccessPage extends StatelessWidget {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(top: 6),
-                        child: Image.asset(RImg.iconAliMoneySymbol,
+                        child: SecureImage.asset(RImg.iconAliMoneySymbol,
                             width: 18, height: 26, fit: BoxFit.contain),
                       ),
                       const SizedBox(width: 4), // 图 marginEnd2 + 字 marginStart2
@@ -75,7 +76,7 @@ class ZfbBalanceWithdrawSuccessPage extends StatelessWidget {
                   _row('服务费', '¥$fee'),
                   const SizedBox(height: 14),
                   // 底部整图（含进度卡片+红包广告）：满宽 183dp fitXY
-                  Image.asset(RImg.iconAliSuccessWithdrawBg,
+                  SecureImage.asset(RImg.iconAliSuccessWithdrawBg,
                       width: double.infinity,
                       height: 183,
                       fit: BoxFit.fill),

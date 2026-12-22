@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-添加支出（对标 wei_act_bill_month_ranking_list_create.xml）
 class WxBillMonthRankingCreatePage extends StatelessWidget {
@@ -99,7 +100,7 @@ class WxBillMonthRankingCreatePage extends StatelessWidget {
               if (trailing != null) trailing,
               Padding(
                 padding: const EdgeInsets.only(right: 12),
-                child: Image.asset(RImg.iconAlipayMineBackBlack,
+                child: SecureImage.asset(RImg.iconAlipayMineBackBlack,
                     width: 7.38, height: 12.89, fit: BoxFit.contain),
               ),
             ],

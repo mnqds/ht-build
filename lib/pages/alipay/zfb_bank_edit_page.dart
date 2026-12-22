@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../data/wx_bank_list.dart';
 import '../../data/zfb_theme_store.dart';
+import '../../res/secure_assets.dart';
 
 /// 原IPA「添加银行」页（仅iOS端，从支付密码弹窗银行卡行进入）：
 /// 导航（取消/添加银行/完成）+ 表单两行（银行名称/银行卡后四位）
@@ -75,7 +76,7 @@ class _ZfbBankEditPageState extends State<ZfbBankEditPage> {
         height: 44,
         child: Row(children: [
           const SizedBox(width: 15),
-          Image.asset(logo, width: 24, height: 24, fit: BoxFit.contain),
+          SecureImage.asset(logo, width: 24, height: 24, fit: BoxFit.contain),
           const SizedBox(width: 12),
           Expanded(
             child: Text(name,

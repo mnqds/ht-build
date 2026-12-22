@@ -11,6 +11,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart';
 import 'wx_bank_cards_page.dart';
+import '../../res/secure_assets.dart';
 
 const int _kGreen = 0xFF07C160;
 const int _kGreenActive = 0xFF07B957;
@@ -335,7 +336,7 @@ class _WxRwPageState extends State<_WxRwPage>
                                 width: 60,
                                 alignment: Alignment.centerLeft,
                                 padding: const EdgeInsets.only(left: 13.5),
-                                child: Image.asset(RImg.wxPayClose,
+                                child: SecureImage.asset(RImg.wxPayClose,
                                     width: 33, height: 33, fit: BoxFit.contain),
                               ),
                             ),
@@ -528,7 +529,7 @@ class _WxRwPageState extends State<_WxRwPage>
         ),
         child: Row(
           children: [
-            Image.asset(_bank.logo,
+            SecureImage.asset(_bank.logo,
                 width: 21, height: 21, fit: BoxFit.contain),
             const SizedBox(width: 7.5),
             Text(_bank.pillLabel,
@@ -599,7 +600,7 @@ class _WxRwPageState extends State<_WxRwPage>
           width: 70,
           height: 70,
           alignment: Alignment.center,
-          child: Image.asset(RImg.wxPaymethodLqt,
+          child: SecureImage.asset(RImg.wxPaymethodLqt,
               width: 62, height: 62, fit: BoxFit.contain),
         ),
       ),
@@ -772,7 +773,7 @@ class _WxRwPageState extends State<_WxRwPage>
             ),
             alignment: Alignment.center,
             child: label == 'del'
-                ? Image.asset('assets/img/keypad_delete_outline.png',
+                ? SecureImage.asset('assets/img/keypad_delete_outline.png',
                     width: 22, height: 16.5, fit: BoxFit.contain)
                 : Transform.translate(
                     offset: _isRc ? const Offset(0, 1.3) : Offset.zero,
@@ -906,7 +907,7 @@ class _PayPasswordPanelState extends State<_PayPasswordPanel> {
                     widget.onClose();
                   },
                   child: Center(
-                    child: Image.asset(RImg.wxPayClose,
+                    child: SecureImage.asset(RImg.wxPayClose,
                         width: 33, height: 33, fit: BoxFit.contain),
                   ),
                 ),
@@ -1085,7 +1086,7 @@ class _PayPasswordPanelState extends State<_PayPasswordPanel> {
               child: Container(
                 color: dc(0xFFF0F0F0),
                 alignment: Alignment.center,
-                child: Image.asset('assets/img/keypad_delete_outline.png',
+                child: SecureImage.asset('assets/img/keypad_delete_outline.png',
                     width: 22, height: 16.5, fit: BoxFit.contain),
               ),
             ),

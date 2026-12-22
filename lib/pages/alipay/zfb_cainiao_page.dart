@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 菜鸟（ali-cainiao）子页面。
 ///
@@ -82,7 +83,7 @@ class ZfbCainiaoPage extends StatelessWidget {
       );
 
   Widget _img(String asset, double w, double h, double u, {BoxFit fit = BoxFit.fill}) =>
-      Image.asset(asset, width: w * u, height: h * u, fit: fit);
+      SecureImage.asset(asset, width: w * u, height: h * u, fit: fit);
 
   Widget _tap(VoidCallback onTap, Widget child) => GestureDetector(
         behavior: HitTestBehavior.opaque,

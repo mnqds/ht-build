@@ -27,6 +27,7 @@ import 'zfb_scale.dart';
 import 'zfb_trans_money_detail_page.dart';
 import 'zfb_trans_money_quick_page.dart';
 import 'tabs/zfb_black_messages_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 聊天详情（zfb_act_chat_detail.xml + ZfbChatDetailActivity）
 class ZfbChatDetailPage extends StatefulWidget {
@@ -170,7 +171,7 @@ List<InlineSpan> _aliEmojiSpans(String text, {double imageSize = 22}) {
       flush();
       spans.add(WidgetSpan(
         alignment: PlaceholderAlignment.middle,
-        child: Image.asset(_aliEmojiAsset(index),
+        child: SecureImage.asset(_aliEmojiAsset(index),
             width: imageSize, height: imageSize, fit: BoxFit.contain),
       ));
     } else {
@@ -460,7 +461,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 child: Padding(
                   padding: const EdgeInsets.all(12),
                   child:
-                      Image.asset(RImg.icAlipayLeftArrow, fit: BoxFit.contain),
+                      SecureImage.asset(RImg.icAlipayLeftArrow, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -503,7 +504,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 height: 30,
                 child: Padding(
                   padding: const EdgeInsets.all(4),
-                  child: Image.asset(
+                  child: SecureImage.asset(
                       widget.black
                           ? 'assets/img/zfb_chat_top_transfer.png'
                           : RImg.iconAlipayChatBills,
@@ -525,7 +526,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 child: Padding(
                   padding: const EdgeInsets.all(5),
                   child:
-                      Image.asset(RImg.bgAlipayChatPoint, fit: BoxFit.contain),
+                      SecureImage.asset(RImg.bgAlipayChatPoint, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -671,7 +672,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset(RImg.iconRedPackageAlipaySamll,
+              SecureImage.asset(RImg.iconRedPackageAlipaySamll,
                   width: 13, height: 16, fit: BoxFit.contain),
               const SizedBox(width: 3),
               Text(m.text,
@@ -792,7 +793,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
       height: 36,
       alignment: self ? Alignment.centerRight : Alignment.centerLeft,
       padding: EdgeInsets.only(left: self ? 0 : 12, right: self ? 12 : 0),
-      child: Image.asset(
+      child: SecureImage.asset(
           self ? RImg.iconAlipayVoiceMyself : RImg.iconAlipayVoiceOpponent,
           width: 13,
           height: 17,
@@ -931,7 +932,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
         height: 186 * s,
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(RImg.iconAlipayTransMoneyBgOpponent2Bg),
+            image: SecureAssetImage(RImg.iconAlipayTransMoneyBgOpponent2Bg),
             fit: BoxFit.fill,
           ),
         ),
@@ -1003,7 +1004,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
         child: Stack(
           children: [
             Positioned.fill(
-              child: Image.asset(RImg.iconAlipayTransMoneyBgFixed,
+              child: SecureImage.asset(RImg.iconAlipayTransMoneyBgFixed,
                   fit: BoxFit.fill),
             ),
             Positioned(
@@ -1051,13 +1052,13 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 const SizedBox(height: 6),
                 Row(
                   children: [
-                    Image.asset(RImg.iconAlipayTransQuickReplyBg1,
+                    SecureImage.asset(RImg.iconAlipayTransQuickReplyBg1,
                         width: 68, height: 65, fit: BoxFit.contain),
                     const SizedBox(width: 12),
-                    Image.asset(RImg.iconAlipayTransQuickReplyBg2,
+                    SecureImage.asset(RImg.iconAlipayTransQuickReplyBg2,
                         width: 68, height: 65, fit: BoxFit.contain),
                     const SizedBox(width: 12),
-                    Image.asset(RImg.iconAlipayTransQuickReplyBg3,
+                    SecureImage.asset(RImg.iconAlipayTransQuickReplyBg3,
                         width: 68, height: 65, fit: BoxFit.contain),
                   ],
                 ),
@@ -1091,7 +1092,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
             Positioned.fill(
               child: ClipRRect(
                 borderRadius: radius,
-                child: Image.asset(RImg.iconAlipayRedPackageBg2,
+                child: SecureImage.asset(RImg.iconAlipayRedPackageBg2,
                     fit: BoxFit.fill),
               ),
             ),
@@ -1222,7 +1223,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
         height: 96.33,
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(RImg.iconAlipayPaymentReceiveBg),
+            image: SecureAssetImage(RImg.iconAlipayPaymentReceiveBg),
             fit: BoxFit.fill,
           ),
         ),
@@ -1422,7 +1423,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
           SizedBox(width: ios ? 10 : 8),
           GestureDetector(
             onTap: () {},
-            child: Image.asset(RImg.iconAlipayChattingsMoreBoard0,
+            child: SecureImage.asset(RImg.iconAlipayChattingsMoreBoard0,
                 width: 26.56, height: 26.56, fit: BoxFit.contain),
           ),
           const SizedBox(width: 10),
@@ -1467,7 +1468,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                   _panel = _panel == _Panel.emoji ? _Panel.none : _Panel.emoji);
               _scrollToBottom();
             },
-            child: Image.asset(RImg.iconAlipayChattingsMoreBoard1,
+            child: SecureImage.asset(RImg.iconAlipayChattingsMoreBoard1,
                 width: 26, height: 26, fit: BoxFit.fill),
           ),
           // img_faces marginEnd dp_4
@@ -1502,7 +1503,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                     child: SizedBox(
                       width: 26,
                       height: 26,
-                      child: Image.asset(RImg.iconAlipayChattingsMoreBoard3,
+                      child: SecureImage.asset(RImg.iconAlipayChattingsMoreBoard3,
                           fit: BoxFit.contain),
                     ),
                   ),
@@ -1542,7 +1543,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
           children: [
             GestureDetector(
               onTap: () => showAppToast(context, '语音（模拟）'),
-              child: Image.asset('assets/img/zfb_chat_voice.png',
+              child: SecureImage.asset('assets/img/zfb_chat_voice.png',
                   width: 22, height: 22, fit: BoxFit.contain),
             ),
             const SizedBox(width: 8),
@@ -1577,7 +1578,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                     _panel == _Panel.emoji ? _Panel.none : _Panel.emoji);
                 _scrollToBottom();
               },
-              child: Image.asset(
+              child: SecureImage.asset(
                   _panel == _Panel.emoji
                       ? 'assets/img/zfb_chat_keyboard.png'
                       : 'assets/img/zfb_chat_emoji.png',
@@ -1603,7 +1604,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                           _panel == _Panel.more ? _Panel.none : _Panel.more);
                       _scrollToBottom();
                     },
-                    child: Image.asset('assets/img/zfb_chat_plus.png',
+                    child: SecureImage.asset('assets/img/zfb_chat_plus.png',
                         width: 28, height: 28, fit: BoxFit.contain),
                   ),
           ],
@@ -1648,7 +1649,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Image.asset(c.$1, width: 14, height: 14, fit: BoxFit.contain),
+                  SecureImage.asset(c.$1, width: 14, height: 14, fit: BoxFit.contain),
                   const SizedBox(width: 4),
                   Text(c.$2,
                       style: const TextStyle(
@@ -1693,7 +1694,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 ),
                 alignment: Alignment.center,
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Image.asset(icon, width: 16, height: 16, fit: BoxFit.contain),
+                  SecureImage.asset(icon, width: 16, height: 16, fit: BoxFit.contain),
                   const SizedBox(width: 4),
                   Text(text,
                       style: const TextStyle(
@@ -1738,7 +1739,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 child: Column(
                   children: [
                     SizedBox(height: ios ? 10 : (widget.black ? 13 : 9)),
-                    Image.asset(it.$1,
+                    SecureImage.asset(it.$1,
                         width: ios ? 22 : (widget.black ? 26 : 24),
                         height: ios ? 22 : (widget.black ? 26 : 24),
                         fit: BoxFit.contain),
@@ -1863,10 +1864,10 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                       borderRadius: BorderRadius.circular(2),
                     ),
                     alignment: Alignment.center,
-                    child: Image.asset(icon,
+                    child: SecureImage.asset(icon,
                         width: 30, height: 30, fit: BoxFit.contain),
                   )
-                : Image.asset(icon, width: 52, height: 52, fit: BoxFit.contain),
+                : SecureImage.asset(icon, width: 52, height: 52, fit: BoxFit.contain),
             const SizedBox(height: 5),
             Text(label,
                 style: const TextStyle(
@@ -2347,7 +2348,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                         SizedBox(
                           width: 48,
                           child: Center(
-                            child: Image.asset('assets/img/ali_emoji/$icon',
+                            child: SecureImage.asset('assets/img/ali_emoji/$icon',
                                 width: 25, height: 25, fit: BoxFit.contain),
                           ),
                         ),
@@ -2385,7 +2386,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                         onTap: () =>
                             isDelete ? deleteEmoji() : insertEmoji(emojiIndex),
                         child: Center(
-                          child: Image.asset(
+                          child: SecureImage.asset(
                             isDelete
                                 ? 'assets/img/ali_emoji/delete.png'
                                 : _aliEmojiAsset(emojiIndex),

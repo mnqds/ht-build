@@ -18,6 +18,7 @@ import '../wechat/wx_moments_page.dart';
 import '../wechat/wx_main_page.dart';
 import '../wechat/wx_xiao_wei_page.dart';
 import 'outer_ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 外层「首页」Tab：品牌渐变头图 + 双场景卡 + 常用功能 + 内容素材。
 class OuterHomeTab extends StatefulWidget {
@@ -527,7 +528,7 @@ class _OuterHomeTabState extends State<OuterHomeTab> {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(5 * k),
-              child: Image.asset(icon, width: 17 * k, height: 17 * k),
+              child: SecureImage.asset(icon, width: 17 * k, height: 17 * k),
             ),
             SizedBox(width: 6 * k),
             Text(

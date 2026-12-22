@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../data/wx_wallet_store.dart';
@@ -14,6 +14,7 @@ import 'wx_identity_information_page.dart';
 import 'wx_wallet_detail_history_page.dart';
 import 'wx_recharge_withdraw_pages.dart';
 import 'wx_wallet_through_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-钱包（原版星图 MuMu 实测 2026-12-19）：
 /// 导航 #EAEAEA 高 71.7，标题 钱包 18sp Medium #191919，右「账单」16sp；
@@ -69,7 +70,7 @@ class WxWalletPage extends StatelessWidget {
                               width: 52,
                               alignment: Alignment.centerLeft,
                               padding: const EdgeInsets.only(left: 16),
-                              child: Image.asset(RImg.wxNavBack,
+                              child: SecureImage.asset(RImg.wxNavBack,
                                   width: 21, height: 21, fit: BoxFit.contain),
                             ),
                           ),
@@ -211,7 +212,7 @@ class WxWalletPage extends StatelessWidget {
               padding: const EdgeInsets.only(left: 15.7, right: 15),
               child: Row(
                 children: [
-                  Image.asset(icon,
+                  SecureImage.asset(icon,
                       width: 20, height: 20, fit: BoxFit.contain),
                   const SizedBox(width: 13),
                   Text(title,
@@ -322,7 +323,7 @@ class _WxChangePageState extends State<WxChangePage> {
                             width: 52,
                             alignment: Alignment.centerLeft,
                             padding: const EdgeInsets.only(left: 16),
-                            child: Image.asset(RImg.wxNavBack,
+                            child: SecureImage.asset(RImg.wxNavBack,
                                 width: 21, height: 21, fit: BoxFit.contain),
                           ),
                         ),

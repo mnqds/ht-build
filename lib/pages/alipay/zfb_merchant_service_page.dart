@@ -7,6 +7,7 @@ import '../../widgets/common/ui.dart';
 import 'zfb_merchant_balance_page.dart';
 import 'zfb_receipt_records_page.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 商家服务（原版 星图自媒体 · 商家收款首页，ali-receipts 资源）
 /// 实测：顶部渐变背景 + 固定头部 78dp + 蓝色收款卡 + 积分/工具/服务/助手/全部服务列表
@@ -295,7 +296,7 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
                   Positioned(
                     left: 0,
                     top: 0,
-                    child: Image.asset(RImg.receiptsAvatarEmpty,
+                    child: SecureImage.asset(RImg.receiptsAvatarEmpty,
                         width: 24.3, height: 24.3, fit: BoxFit.contain),
                   ),
                   Positioned(
@@ -353,7 +354,7 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
               ),
               child: Padding(
                 padding: const EdgeInsets.only(top: 6.5),
-                child: Image.asset(RImg.receiptsEditPen,
+                child: SecureImage.asset(RImg.receiptsEditPen,
                     width: 18.7, height: 19.3, fit: BoxFit.contain),
               ),
             ),
@@ -362,14 +363,14 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
           Positioned(
             left: 285.7,
             top: 9.3,
-            child: Image.asset(RImg.receiptsScan,
+            child: SecureImage.asset(RImg.receiptsScan,
                 width: 22.7, height: 22.7, fit: BoxFit.contain),
           ),
           // 设置
           Positioned(
             left: 320.3,
             top: 8,
-            child: Image.asset(RImg.receiptsGear,
+            child: SecureImage.asset(RImg.receiptsGear,
                 width: 25.3, height: 25.3, fit: BoxFit.contain),
           ),
           // 未完善信息行（可点击修改提示文案）
@@ -435,7 +436,7 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
                   right: -3,
                   width: 134.7,
                   height: 42.7,
-                  child: Image.asset(RImg.receiptsActivityTab,
+                  child: SecureImage.asset(RImg.receiptsActivityTab,
                       fit: BoxFit.fill),
                 ),
                 // 今日收款 + 徽章 + 喇叭
@@ -562,7 +563,7 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
                       child: Center(
                         child: Transform.rotate(
                           angle: _collapsed ? 3.1415926 : 0,
-                          child: Image.asset(RImg.receiptsChevronUp,
+                          child: SecureImage.asset(RImg.receiptsChevronUp,
                               width: 13, height: 9, fit: BoxFit.contain),
                         ),
                       ),
@@ -644,7 +645,7 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
       ),
       child: Row(
         children: [
-          Image.asset(RImg.receiptsShieldBadge,
+          SecureImage.asset(RImg.receiptsShieldBadge,
               width: 11, height: 12.5, fit: BoxFit.contain),
           const SizedBox(width: 2.7),
           const Text('尊享保障中',
@@ -666,7 +667,7 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
       decoration: const BoxDecoration(
           color: Color(0x1FFFFFFF), shape: BoxShape.circle),
       alignment: Alignment.center,
-      child: Image.asset(RImg.receiptsSpeaker,
+      child: SecureImage.asset(RImg.receiptsSpeaker,
           width: 13, height: 11, fit: BoxFit.contain),
     );
   }
@@ -938,7 +939,7 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
   Widget _pointItem(String icon, String label) {
     return Column(
       children: [
-        Image.asset(icon, width: 40, height: 40, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 40, height: 40, fit: BoxFit.contain),
         const SizedBox(height: 0),
         Text(label,
             style: const TextStyle(
@@ -1034,7 +1035,7 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
                   ),
                   child: Row(
                     children: [
-                      Image.asset(RImg.receiptsServiceAvatar,
+                      SecureImage.asset(RImg.receiptsServiceAvatar,
                           width: 30.7, height: 30.7, fit: BoxFit.contain),
                       const SizedBox(width: 5),
                       const Text('查询物流地址',
@@ -1090,7 +1091,7 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
       width: 68.8,
       child: Column(
         children: [
-          Image.asset(icon, width: 43, height: 43, fit: BoxFit.contain),
+          SecureImage.asset(icon, width: 43, height: 43, fit: BoxFit.contain),
           const SizedBox(height: 1),
           Text(label,
               softWrap: false,
@@ -1238,7 +1239,7 @@ class _ZfbMerchantServicePageState extends State<ZfbMerchantServicePage> {
                   SizedBox(
                     width: 45.3,
                     height: 45.3,
-                    child: Image.asset(rows[i].icon, fit: BoxFit.contain),
+                    child: SecureImage.asset(rows[i].icon, fit: BoxFit.contain),
                   ),
                   const SizedBox(width: 7.7),
                   Text(rows[i].title,

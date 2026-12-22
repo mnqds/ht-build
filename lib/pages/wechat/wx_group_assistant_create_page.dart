@@ -4,6 +4,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「新建群发」页（对应 wei_act_group_assistant_create.xml）
 class WxGroupAssistantCreatePage extends StatelessWidget {
@@ -55,7 +56,7 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
                 height: 35,
                 margin: const EdgeInsets.only(left: 5),
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 15, height: 15, fit: BoxFit.contain),
               ),
             ),
@@ -147,7 +148,7 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset(RImg.icPeopleAdd,
+              SecureImage.asset(RImg.icPeopleAdd,
                   width: 40, height: 40, fit: BoxFit.contain),
               Padding(
                 padding: EdgeInsets.only(top: 6),
@@ -243,7 +244,7 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
                   color: dc(0xFF7C7C7C),
                   fontFamily: 'SourceHanSans')),
           const SizedBox(width: 4),
-          Image.asset(RImg.iconArrawRight,
+          SecureImage.asset(RImg.iconArrawRight,
               width: 6, height: 12, fit: BoxFit.contain),
         ],
       ),
@@ -295,7 +296,7 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(icon, width: 30, height: 30, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 30, height: 30, fit: BoxFit.contain),
         Padding(
           padding: const EdgeInsets.only(top: 4),
           child: Text(label,

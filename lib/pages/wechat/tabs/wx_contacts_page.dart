@@ -18,6 +18,7 @@ import '../wx_friend_profile_page.dart';
 import '../wx_pay_qrcode_page.dart';
 import '../wx_pay_sub_pages.dart';
 import '../wx_search_page.dart';
+import '../../../res/secure_assets.dart';
 
 /// 通讯录（原版星图 MuMu 实测 2026-12-19，逐像素量取）：
 /// - 顶部：状态栏+导航栏底色 #EAEAEA，标题「通讯录」18sp Medium #111 居中，
@@ -191,7 +192,7 @@ class _WxContactsPageState extends State<WxContactsPage> {
                                 height: 44,
                                 child: Align(
                                   alignment: Alignment.centerRight,
-                                  child: Image.asset(RImg.wxCtAdd,
+                                  child: SecureImage.asset(RImg.wxCtAdd,
                                       width: 22.4,
                                       height: 22.4,
                                       fit: BoxFit.contain),
@@ -232,7 +233,7 @@ class _WxContactsPageState extends State<WxContactsPage> {
                                   ColorFiltered(
                                     colorFilter: ColorFilter.mode(
                                         dc(0xFFB2B2B2), BlendMode.srcIn),
-                                    child: Image.asset(RImg.wxCtSearch,
+                                    child: SecureImage.asset(RImg.wxCtSearch,
                                         width: 15,
                                         height: 15,
                                         fit: BoxFit.contain),
@@ -340,7 +341,7 @@ class _WxContactsPageState extends State<WxContactsPage> {
               child: Row(
                 children: [
                   const SizedBox(width: 16),
-                  Image.asset(icon, width: 40, height: 40, fit: BoxFit.contain),
+                  SecureImage.asset(icon, width: 40, height: 40, fit: BoxFit.contain),
                   const SizedBox(width: 16.3),
                   Text(title,
                       style: TextStyle(
@@ -511,7 +512,7 @@ class _WxContactsPageState extends State<WxContactsPage> {
                     top: 0,
                     bottom: 0,
                     child: Center(
-                        child: Image.asset(icon,
+                        child: SecureImage.asset(icon,
                             width: 32, height: 32, fit: BoxFit.contain)),
                   ),
                   Positioned(

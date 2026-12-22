@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-账单详情（对标 wei_act_bill_detail.xml + BillDetailActivity.updateBillInfo）
 class WxBillDetailPage extends StatelessWidget {
@@ -246,7 +247,7 @@ class WxBillDetailPage extends StatelessWidget {
   /// 账单图标（updateBillInfo：type1=hongbao，其余=billHead 头像 circleCrop）
   Widget _icon() {
     if (type == 1) {
-      return Image.asset(RImg.hongbao, width: 43, height: 43, fit: BoxFit.fill);
+      return SecureImage.asset(RImg.hongbao, width: 43, height: 43, fit: BoxFit.fill);
     }
     return ClipOval(
       child: avatarImage(
@@ -344,7 +345,7 @@ class WxBillDetailPage extends StatelessWidget {
             const EdgeInsets.only(left: 10, right: 15, top: 11, bottom: 11),
         child: Row(
           children: [
-            Image.asset(icon, width: 13, height: 13, fit: BoxFit.contain),
+            SecureImage.asset(icon, width: 13, height: 13, fit: BoxFit.contain),
             const SizedBox(width: 7),
             Flexible(
               child: Text(name,
@@ -392,7 +393,7 @@ class WxBillDetailPage extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 8, vertical: 10),
                     alignment: Alignment.center,
-                    child: Image.asset(RImg.iconWechatClose,
+                    child: SecureImage.asset(RImg.iconWechatClose,
                         fit: BoxFit.contain),
                   ),
                 ),

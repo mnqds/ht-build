@@ -4,6 +4,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「二维码名片」页（wei_act_mine_qrcode.xml）
 class WxMineQrcodePage extends StatelessWidget {
@@ -74,7 +75,7 @@ class WxMineQrcodePage extends StatelessWidget {
                       ),
                       const SizedBox(height: 20),
                       // 二维码
-                      Image.asset(RImg.iconWechatQrAdd,
+                      SecureImage.asset(RImg.iconWechatQrAdd,
                           width: 314, height: 314, fit: BoxFit.contain),
                       const SizedBox(height: 16),
                       Text('扫一扫上面的二维码图案，加我微信',
@@ -106,7 +107,7 @@ class WxMineQrcodePage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(13),
-                child: Image.asset(RImg.iconBackMomentsBlack,
+                child: SecureImage.asset(RImg.iconBackMomentsBlack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -123,7 +124,7 @@ class WxMineQrcodePage extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: Padding(
               padding: const EdgeInsets.all(15),
-              child: Image.asset(da(RImg.iconMore),
+              child: SecureImage.asset(da(RImg.iconMore),
                   width: 20, height: 20, fit: BoxFit.contain),
             ),
           ),

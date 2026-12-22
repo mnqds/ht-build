@@ -7,6 +7,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_moments_dialogs.dart';
 import 'wx_moments_edit_page.dart' show MomentImagesGrid;
+import '../../res/secure_assets.dart';
 
 /// 微信「朋友圈详情」页（对应 wei_act_moments_detail.xml + MomentsDetailActivity）：
 /// 头像/昵称/正文/时间 + 点赞头像墙 + 评论列表 + 底部评论输入条（原版 edt_input 不可输入）
@@ -89,7 +90,7 @@ class _WxMomentsDetailPageState extends State<WxMomentsDetailPage> {
                 height: 50,
                 margin: const EdgeInsets.only(left: 5),
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(da(RImg.icBack), fit: BoxFit.contain),
+                child: SecureImage.asset(da(RImg.icBack), fit: BoxFit.contain),
               ),
             ),
           ),
@@ -110,7 +111,7 @@ class _WxMomentsDetailPageState extends State<WxMomentsDetailPage> {
                 width: 50,
                 height: 50,
                 padding: const EdgeInsets.all(15),
-                child: Image.asset(da(RImg.iconMore), fit: BoxFit.contain),
+                child: SecureImage.asset(da(RImg.iconMore), fit: BoxFit.contain),
               ),
             ),
           ),
@@ -204,7 +205,7 @@ class _WxMomentsDetailPageState extends State<WxMomentsDetailPage> {
                               height: 22,
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 8),
-                              child: Image.asset(
+                              child: SecureImage.asset(
                                   RImg.iconWechatMomentDeleteNormalBg,
                                   fit: BoxFit.contain),
                             ),
@@ -217,7 +218,7 @@ class _WxMomentsDetailPageState extends State<WxMomentsDetailPage> {
                               moment: widget.moment, isDetail: true),
                           child: Padding(
                             padding: const EdgeInsets.only(right: 10),
-                            child: Image.asset(da(RImg.iconWechatOperations),
+                            child: SecureImage.asset(da(RImg.iconWechatOperations),
                                 width: 30, height: 28, fit: BoxFit.contain),
                           ),
                         ),
@@ -244,7 +245,7 @@ class _WxMomentsDetailPageState extends State<WxMomentsDetailPage> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(7, 18, 0, 0),
-            child: Image.asset(RImg.iconCompanyItemDetailHeart,
+            child: SecureImage.asset(RImg.iconCompanyItemDetailHeart,
                 width: 14, height: 12, fit: BoxFit.contain),
           ),
           Expanded(
@@ -282,7 +283,7 @@ class _WxMomentsDetailPageState extends State<WxMomentsDetailPage> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(7, 18, 0, 0),
-            child: Image.asset(RImg.iconCompanyItemDetailComment,
+            child: SecureImage.asset(RImg.iconCompanyItemDetailComment,
                 width: 14, height: 13, fit: BoxFit.contain),
           ),
           Expanded(
@@ -402,15 +403,15 @@ class _WxMomentsDetailPageState extends State<WxMomentsDetailPage> {
                       fontFamily: 'SourceHanSans')),
             ),
           ),
-          Image.asset(da(RImg.iconWechatInputbarFaces),
+          SecureImage.asset(da(RImg.iconWechatInputbarFaces),
               width: 24, height: 24, fit: BoxFit.contain),
           const SizedBox(width: 11.67),
-          Image.asset(da(RImg.iconWechatInputbarImageTipBg),
+          SecureImage.asset(da(RImg.iconWechatInputbarImageTipBg),
               width: 24.33, height: 19.67, fit: BoxFit.contain),
           const SizedBox(width: 9),
           Padding(
             padding: const EdgeInsets.only(right: 7),
-            child: Image.asset(RImg.iconCommentSend,
+            child: SecureImage.asset(RImg.iconCommentSend,
                 width: 54, height: 29, fit: BoxFit.contain),
           ),
         ],

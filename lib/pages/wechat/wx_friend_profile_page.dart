@@ -17,6 +17,7 @@ import 'wx_friend_state_page.dart';
 import 'wx_friend_data_page.dart';
 import 'wx_moments_list_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 好友主页（对标原 APK 通讯录好友详情页 AddressBookDetailActivity：
 /// 头像/名字/性别/微信号/地区 + 好友状态条 + 朋友资料 + 朋友圈 + 发消息/音视频通话
@@ -194,7 +195,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
               Positioned.fill(
                 child: c.stateBackground.isNotEmpty
                     ? Image.file(File(c.stateBackground), fit: BoxFit.cover)
-                    : Image.asset(_bgAsset, fit: BoxFit.cover),
+                    : SecureImage.asset(_bgAsset, fit: BoxFit.cover),
               ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -252,7 +253,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                     Padding(
                                       padding:
                                           const EdgeInsets.only(top: 6),
-                                      child: Image.asset(
+                                      child: SecureImage.asset(
                                         c.sex == 1
                                             ? RImg.iconWoman
                                             : RImg.iconMan,
@@ -331,7 +332,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                       color: belowTitle,
                                       fontFamily: 'SourceHanSans')),
                             ),
-                            Image.asset(RImg.iconArrawRight,
+                            SecureImage.asset(RImg.iconArrawRight,
                                 width: 6, height: 12, fit: BoxFit.contain),
                           ],
                         ),
@@ -437,7 +438,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                                   left: i == 0 ? 0 : 7),
                                               child: thumbs[i]
                                                       .startsWith('assets/')
-                                                  ? Image.asset(thumbs[i],
+                                                  ? SecureImage.asset(thumbs[i],
                                                       width: 43,
                                                       height: 43,
                                                       fit: BoxFit.cover)
@@ -452,7 +453,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                   },
                                 ),
                                 const Spacer(),
-                                Image.asset(RImg.iconArrawRight,
+                                SecureImage.asset(RImg.iconArrawRight,
                                     width: 6, height: 12, fit: BoxFit.contain),
                               ],
                             ),
@@ -489,7 +490,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                           color: belowTitle,
                                           fontFamily: 'SourceHanSans')),
                                 ),
-                                Image.asset(RImg.iconArrawRight,
+                                SecureImage.asset(RImg.iconArrawRight,
                                     width: 6, height: 12, fit: BoxFit.contain),
                               ],
                             ),
@@ -519,7 +520,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Image.asset(RImg.iconSendMessage,
+                              SecureImage.asset(RImg.iconSendMessage,
                                   width: 18, height: 18, fit: BoxFit.contain),
                               const SizedBox(width: 8),
                               Text('发消息',
@@ -542,7 +543,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Image.asset(RImg.icWechatProfileAudioVideo,
+                              SecureImage.asset(RImg.icWechatProfileAudioVideo,
                                   width: 18, height: 17, fit: BoxFit.contain),
                               const SizedBox(width: 8),
                               Text('音视频通话',
@@ -598,10 +599,10 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
             padding: const EdgeInsets.only(top: 15, left: 2),
             child: Row(
               children: [
-                Image.asset(kStateWhiteEmojiAssets[c.statePic.clamp(0, 30)],
+                SecureImage.asset(kStateWhiteEmojiAssets[c.statePic.clamp(0, 30)],
                     width: 22, height: 22, fit: BoxFit.contain),
                 const Spacer(),
-                Image.asset(RImg.iconStateLoveWhite,
+                SecureImage.asset(RImg.iconStateLoveWhite,
                     width: 17, height: 15, fit: BoxFit.contain),
               ],
             ),
@@ -631,7 +632,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                   height: 44,
                   padding: const EdgeInsets.only(left: 17),
                   alignment: Alignment.centerLeft,
-                  child: Image.asset(da(RImg.icBack),
+                  child: SecureImage.asset(da(RImg.icBack),
                       width: 10, height: 16, fit: BoxFit.contain),
                 ),
               ),

@@ -7,6 +7,7 @@ import '../../res/fonts.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 进入转账助手页（对标竞品截图复刻）：
 /// 无导航栏；金色「今日收入」卡片（今日收入共0笔 / ¥0.00 / 收入记录>）；
@@ -64,11 +65,11 @@ class _WxTransHelperUploadPageState extends State<WxTransHelperUploadPage> {
                   height: 44,
                   child: Row(
                     children: [
-                      Image.asset(RImg.thWallet, width: 19, height: 17),
+                      SecureImage.asset(RImg.thWallet, width: 19, height: 17),
                       const SizedBox(width: 6),
                       Text('收入记录', style: _s(15, Colors.white)),
                       const Spacer(),
-                      Image.asset(RImg.thChevronWhite, width: 6, height: 11),
+                      SecureImage.asset(RImg.thChevronWhite, width: 6, height: 11),
                     ],
                   ),
                 ),

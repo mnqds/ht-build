@@ -15,6 +15,7 @@ import '../../widgets/common/wx_edit_dialog.dart';
 import '../../widgets/pay_verify_sheet.dart';
 import 'wx_trans_money_success_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 原 CreateTransMoneyActivity.realName 预设脱敏名数组（40 个）。
 /// realName 为空时进入页面随机取一个直接显示（不入库、不持久）。
@@ -429,7 +430,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                           height: 35,
                           margin: const EdgeInsets.only(left: 5),
                           padding: const EdgeInsets.all(10),
-                          child: Image.asset(da(RImg.icBack), fit: BoxFit.contain),
+                          child: SecureImage.asset(da(RImg.icBack), fit: BoxFit.contain),
                         ),
                       ),
                     ),
@@ -643,7 +644,7 @@ class WechatPayLoading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Image.asset(RImg.gifWechatLoadingPay, width: 122, height: 122),
+      child: SecureImage.asset(RImg.gifWechatLoadingPay, width: 122, height: 122),
     );
   }
 }
@@ -733,7 +734,7 @@ class WxMoneyKeyboard extends StatelessWidget {
               height: kh,
               child: _key(
                   'del',
-                  Image.asset(RImg.wxKeypadDelete,
+                  SecureImage.asset(RImg.wxKeypadDelete,
                       width: 19.5, height: 14, fit: BoxFit.contain)),
             ),
             for (var i = 0; i < 3; i++)
@@ -880,7 +881,7 @@ class WxPwdLetterKeyboard extends StatelessWidget {
               _cell(tag: '0', child: _digit('0')),
               _cell(
                 tag: 'del',
-                child: Image.asset(RImg.wxKeypadDelete,
+                child: SecureImage.asset(RImg.wxKeypadDelete,
                     width: 24, height: 24, fit: BoxFit.contain),
               ),
             ]),
@@ -951,7 +952,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                           onTap: () => Navigator.pop(ctx),
                           child: Padding(
                             padding: const EdgeInsets.all(4),
-                            child: Image.asset(RImg.iconWechatPayDownBg,
+                            child: SecureImage.asset(RImg.iconWechatPayDownBg,
                                 width: 16, height: 16, fit: BoxFit.contain),
                           ),
                         ),
@@ -973,7 +974,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                   child: Row(
                     children: [
                       const SizedBox(width: 22),
-                      Image.asset(RImg.iconWechatLooseChange,
+                      SecureImage.asset(RImg.iconWechatLooseChange,
                           width: 20, height: 20, fit: BoxFit.contain),
                       const SizedBox(width: 16),
                       Text('零钱',
@@ -984,7 +985,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                       const Spacer(),
                       Padding(
                         padding: const EdgeInsets.only(right: 16),
-                        child: Image.asset(RImg.iconSelectChange,
+                        child: SecureImage.asset(RImg.iconSelectChange,
                             width: 18, height: 13, fit: BoxFit.contain),
                       ),
                     ],
@@ -1056,7 +1057,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                   child: Row(
                     children: [
                       const SizedBox(width: 22),
-                      Image.asset(RImg.iconWechatTransMoneyCard,
+                      SecureImage.asset(RImg.iconWechatTransMoneyCard,
                           width: 18, height: 15, fit: BoxFit.contain),
                       const SizedBox(width: 16),
                       Text('使用新卡支付',
@@ -1067,7 +1068,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                       const Spacer(),
                       Padding(
                         padding: const EdgeInsets.only(right: 22),
-                        child: Image.asset(RImg.iconArrawRight,
+                        child: SecureImage.asset(RImg.iconArrawRight,
                             width: 6, height: 12, fit: BoxFit.contain),
                       ),
                     ],
@@ -1124,7 +1125,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                 child: ColorFiltered(
                   colorFilter: ColorFilter.mode(
                       dc(0xFF333333), BlendMode.srcIn),
-                  child: Image.asset(RImg.iconDialogTransMoneyClose,
+                  child: SecureImage.asset(RImg.iconDialogTransMoneyClose,
                       fit: BoxFit.contain),
                 ),
               ),
@@ -1220,7 +1221,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
               child: Row(
                 children: [
                   const SizedBox(width: 12),
-                  Image.asset(RImg.wxPayBalanceCoin,
+                  SecureImage.asset(RImg.wxPayBalanceCoin,
                       width: 20, height: 20, fit: BoxFit.contain),
                   const SizedBox(width: 8),
                   Text('零钱',
@@ -1233,7 +1234,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                   const Spacer(),
                   Padding(
                     padding: const EdgeInsets.only(right: 16),
-                    child: Image.asset(RImg.wxPayCheck,
+                    child: SecureImage.asset(RImg.wxPayCheck,
                         width: 20, height: 20, fit: BoxFit.contain),
                   ),
                 ],

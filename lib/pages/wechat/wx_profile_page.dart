@@ -8,6 +8,7 @@ import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_chat_detail_page.dart';
+import '../../res/secure_assets.dart';
 
 class WxProfilePage extends StatelessWidget {
   final Contact contact;
@@ -42,7 +43,7 @@ class WxProfilePage extends StatelessWidget {
                               padding:
                                   const EdgeInsets.only(left: 6, right: 14),
                               alignment: Alignment.centerLeft,
-                              child: Image.asset(da(RImg.icBack),
+                              child: SecureImage.asset(da(RImg.icBack),
                                   height: 18, fit: BoxFit.contain),
                             ),
                           ),
@@ -222,7 +223,7 @@ class _ProfileRow extends StatelessWidget {
                           color: dc(0xFF1A1A1A),
                           fontFamily: 'SourceHanSans')),
                 ),
-                Image.asset(RImg.iconArrawRight,
+                SecureImage.asset(RImg.iconArrawRight,
                     width: 6, height: 12, fit: BoxFit.contain),
               ],
             ),

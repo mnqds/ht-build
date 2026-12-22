@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 import '../../../data/ios_preview_flag.dart';
 
 import 'package:flutter/material.dart';
@@ -23,6 +23,7 @@ import '../wx_wechat_pay_page.dart';
 import '../wx_create_dialogs.dart';
 import '../wx_plus_menu.dart';
 import '../../../res/app_transitions.dart';
+import '../../../res/secure_assets.dart';
 
 class WxChatListPage extends StatelessWidget {
   const WxChatListPage({super.key});
@@ -158,7 +159,7 @@ class WxChatListPage extends StatelessWidget {
         margin: EdgeInsets.only(right: right),
         alignment: Alignment.center,
         child: img == RImg.wxNavSearch
-            ? Image.asset(RImg.wxNavSearch, width: 21.3, height: 21.3)
+            ? SecureImage.asset(RImg.wxNavSearch, width: 21.3, height: 21.3)
             : shrunkcirclePlus(dc(0xFF111111), 19),
       ),
     );
@@ -189,7 +190,7 @@ class WxChatListPage extends StatelessWidget {
       child: Row(
         children: [
           const SizedBox(width: 31),
-          Image.asset(RImg.iconComputer, width: 19.7, height: 19.7),
+          SecureImage.asset(RImg.iconComputer, width: 19.7, height: 19.7),
           const SizedBox(width: 22),
           Text(
             text,
@@ -345,7 +346,7 @@ class _SessionRow extends StatelessWidget {
                                 if (session.chatType == ChatType.single &&
                                     session.hasState) ...[
                                   const SizedBox(width: 4),
-                                  Image.asset(
+                                  SecureImage.asset(
                                     kStateEmojiAssets[
                                         session.statePic.clamp(0, 30)],
                                     width: 16,
@@ -477,7 +478,7 @@ class _SessionRow extends StatelessWidget {
       decoration: img != null
           ? BoxDecoration(
               image: DecorationImage(
-                  image: AssetImage(img), fit: BoxFit.fill),
+                  image: SecureAssetImage(img), fit: BoxFit.fill),
             )
           : const BoxDecoration(color: C.wxRed, shape: BoxShape.circle),
       alignment: Alignment.center,
@@ -531,7 +532,7 @@ class _FaceIdRowState extends State<_FaceIdRow> {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Row(
           children: [
-            Image.asset(RImg.iconWechatDialog18,
+            SecureImage.asset(RImg.iconWechatDialog18,
                 width: 30, height: 30, fit: BoxFit.contain),
             const SizedBox(width: 16),
             Expanded(
@@ -674,7 +675,7 @@ class _AddMenuDialog extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Row(
           children: [
-            Image.asset(op.icon, width: 30, height: 30, fit: BoxFit.contain),
+            SecureImage.asset(op.icon, width: 30, height: 30, fit: BoxFit.contain),
             const SizedBox(width: 16),
             Expanded(
               child: Text(op.label,

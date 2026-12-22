@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 替换头像编辑页，对应 home_act_replace_head.xml。
 class ReplaceHeadPage extends StatelessWidget {
@@ -28,7 +29,7 @@ class ReplaceHeadPage extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Image.asset(RImg.icPlay,
+                    SecureImage.asset(RImg.icPlay,
                         width: 12, height: 12, fit: BoxFit.contain),
                     const SizedBox(width: 5),
                     const Text('视频教程',
@@ -75,7 +76,7 @@ class ReplaceHeadPage extends StatelessWidget {
             Positioned(
               left: 10,
               bottom: 15,
-              child: Image.asset(RImg.icClose,
+              child: SecureImage.asset(RImg.icClose,
                   width: 40, height: 40, fit: BoxFit.contain),
             ),
             Positioned(

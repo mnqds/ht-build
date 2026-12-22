@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「朋友圈图片/视频查看」页（对应 wei_act_moments_pic_video.xml）
 class WxMomentsPicVideoPage extends StatelessWidget {
@@ -40,7 +41,7 @@ class WxMomentsPicVideoPage extends StatelessWidget {
                 width: 30,
                 height: 35,
                 padding: const EdgeInsets.all(5),
-                child: Image.asset(RImg.iconBackWhite,
+                child: SecureImage.asset(RImg.iconBackWhite,
                     width: 20, height: 25, fit: BoxFit.contain),
               ),
             ),
@@ -56,7 +57,7 @@ class WxMomentsPicVideoPage extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: Padding(
               padding: const EdgeInsets.only(right: 16),
-              child: Image.asset(RImg.iconPointWhite,
+              child: SecureImage.asset(RImg.iconPointWhite,
                   width: 17, height: 4, fit: BoxFit.contain),
             ),
           ),
@@ -72,7 +73,7 @@ class WxMomentsPicVideoPage extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 0, 50, 12),
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(RImg.iconMomentShowBigTextBg),
+          image: SecureAssetImage(RImg.iconMomentShowBigTextBg),
           fit: BoxFit.fill,
         ),
       ),
@@ -95,7 +96,7 @@ class WxMomentsPicVideoPage extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(left: 18),
-            child: Image.asset(RImg.iconMomentPraise,
+            child: SecureImage.asset(RImg.iconMomentPraise,
                 width: 15, height: 15, fit: BoxFit.contain),
           ),
           const Padding(
@@ -108,7 +109,7 @@ class WxMomentsPicVideoPage extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.only(left: 18),
-            child: Image.asset(RImg.iconMomentComment,
+            child: SecureImage.asset(RImg.iconMomentComment,
                 width: 15, height: 15, fit: BoxFit.contain),
           ),
           const Padding(
@@ -127,7 +128,7 @@ class WxMomentsPicVideoPage extends StatelessWidget {
                   fontFamily: 'SourceHanSans')),
           Padding(
             padding: const EdgeInsets.only(left: 5, right: 12),
-            child: Image.asset(RImg.iconAlipayMineBackWhite,
+            child: SecureImage.asset(RImg.iconAlipayMineBackWhite,
                 width: 8, height: 12, fit: BoxFit.contain),
           ),
         ],

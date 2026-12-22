@@ -19,6 +19,7 @@ import '../zfb_black_service_msg_page.dart';
 import '../zfb_chat_red_packet_create_page.dart';
 import '../zfb_create_trans_money_1_page.dart';
 import '../../../res/app_transitions.dart';
+import '../../../res/secure_assets.dart';
 
 /// 支付宝消息页：black=true 黑金版（zfb_fm_zfb_main_3_black.xml + ZfbMain3BlackFragment）
 /// black=false 正常版（zfb_fm_zfb_main_3.xml + ZfbMain3Fragment）
@@ -533,7 +534,7 @@ Widget _pickAction(
           height: 50,
           child: Padding(
             padding: const EdgeInsets.all(8),
-            child: Image.asset(icon, fit: BoxFit.contain),
+            child: SecureImage.asset(icon, fit: BoxFit.contain),
           ),
         ),
         const SizedBox(height: 2),
@@ -1492,7 +1493,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                               padding: const EdgeInsets.only(left: 14),
                               child: Row(
                                 children: [
-                                  Image.asset(
+                                  SecureImage.asset(
                                       [
                                         'assets/img/zfb_msg_menu_group.png',
                                         'assets/img/zfb_msg_menu_add.png',
@@ -1732,7 +1733,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
         child: Row(
           children: [
             const SizedBox(width: 20),
-            Image.asset(icon, width: 30, height: 30, fit: BoxFit.contain),
+            SecureImage.asset(icon, width: 30, height: 30, fit: BoxFit.contain),
             const SizedBox(width: 16),
             Text(text,
                 style: TextStyle(
@@ -1898,7 +1899,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                   SizedBox(
                     height: headerH,
                     width: double.infinity,
-                    child: Image.asset(
+                    child: SecureImage.asset(
                       'assets/images/alipay/message/heika/beijing.jpg',
                       fit: BoxFit.fill,
                     ),
@@ -1987,7 +1988,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
         width: 60,
         child: Column(
           children: [
-            Image.asset(
+            SecureImage.asset(
                 i == 0
                     ? 'assets/img/zfb_msg_entry_left.png'
                     : 'assets/img/zfb_msg_entry_right.png',
@@ -2125,7 +2126,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                     height: 35,
                     margin: const EdgeInsets.only(left: 4),
                     padding: const EdgeInsets.all(6),
-                    child: Image.asset('assets/img/zfb_msg_clear.png',
+                    child: SecureImage.asset('assets/img/zfb_msg_clear.png',
                         fit: BoxFit.contain),
                   ),
                 ),
@@ -2151,7 +2152,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 height: 50,
                 child: Padding(
                   padding: const EdgeInsets.only(left: 13),
-                  child: Image.asset('assets/img/zfb_msg_contacts.png',
+                  child: SecureImage.asset('assets/img/zfb_msg_contacts.png',
                       fit: BoxFit.contain),
                 ),
               ),
@@ -2169,7 +2170,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 width: 50,
                 height: 50,
                 padding: const EdgeInsets.all(15),
-                child: Image.asset('assets/img/zfb_msg_plus.png',
+                child: SecureImage.asset('assets/img/zfb_msg_plus.png',
                     fit: BoxFit.contain),
               ),
             ),
@@ -2195,7 +2196,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
           child: Row(
             children: [
               const SizedBox(width: 16),
-              Image.asset('assets/img/zfb_msg_search.png',
+              SecureImage.asset('assets/img/zfb_msg_search.png',
                   width: 13, height: 13, fit: BoxFit.contain),
               const SizedBox(width: 9),
               const Expanded(
@@ -2259,7 +2260,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                     child: ColorFiltered(
                       colorFilter: const ColorFilter.mode(
                           Color(0xFFE6ECF7), BlendMode.srcIn),
-                      child: Image.asset('assets/img/zfb_msg_clear.png',
+                      child: SecureImage.asset('assets/img/zfb_msg_clear.png',
                           width: 13.4, height: 14.3, fit: BoxFit.contain),
                     ),
                   ),
@@ -2287,7 +2288,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                     ColorFiltered(
                       colorFilter: const ColorFilter.mode(
                           Color(0xFFBFBFBF), BlendMode.srcIn),
-                      child: Image.asset('assets/img/zfb_msg_search.png',
+                      child: SecureImage.asset('assets/img/zfb_msg_search.png',
                           width: 13.5, height: 13.5, fit: BoxFit.contain),
                     ),
                     const SizedBox(width: 4.5),
@@ -2314,7 +2315,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 width: 36,
                 height: 50,
                 child: Center(
-                  child: Image.asset('assets/img/zfb_msg_contacts.png',
+                  child: SecureImage.asset('assets/img/zfb_msg_contacts.png',
                       width: 29,
                       height: 30,
                       fit: BoxFit.contain,
@@ -2336,7 +2337,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 width: 36,
                 height: 50,
                 child: Center(
-                  child: Image.asset('assets/img/zfb_msg_plus.png',
+                  child: SecureImage.asset('assets/img/zfb_msg_plus.png',
                       width: 30,
                       height: 30,
                       fit: BoxFit.contain,
@@ -2376,7 +2377,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
     );
   }
 
-  Widget _topIconPng(String asset) => Image.asset(
+  Widget _topIconPng(String asset) => SecureImage.asset(
         asset,
         width: 20,
         height: 20,
@@ -2400,7 +2401,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
           Positioned(
             left: 14,
             top: 13,
-            child: Image.asset(RImg.iconMessageAliTopRound,
+            child: SecureImage.asset(RImg.iconMessageAliTopRound,
                 width: 46, height: 46, fit: BoxFit.cover),
           ),
           const Positioned(
@@ -2508,7 +2509,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 top: 0,
                 bottom: 0,
                 child: Center(
-                  child: Image.asset('assets/img/zfb_msg_chevron.png',
+                  child: SecureImage.asset('assets/img/zfb_msg_chevron.png',
                       width: 9, height: 16),
                 ),
               ),
@@ -2659,7 +2660,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                       width: 28,
                       height: 28,
                       child: Center(
-                        child: Image.asset('assets/img/zfb_msg_close.png',
+                        child: SecureImage.asset('assets/img/zfb_msg_close.png',
                             width: 15, height: 15),
                       ),
                     ),
@@ -2730,7 +2731,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                     border: Border.all(color: Colors.white, width: 0.5),
                   ),
                   child: ClipOval(
-                    child: Image.asset(list[i], width: 13.3, height: 13.3),
+                    child: SecureImage.asset(list[i], width: 13.3, height: 13.3),
                   ),
                 ),
               ),
@@ -2831,7 +2832,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(
+          SecureImage.asset(
               r.sex == 1
                   ? 'assets/img/zfb_msg_female.png'
                   : 'assets/img/zfb_msg_male.png',
@@ -2966,7 +2967,7 @@ class _ZfbBlackSearchPageState extends State<_ZfbBlackSearchPage> {
                       ),
                       child: Row(
                         children: [
-                          Image.asset('assets/img/zfb_msg_search.png',
+                          SecureImage.asset('assets/img/zfb_msg_search.png',
                               width: 24, height: 24),
                           const SizedBox(width: 14),
                           Expanded(
@@ -3140,7 +3141,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
               ),
               child: Row(
                 children: [
-                  Image.asset('assets/img/zfb_msg_search.png',
+                  SecureImage.asset('assets/img/zfb_msg_search.png',
                       width: 20, height: 20),
                   const SizedBox(width: 9),
                   const Text('搜索',
@@ -3162,7 +3163,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                           color: Color(0xFF666666),
                           fontFamily: 'SourceHanSans')),
                   const SizedBox(width: 12),
-                  Image.asset('assets/img/zfb_af_qrcode.png',
+                  SecureImage.asset('assets/img/zfb_af_qrcode.png',
                       width: 33, height: 33),
                   const SizedBox(width: 40),
                 ],
@@ -3278,7 +3279,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                         ),
                         child: Row(
                           children: [
-                            Image.asset(
+                            SecureImage.asset(
                                 isMale
                                     ? 'assets/img/zfb_af_male.png'
                                     : 'assets/img/zfb_af_female.png',
@@ -3356,7 +3357,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
             child: Row(
               children: [
                 const SizedBox(width: 22.9),
-                Image.asset(asset, width: 39, height: 39),
+                SecureImage.asset(asset, width: 39, height: 39),
                 const SizedBox(width: 12.3),
                 Expanded(
                   child: Column(
@@ -3712,7 +3713,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                     color: Color(0xFF222222),
                     fontFamily: 'SourceHanSans')),
             const Spacer(),
-            Image.asset('assets/img/icon_alipay_black_chevron.png',
+            SecureImage.asset('assets/img/icon_alipay_black_chevron.png',
                 width: 8.4, height: 14, fit: BoxFit.contain),
           ],
         ),
@@ -3742,7 +3743,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                     fontFamily: 'SourceHanSans')),
             const Spacer(),
             if (chevron)
-              Image.asset('assets/img/icon_alipay_black_chevron.png',
+              SecureImage.asset('assets/img/icon_alipay_black_chevron.png',
                   width: 8.4, height: 14, fit: BoxFit.contain),
           ],
         ),
@@ -3798,7 +3799,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (iconAsset != null) ...[
-              Image.asset(iconAsset,
+              SecureImage.asset(iconAsset,
                   width: 16, height: 16, fit: BoxFit.contain),
               const SizedBox(width: 5),
             ],
@@ -4068,7 +4069,7 @@ class _ZfbBlackProfileSettingsPageState
                     if (onSwitch != null)
                       _switch(switchValue ?? false, onSwitch)
                     else
-                      Image.asset('assets/img/icon_alipay_black_chevron.png',
+                      SecureImage.asset('assets/img/icon_alipay_black_chevron.png',
                           width: 4.4, height: 6, fit: BoxFit.contain),
                   ],
                 ),
@@ -5008,7 +5009,7 @@ class _ZfbBlackSharePickPage extends StatelessWidget {
                                     color: Color(0xFF333333),
                                     fontFamily: 'SourceHanSans')),
                           ),
-                          Image.asset('assets/img/zfb_msg_chevron.png',
+                          SecureImage.asset('assets/img/zfb_msg_chevron.png',
                               width: 12, height: 12, fit: BoxFit.contain),
                         ],
                       ),

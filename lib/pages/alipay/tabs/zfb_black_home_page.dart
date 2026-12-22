@@ -1,4 +1,4 @@
-﻿import 'dart:async';
+import 'dart:async';
 import 'dart:io' show File;
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -28,6 +28,7 @@ import '../zfb_font_size_page.dart';
 import '../zfb_merchant_transfer_page.dart';
 import 'zfb_black_messages_page.dart' show pushZfbBlackAddFriendPage;
 import 'zfb_black_licai_page.dart' show showZfbBlackLevelMenu;
+import '../../../res/secure_assets.dart';
 
 /// 新版星图小支首页。所有位置均以原版 1206px 截图实测值换算。
 class ZfbBlackHomePage extends StatefulWidget {
@@ -224,6 +225,7 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
                         padding: EdgeInsets.only(top: 8 * u),
                         child: SvgPicture.asset(
                           RImg.xingtuAliCityDown,
+                          bundle: SecureAssets.bundle,
                           width: 24 * u,
                           height: 16 * u,
                         ),
@@ -295,7 +297,7 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
             child: Center(
               child: Transform.rotate(
                 angle: _plusOpen ? math.pi / 4 : 0,
-                child: Image.asset(
+                child: SecureImage.asset(
                   RImg.iconAlipayHomeBlackAddBg,
                   width: 63 * u,
                   height: 63 * u,
@@ -387,7 +389,7 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
                       child: Center(
                         child: Transform.translate(
                           offset: Offset(0, -1 * u),
-                          child: Image.asset(
+                          child: SecureImage.asset(
                             item.$1,
                             width: 116 * u,
                             height: 116 * u,
@@ -618,7 +620,7 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
                         child: OverflowBox(
                           maxWidth: (common ? 112 : 115) * u,
                           maxHeight: (common ? 112 : 115) * u,
-                          child: Image.asset(
+                          child: SecureImage.asset(
                             item.$1,
                             width: (common ? 112 : 115) * u,
                             height: (common ? 112 : 115) * u,
@@ -742,7 +744,7 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
                     child: OverflowBox(
                       maxWidth: 60 * u,
                       maxHeight: 60 * u,
-                      child: Image.asset(RImg.xingtuAliMsgZhima,
+                      child: SecureImage.asset(RImg.xingtuAliMsgZhima,
                           width: 45 * u, height: 45 * u),
                     ),
                   ),
@@ -814,7 +816,7 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
                     child: OverflowBox(
                       maxWidth: 60 * u,
                       maxHeight: 60 * u,
-                      child: Image.asset(RImg.xingtuAliMsgChangkan,
+                      child: SecureImage.asset(RImg.xingtuAliMsgChangkan,
                           width: 45 * u, height: 45 * u),
                     ),
                   ),
@@ -862,9 +864,9 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
       padding: EdgeInsets.only(top: 39 * width / 1206),
       child: Column(
         children: [
-          Image.asset(RImg.xingtuAliRecommendTabs,
+          SecureImage.asset(RImg.xingtuAliRecommendTabs,
               width: width, fit: BoxFit.fitWidth),
-          Image.asset(RImg.xingtuAliRecommendDefault,
+          SecureImage.asset(RImg.xingtuAliRecommendDefault,
               width: width, fit: BoxFit.fitWidth),
         ],
       ),
@@ -937,7 +939,7 @@ class _ZfbBlackHomePageState extends State<ZfbBlackHomePage>
         width: 68 * u,
         height: 68 * u,
         child: Center(
-          child: Image.asset(
+          child: SecureImage.asset(
             RImg.xingtuAliHomeSaoyisao,
             width: 96 * u,
             height: 96 * u,

@@ -10,6 +10,7 @@ import '../wechat/wx_create_dialogs.dart';
 import 'tabs/zfb_black_messages_page.dart';
 import 'zfb_scale.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 支付宝「聊天详情」页（对标 zfb_act_chat_setting.xml +
 /// ZfbChatSettingActivity）：
@@ -298,7 +299,7 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
                 height: 30,
                 margin: const EdgeInsets.only(left: 10),
                 padding: const EdgeInsets.all(5),
-                child: Image.asset(RImg.icBack, fit: BoxFit.contain),
+                child: SecureImage.asset(RImg.icBack, fit: BoxFit.contain),
               ),
             ),
           ),
@@ -322,7 +323,7 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
                 alignment: Alignment.center,
                 decoration: const BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage(RImg.iconButtonBgYellow),
+                    image: SecureAssetImage(RImg.iconButtonBgYellow),
                     fit: BoxFit.fill,
                   ),
                 ),
@@ -401,7 +402,7 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
               color: Color(0xFFF1F1F1),
               shape: BoxShape.circle,
             ),
-            child: Image.asset(icon, fit: BoxFit.contain),
+            child: SecureImage.asset(icon, fit: BoxFit.contain),
           ),
           const SizedBox(height: 2),
           Text(label,
@@ -511,7 +512,7 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
                       color: Colors.black,
                       fontFamily: 'SourceHanSans')),
             ),
-            Image.asset(RImg.iconArrawRight,
+            SecureImage.asset(RImg.iconArrawRight,
                 width: 15, height: 15, fit: BoxFit.contain),
             const SizedBox(width: 13),
           ],

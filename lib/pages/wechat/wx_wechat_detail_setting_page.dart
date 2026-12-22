@@ -13,6 +13,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_create_dialogs.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「聊天详情」页（对标 wei_act_wechat_detail_setting.xml +
 /// WechatDetailSettingActivity 的 6 开关 / 7 条 SQL 落库）。
@@ -340,7 +341,7 @@ class _WxWechatDetailSettingPageState
                 height: 30,
                 margin: const EdgeInsets.only(left: 10),
                 padding: const EdgeInsets.all(5),
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -365,7 +366,7 @@ class _WxWechatDetailSettingPageState
                 alignment: Alignment.center,
                 decoration: const BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage(RImg.iconButtonBgYellow),
+                    image: SecureAssetImage(RImg.iconButtonBgYellow),
                     fit: BoxFit.fill,
                   ),
                 ),
@@ -441,7 +442,7 @@ class _WxWechatDetailSettingPageState
               color: dc(0xFFF1F1F1),
               shape: BoxShape.circle,
             ),
-            child: Image.asset(icon,
+            child: SecureImage.asset(icon,
                 width: iconSize, height: iconSize, fit: BoxFit.contain),
           ),
           const SizedBox(height: 2),
@@ -549,7 +550,7 @@ class _WxWechatDetailSettingPageState
             const Spacer(),
             Padding(
               padding: const EdgeInsets.only(right: 13),
-              child: Image.asset(RImg.iconArrawRight,
+              child: SecureImage.asset(RImg.iconArrawRight,
                   width: 6, height: 12, fit: BoxFit.contain),
             ),
           ],

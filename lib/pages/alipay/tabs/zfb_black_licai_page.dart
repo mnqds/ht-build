@@ -18,6 +18,7 @@ import '../zfb_fund_sub_pages.dart';
 import '../zfb_gold_page.dart';
 import '../zfb_wealth_service_page.dart';
 import '../zfb_yuebao_page.dart';
+import '../../../res/secure_assets.dart';
 
 const String _wealthAssetRoot = 'assets/img/xingtu_ali_wealth_';
 String _wa(String name) => '$_wealthAssetRoot$name';
@@ -283,7 +284,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => showAppToast(context, '模拟页面'),
-              child: Image.asset(_wa('assistant2.png'),
+              child: SecureImage.asset(_wa('assistant2.png'),
                   width: d(89), height: d(98)),
             ),
           ),
@@ -310,7 +311,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                     ColorFiltered(
                       colorFilter: const ColorFilter.mode(
                           Color(0xFF9B9B9B), BlendMode.srcIn),
-                      child: Image.asset(_wa('search-original.png'),
+                      child: SecureImage.asset(_wa('search-original.png'),
                           width: d(46), height: d(46)),
                     ),
                     SizedBox(width: d(18)),
@@ -383,7 +384,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               behavior: HitTestBehavior.opaque,
               onTap: _showWalletSettings,
               child: lv == 5
-                  ? Image.asset(_wa('wallet-s1-gold.png'),
+                  ? SecureImage.asset(_wa('wallet-s1-gold.png'),
                       width: d(44), height: d(53))
                   : _WalletYenIcon(size: d(45), color: _searchIconColor),
             ),
@@ -405,7 +406,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => showAppToast(context, '模拟页面'),
-              child: Image.asset(_wa('fb-assistant-v3.png'),
+              child: SecureImage.asset(_wa('fb-assistant-v3.png'),
                   width: d(89), height: d(98)),
             ),
           ),
@@ -484,7 +485,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => showAppToast(context, '模拟页面'),
-              child: Image.asset(_wa('fb-search.png'),
+              child: SecureImage.asset(_wa('fb-search.png'),
                   width: d(64), height: d(64)),
             ),
           ),
@@ -494,7 +495,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _showWalletSettings,
-              child: Image.asset(_wa('fb-wallet.png'),
+              child: SecureImage.asset(_wa('fb-wallet.png'),
                   width: d(74), height: d(74)),
             ),
           ),
@@ -604,7 +605,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         if (lv == 5)
-                          Image.asset(_wa('shield.png'),
+                          SecureImage.asset(_wa('shield.png'),
                               width: d(40), height: d(40))
                         else
                           _HeaderShieldIcon(
@@ -974,6 +975,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                     duration: const Duration(milliseconds: 250),
                     child: SvgPicture.asset(
                       _wa('fortune-collapse-down.svg'),
+                      bundle: SecureAssets.bundle,
                       width: 34 * u,
                       height: 18 * u,
                       colorFilter: ColorFilter.mode(
@@ -1178,20 +1180,20 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 : null),
         image: lv == 6
             ? DecorationImage(
-                image: AssetImage(_wa('s2-reflection.png')),
+                image: SecureAssetImage(_wa('s2-reflection.png')),
                 fit: BoxFit.cover,
               )
             : (lv == 5
                 // 原版卡面切图：冷黑对角渐变 + 右上细斜纹，直接复用它保证像素一致。
                 ? DecorationImage(
-                    image: AssetImage(_wa('card-bg.jpg')),
+                    image: SecureAssetImage(_wa('card-bg.jpg')),
                     fit: BoxFit.cover,
                     alignment: Alignment.topLeft,
                   )
                 : (lv >= 0 && lv <= 3
                     // 原版 V1先享/V1/V2/V3 磨砂颗粒卡面（按参考截图裁切修补出的干净卡底，已带颗粒）。
                     ? DecorationImage(
-                        image: AssetImage(_wa(lv == 0 ? 'v1-card.jpg' : 'v$lv-card.jpg')),
+                        image: SecureAssetImage(_wa(lv == 0 ? 'v1-card.jpg' : 'v$lv-card.jpg')),
                         fit: BoxFit.fill,
                         alignment: Alignment.center,
                       )
@@ -1235,7 +1237,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               Positioned.fill(
                 child: Opacity(
                   opacity: lv == 6 ? 0.03 : (dark ? 0.08 : 0.06),
-                  child: Image.asset(
+                  child: SecureImage.asset(
                     _wa('card-noise.png'),
                     repeat: ImageRepeat.repeat,
                     fit: BoxFit.none,
@@ -1778,7 +1780,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => showAppToast(context, '模拟页面'),
-              child: Image.asset(_wa('assistant2.png'),
+              child: SecureImage.asset(_wa('assistant2.png'),
                   width: 94 * u, height: 94 * u),
             ),
           ),
@@ -1798,7 +1800,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 ),
                 child: Row(
                   children: [
-                    Image.asset('assets/img/icon_search_ali.png',
+                    SecureImage.asset('assets/img/icon_search_ali.png',
                         width: 48 * u, height: 48 * u),
                     SizedBox(width: 18 * u),
                     Expanded(
@@ -2238,7 +2240,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                         Positioned(
                           right: 0,
                           bottom: 0,
-                          child: Image.asset(_wa(items[i].$1),
+                          child: SecureImage.asset(_wa(items[i].$1),
                               width: 120 * u,
                               height: 120 * u,
                               fit: BoxFit.contain),
@@ -2330,7 +2332,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               behavior: HitTestBehavior.opaque,
               onTap: () => showAppToast(context, '模拟页面'),
               child:
-                  Image.asset(_wa('chat.png'), width: 88 * u, height: 86 * u),
+                  SecureImage.asset(_wa('chat.png'), width: 88 * u, height: 86 * u),
             ),
           ),
           Positioned(
@@ -2353,7 +2355,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
               behavior: HitTestBehavior.opaque,
               onTap: () => showAppToast(context, '模拟页面'),
               child:
-                  Image.asset(_wa('call.png'), width: 82 * u, height: 78 * u),
+                  SecureImage.asset(_wa('call.png'), width: 82 * u, height: 78 * u),
             ),
           ),
         ],
@@ -2685,7 +2687,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
   /// 宫格图标全部取自资源包：V2 通过保 alpha 矩阵转蓝；
   /// S2 使用原版设计稿的黑金切图，其余黑卡档使用资源包立体套。
   Widget _gridIcon(String name, int lv, double size) {
-    Widget img(String file, [double factor = 1.0]) => Image.asset(_wa(file),
+    Widget img(String file, [double factor = 1.0]) => SecureImage.asset(_wa(file),
         width: size * factor, height: size * factor, fit: BoxFit.contain);
     if (lv == 4) {
       final fb =
@@ -2865,7 +2867,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             child: IgnorePointer(
               child: Opacity(
                 opacity: 0.05,
-                child: Image.asset(
+                child: SecureImage.asset(
                   _wa('card-noise.png'),
                   repeat: ImageRepeat.repeat,
                   fit: BoxFit.none,
@@ -3107,7 +3109,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                       onTap: () => showAppToast(context, '模拟页面'),
                       child: Row(
                         children: [
-                          Image.asset(_wa(items[i].$1),
+                          SecureImage.asset(_wa(items[i].$1),
                               width: 40 * v,
                               height: 40 * v,
                               fit: BoxFit.contain),
@@ -3245,7 +3247,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 behavior: HitTestBehavior.opaque,
                 onTap: () => showAppToast(context, '模拟页面'),
                 child:
-                    Image.asset(_wa('call.png'), width: 64 * u, height: 64 * u),
+                    SecureImage.asset(_wa('call.png'), width: 64 * u, height: 64 * u),
               ),
             ),
           Positioned(
@@ -3262,7 +3264,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                     Positioned(
                       left: 0,
                       bottom: 0,
-                      child: Image.asset(_wa('chat.png'),
+                      child: SecureImage.asset(_wa('chat.png'),
                           width: 78 * u, height: 74 * u),
                     ),
                     Positioned(
@@ -3299,7 +3301,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
       child: Row(
         children: [
           SizedBox(width: 34 * u),
-          Image.asset(_wa('reward2.png'), width: 40 * u, height: 56 * u),
+          SecureImage.asset(_wa('reward2.png'), width: 40 * u, height: 56 * u),
           SizedBox(width: 14 * u),
           Expanded(
             child: GestureDetector(
@@ -3465,7 +3467,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                           fontSize: 26 * u, color: const Color(0xFF554B46)),
                     ),
                   ),
-                  Image.asset(_wa('chevron-navy.png'),
+                  SecureImage.asset(_wa('chevron-navy.png'),
                       width: 20 * u, height: 26 * u),
                 ],
               ),
@@ -3578,7 +3580,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             ),
             child: Row(
               children: [
-                Image.asset(
+                SecureImage.asset(
                   _wa('community-speaker.png'),
                   width: 30 * u,
                   height: 30 * u,
@@ -3635,7 +3637,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
       child: Row(
         children: [
           SizedBox(width: 28 * u),
-          Image.asset(_wa('benefit-title.png'),
+          SecureImage.asset(_wa('benefit-title.png'),
               width: 180 * u, height: 58 * u, fit: BoxFit.contain),
           const Spacer(),
           GestureDetector(
@@ -3985,7 +3987,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           Positioned(
             right: (stock ? 8 : 20) * u,
             bottom: 20 * u,
-            child: Image.asset(
+            child: SecureImage.asset(
               _wa(stock ? 'blue-stock-candles.png' : 'blue-fund-chart.png'),
               width: (stock ? 230 : 255) * u,
               height: (stock ? 190 : 160) * u,
@@ -4215,7 +4217,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           Positioned(
             right: 20 * u,
             top: 130 * u,
-            child: Image.asset(_wa('blue-oil-chart.png'),
+            child: SecureImage.asset(_wa('blue-oil-chart.png'),
                 width: 260 * u, height: 190 * u, fit: BoxFit.contain),
           ),
           Positioned(
@@ -4234,7 +4236,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 children: [
                   Row(
                     children: [
-                      Image.asset(_wa('blue-hot-diamond.png'),
+                      SecureImage.asset(_wa('blue-hot-diamond.png'),
                           width: 48 * u, height: 48 * u, fit: BoxFit.contain),
                       SizedBox(width: 12 * u),
                       Text('石油石化大涨',
@@ -4324,7 +4326,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             top: 0,
             child: Opacity(
               opacity: 0.82,
-              child: Image.asset(
+              child: SecureImage.asset(
                 _wa('hotspot-newspaper-alpha.png'),
                 width: 210 * u,
                 height: 225 * u,
@@ -4669,7 +4671,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
             const Spacer(),
             Align(
               alignment: Alignment.center,
-              child: Image.asset(_wa('fund-logo.png'),
+              child: SecureImage.asset(_wa('fund-logo.png'),
                   width: 240 * u, height: 60 * u, fit: BoxFit.contain),
             ),
             SizedBox(height: 40 * u),
@@ -4712,7 +4714,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ClipOval(
-                    child: Image.asset(_wa('advisor-s1.png'),
+                    child: SecureImage.asset(_wa('advisor-s1.png'),
                         width: 40 * u, height: 40 * u, fit: BoxFit.cover),
                   ),
                   SizedBox(width: 32 * u),
@@ -4872,7 +4874,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
                         right: 4 * u,
                         bottom: 2 * u,
                         child: _tint(
-                            Image.asset(_wa(items[i].$1),
+                            SecureImage.asset(_wa(items[i].$1),
                                 width: 70 * u, height: 70 * u),
                             const Color(0xFF9BA1AA),
                             gain: 1.55),
@@ -4897,7 +4899,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => showAppToast(context, '模拟页面'),
-          child: Image.asset(
+          child: SecureImage.asset(
             _wa('v3-gift-banner.png'),
             width: double.infinity,
             height: 246 * u,
@@ -4940,7 +4942,7 @@ class _ZfbBlackLicaiPageState extends State<ZfbBlackLicaiPage> {
           Row(
             children: [
               for (final t in ['绝对收益考核', '5年表现稳定', '产品容量有限']) ...[
-                Image.asset(_wa('certificate.png'),
+                SecureImage.asset(_wa('certificate.png'),
                     width: 30 * u, height: 30 * u),
                 SizedBox(width: 8 * u),
                 Text(t,
@@ -5461,7 +5463,7 @@ class _HeaderEyeIcon extends StatelessWidget {
         : blue
             ? (off ? 'blue-eye-off-white.png' : 'blue-eye-white.png')
             : (off ? 'eye-off-gray.png' : 'eye-gray.png');
-    return Image.asset(_wa(name), width: width, fit: BoxFit.contain);
+    return SecureImage.asset(_wa(name), width: width, fit: BoxFit.contain);
   }
 }
 
@@ -5479,7 +5481,7 @@ class _HeaderShieldIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final image = Image.asset(
+    final image = SecureImage.asset(
       _wa('shield-white.png'),
       width: size,
       height: size,
@@ -5506,7 +5508,7 @@ class _WalletYenIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     return ColorFiltered(
       colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-      child: Image.asset(
+      child: SecureImage.asset(
         _wa('wallet-s1-gold.png'),
         width: size,
         height: size * (51 / 44),

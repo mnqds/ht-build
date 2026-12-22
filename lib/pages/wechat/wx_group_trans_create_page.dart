@@ -9,6 +9,7 @@ import '../../data/wx_profile_store.dart';
 import '../../models/chat.dart';
 import '../../widgets/common/ui.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 群红包/群转账创建结果（对标 WechatMainTransCreateActivity 发送字段）
 class WxGroupTransResult {
@@ -174,7 +175,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                 onTap: () => Navigator.maybePop(context),
                 child: Padding(
                   padding: const EdgeInsets.all(13),
-                  child: Image.asset(RImg.iconBackMomentsBlack,
+                  child: SecureImage.asset(RImg.iconBackMomentsBlack,
                       width: 20, height: 20, fit: BoxFit.contain),
                 ),
               ),
@@ -320,7 +321,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(10),
                         child: other == null
-                            ? Image.asset(RImg.iconAddImage,
+                            ? SecureImage.asset(RImg.iconAddImage,
                                 width: 50, height: 50, fit: BoxFit.contain)
                             : avatarImage(other.avatar,
                                 width: 50, height: 50, fit: BoxFit.cover),
@@ -344,7 +345,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                       onTap: _pickOther,
                       child: Padding(
                         padding: const EdgeInsets.only(right: 60),
-                        child: Image.asset(
+                        child: SecureImage.asset(
                             _mine
                                 ? RImg.icMediaBtnUnselected
                                 : RImg.icMediaBtnSelected,
@@ -361,7 +362,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                     onTap: () => setState(() => _otherId = null),
                     child: Padding(
                       padding: const EdgeInsets.only(right: 60),
-                      child: Image.asset(
+                      child: SecureImage.asset(
                           _mine
                               ? RImg.icMediaBtnSelected
                               : RImg.icMediaBtnUnselected,

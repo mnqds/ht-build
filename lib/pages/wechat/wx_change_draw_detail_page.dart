@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-零钱提现详情（对标 wei_act_change_draw_detail.xml）
 class WxChangeDrawDetailPage extends StatelessWidget {
@@ -30,7 +31,7 @@ class WxChangeDrawDetailPage extends StatelessWidget {
                       const SizedBox(width: 0),
                       Padding(
                         padding: const EdgeInsets.only(left: 20),
-                        child: Image.asset(RImg.iconWechatDrawDetail,
+                        child: SecureImage.asset(RImg.iconWechatDrawDetail,
                             width: 66, height: 182, fit: BoxFit.contain),
                       ),
                       const SizedBox(width: 12),
