@@ -81,8 +81,8 @@ class _OuterMineTabState extends State<OuterMineTab> {
                                           const LicenseActivatorPage())),
                                   _cell(context, k,
                                       grad: kOuterGradGreen,
-                                      icon: Icons.group_add_rounded,
-                                      title: '邀请好友',
+                                      icon: Icons.support_agent_rounded,
+                                      title: '客服联系方式',
                                       divider: true,
                                       onTap: () => _open(
                                           context, const PromotionCodePage())),

@@ -1209,8 +1209,9 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                       child: Container(
                         width: 30,
                         height: 35,
+                        // 对齐原版返回箭头实测墨迹 34×63px（约 11.3×21dp）
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 9.5, vertical: 7),
+                            horizontal: 8.75, vertical: 5.5),
                         child: Image.asset(da(RImg.icBack),
                             fit: BoxFit.contain),
                       ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../widgets/common/ui.dart';
 
-/// 客服页（邀请好友入口复用的客服联系方式），对应 home_act_promotion_code.xml。
+/// 客服页（外层「我的」页「客服联系方式」入口），对应 home_act_promotion_code.xml。
 class PromotionCodePage extends StatelessWidget {
   const PromotionCodePage({super.key});
 

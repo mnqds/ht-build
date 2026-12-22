@@ -522,8 +522,16 @@ class _WxRwPageState extends State<_WxRwPage>
         height: 34,
         padding: const EdgeInsets.only(left: 7, right: 14),
         decoration: BoxDecoration(
-          color: dc(0xFFF2F2F2),
+          // 原版胶囊为明显浅色，与 #EAEAEA 背景拉开色差（原版实测接近纯白）
+          color: dc(0xFFFFFFFF),
           borderRadius: BorderRadius.circular(17),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 6,
+              offset: const Offset(0, 1),
+            ),
+          ],
         ),
         child: Row(
           children: [
