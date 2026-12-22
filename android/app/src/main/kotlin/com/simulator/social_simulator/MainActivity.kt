@@ -5,11 +5,13 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Debug
+import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
 import io.flutter.embedding.android.FlutterFragmentActivity
@@ -29,6 +31,7 @@ class MainActivity : FlutterFragmentActivity() {
     private val PAY_NOTIFY_CHANNEL = "pay_notify"
     private val PAY_NOTIFY_ID = "sai-payment-sound"
     private val PAY_NOTIFY_NOTI_ID = 341553579
+    private var payWakeLock: PowerManager.WakeLock? = null
 
     private val aliases = listOf(
         "AliasDefault",
@@ -73,6 +76,14 @@ class MainActivity : FlutterFragmentActivity() {
                         "cancel" -> {
                             val nm = getSystemService(NotificationManager::class.java)
                             nm.cancel(PAY_NOTIFY_NOTI_ID)
+                            result.success(true)
+                        }
+                        "keepAwake" -> {
+                            acquirePayWakeLock()
+                            result.success(true)
+                        }
+                        "releaseAwake" -> {
+                            releasePayWakeLock()
                             result.success(true)
                         }
                         else -> result.notImplemented()
@@ -152,6 +163,35 @@ class MainActivity : FlutterFragmentActivity() {
             builder.setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL)
         }
         nm.notify(PAY_NOTIFY_NOTI_ID, builder.build())
+    }
+
+    // ---------- 循环播报息屏保活（CPU 不休眠，Dart 定时/语音继续运行） ----------
+    @Suppress("WakelockTimeout")
+    private fun acquirePayWakeLock() {
+        try {
+            if (payWakeLock == null) {
+                val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+                payWakeLock = pm.newWakeLock(
+                    PowerManager.PARTIAL_WAKE_LOCK, "huantu:pay_loop"
+                ).apply { setReferenceCounted(false) }
+            }
+            if (payWakeLock?.isHeld != true) payWakeLock?.acquire()
+        } catch (t: Throwable) {
+            Log.w("PayNotify", "wakeLock acquire error: ${t.message}")
+        }
+    }
+
+    private fun releasePayWakeLock() {
+        try {
+            if (payWakeLock?.isHeld == true) payWakeLock?.release()
+        } catch (t: Throwable) {
+            Log.w("PayNotify", "wakeLock release error: ${t.message}")
+        }
+    }
+
+    override fun onDestroy() {
+        releasePayWakeLock()
+        super.onDestroy()
     }
 
     // ---------- 复合指纹原料（哈希在 Dart 端完成） ----------

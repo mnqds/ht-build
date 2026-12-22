@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/app_settings_store.dart';
 import '../../res/dark_colors.dart';
 import '../../res/app_transitions.dart';
 import '../../widgets/common/ui.dart';
@@ -22,6 +23,10 @@ Future<String?> showWxEditTextDialog(
   /// 返回 false 则不关闭弹窗。
   bool Function(String text)? confirmValidator,
 }) {
+  if (AppSettingsStore.instance.forbidActive) {
+    showAppToast(context, '已开启禁止修改模式，请先到 APP设置 中关闭');
+    return Future.value(null);
+  }
   final controller = TextEditingController(text: initial);
   return showAppDialog<String>(
     context: context,
@@ -143,6 +148,10 @@ Future<String?> showZfbEditDialog(
   // 多行文本弹窗（如转账校验弹窗内容/失败提示内容），默认单行
   int maxLines = 1,
 }) async {
+  if (AppSettingsStore.instance.forbidActive) {
+    showAppToast(context, '已开启禁止修改模式，请先到 APP设置 中关闭');
+    return null;
+  }
   final ctrl = TextEditingController(text: initial);
   ctrl.selection = TextSelection.collapsed(offset: initial.length);
   final ink = const Color(0xFF1A1A1A);
@@ -290,6 +299,10 @@ Future<String?> showZfbBlackDataDialog(
   bool integer = false,
   bool Function(String text)? confirmValidator,
 }) async {
+  if (AppSettingsStore.instance.forbidActive) {
+    showAppToast(context, '已开启禁止修改模式，请先到 APP设置 中关闭');
+    return null;
+  }
   final ctrl = TextEditingController(text: initial);
   ctrl.selection = TextSelection.collapsed(offset: initial.length);
   final ink = const Color(0xFF1A1A1A);

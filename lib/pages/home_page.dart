@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import '../data/app_settings_store.dart';
 import '../license/announcement.dart';
 import '../license/license_repository.dart';
 import '../pages/alipay/zfb_scale.dart';
+import '../pages/alipay/zfb_xiao_zhi_page.dart';
+import '../pages/wechat/wx_main_page.dart';
 import '../widgets/common/ui.dart';
 import 'outer/outer_bottom_nav.dart';
 import 'outer/outer_home_tab.dart';
@@ -18,11 +21,27 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _tab = 0;
+  bool _autoOpened = false;
 
   @override
   void initState() {
     super.initState();
     licenseRepo.refreshAnnouncement();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _autoOpenFirstPage());
+  }
+
+  /// APP第一页面：按 APP设置 中保存的第一页面自动进入对应场景
+  void _autoOpenFirstPage() {
+    if (_autoOpened || !mounted) return;
+    _autoOpened = true;
+    final first = AppSettingsStore.instance.firstPage;
+    if (first == '小微工具') {
+      Navigator.of(context)
+          .push(AppPageRoute(builder: (_) => const WxMainPage()));
+    } else if (first == '小支工具') {
+      Navigator.of(context)
+          .push(AppPageRoute(builder: (_) => const ZfbXiaoZhiPage()));
+    }
   }
 
   @override

@@ -609,7 +609,8 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
   Widget build(BuildContext context) {
     return PageAnnotated(
       child: Scaffold(
-        backgroundColor: C.wxBg,
+        // 与顶部导航栏同色 #EAEAEA，聊天区背景无色差
+        backgroundColor: C.wxTopBar,
         resizeToAvoidBottomInset: true,
         body: ListenableBuilder(
           listenable: WxChatStore.instance,
@@ -2134,11 +2135,11 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
   // ---------------- 输入栏 ----------------
   Widget _inputBar() {
     final canSend = _input.text.trim().isNotEmpty;
-    // 原版：输入栏高 63dp（40dp 输入框+上下 11.5dp），收起面板时占位「可按住 转文字」居中
+    // 输入栏高度略微抬高（43dp 输入框 + 上下 12dp），收起面板时占位「可按住 转文字」居中
     final showHint = _input.text.isEmpty && _panel == _Panel.none;
     return Container(
       color: C.wxInputBg,
-      padding: const EdgeInsets.symmetric(vertical: 11.5),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -2163,7 +2164,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                     onPointerUp: (_) => _endVoice(),
                     onPointerCancel: (_) => _endVoice(send: false),
                     child: Container(
-                      height: 40,
+                      height: 43,
                       alignment: Alignment.center,
                       margin: const EdgeInsets.only(right: 7),
                       decoration: BoxDecoration(
@@ -2179,7 +2180,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                   )
                 : Container(
                     constraints: const BoxConstraints(
-                        minHeight: 40, maxHeight: 129),
+                        minHeight: 43, maxHeight: 132),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(4),

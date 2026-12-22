@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../data/font_scale_store.dart';
+import '../../license/auth_page.dart';
 import '../../license/license_activator_page.dart';
 import '../../license/license_repository.dart';
-import '../../res/app_transitions.dart';
 import '../../widgets/common/ui.dart';
 import '../home/feedback_page.dart';
 import '../home/home_setting_page.dart';
@@ -23,12 +23,18 @@ class OuterMineTab extends StatefulWidget {
 }
 
 class _OuterMineTabState extends State<OuterMineTab> {
-  String _fontLabel = '标准';
+  String get _fontLabel {
+    final v = FontScaleStore.instance.value;
+    if (v <= 0.95) return '偏小';
+    if (v < 1.08) return '标准';
+    if (v < 1.23) return '偏大';
+    return '特大';
+  }
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: licenseRepo,
+      listenable: Listenable.merge([licenseRepo, FontScaleStore.instance]),
       builder: (_, __) {
         return LayoutBuilder(
           builder: (context, constraints) {
@@ -210,7 +216,11 @@ class _OuterMineTabState extends State<OuterMineTab> {
                 ),
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () => _open(context, const HomeSettingPage()),
+                  onTap: () => _open(
+                      context,
+                      logged
+                          ? const HomeSettingPage()
+                          : const AuthPage(initialMode: AuthMode.login)),
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(16 * k, 4 * k, 16 * k, 4 * k),
                     child: Row(
@@ -307,9 +317,36 @@ class _OuterMineTabState extends State<OuterMineTab> {
                           ),
                         ),
                         SizedBox(width: 8 * k),
-                        Icon(Icons.chevron_right,
-                            size: 22 * k,
-                            color: Colors.white.withValues(alpha: 0.72)),
+                        if (!logged)
+                          GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => _open(context,
+                                const AuthPage(initialMode: AuthMode.login)),
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 12 * k, vertical: 7 * k),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.22),
+                                borderRadius: BorderRadius.circular(999),
+                                border: Border.all(
+                                    color:
+                                        Colors.white.withValues(alpha: 0.45),
+                                    width: 1),
+                              ),
+                              child: Text('登录 / 注册',
+                                  style: TextStyle(
+                                    fontSize: 11.5 * k,
+                                    height: 1.0,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white,
+                                    fontFamily: 'SourceHanSans',
+                                  )),
+                            ),
+                          )
+                        else
+                          Icon(Icons.chevron_right,
+                              size: 22 * k,
+                              color: Colors.white.withValues(alpha: 0.72)),
                       ],
                     ),
                   ),
@@ -607,7 +644,6 @@ class _OuterMineTabState extends State<OuterMineTab> {
       ],
     );
     if (picked == null || !mounted) return;
-    setState(() => _fontLabel = picked);
     FontScaleStore.instance.setScale(
       switch (picked) {
         '偏小' => 0.9,

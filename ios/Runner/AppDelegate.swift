@@ -2,6 +2,7 @@ import Flutter
 import UIKit
 import CommonCrypto
 import Darwin
+import AVFoundation
 import QMapKit
 import UserNotifications
 
@@ -42,6 +43,7 @@ let PT_DENY_ATTACH: Int32 = 31
 // ============================================================
 class PayNotifyPlugin: NSObject, FlutterPlugin, UNUserNotificationCenterDelegate {
   static let shared = PayNotifyPlugin()
+  private var keepAlivePlayer: AVAudioPlayer?
   static func register(with registrar: FlutterPluginRegistrar) {
     UNUserNotificationCenter.current().delegate = shared
     let channel = FlutterMethodChannel(name: "pay_notify", binaryMessenger: registrar.messenger())
@@ -53,6 +55,16 @@ class PayNotifyPlugin: NSObject, FlutterPlugin, UNUserNotificationCenterDelegate
       center.removePendingNotificationRequests(withIdentifiers: ["sai-payment-sound"])
       center.removeDeliveredNotifications(withIdentifiers: ["sai-payment-sound"])
       result(nil)
+      return
+    }
+    if call.method == "keepAwake" {
+      DispatchQueue.main.async { self.startKeepAlive() }
+      result(true)
+      return
+    }
+    if call.method == "releaseAwake" {
+      DispatchQueue.main.async { self.stopKeepAlive() }
+      result(true)
       return
     }
     guard call.method == "notify" else { result(FlutterMethodNotImplemented); return }
@@ -82,6 +94,63 @@ class PayNotifyPlugin: NSObject, FlutterPlugin, UNUserNotificationCenterDelegate
     } else {
       completionHandler([.alert, .sound, .badge])
     }
+  }
+
+  // ---------- 循环播报息屏保活：audio 后台模式 + 静音音频循环 ----------
+  private func startKeepAlive() {
+    do {
+      let session = AVAudioSession.sharedInstance()
+      try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+      try session.setActive(true)
+      if keepAlivePlayer == nil {
+        let data = PayNotifyPlugin.makeSilentWav(seconds: 1)
+        let player = try AVAudioPlayer(data: data)
+        player.numberOfLoops = -1
+        player.volume = 0.0
+        player.prepareToPlay()
+        player.play()
+        keepAlivePlayer = player
+      } else if keepAlivePlayer?.isPlaying == false {
+        keepAlivePlayer?.play()
+      }
+    } catch {
+      NSLog("PayNotify keepAlive error: \(error)")
+    }
+  }
+
+  private func stopKeepAlive() {
+    keepAlivePlayer?.stop()
+    keepAlivePlayer = nil
+  }
+
+  /// 生成 8kHz 单声道 8bit 静音 WAV，用于后台循环保活
+  private static func makeSilentWav(seconds: Int) -> Data {
+    let sampleRate = 8000
+    let dataSize = sampleRate * seconds
+    var data = Data()
+    func appendLE32(_ v: UInt32) {
+      var x = v.littleEndian
+      withUnsafeBytes(of: &x) { data.append(contentsOf: $0) }
+    }
+    func appendLE16(_ v: UInt16) {
+      var x = v.littleEndian
+      withUnsafeBytes(of: &x) { data.append(contentsOf: $0) }
+    }
+    data.append("RIFF".data(using: .ascii)!)
+    appendLE32(UInt32(36 + dataSize))
+    data.append("WAVE".data(using: .ascii)!)
+    data.append("fmt ".data(using: .ascii)!)
+    appendLE32(16)
+    appendLE16(1)
+    appendLE16(1)
+    appendLE32(UInt32(sampleRate))
+    appendLE32(UInt32(sampleRate))
+    appendLE16(1)
+    appendLE16(8)
+    data.append("data".data(using: .ascii)!)
+    appendLE32(UInt32(dataSize))
+    data.append(Data(repeating: 0x80, count: dataSize))
+    return data
   }
 }
 
