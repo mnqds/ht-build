@@ -7,6 +7,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_mine_qrcode_page.dart';
 import 'wx_personal_info_edit_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信"个人信息"查看页（对应 wei_act_personal_info.xml）
 class WxPersonalInfoPage extends StatelessWidget {
@@ -45,7 +46,7 @@ class WxPersonalInfoPage extends StatelessWidget {
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                     color: dc(0xFF171717),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Align(
             alignment: Alignment.centerLeft,
@@ -57,7 +58,7 @@ class WxPersonalInfoPage extends StatelessWidget {
                 height: 41,
                 margin: const EdgeInsets.only(left: 10),
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 18, height: 18, fit: BoxFit.contain),
               ),
             ),
@@ -172,7 +173,7 @@ class WxPersonalInfoPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 17,
                       color: dc(0xFF222222),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             ClipRRect(
               borderRadius: BorderRadius.circular(4),
@@ -203,7 +204,7 @@ class WxPersonalInfoPage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 17,
                     color: dc(0xFF222222),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             Expanded(
               child: value != null
                   ? Text(value,
@@ -213,13 +214,13 @@ class WxPersonalInfoPage extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 17,
                           color: dc(0xFF868686),
-                          fontFamily: 'SourceHanSans'))
+                          fontFamily: null))
                   : const SizedBox.shrink(),
             ),
             if (hasQr)
               Padding(
                 padding: const EdgeInsets.only(left: 8),
-                child: Image.asset(RImg.iconWechatQrCode,
+                child: SecureImage.asset(RImg.iconWechatQrCode,
                     width: 17, height: 17, fit: BoxFit.contain),
               ),
             if (value != null || hasQr) const SizedBox(width: 8),
@@ -249,7 +250,7 @@ class _Arrow extends StatelessWidget {
   const _Arrow();
   @override
   Widget build(BuildContext context) {
-    return Image.asset(RImg.iconArrawRight,
+    return SecureImage.asset(RImg.iconArrawRight,
         width: 6, height: 12, fit: BoxFit.contain);
   }
 }

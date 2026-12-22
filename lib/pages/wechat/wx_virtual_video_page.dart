@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../res/dark_colors.dart';
+import '../../res/secure_assets.dart';
 
 /// 视频结果（原 VirtualVideoActivity setResult：videoPic + videoTime）
 class WxVideoResult {
@@ -82,7 +83,7 @@ class _WxVirtualVideoPageState extends State<WxVirtualVideoPage> {
                 onTap: () => Navigator.maybePop(context),
                 child: Padding(
                   padding: const EdgeInsets.all(13),
-                  child: Image.asset(RImg.iconBackMomentsBlack,
+                  child: SecureImage.asset(RImg.iconBackMomentsBlack,
                       width: 20, height: 20, fit: BoxFit.contain),
                 ),
               ),
@@ -93,7 +94,7 @@ class _WxVirtualVideoPageState extends State<WxVirtualVideoPage> {
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ],
         ),
@@ -122,7 +123,7 @@ class _WxVirtualVideoPageState extends State<WxVirtualVideoPage> {
                 style: TextStyle(
                     fontSize: 17,
                     color: dc(0xFF181818),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const Spacer(),
             Container(
               width: 50,
@@ -131,13 +132,13 @@ class _WxVirtualVideoPageState extends State<WxVirtualVideoPage> {
               color: dc(0xFFF0F0F0),
               child: _cover.isNotEmpty
                   ? (_cover.startsWith('assets/')
-                      ? Image.asset(_cover, fit: BoxFit.cover)
+                      ? SecureImage.asset(_cover, fit: BoxFit.cover)
                       : Image.file(File(_cover), fit: BoxFit.cover))
                   : null,
             ),
             Padding(
               padding: const EdgeInsets.only(right: 12),
-              child: Image.asset(RImg.iconAlipayMineBackBlack,
+              child: SecureImage.asset(RImg.iconAlipayMineBackBlack,
                   width: 7.4, height: 12.9, fit: BoxFit.contain),
             ),
           ],
@@ -157,7 +158,7 @@ class _WxVirtualVideoPageState extends State<WxVirtualVideoPage> {
               style: TextStyle(
                   fontSize: 17,
                   color: dc(0xFF181818),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(width: 12),
           Expanded(
             child: TextField(
@@ -167,7 +168,7 @@ class _WxVirtualVideoPageState extends State<WxVirtualVideoPage> {
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans'),
+                  fontFamily: null),
               decoration: InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
@@ -175,13 +176,13 @@ class _WxVirtualVideoPageState extends State<WxVirtualVideoPage> {
                 hintStyle: TextStyle(
                     fontSize: 15,
                     color: dc(0xFFC1C1C1),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
               ),
             ),
           ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
-            child: Image.asset(RImg.iconAlipayMineBackBlack,
+            child: SecureImage.asset(RImg.iconAlipayMineBackBlack,
                 width: 7.4, height: 12.9, fit: BoxFit.contain),
           ),
         ],
@@ -205,7 +206,7 @@ class _WxVirtualVideoPageState extends State<WxVirtualVideoPage> {
             style: TextStyle(
                 fontSize: 17,
                 color: Colors.white,
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ),
     );
   }

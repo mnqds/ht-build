@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 商品详情页，对应 home_act_business_product_detail.xml。
 class BusinessProductDetailPage extends StatelessWidget {
@@ -29,7 +30,7 @@ class BusinessProductDetailPage extends StatelessWidget {
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.black,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                     const Padding(
@@ -40,7 +41,7 @@ class BusinessProductDetailPage extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 13,
                                 color: Colors.black,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                     _reasonRow(),
@@ -54,7 +55,7 @@ class BusinessProductDetailPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 15,
                               color: Colors.black,
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     const Padding(
                       padding: EdgeInsets.only(top: 5, bottom: 30),
@@ -62,7 +63,7 @@ class BusinessProductDetailPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 8,
                               color: Colors.black,
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     // 详情图片列表（空白演示）
                   ],
@@ -90,7 +91,7 @@ class BusinessProductDetailPage extends StatelessWidget {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => Navigator.maybePop(context),
-            child: Image.asset(RImg.iconBusinessLeft,
+            child: SecureImage.asset(RImg.iconBusinessLeft,
                 width: 30, height: 30, fit: BoxFit.contain),
           ),
         ),
@@ -111,10 +112,10 @@ class BusinessProductDetailPage extends StatelessWidget {
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           Row(
             children: [
-              Image.asset(RImg.bgWhiteProductDetailBottom,
+              SecureImage.asset(RImg.bgWhiteProductDetailBottom,
                   width: 4, height: 5, fit: BoxFit.fill),
             ],
           ),
@@ -125,14 +126,14 @@ class BusinessProductDetailPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 13,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const Spacer(),
               Container(width: 28, height: 28),
               const Text('',
                   style: TextStyle(
                       fontSize: 10,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ],
           ),
         ],
@@ -152,7 +153,7 @@ class BusinessProductDetailPage extends StatelessWidget {
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 image: DecorationImage(
-                    image: AssetImage(RImg.iconBusinesscardDescriptionBg),
+                    image: SecureAssetImage(RImg.iconBusinesscardDescriptionBg),
                     fit: BoxFit.fill),
               ),
               child: const Align(
@@ -161,7 +162,7 @@ class BusinessProductDetailPage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 15,
                         color: Colors.black,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),
@@ -194,7 +195,7 @@ class BusinessProductDetailPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 21,
                       color: Color(0xFF16C3FE),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           Expanded(
@@ -210,7 +211,7 @@ class BusinessProductDetailPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 21,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ],

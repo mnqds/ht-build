@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「我的状态」页（对应 wei_act_mine_state.xml）
 class WxMineStatePage extends StatelessWidget {
@@ -24,7 +25,7 @@ class WxMineStatePage extends StatelessWidget {
                   width: 37,
                   height: 37,
                   padding: const EdgeInsets.all(5),
-                  child: Image.asset(RImg.iconStateLeft,
+                  child: SecureImage.asset(RImg.iconStateLeft,
                       width: 27, height: 27, fit: BoxFit.contain),
                 ),
               ),
@@ -36,7 +37,7 @@ class WxMineStatePage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 20,
                         color: Color(0xFFE9E9EA),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ],

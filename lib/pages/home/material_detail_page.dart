@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 配音页，对应 home_act_material_detail.xml。
 class MaterialDetailPage extends StatelessWidget {
@@ -50,12 +51,12 @@ class MaterialDetailPage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(icon, width: size, height: size, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: size, height: size, fit: BoxFit.contain),
         Padding(
           padding: const EdgeInsets.only(top: 5),
           child: Text(label,
               style: const TextStyle(
-                  fontSize: 15, color: Colors.white, fontFamily: 'SourceHanSans')),
+                  fontSize: 15, color: Colors.white, fontFamily: null)),
         ),
       ],
     );

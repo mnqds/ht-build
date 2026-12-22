@@ -60,7 +60,7 @@ class _ZfbFriendSearchPageState extends State<ZfbFriendSearchPage> {
                               style: TextStyle(
                                   fontSize: 15,
                                   color: Color(0xFF999999),
-                                  fontFamily: 'SourceHanSans')))
+                                  fontFamily: null)))
                       : ListView.builder(
                           padding: EdgeInsets.zero,
                           itemCount: list.length,
@@ -98,7 +98,7 @@ class _ZfbFriendSearchPageState extends State<ZfbFriendSearchPage> {
                       style: const TextStyle(
                           fontSize: 15,
                           color: Color(0xFF333333),
-                          fontFamily: 'SourceHanSans'),
+                          fontFamily: null),
                       decoration: const InputDecoration(
                         isCollapsed: true,
                         border: InputBorder.none,
@@ -106,7 +106,7 @@ class _ZfbFriendSearchPageState extends State<ZfbFriendSearchPage> {
                         hintStyle: TextStyle(
                             fontSize: 15,
                             color: Color(0xFF999999),
-                            fontFamily: 'SourceHanSans'),
+                            fontFamily: null),
                       ),
                       onChanged: (v) => setState(() => _kw = v.trim()),
                     ),
@@ -139,7 +139,7 @@ class _ZfbFriendSearchPageState extends State<ZfbFriendSearchPage> {
                   style: TextStyle(
                       fontSize: 15,
                       color: Color(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ],
@@ -167,7 +167,7 @@ class _ZfbFriendSearchPageState extends State<ZfbFriendSearchPage> {
                 style: const TextStyle(
                     fontSize: 17,
                     color: Color(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),

@@ -27,6 +27,7 @@ import 'zfb_scale.dart';
 import 'zfb_trans_money_detail_page.dart';
 import 'zfb_trans_money_quick_page.dart';
 import 'tabs/zfb_black_messages_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 聊天详情（zfb_act_chat_detail.xml + ZfbChatDetailActivity）
 class ZfbChatDetailPage extends StatefulWidget {
@@ -170,7 +171,7 @@ List<InlineSpan> _aliEmojiSpans(String text, {double imageSize = 22}) {
       flush();
       spans.add(WidgetSpan(
         alignment: PlaceholderAlignment.middle,
-        child: Image.asset(_aliEmojiAsset(index),
+        child: SecureImage.asset(_aliEmojiAsset(index),
             width: imageSize, height: imageSize, fit: BoxFit.contain),
       ));
     } else {
@@ -460,7 +461,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 child: Padding(
                   padding: const EdgeInsets.all(12),
                   child:
-                      Image.asset(RImg.icAlipayLeftArrow, fit: BoxFit.contain),
+                      SecureImage.asset(RImg.icAlipayLeftArrow, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -486,7 +487,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                           fontSize: 17,
                           color: Color(0xFF111111),
                           fontWeight: FontWeight.w600,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             ),
@@ -503,7 +504,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 height: 30,
                 child: Padding(
                   padding: const EdgeInsets.all(4),
-                  child: Image.asset(
+                  child: SecureImage.asset(
                       widget.black
                           ? 'assets/img/zfb_chat_top_transfer.png'
                           : RImg.iconAlipayChatBills,
@@ -525,7 +526,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 child: Padding(
                   padding: const EdgeInsets.all(5),
                   child:
-                      Image.asset(RImg.bgAlipayChatPoint, fit: BoxFit.contain),
+                      SecureImage.asset(RImg.bgAlipayChatPoint, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -556,7 +557,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 style: TextStyle(
                     fontSize: 15,
                     color: Color(0xFF000001),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           const SizedBox(width: 8),
           GestureDetector(
@@ -581,7 +582,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                   style: TextStyle(
                       fontSize: 15,
                       color: Color(0xFF168DE3),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ],
@@ -609,7 +610,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
             style: const TextStyle(
                 fontSize: 15,
                 color: Colors.white,
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ),
     );
   }
@@ -629,7 +630,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
               style: const TextStyle(
                   fontSize: 15,
                   color: Color(0xFF999999),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
       );
     }
@@ -648,14 +649,14 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                   style: const TextStyle(
                       fontSize: 15,
                       color: Color(0xFF838383),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               if (m.linkTitle != null && m.linkTitle!.isNotEmpty)
                 TextSpan(
                     text: m.linkTitle,
                     style: const TextStyle(
                         fontSize: 15,
                         color: Color(0xFF1F8AD6),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
             ]),
             textAlign: TextAlign.center,
           ),
@@ -671,19 +672,19 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset(RImg.iconRedPackageAlipaySamll,
+              SecureImage.asset(RImg.iconRedPackageAlipaySamll,
                   width: 13, height: 16, fit: BoxFit.contain),
               const SizedBox(width: 3),
               Text(m.text,
                   style: const TextStyle(
                       fontSize: 12,
                       color: Color(0xFF999A9B),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const Text('红包',
                   style: TextStyle(
                       fontSize: 12,
                       color: Color(0xFF178EEA),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ],
           ),
         ),
@@ -779,7 +780,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
               fontSize: 17,
               height: 1.3,
               color: self ? Colors.white : Colors.black,
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 
@@ -792,7 +793,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
       height: 36,
       alignment: self ? Alignment.centerRight : Alignment.centerLeft,
       padding: EdgeInsets.only(left: self ? 0 : 12, right: self ? 12 : 0),
-      child: Image.asset(
+      child: SecureImage.asset(
           self ? RImg.iconAlipayVoiceMyself : RImg.iconAlipayVoiceOpponent,
           width: 13,
           height: 17,
@@ -810,7 +811,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                   style: const TextStyle(
                       fontSize: 15,
                       color: Color(0xFFA5A5A5),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const SizedBox(width: 7),
               bubble,
             ]
@@ -821,7 +822,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                   style: const TextStyle(
                       fontSize: 15,
                       color: Color(0xFFA5A5A5),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ],
     );
   }
@@ -918,11 +919,11 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
     final cw = MediaQuery.of(context).size.width * 0.6434;
     final s = cw / 247; // 相对原 247dp 卡的缩放
     final moneyStyle = const TextStyle(
-        fontSize: 15, color: Colors.white, fontFamily: 'SourceHanSans');
+        fontSize: 15, color: Colors.white, fontFamily: null);
     final subStyle = TextStyle(
         fontSize: 15,
         color: self ? Colors.white : const Color(0xFFFFEBCE),
-        fontFamily: 'SourceHanSans');
+        fontFamily: null);
     final Widget card;
     if (ZfbData.showBigTransMoney) {
       final idx = _bigIndex(m);
@@ -931,7 +932,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
         height: 186 * s,
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(RImg.iconAlipayTransMoneyBgOpponent2Bg),
+            image: SecureAssetImage(RImg.iconAlipayTransMoneyBgOpponent2Bg),
             fit: BoxFit.fill,
           ),
         ),
@@ -963,7 +964,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                     style: const TextStyle(
                         fontSize: 15,
                         color: Color(0xFF985D0D),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
             Positioned(
@@ -979,7 +980,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                         style: const TextStyle(
                             fontSize: 17,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
               ),
@@ -1003,7 +1004,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
         child: Stack(
           children: [
             Positioned.fill(
-              child: Image.asset(RImg.iconAlipayTransMoneyBgFixed,
+              child: SecureImage.asset(RImg.iconAlipayTransMoneyBgFixed,
                   fit: BoxFit.fill),
             ),
             Positioned(
@@ -1025,7 +1026,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                       fontSize: 12,
                       height: 1.0,
                       color: self ? Colors.white : const Color(0xFFFFEBCE),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ],
         ),
@@ -1047,17 +1048,17 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                     style: TextStyle(
                         fontSize: 12,
                         color: Color(0xFFCDCDCD),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(height: 6),
                 Row(
                   children: [
-                    Image.asset(RImg.iconAlipayTransQuickReplyBg1,
+                    SecureImage.asset(RImg.iconAlipayTransQuickReplyBg1,
                         width: 68, height: 65, fit: BoxFit.contain),
                     const SizedBox(width: 12),
-                    Image.asset(RImg.iconAlipayTransQuickReplyBg2,
+                    SecureImage.asset(RImg.iconAlipayTransQuickReplyBg2,
                         width: 68, height: 65, fit: BoxFit.contain),
                     const SizedBox(width: 12),
-                    Image.asset(RImg.iconAlipayTransQuickReplyBg3,
+                    SecureImage.asset(RImg.iconAlipayTransQuickReplyBg3,
                         width: 68, height: 65, fit: BoxFit.contain),
                   ],
                 ),
@@ -1091,7 +1092,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
             Positioned.fill(
               child: ClipRRect(
                 borderRadius: radius,
-                child: Image.asset(RImg.iconAlipayRedPackageBg2,
+                child: SecureImage.asset(RImg.iconAlipayRedPackageBg2,
                     fit: BoxFit.fill),
               ),
             ),
@@ -1131,7 +1132,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                         fontSize: 14,
                         height: 1.2,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ],
@@ -1222,7 +1223,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
         height: 96.33,
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(RImg.iconAlipayPaymentReceiveBg),
+            image: SecureAssetImage(RImg.iconAlipayPaymentReceiveBg),
             fit: BoxFit.fill,
           ),
         ),
@@ -1235,7 +1236,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                   style: TextStyle(
                       fontSize: 15,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             const Positioned(
               left: 60,
@@ -1244,7 +1245,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                   style: TextStyle(
                       fontSize: 15,
                       color: Color(0xFFCDE8FC),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ],
         ),
@@ -1422,7 +1423,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
           SizedBox(width: ios ? 10 : 8),
           GestureDetector(
             onTap: () {},
-            child: Image.asset(RImg.iconAlipayChattingsMoreBoard0,
+            child: SecureImage.asset(RImg.iconAlipayChattingsMoreBoard0,
                 width: 26.56, height: 26.56, fit: BoxFit.contain),
           ),
           const SizedBox(width: 10),
@@ -1443,7 +1444,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 style: const TextStyle(
                     fontSize: 13,
                     color: Colors.black,
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
                 decoration: InputDecoration(
                   isCollapsed: true,
                   border: InputBorder.none,
@@ -1452,7 +1453,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                   hintStyle: const TextStyle(
                       fontSize: 13,
                       color: Color(0xFFB0B0B0),
-                      fontFamily: 'SourceHanSans'),
+                      fontFamily: null),
                 ),
                 onTap: () => setState(() => _panel = _Panel.none),
               ),
@@ -1467,7 +1468,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                   _panel = _panel == _Panel.emoji ? _Panel.none : _Panel.emoji);
               _scrollToBottom();
             },
-            child: Image.asset(RImg.iconAlipayChattingsMoreBoard1,
+            child: SecureImage.asset(RImg.iconAlipayChattingsMoreBoard1,
                 width: 26, height: 26, fit: BoxFit.fill),
           ),
           // img_faces marginEnd dp_4
@@ -1488,7 +1489,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                           style: TextStyle(
                               fontSize: 15,
                               color: Colors.white,
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   )
                 : GestureDetector(
@@ -1502,7 +1503,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                     child: SizedBox(
                       width: 26,
                       height: 26,
-                      child: Image.asset(RImg.iconAlipayChattingsMoreBoard3,
+                      child: SecureImage.asset(RImg.iconAlipayChattingsMoreBoard3,
                           fit: BoxFit.contain),
                     ),
                   ),
@@ -1542,7 +1543,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
           children: [
             GestureDetector(
               onTap: () => showAppToast(context, '语音（模拟）'),
-              child: Image.asset('assets/img/zfb_chat_voice.png',
+              child: SecureImage.asset('assets/img/zfb_chat_voice.png',
                   width: 22, height: 22, fit: BoxFit.contain),
             ),
             const SizedBox(width: 8),
@@ -1555,7 +1556,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 style: const TextStyle(
                     fontSize: 16,
                     color: Colors.black,
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
                 decoration: const InputDecoration(
                   isCollapsed: true,
                   border: InputBorder.none,
@@ -1564,7 +1565,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                   hintStyle: TextStyle(
                       fontSize: 16,
                       color: Color(0xFF999999),
-                      fontFamily: 'SourceHanSans'),
+                      fontFamily: null),
                 ),
                 onTap: () => setState(() => _panel = _Panel.none),
               ),
@@ -1577,7 +1578,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                     _panel == _Panel.emoji ? _Panel.none : _Panel.emoji);
                 _scrollToBottom();
               },
-              child: Image.asset(
+              child: SecureImage.asset(
                   _panel == _Panel.emoji
                       ? 'assets/img/zfb_chat_keyboard.png'
                       : 'assets/img/zfb_chat_emoji.png',
@@ -1593,7 +1594,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                         style: TextStyle(
                             fontSize: 16,
                             color: Color(0xFF1677FF),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   )
                 : GestureDetector(
                     onTap: () {
@@ -1603,7 +1604,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                           _panel == _Panel.more ? _Panel.none : _Panel.more);
                       _scrollToBottom();
                     },
-                    child: Image.asset('assets/img/zfb_chat_plus.png',
+                    child: SecureImage.asset('assets/img/zfb_chat_plus.png',
                         width: 28, height: 28, fit: BoxFit.contain),
                   ),
           ],
@@ -1648,14 +1649,14 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Image.asset(c.$1, width: 14, height: 14, fit: BoxFit.contain),
+                  SecureImage.asset(c.$1, width: 14, height: 14, fit: BoxFit.contain),
                   const SizedBox(width: 4),
                   Text(c.$2,
                       style: const TextStyle(
                           fontSize: 13,
                           height: 1.0,
                           color: Color(0xFF222222),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ],
               ),
             ),
@@ -1693,13 +1694,13 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 ),
                 alignment: Alignment.center,
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Image.asset(icon, width: 16, height: 16, fit: BoxFit.contain),
+                  SecureImage.asset(icon, width: 16, height: 16, fit: BoxFit.contain),
                   const SizedBox(width: 4),
                   Text(text,
                       style: const TextStyle(
                           fontSize: 13,
                           color: Color(0xFF333333),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ]),
               ),
             ),
@@ -1738,7 +1739,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                 child: Column(
                   children: [
                     SizedBox(height: ios ? 10 : (widget.black ? 13 : 9)),
-                    Image.asset(it.$1,
+                    SecureImage.asset(it.$1,
                         width: ios ? 22 : (widget.black ? 26 : 24),
                         height: ios ? 22 : (widget.black ? 26 : 24),
                         fit: BoxFit.contain),
@@ -1750,7 +1751,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                             color: widget.black
                                 ? const Color(0xFF555555)
                                 : Colors.black,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                 ),
               ),
@@ -1863,16 +1864,16 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                       borderRadius: BorderRadius.circular(2),
                     ),
                     alignment: Alignment.center,
-                    child: Image.asset(icon,
+                    child: SecureImage.asset(icon,
                         width: 30, height: 30, fit: BoxFit.contain),
                   )
-                : Image.asset(icon, width: 52, height: 52, fit: BoxFit.contain),
+                : SecureImage.asset(icon, width: 52, height: 52, fit: BoxFit.contain),
             const SizedBox(height: 5),
             Text(label,
                 style: const TextStyle(
                     fontSize: 11,
                     color: Color(0xFF7B7B7B),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),
@@ -2031,7 +2032,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                               style: const TextStyle(
                                   fontSize: 14.5,
                                   color: Color(0xFF7A7A7A),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                       for (var i = 0; i < items.length; i++) ...[
                         GestureDetector(
@@ -2050,7 +2051,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                                         color: red.contains(i)
                                             ? const Color(0xFFFF3B30)
                                             : const Color(0xFF333333),
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                                 if (subs[i] != null)
                                   Padding(
                                     padding: const EdgeInsets.only(top: 2),
@@ -2058,7 +2059,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                                         style: const TextStyle(
                                             fontSize: 12,
                                             color: Color(0xFFB4B4B4),
-                                            fontFamily: 'SourceHanSans')),
+                                            fontFamily: null)),
                                   ),
                               ],
                             ),
@@ -2079,7 +2080,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                               style: TextStyle(
                                   fontSize: 19,
                                   color: Color(0xFF333333),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                       ),
                     ],
@@ -2208,7 +2209,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                               fontSize: 17,
                               color: Color(0xFF222222),
                               fontWeight: FontWeight.w500,
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       const Spacer(),
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,
@@ -2219,7 +2220,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                               style: TextStyle(
                                   fontSize: 16,
                                   color: Color(0xFF1677FF),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                       ),
                     ],
@@ -2248,7 +2249,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                                       fontSize: 14,
                                       height: 1.4,
                                       color: Color(0xFF333333),
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                             ),
                             GestureDetector(
                               behavior: HitTestBehavior.opaque,
@@ -2347,7 +2348,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                         SizedBox(
                           width: 48,
                           child: Center(
-                            child: Image.asset('assets/img/ali_emoji/$icon',
+                            child: SecureImage.asset('assets/img/ali_emoji/$icon',
                                 width: 25, height: 25, fit: BoxFit.contain),
                           ),
                         ),
@@ -2364,7 +2365,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                           style: TextStyle(
                               fontSize: 14,
                               color: Color(0xFF666666),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 ),
@@ -2385,7 +2386,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                         onTap: () =>
                             isDelete ? deleteEmoji() : insertEmoji(emojiIndex),
                         child: Center(
-                          child: Image.asset(
+                          child: SecureImage.asset(
                             isDelete
                                 ? 'assets/img/ali_emoji/delete.png'
                                 : _aliEmojiAsset(emojiIndex),
@@ -2419,7 +2420,7 @@ class _ZfbChatDetailPageState extends State<ZfbChatDetailPage> {
                     style: TextStyle(
                         fontSize: 16,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),
@@ -2490,7 +2491,7 @@ class _AliTimePickerSheetState extends State<_AliTimePickerSheet> {
               style: TextStyle(
                   fontSize: 15,
                   color: Color(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(height: 10),
           SizedBox(
             height: 150,
@@ -2557,7 +2558,7 @@ class _AliTimePickerSheetState extends State<_AliTimePickerSheet> {
                     style: TextStyle(
                         fontSize: 17,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),

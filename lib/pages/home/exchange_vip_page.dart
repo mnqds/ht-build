@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 兑换VIP页，对应 home_act_exchange_vip.xml（背景 bg_exchange_vip，edge-to-edge）。
 class ExchangeVipPage extends StatelessWidget {
@@ -15,7 +16,7 @@ class ExchangeVipPage extends StatelessWidget {
         body: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(RImg.bgExchangeVip, fit: BoxFit.fill),
+            SecureImage.asset(RImg.bgExchangeVip, fit: BoxFit.fill),
             Positioned(
               top: MediaQuery.of(context).padding.top + 40,
               left: 10,
@@ -24,7 +25,7 @@ class ExchangeVipPage extends StatelessWidget {
                 onTap: () => Navigator.maybePop(context),
                 child: Padding(
                   padding: const EdgeInsets.all(10),
-                  child: Image.asset(RImg.iconBackWhite,
+                  child: SecureImage.asset(RImg.iconBackWhite,
                       width: 20, height: 20, fit: BoxFit.contain),
                 ),
               ),
@@ -48,7 +49,7 @@ class ExchangeVipPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 10,
                               color: Color(0xFF8BABFF),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     const Padding(
                       padding: EdgeInsets.only(top: 30),
@@ -56,7 +57,7 @@ class ExchangeVipPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 12,
                               color: Color(0xFF545454),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     const Padding(
                       padding: EdgeInsets.fromLTRB(35, 15, 35, 0),
@@ -65,7 +66,7 @@ class ExchangeVipPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 10,
                             color: Color(0xFF757575),
-                            fontFamily: 'SourceHanSans'),
+                            fontFamily: null),
                       ),
                     ),
                   ],
@@ -89,7 +90,7 @@ class ExchangeVipPage extends StatelessWidget {
       ),
       child: const Text('请输入授权码',
           style: TextStyle(
-              fontSize: 15, color: Color(0xFFC1C1C1), fontFamily: 'SourceHanSans')),
+              fontSize: 15, color: Color(0xFFC1C1C1), fontFamily: null)),
     );
   }
 
@@ -104,7 +105,7 @@ class ExchangeVipPage extends StatelessWidget {
       ),
       child: const Text('立即兑换',
           style: TextStyle(
-              fontSize: 17, color: Colors.white, fontFamily: 'SourceHanSans')),
+              fontSize: 17, color: Colors.white, fontFamily: null)),
     );
   }
 }

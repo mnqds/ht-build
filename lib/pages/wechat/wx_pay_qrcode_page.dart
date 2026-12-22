@@ -8,6 +8,7 @@ import '../../widgets/common/fake_code.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_qr_receive_page.dart';
 import 'wx_pay_sub_pages.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「收付款」页（实测对标原版 1080×2344 @3x 截图）
 /// 绿底 #2AAE67 + 白色卡片（付款码标题行/轻触提示/条形码/二维码/优先付款方式）
@@ -58,7 +59,7 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                     color: Color(0xFF1A1A1A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 8),
             for (var i = 0; i < _methods.length; i++)
               GestureDetector(
@@ -76,7 +77,7 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                             style: const TextStyle(
                                 fontSize: 16,
                                 color: Color(0xFF1A1A1A),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                       if (_method == i)
                         const Padding(
@@ -103,7 +104,7 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                       style: TextStyle(
                           fontSize: 16,
                           color: Color(0xFF666666),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             ),
@@ -167,7 +168,7 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                 width: 30 * k,
                 height: 35 * k,
                 padding: EdgeInsets.symmetric(horizontal: 9.5 * k, vertical: 7 * k),
-                child: Image.asset(RImg.icBack,
+                child: SecureImage.asset(RImg.icBack,
                     fit: BoxFit.contain,
                     color: Colors.white,
                     colorBlendMode: BlendMode.srcIn),
@@ -182,8 +183,8 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                   height: 1.2,
                   fontWeight: FontWeight.w500,
                   color: Colors.white,
-                  fontFamily: 'WeChatSans',
-                  fontFamilyFallback: const ['SourceHanSans'])),
+                  fontFamily: null,
+                  fontFamilyFallback: null)),
         ),
       ],
     );
@@ -221,7 +222,7 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                           height: 1.2,
                           fontWeight: FontWeight.w500,
                           color: _ink,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const Spacer(),
                   Transform.rotate(
                     angle: _showDigits ? math.pi : 0,
@@ -256,7 +257,7 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                       fontWeight: _showDigits ? FontWeight.w500 : FontWeight.w400,
                       letterSpacing: _showDigits ? 1.2 * k : 0,
                       color: _showDigits ? _ink : _hint,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           if (!_showDigits) ...[
@@ -285,7 +286,7 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                           fontSize: 12.5 * k,
                           height: 1.2,
                           color: const Color(0xFF8C8C8C),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
@@ -297,7 +298,7 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                               fontSize: 12.5 * k,
                               height: 1.2,
                               color: const Color(0xFF8C8C8C),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       SizedBox(width: 3 * k),
                       SizedBox(width: 3 * k),
                       SizedBox(
@@ -334,7 +335,7 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                         fontSize: 14 * k,
                         height: 1.2,
                         color: const Color(0xFF111111),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const Spacer(),
                 SizedBox(
                   width: 14.3 * k,
@@ -381,7 +382,7 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                       fontSize: 16.5 * k,
                       height: 1.2,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             SizedBox(
               width: 9.7 * k,
@@ -420,7 +421,7 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                         fontSize: 16.5 * k,
                         height: 1.2,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               SizedBox(
                 width: 5.3 * k,
@@ -487,7 +488,7 @@ class _WxPayQrcodePageState extends State<WxPayQrcodePage> {
                   fontSize: 12.5 * k,
                   height: 1.2,
                   color: const Color(0xE6FFFFFF),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           SizedBox(width: 2 * k),
           Icon(Icons.chevron_right,
               size: 14 * k, color: const Color(0xB3FFFFFF)),

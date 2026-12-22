@@ -11,6 +11,7 @@ import '../../../widgets/common/ui.dart';
 import '../wx_moments_list_page.dart';
 import '../wx_personal_info_page.dart';
 import '../wx_service_page.dart';
+import '../../../res/secure_assets.dart';
 
 class WxMinePage extends StatelessWidget {
   const WxMinePage({super.key});
@@ -156,10 +157,10 @@ class WxMinePage extends StatelessWidget {
                                             fontSize: 18,
                                             fontWeight: FontWeight.w500,
                                             color: dc(0xFF333333),
-                                            fontFamily: 'SourceHanSans')),
+                                            fontFamily: null)),
                                   ),
                                   const SizedBox(width: 10),
-                                  Image.asset(RImg.iconWechatQrCode,
+                                  SecureImage.asset(RImg.iconWechatQrCode,
                                       width: 16, height: 16, fit: BoxFit.contain),
                                 ],
                               ),
@@ -173,9 +174,9 @@ class WxMinePage extends StatelessWidget {
                                         style: TextStyle(
                                             fontSize: 15,
                                             color: dc(0xFF868686),
-                                            fontFamily: 'SourceHanSans')),
+                                            fontFamily: null)),
                                   ),
-                                  Image.asset(RImg.iconArrawRight,
+                                  SecureImage.asset(RImg.iconArrawRight,
                                       width: 6, height: 12, fit: BoxFit.contain),
                                 ],
                               ),
@@ -189,12 +190,12 @@ class WxMinePage extends StatelessWidget {
                   Row(
                     children: [
                       const SizedBox(width: 68),
-                      Image.asset(RImg.iconMineStateBtn,
+                      SecureImage.asset(RImg.iconMineStateBtn,
                           width: 53, height: 22, fit: BoxFit.contain),
                       const SizedBox(width: 8),
                       Padding(
                         padding: const EdgeInsets.only(top: 1),
-                        child: Image.asset(da(RImg.iconWechatMineMoreBtn),
+                        child: SecureImage.asset(da(RImg.iconWechatMineMoreBtn),
                             width: 21, height: 21, fit: BoxFit.contain),
                       ),
                     ],

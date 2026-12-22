@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-零钱提现详情（对标 wei_act_change_draw_detail.xml）
 class WxChangeDrawDetailPage extends StatelessWidget {
@@ -30,7 +31,7 @@ class WxChangeDrawDetailPage extends StatelessWidget {
                       const SizedBox(width: 0),
                       Padding(
                         padding: const EdgeInsets.only(left: 20),
-                        child: Image.asset(RImg.iconWechatDrawDetail,
+                        child: SecureImage.asset(RImg.iconWechatDrawDetail,
                             width: 66, height: 182, fit: BoxFit.contain),
                       ),
                       const SizedBox(width: 12),
@@ -44,19 +45,19 @@ class WxChangeDrawDetailPage extends StatelessWidget {
                                   style: TextStyle(
                                       fontSize: 15,
                                       color: dc(0xFF888888),
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                               const Spacer(),
                               Text('银行处理中',
                                   style: TextStyle(
                                       fontSize: 15,
                                       color: dc(0xFF000000),
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                               const SizedBox(height: 2),
                               Text('预计2019-12-18 17:27到账',
                                   style: TextStyle(
                                       fontSize: 12,
                                       color: dc(0xFF888888),
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                               const Spacer(),
                               Padding(
                                 padding: EdgeInsets.only(bottom: 4),
@@ -64,7 +65,7 @@ class WxChangeDrawDetailPage extends StatelessWidget {
                                     style: TextStyle(
                                         fontSize: 15,
                                         color: dc(0xFFB5B5B5),
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                               ),
                             ],
                           ),
@@ -95,7 +96,7 @@ class WxChangeDrawDetailPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 15,
                               color: Color(0xFF19AE57),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                   const SizedBox(height: 87),
@@ -119,13 +120,13 @@ class WxChangeDrawDetailPage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 13,
                     color: dc(0xFF939393),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const Spacer(),
             Text(value,
                 style: TextStyle(
                     fontSize: 13,
                     color: dc(0xFF000000),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),

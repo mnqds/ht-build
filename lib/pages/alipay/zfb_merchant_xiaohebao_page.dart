@@ -279,7 +279,7 @@ class _ZfbMerchantXiaohebaoPageState extends State<ZfbMerchantXiaohebaoPage> {
                                   height: 1.1,
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white,
-                                  fontFamily: 'WeChatSans')),
+                                  fontFamily: null)),
                         ),
                       ),
                       const SizedBox(width: 7),

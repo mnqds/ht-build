@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 文件结果（原 WechatEditFileActivity setResult：name + label + fileType + size + senderInfo）
 class WxFileResult {
@@ -122,7 +123,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                           style: TextStyle(
                               fontSize: 12,
                               color: dc(0xFF888888),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     _fileTypeGrid(),
                     _labelInput('文件名称:', _nameCtrl),
@@ -135,7 +136,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                             style: TextStyle(
                                 fontSize: 12,
                                 color: dc(0xFF999999),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ],
@@ -167,7 +168,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                     style: TextStyle(
                         fontSize: 12,
                         color: dc(0xFF888888),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
@@ -180,7 +181,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
                           color: dc(0xFF090909),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
@@ -188,14 +189,14 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                       style: TextStyle(
                           fontSize: 12,
                           color: dc(0xFF7F7F7F),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ],
             ),
           ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
-            child: Image.asset(_previewIcon,
+            child: SecureImage.asset(_previewIcon,
                 width: 43, height: 57, fit: BoxFit.contain),
           ),
         ],
@@ -230,21 +231,21 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Image.asset(t.icon,
+                      SecureImage.asset(t.icon,
                           width: 28, height: 36, fit: BoxFit.contain),
                       const SizedBox(height: 2),
                       Text(t.ext,
                           style: TextStyle(
                               fontSize: 10,
                               color: dc(0xFF040404),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                   if (selected)
                     Positioned(
                       right: 0,
                       top: 0,
-                      child: Image.asset(RImg.iconFileTypeChose,
+                      child: SecureImage.asset(RImg.iconFileTypeChose,
                           width: 17, height: 17, fit: BoxFit.contain),
                     ),
                 ],
@@ -271,7 +272,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
               style: TextStyle(
                   fontSize: 11,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(width: 4),
           Expanded(
             child: TextField(
@@ -279,7 +280,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
               style: TextStyle(
                   fontSize: 11,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans'),
+                  fontFamily: null),
               decoration: const InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
@@ -307,7 +308,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
               style: TextStyle(
                   fontSize: 11,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(width: 4),
           Expanded(
             child: TextField(
@@ -317,7 +318,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
               style: TextStyle(
                   fontSize: 11,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans'),
+                  fontFamily: null),
               decoration: InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
@@ -326,7 +327,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                 hintStyle: TextStyle(
                     fontSize: 11,
                     color: dc(0xFF999999),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
               ),
             ),
           ),
@@ -357,7 +358,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
             style: TextStyle(
                 fontSize: 11,
                 color: active ? Colors.white : dc(0xFFAEADAF),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ),
     );
   }
@@ -375,7 +376,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
               style: TextStyle(
                   fontSize: 17,
                   color: dc(0xFF000000),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(height: 5),
           Row(
             children: [
@@ -392,7 +393,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                                   color: const Color(0xFF3484FF), width: 2),
                               borderRadius: BorderRadius.circular(4),
                             ),
-                      child: Image.asset(RImg.iconAddImage,
+                      child: SecureImage.asset(RImg.iconAddImage,
                           width: 50, height: 50, fit: BoxFit.contain),
                     ),
                     const SizedBox(height: 2),
@@ -402,7 +403,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                             color: _senderIsSelf
                                 ? dc(0xFF000000)
                                 : const Color(0xFF3484FF),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                 ),
               ),
@@ -420,7 +421,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                               borderRadius: BorderRadius.circular(4),
                             )
                           : null,
-                      child: Image.asset(RImg.iconWechatDefaultHeadImage,
+                      child: SecureImage.asset(RImg.iconWechatDefaultHeadImage,
                           width: 50, height: 50, fit: BoxFit.contain),
                     ),
                     const SizedBox(height: 2),
@@ -430,7 +431,7 @@ class _WxWechatEditFilePageState extends State<WxWechatEditFilePage> {
                             color: _senderIsSelf
                                 ? const Color(0xFF3484FF)
                                 : dc(0xFF000000),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                 ),
               ),

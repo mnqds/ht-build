@@ -137,7 +137,7 @@ class _PayFaceVerifySheetState extends State<_PayFaceVerifySheet> {
                         fontSize: 17,
                         fontWeight: FontWeight.w500,
                         color: dc(0xFF111111),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               const Spacer(),
             ],
@@ -148,7 +148,7 @@ class _PayFaceVerifySheetState extends State<_PayFaceVerifySheet> {
                 style: TextStyle(
                     fontSize: 15,
                     color: dc(0xFF888888),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Padding(
             padding: const EdgeInsets.only(top: 10),
@@ -157,7 +157,7 @@ class _PayFaceVerifySheetState extends State<_PayFaceVerifySheet> {
                     fontSize: 34,
                     fontWeight: FontWeight.bold,
                     color: dc(0xFF111111),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           const SizedBox(height: 18),
           _phaseWidget(),
@@ -183,7 +183,7 @@ class _PayFaceVerifySheetState extends State<_PayFaceVerifySheet> {
                 style: TextStyle(
                     fontSize: 15,
                     color: dc(0xFF666666),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 30),
           ],
         );
@@ -196,7 +196,7 @@ class _PayFaceVerifySheetState extends State<_PayFaceVerifySheet> {
                 style: TextStyle(
                     fontSize: 15,
                     color: dc(0xFF111111),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 30),
           ],
         );
@@ -207,7 +207,7 @@ class _PayFaceVerifySheetState extends State<_PayFaceVerifySheet> {
                 style: const TextStyle(
                     fontSize: 15,
                     color: Color(0xFFFA5151),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 14),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -242,7 +242,7 @@ class _PayFaceVerifySheetState extends State<_PayFaceVerifySheet> {
             style: const TextStyle(
                 fontSize: 15,
                 color: Color(0xFF07C160),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ),
     );
   }

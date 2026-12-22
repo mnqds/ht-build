@@ -7,6 +7,7 @@ import '../res/r_img.dart';
 import '../widgets/common/ui.dart';
 import 'home/home_setting_page.dart';
 import '../res/app_transitions.dart';
+import '../res/secure_assets.dart';
 
 /// 个人中心页（登录后），对应 home_fm_mine.xml。
 /// 顶部 280dp 背景 + 头像/昵称/手机号，下方“我的钱包”与“解封水印”卡片 + 功能列表。
@@ -44,7 +45,7 @@ class MinePage extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset(RImg.iconMineBgNeedLoginBg, fit: BoxFit.fill),
+          SecureImage.asset(RImg.iconMineBgNeedLoginBg, fit: BoxFit.fill),
           Column(
             children: [
               const SizedBox(height: 45),
@@ -53,16 +54,16 @@ class MinePage extends StatelessWidget {
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF191919),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const SizedBox(height: 25),
-              Image.asset(RImg.iconMainLoginDefaultImage,
+              SecureImage.asset(RImg.iconMainLoginDefaultImage,
                   width: 60, height: 60, fit: BoxFit.contain),
               const SizedBox(height: 10),
               Text(loggedIn ? username : '未登录',
                   style: const TextStyle(
                       fontSize: 15,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const SizedBox(height: 5),
               if (loggedIn)
                 const SizedBox.shrink()
@@ -131,7 +132,7 @@ class MinePage extends StatelessWidget {
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: isPrimary ? const Color(0xFF1A1A1A) : Colors.white,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
       ),
     );
@@ -180,11 +181,11 @@ class MinePage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 13,
                       color: Color(0xFF292828),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             Padding(
               padding: const EdgeInsets.only(right: 10),
-              child: Image.asset(RImg.iconMineRight,
+              child: SecureImage.asset(RImg.iconMineRight,
                   width: 7, height: 13, fit: BoxFit.contain),
             ),
           ],
@@ -213,7 +214,7 @@ class MinePage extends StatelessWidget {
     return Row(
       children: [
         const SizedBox(width: 7),
-        Image.asset(RImg.iconRectangleMine,
+        SecureImage.asset(RImg.iconRectangleMine,
             width: 2, height: 20, fit: BoxFit.fill),
         const SizedBox(width: 5),
         const Expanded(
@@ -221,9 +222,9 @@ class MinePage extends StatelessWidget {
               style: TextStyle(
                   fontSize: 15,
                   color: Color(0xFF000511),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
-        Image.asset(RImg.iconAuthorizationCodeMine,
+        SecureImage.asset(RImg.iconAuthorizationCodeMine,
             width: 70, height: 18, fit: BoxFit.contain),
       ],
     );
@@ -245,7 +246,7 @@ class MinePage extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13,
                   color: on ? const Color(0xFF16A34A) : const Color(0xFFBEBEC0),
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
               if (on)
@@ -254,7 +255,7 @@ class MinePage extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 12,
                     color: Color(0xFF888888),
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                   ),
                 ),
             ],
@@ -280,7 +281,7 @@ class MinePage extends StatelessWidget {
                 style: const TextStyle(
                     fontSize: 15,
                     color: Colors.white,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ),
         const SizedBox(width: 15),
@@ -344,7 +345,7 @@ class MinePage extends StatelessWidget {
         child: Row(
           children: [
             const SizedBox(width: 15),
-            Image.asset(icon, width: 22, height: 22, fit: BoxFit.contain),
+            SecureImage.asset(icon, width: 22, height: 22, fit: BoxFit.contain),
             const SizedBox(width: 12),
             Expanded(
               child: Row(
@@ -353,7 +354,7 @@ class MinePage extends StatelessWidget {
                       style: const TextStyle(
                           fontSize: 15,
                           color: Color(0xFF292828),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   if (redDot) ...[
                     const SizedBox(width: 6),
                     Container(
@@ -370,7 +371,7 @@ class MinePage extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.only(right: 15),
-              child: Image.asset(RImg.iconArrawRight,
+              child: SecureImage.asset(RImg.iconArrawRight,
                   width: 6, height: 12, fit: BoxFit.contain),
             ),
           ],
@@ -421,7 +422,7 @@ class MinePage extends StatelessWidget {
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const SizedBox(height: 16),
               if (hasAny) ...[
                 if (wechat.isNotEmpty)
@@ -433,7 +434,7 @@ class MinePage extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 15,
                                 color: Color(0xFF888888),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                       Expanded(
                         child: SelectableText(wechat,
@@ -441,7 +442,7 @@ class MinePage extends StatelessWidget {
                                 fontSize: 15,
                                 color: Colors.black,
                                 fontWeight: FontWeight.w600,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ],
                   ),
@@ -456,7 +457,7 @@ class MinePage extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 15,
                                 color: Color(0xFF888888),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                       Expanded(
                         child: SelectableText(qq,
@@ -464,7 +465,7 @@ class MinePage extends StatelessWidget {
                                 fontSize: 15,
                                 color: Colors.black,
                                 fontWeight: FontWeight.w600,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ],
                   ),
@@ -473,7 +474,7 @@ class MinePage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 15,
                         color: Color(0xFF999999),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               const SizedBox(height: 20),
               SizedBox(
                 width: double.infinity,
@@ -491,7 +492,7 @@ class MinePage extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             ],
@@ -556,7 +557,7 @@ class _BugReportPageState extends State<BugReportPage> {
                 fontSize: 17,
                 fontWeight: FontWeight.bold,
                 color: Colors.black,
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         centerTitle: true,
       ),
       body: ListView(
@@ -574,12 +575,12 @@ class _BugReportPageState extends State<BugReportPage> {
                   hintStyle: const TextStyle(
                       fontSize: 13,
                       color: Color(0xFFAAAAAA),
-                      fontFamily: 'SourceHanSans'),
+                      fontFamily: null),
                 ),
                 style: const TextStyle(
                     fontSize: 15,
                     color: Colors.black,
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
               )),
           const SizedBox(height: 14),
           _card('联系方式（选填）',
@@ -593,12 +594,12 @@ class _BugReportPageState extends State<BugReportPage> {
                   hintStyle: const TextStyle(
                       fontSize: 13,
                       color: Color(0xFFAAAAAA),
-                      fontFamily: 'SourceHanSans'),
+                      fontFamily: null),
                 ),
                 style: const TextStyle(
                     fontSize: 15,
                     color: Colors.black,
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
               )),
           const SizedBox(height: 24),
           SizedBox(
@@ -622,7 +623,7 @@ class _BugReportPageState extends State<BugReportPage> {
                           fontSize: 17,
                           fontWeight: FontWeight.w600,
                           color: Colors.white,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
             ),
           ),
         ],
@@ -644,7 +645,7 @@ class _BugReportPageState extends State<BugReportPage> {
               style: const TextStyle(
                   fontSize: 13,
                   color: Color(0xFF888888),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(height: 4),
           field,
         ],

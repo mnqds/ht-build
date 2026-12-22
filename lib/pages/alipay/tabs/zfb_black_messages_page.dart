@@ -19,6 +19,7 @@ import '../zfb_black_service_msg_page.dart';
 import '../zfb_chat_red_packet_create_page.dart';
 import '../zfb_create_trans_money_1_page.dart';
 import '../../../res/app_transitions.dart';
+import '../../../res/secure_assets.dart';
 
 /// 支付宝消息页：black=true 黑金版（zfb_fm_zfb_main_3_black.xml + ZfbMain3BlackFragment）
 /// black=false 正常版（zfb_fm_zfb_main_3.xml + ZfbMain3Fragment）
@@ -415,7 +416,7 @@ Future<void> showZfbBlackCreateSingleDialog(
                       style: TextStyle(
                           fontSize: 11,
                           color: Color(0xFF333333),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(width: 4),
                   Expanded(
                     child: Padding(
@@ -425,7 +426,7 @@ Future<void> showZfbBlackCreateSingleDialog(
                         style: const TextStyle(
                             fontSize: 11,
                             color: Color(0xFF333333),
-                            fontFamily: 'SourceHanSans'),
+                            fontFamily: null),
                         decoration: const InputDecoration(
                           isDense: true,
                           border: InputBorder.none,
@@ -456,7 +457,7 @@ Future<void> showZfbBlackCreateSingleDialog(
                           style: TextStyle(
                               fontSize: 11,
                               color: Color(0xFF333333),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     Transform.scale(
                       scale: 0.68,
@@ -533,7 +534,7 @@ Widget _pickAction(
           height: 50,
           child: Padding(
             padding: const EdgeInsets.all(8),
-            child: Image.asset(icon, fit: BoxFit.contain),
+            child: SecureImage.asset(icon, fit: BoxFit.contain),
           ),
         ),
         const SizedBox(height: 2),
@@ -541,7 +542,7 @@ Widget _pickAction(
             style: TextStyle(
                 fontSize: fontSize,
                 color: const Color(0xFF666666),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ],
     ),
   );
@@ -555,7 +556,7 @@ Widget _vn2Btn(String text, Color fg, VoidCallback onTap) {
       alignment: Alignment.center,
       child: Text(text,
           style: TextStyle(
-              fontSize: 11, color: fg, fontFamily: 'SourceHanSans')),
+              fontSize: 11, color: fg, fontFamily: null)),
     ),
   );
 }
@@ -885,7 +886,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                   style: TextStyle(
                       fontSize: 18,
                       color: Color(0xFF00161F),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             Container(
               height: 76,
@@ -931,7 +932,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
         ),
         child: Text(text,
             style: TextStyle(
-                fontSize: 17, color: fg, fontFamily: 'SourceHanSans')),
+                fontSize: 17, color: fg, fontFamily: null)),
       ),
     );
   }
@@ -985,7 +986,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                             style: const TextStyle(
                                 fontSize: 18,
                                 color: Color(0xFF7A7A7A),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     for (var i = 0; i < items.length; i++) ...[
                       GestureDetector(
@@ -1006,13 +1007,13 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                                       style: const TextStyle(
                                           fontSize: 21.4,
                                           color: _txt,
-                                          fontFamily: 'SourceHanSans')),
+                                          fontFamily: null)),
                                   TextSpan(
                                       text: blueTail[i]!,
                                       style: const TextStyle(
                                           fontSize: 16,
                                           color: Color(0xFF1677FF),
-                                          fontFamily: 'SourceHanSans')),
+                                          fontFamily: null)),
                                 ]))
                               else
                                 Text(items[i],
@@ -1023,7 +1024,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                                             : (blue.contains(i)
                                                 ? const Color(0xFF1677FF)
                                                 : _txt),
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                               if (subs[i] != null)
                                 Padding(
                                   padding: const EdgeInsets.only(top: 2),
@@ -1031,7 +1032,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                                       style: const TextStyle(
                                           fontSize: 12,
                                           color: Color(0xFFB4B4B4),
-                                          fontFamily: 'SourceHanSans')),
+                                          fontFamily: null)),
                                 ),
                             ],
                           ),
@@ -1050,7 +1051,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                             style: TextStyle(
                                 fontSize: 21.4,
                                 color: _txt,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ],
@@ -1102,7 +1103,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                             style: const TextStyle(
                                 fontSize: 16,
                                 color: _txt,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(18, 34, 18, 37),
@@ -1123,7 +1124,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                             style: const TextStyle(
                                 fontSize: 17,
                                 color: _txt,
-                                fontFamily: 'SourceHanSans'),
+                                fontFamily: null),
                             decoration: const InputDecoration(
                               isDense: true,
                               border: InputBorder.none,
@@ -1149,7 +1150,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                                       style: TextStyle(
                                           fontSize: 16,
                                           color: _txt,
-                                          fontFamily: 'SourceHanSans')),
+                                          fontFamily: null)),
                                 ),
                               ),
                             ),
@@ -1166,7 +1167,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                                       style: TextStyle(
                                           fontSize: 16,
                                           color: Color(0xFF1677FF),
-                                          fontFamily: 'SourceHanSans')),
+                                          fontFamily: null)),
                                 ),
                               ),
                             ),
@@ -1492,7 +1493,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                               padding: const EdgeInsets.only(left: 14),
                               child: Row(
                                 children: [
-                                  Image.asset(
+                                  SecureImage.asset(
                                       [
                                         'assets/img/zfb_msg_menu_group.png',
                                         'assets/img/zfb_msg_menu_add.png',
@@ -1508,7 +1509,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                                       style: const TextStyle(
                                           fontSize: 15,
                                           color: Colors.white,
-                                          fontFamily: 'SourceHanSans')),
+                                          fontFamily: null)),
                                 ],
                               ),
                             ),
@@ -1699,7 +1700,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                   style: TextStyle(
                       fontSize: 11,
                       color: Color(0xFFAAAAAA),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const SizedBox(height: 26),
               _opRow(ctx, RImg.iconWechatDialog1, '创建单聊',
                   const Color(0xFF000000), () => _onOp(ctx, 0)),
@@ -1732,11 +1733,11 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
         child: Row(
           children: [
             const SizedBox(width: 20),
-            Image.asset(icon, width: 30, height: 30, fit: BoxFit.contain),
+            SecureImage.asset(icon, width: 30, height: 30, fit: BoxFit.contain),
             const SizedBox(width: 16),
             Text(text,
                 style: TextStyle(
-                    fontSize: 11, color: fg, fontFamily: 'SourceHanSans')),
+                    fontSize: 11, color: fg, fontFamily: null)),
           ],
         ),
       ),
@@ -1898,7 +1899,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                   SizedBox(
                     height: headerH,
                     width: double.infinity,
-                    child: Image.asset(
+                    child: SecureImage.asset(
                       'assets/images/alipay/message/heika/beijing.jpg',
                       fit: BoxFit.fill,
                     ),
@@ -1987,7 +1988,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
         width: 60,
         child: Column(
           children: [
-            Image.asset(
+            SecureImage.asset(
                 i == 0
                     ? 'assets/img/zfb_msg_entry_left.png'
                     : 'assets/img/zfb_msg_entry_right.png',
@@ -2002,7 +2003,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 style: const TextStyle(
                     fontSize: 12.2,
                     color: Colors.white,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),
@@ -2116,7 +2117,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                     style: const TextStyle(
                         fontSize: 17,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: _clearAllUnread,
@@ -2125,7 +2126,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                     height: 35,
                     margin: const EdgeInsets.only(left: 4),
                     padding: const EdgeInsets.all(6),
-                    child: Image.asset('assets/img/zfb_msg_clear.png',
+                    child: SecureImage.asset('assets/img/zfb_msg_clear.png',
                         fit: BoxFit.contain),
                   ),
                 ),
@@ -2151,7 +2152,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 height: 50,
                 child: Padding(
                   padding: const EdgeInsets.only(left: 13),
-                  child: Image.asset('assets/img/zfb_msg_contacts.png',
+                  child: SecureImage.asset('assets/img/zfb_msg_contacts.png',
                       fit: BoxFit.contain),
                 ),
               ),
@@ -2169,7 +2170,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 width: 50,
                 height: 50,
                 padding: const EdgeInsets.all(15),
-                child: Image.asset('assets/img/zfb_msg_plus.png',
+                child: SecureImage.asset('assets/img/zfb_msg_plus.png',
                     fit: BoxFit.contain),
               ),
             ),
@@ -2195,7 +2196,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
           child: Row(
             children: [
               const SizedBox(width: 16),
-              Image.asset('assets/img/zfb_msg_search.png',
+              SecureImage.asset('assets/img/zfb_msg_search.png',
                   width: 13, height: 13, fit: BoxFit.contain),
               const SizedBox(width: 9),
               const Expanded(
@@ -2205,7 +2206,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                     style: TextStyle(
                         fontSize: 15,
                         color: Color(0xFF979995),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ],
           ),
@@ -2235,7 +2236,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                     style: const TextStyle(
                         fontSize: 16.5,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),
@@ -2259,7 +2260,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                     child: ColorFiltered(
                       colorFilter: const ColorFilter.mode(
                           Color(0xFFE6ECF7), BlendMode.srcIn),
-                      child: Image.asset('assets/img/zfb_msg_clear.png',
+                      child: SecureImage.asset('assets/img/zfb_msg_clear.png',
                           width: 13.4, height: 14.3, fit: BoxFit.contain),
                     ),
                   ),
@@ -2287,7 +2288,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                     ColorFiltered(
                       colorFilter: const ColorFilter.mode(
                           Color(0xFFBFBFBF), BlendMode.srcIn),
-                      child: Image.asset('assets/img/zfb_msg_search.png',
+                      child: SecureImage.asset('assets/img/zfb_msg_search.png',
                           width: 13.5, height: 13.5, fit: BoxFit.contain),
                     ),
                     const SizedBox(width: 4.5),
@@ -2296,7 +2297,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
                             color: Color(0xFF8E8E8E),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                 ),
               ),
@@ -2314,7 +2315,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 width: 36,
                 height: 50,
                 child: Center(
-                  child: Image.asset('assets/img/zfb_msg_contacts.png',
+                  child: SecureImage.asset('assets/img/zfb_msg_contacts.png',
                       width: 29,
                       height: 30,
                       fit: BoxFit.contain,
@@ -2336,7 +2337,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 width: 36,
                 height: 50,
                 child: Center(
-                  child: Image.asset('assets/img/zfb_msg_plus.png',
+                  child: SecureImage.asset('assets/img/zfb_msg_plus.png',
                       width: 30,
                       height: 30,
                       fit: BoxFit.contain,
@@ -2361,7 +2362,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
               style: TextStyle(
                   fontSize: 15,
                   color: Color(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const Spacer(),
           _topIconPng(RImg.iconAlipayMsgMention),
           const SizedBox(width: 16),
@@ -2376,7 +2377,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
     );
   }
 
-  Widget _topIconPng(String asset) => Image.asset(
+  Widget _topIconPng(String asset) => SecureImage.asset(
         asset,
         width: 20,
         height: 20,
@@ -2400,7 +2401,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
           Positioned(
             left: 14,
             top: 13,
-            child: Image.asset(RImg.iconMessageAliTopRound,
+            child: SecureImage.asset(RImg.iconMessageAliTopRound,
                 width: 46, height: 46, fit: BoxFit.cover),
           ),
           const Positioned(
@@ -2410,7 +2411,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 style: TextStyle(
                     fontSize: 17,
                     color: Color(0xFF000000),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           const Positioned(
             left: 72,
@@ -2419,7 +2420,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 style: TextStyle(
                     fontSize: 15,
                     color: Color(0xFF999999),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -2461,7 +2462,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                             fontSize: 14.5,
                             fontWeight: FontWeight.w600,
                             color: nameColor,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   if (s.stranger)
                     Container(
@@ -2477,7 +2478,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                           style: TextStyle(
                               fontSize: 10,
                               color: Color(0xFF0A90F1),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                 ],
               ),
@@ -2499,7 +2500,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                     style: const TextStyle(
                         fontSize: 12,
                         color: Color(0xFF9A9A9A),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             // 右侧箭头（消息盒子）
             if (s.hasChevron)
@@ -2508,7 +2509,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                 top: 0,
                 bottom: 0,
                 child: Center(
-                  child: Image.asset('assets/img/zfb_msg_chevron.png',
+                  child: SecureImage.asset('assets/img/zfb_msg_chevron.png',
                       width: 9, height: 16),
                 ),
               ),
@@ -2540,7 +2541,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                             style: const TextStyle(
                                 fontSize: 11,
                                 color: Colors.white,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
               ),
           ],
@@ -2565,7 +2566,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                   fontSize: 11.6,
                   height: 1.75,
                   color: Color(0xFF999999),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(height: 2),
           if (!s.hideLine2)
             Text.rich(
@@ -2576,14 +2577,14 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                         fontSize: 11.6,
                         height: 1.75,
                         color: Color(0xFF1677FF),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 TextSpan(
                     text: s.line2Text,
                     style: const TextStyle(
                         fontSize: 11.6,
                         height: 1.75,
                         color: Color(0xFF999999),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ]),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -2599,13 +2600,13 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
               style: TextStyle(
                   fontSize: 12.5,
                   color: Color(0xFFD94C49),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           TextSpan(
               text: '请收款',
               style: TextStyle(
                   fontSize: 12.5,
                   color: Color(0xFF999999),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ]),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -2618,7 +2619,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
             fontSize: 11.8,
             height: 1.7,
             color: Color(0xFF999999),
-            fontFamily: 'SourceHanSans'));
+            fontFamily: null));
   }
 
   // ------------------------------------------------------------ 可能认识的人
@@ -2644,7 +2645,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                       style: TextStyle(
                           fontSize: 15,
                           color: Color(0xFF333333),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 Positioned(
                   right: 25,
@@ -2659,7 +2660,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                       width: 28,
                       height: 28,
                       child: Center(
-                        child: Image.asset('assets/img/zfb_msg_close.png',
+                        child: SecureImage.asset('assets/img/zfb_msg_close.png',
                             width: 15, height: 15),
                       ),
                     ),
@@ -2691,7 +2692,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                       style: TextStyle(
                           fontSize: 14,
                           color: Color(0xFF999999),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const Padding(
                     padding: EdgeInsets.only(left: 2),
                     child: Icon(Icons.chevron_right,
@@ -2730,7 +2731,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                     border: Border.all(color: Colors.white, width: 0.5),
                   ),
                   child: ClipOval(
-                    child: Image.asset(list[i], width: 13.3, height: 13.3),
+                    child: SecureImage.asset(list[i], width: 13.3, height: 13.3),
                   ),
                 ),
               ),
@@ -2765,7 +2766,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                       style: const TextStyle(
                           fontSize: 16,
                           color: Color(0xFF333333),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   if (r.certified) ...[
                     const SizedBox(width: 5),
                     _certBadge(r),
@@ -2780,7 +2781,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                   style: const TextStyle(
                       fontSize: 13.7,
                       color: Color(0xFF999999),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             Positioned(
               right: 12.7,
@@ -2809,7 +2810,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
                           color: r.applied.isEmpty
                               ? const Color(0xFF1677FF)
                               : const Color(0xFF999999),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             ),
@@ -2831,7 +2832,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(
+          SecureImage.asset(
               r.sex == 1
                   ? 'assets/img/zfb_msg_female.png'
                   : 'assets/img/zfb_msg_male.png',
@@ -2842,7 +2843,7 @@ class _ZfbBlackMessagesPageState extends State<ZfbBlackMessagesPage> {
               style: const TextStyle(
                   fontSize: 11,
                   color: Color(0xFF1677FF),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ],
       ),
     );
@@ -2966,7 +2967,7 @@ class _ZfbBlackSearchPageState extends State<_ZfbBlackSearchPage> {
                       ),
                       child: Row(
                         children: [
-                          Image.asset('assets/img/zfb_msg_search.png',
+                          SecureImage.asset('assets/img/zfb_msg_search.png',
                               width: 24, height: 24),
                           const SizedBox(width: 14),
                           Expanded(
@@ -2977,7 +2978,7 @@ class _ZfbBlackSearchPageState extends State<_ZfbBlackSearchPage> {
                               style: const TextStyle(
                                   fontSize: 25,
                                   color: Color(0xFF333333),
-                                  fontFamily: 'SourceHanSans'),
+                                  fontFamily: null),
                               decoration: const InputDecoration(
                                 isDense: true,
                                 border: InputBorder.none,
@@ -2985,7 +2986,7 @@ class _ZfbBlackSearchPageState extends State<_ZfbBlackSearchPage> {
                                 hintStyle: TextStyle(
                                     fontSize: 25,
                                     color: Color(0xFF999999),
-                                    fontFamily: 'SourceHanSans'),
+                                    fontFamily: null),
                               ),
                             ),
                           ),
@@ -3004,7 +3005,7 @@ class _ZfbBlackSearchPageState extends State<_ZfbBlackSearchPage> {
                             style: TextStyle(
                                 fontSize: 26,
                                 color: Color(0xFF333333),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -3044,7 +3045,7 @@ class _ZfbBlackSearchPageState extends State<_ZfbBlackSearchPage> {
                                             style: const TextStyle(
                                                 fontSize: 29,
                                                 color: Color(0xFF333333),
-                                                fontFamily: 'SourceHanSans')),
+                                                fontFamily: null)),
                                         const SizedBox(height: 5),
                                         Text(s.message,
                                             maxLines: 1,
@@ -3052,7 +3053,7 @@ class _ZfbBlackSearchPageState extends State<_ZfbBlackSearchPage> {
                                             style: const TextStyle(
                                                 fontSize: 22,
                                                 color: Color(0xFF999999),
-                                                fontFamily: 'SourceHanSans')),
+                                                fontFamily: null)),
                                       ],
                                     ),
                                   ),
@@ -3110,7 +3111,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                             fontSize: 31,
                             color: Color(0xFF222222),
                             fontWeight: FontWeight.w500,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   Positioned(
                     left: 0,
@@ -3140,14 +3141,14 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
               ),
               child: Row(
                 children: [
-                  Image.asset('assets/img/zfb_msg_search.png',
+                  SecureImage.asset('assets/img/zfb_msg_search.png',
                       width: 20, height: 20),
                   const SizedBox(width: 9),
                   const Text('搜索',
                       style: TextStyle(
                           fontSize: 23,
                           color: Color(0xFF999999),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ],
               ),
             ),
@@ -3160,9 +3161,9 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                       style: TextStyle(
                           fontSize: 23,
                           color: Color(0xFF666666),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(width: 12),
-                  Image.asset('assets/img/zfb_af_qrcode.png',
+                  SecureImage.asset('assets/img/zfb_af_qrcode.png',
                       width: 33, height: 33),
                   const SizedBox(width: 40),
                 ],
@@ -3197,7 +3198,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                       style: TextStyle(
                           fontSize: 18.2,
                           color: Color(0xFF333333),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const Spacer(),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
@@ -3208,7 +3209,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                             style: TextStyle(
                                 fontSize: 17,
                                 color: Color(0xFF999999),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                         const SizedBox(width: 2),
                         Icon(Icons.chevron_right,
                             size: 16, color: const Color(0xFFBBBBBB)),
@@ -3265,7 +3266,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                           style: const TextStyle(
                               fontSize: 21,
                               color: Color(0xFF222222),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     if (r.certified) ...[
                       const SizedBox(width: 6),
@@ -3278,7 +3279,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                         ),
                         child: Row(
                           children: [
-                            Image.asset(
+                            SecureImage.asset(
                                 isMale
                                     ? 'assets/img/zfb_af_male.png'
                                     : 'assets/img/zfb_af_female.png',
@@ -3289,7 +3290,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                                 style: TextStyle(
                                     fontSize: 14,
                                     color: tone,
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ],
                         ),
                       ),
@@ -3301,7 +3302,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                     style: const TextStyle(
                         fontSize: 18.2,
                         color: Color(0xFF999999),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ],
             ),
           ),
@@ -3318,7 +3319,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                     style: const TextStyle(
                         fontSize: 19,
                         color: Color(0xFF999999),
-                        fontFamily: 'SourceHanSans'))
+                        fontFamily: null))
                 : pill
                     ? Container(
                         height: 28.6,
@@ -3332,13 +3333,13 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                             style: TextStyle(
                                 fontSize: 19,
                                 color: Color(0xFF1677FF),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       )
                     : const Text('添加',
                         style: TextStyle(
                             fontSize: 19,
                             color: Color(0xFF1677FF),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
           ),
           const SizedBox(width: 14),
         ],
@@ -3356,7 +3357,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
             child: Row(
               children: [
                 const SizedBox(width: 22.9),
-                Image.asset(asset, width: 39, height: 39),
+                SecureImage.asset(asset, width: 39, height: 39),
                 const SizedBox(width: 12.3),
                 Expanded(
                   child: Column(
@@ -3368,7 +3369,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                               fontSize: 27,
                               height: 1.0,
                               color: Color(0xFF222222),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       const SizedBox(height: 4),
                       Text(sub,
                           maxLines: 1,
@@ -3377,7 +3378,7 @@ class _ZfbBlackAddFriendPageState extends State<_ZfbBlackAddFriendPage> {
                               fontSize: 16,
                               height: 1.0,
                               color: Color(0xFF999999),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                 ),
@@ -3445,7 +3446,7 @@ Widget _blackPageHeader(BuildContext context, String title,
                     height: 1.0,
                     fontWeight: FontWeight.w700,
                     color: Color(0xFF1A1A1A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ),
       ],
@@ -3536,7 +3537,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                         height: 1.0,
                         fontWeight: FontWeight.w500,
                         color: Color(0xFF222222),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
             // 支付宝账户（ink 中心 177dp）
@@ -3551,7 +3552,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                         fontSize: 11,
                         height: 1.0,
                         color: Color(0xFF999999),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
             // 真实姓名 + 性别 + 已认证（ink 中心 191.4dp）
@@ -3566,7 +3567,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                           fontSize: 11,
                           height: 1.0,
                           color: Color(0xFF999999),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   if (r.certText.isNotEmpty) ...[
                     const SizedBox(width: 6.5),
                     Container(
@@ -3583,7 +3584,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                               height: 1.0,
                               fontWeight: FontWeight.w600,
                               color: Color(0xFF1677FF),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ],
                 ],
@@ -3670,7 +3671,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                         fontSize: 10.7,
                         height: 1.0,
                         color: Color(0xFF666666),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),
@@ -3710,9 +3711,9 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                     fontSize: 13.5,
                     height: 1.0,
                     color: Color(0xFF222222),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const Spacer(),
-            Image.asset('assets/img/icon_alipay_black_chevron.png',
+            SecureImage.asset('assets/img/icon_alipay_black_chevron.png',
                 width: 8.4, height: 14, fit: BoxFit.contain),
           ],
         ),
@@ -3739,10 +3740,10 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                     fontSize: 13.5,
                     height: 1.0,
                     color: Color(0xFF222222),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const Spacer(),
             if (chevron)
-              Image.asset('assets/img/icon_alipay_black_chevron.png',
+              SecureImage.asset('assets/img/icon_alipay_black_chevron.png',
                   width: 8.4, height: 14, fit: BoxFit.contain),
           ],
         ),
@@ -3798,7 +3799,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (iconAsset != null) ...[
-              Image.asset(iconAsset,
+              SecureImage.asset(iconAsset,
                   width: 16, height: 16, fit: BoxFit.contain),
               const SizedBox(width: 5),
             ],
@@ -3809,7 +3810,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                       height: 1.0,
                       fontWeight: FontWeight.w500,
                       color: fg,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const SizedBox(width: 3),
             ],
             Text(text,
@@ -3817,7 +3818,7 @@ class _ZfbBlackProfilePageState extends State<_ZfbBlackProfilePage> {
                     fontSize: 14,
                     height: 1.0,
                     color: fg,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),
@@ -4052,7 +4053,7 @@ class _ZfbBlackProfileSettingsPageState
             fontSize: 16.1,
             height: 1.0,
             color: red ? const Color(0xFFE8453C) : const Color(0xFF333333),
-            fontFamily: 'SourceHanSans'));
+            fontFamily: null));
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -4068,7 +4069,7 @@ class _ZfbBlackProfileSettingsPageState
                     if (onSwitch != null)
                       _switch(switchValue ?? false, onSwitch)
                     else
-                      Image.asset('assets/img/icon_alipay_black_chevron.png',
+                      SecureImage.asset('assets/img/icon_alipay_black_chevron.png',
                           width: 4.4, height: 6, fit: BoxFit.contain),
                   ],
                 ),
@@ -4167,7 +4168,7 @@ Future<String?> _blackRemarkDialog(BuildContext context, String initial) {
                         height: 1.1,
                         fontWeight: FontWeight.bold,
                         color: Colors.black,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(height: 17),
                 Container(
                   height: 34,
@@ -4186,7 +4187,7 @@ Future<String?> _blackRemarkDialog(BuildContext context, String initial) {
                     style: const TextStyle(
                         fontSize: 16,
                         color: Colors.black,
-                        fontFamily: 'SourceHanSans'),
+                        fontFamily: null),
                     decoration: const InputDecoration(
                       isDense: true,
                       border: InputBorder.none,
@@ -4215,7 +4216,7 @@ Future<String?> _blackRemarkDialog(BuildContext context, String initial) {
                                     fontSize: 17,
                                     fontWeight: FontWeight.w600,
                                     color: Color(0xFF333333),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                       ),
@@ -4232,7 +4233,7 @@ Future<String?> _blackRemarkDialog(BuildContext context, String initial) {
                                     fontSize: 17,
                                     fontWeight: FontWeight.w600,
                                     color: Color(0xFF1677FF),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                       ),
@@ -4262,7 +4263,7 @@ Widget _dialogButtons(BuildContext ctx, {String confirmText = '确认'}) {
                 style: TextStyle(
                     fontSize: 18.5,
                     color: Color(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ),
       ),
@@ -4278,7 +4279,7 @@ Widget _dialogButtons(BuildContext ctx, {String confirmText = '确认'}) {
                 style: const TextStyle(
                     fontSize: 18.5,
                     color: Color(0xFF1677FF),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ),
       ),
@@ -4326,7 +4327,7 @@ Future<bool?> _blackConfirmDialog(
                                   fontSize: 20,
                                   height: 1.0,
                                   color: Color(0xFF333333),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           const SizedBox(height: 19.7),
                           Align(
                             alignment: Alignment.centerLeft,
@@ -4336,7 +4337,7 @@ Future<bool?> _blackConfirmDialog(
                                     fontSize: 16,
                                     height: 1.5,
                                     color: Color(0xFF666666),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ],
                       ),
@@ -4369,7 +4370,7 @@ Widget _blackSubHeader(BuildContext context, String title, {bool center = false}
           fontSize: 36,
           height: 1.0,
           color: Color(0xFF333333),
-          fontFamily: 'SourceHanSans'));
+          fontFamily: null));
   return Container(
     height: padTop + 96.5,
     color: Colors.white,
@@ -4451,14 +4452,14 @@ class _ZfbBlackMoreInfoPage extends StatelessWidget {
                       fontSize: 17.3,
                       height: 1.0,
                       color: Color(0xFF1A1A1A),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const Spacer(),
               Text(v,
                   style: const TextStyle(
                       fontSize: 15.5,
                       height: 1.0,
                       color: Color(0xFF888888),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ],
           ),
         ),
@@ -4478,14 +4479,14 @@ class _ZfbBlackMoreInfoPage extends StatelessWidget {
                     fontSize: 17.3,
                     height: 1.0,
                     color: Color(0xFF1A1A1A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const Spacer(),
             Text(recommend.realName,
                 style: const TextStyle(
                     fontSize: 15.5,
                     height: 1.0,
                     color: Color(0xFF888888),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(width: 7),
             Container(
               height: 14.3,
@@ -4506,7 +4507,7 @@ class _ZfbBlackMoreInfoPage extends StatelessWidget {
                           color: female
                               ? const Color(0xFFC22BFF)
                               : const Color(0xFF2B7BFF),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(width: 2.2),
                   Text(recommend.certText,
                       style: const TextStyle(
@@ -4514,7 +4515,7 @@ class _ZfbBlackMoreInfoPage extends StatelessWidget {
                           height: 1.0,
                           fontWeight: FontWeight.w600,
                           color: Color(0xFF1A1A1A),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ],
               ),
             ),
@@ -4554,7 +4555,7 @@ class _ZfbBlackMomentsPage extends StatelessWidget {
                       fontSize: 15.5,
                       height: 1.0,
                       color: Color(0xFF8E8E8E),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ],
           ),
           const Spacer(flex: 1),
@@ -4715,7 +4716,7 @@ class _ZfbBlackTransferRecordsPageState
                                 fontSize: 11.8,
                                 height: 1.0,
                                 color: Color(0xFF333333),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                         SizedBox(width: 2),
                         Icon(Icons.arrow_drop_down,
                             size: 12, color: Color(0xFF333333)),
@@ -4746,7 +4747,7 @@ class _ZfbBlackTransferRecordsPageState
                                     fontSize: 13,
                                     height: 1.0,
                                     color: Color(0xFF999999),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         )
                       else
@@ -4774,7 +4775,7 @@ class _ZfbBlackTransferRecordsPageState
                               fontSize: 13.2,
                               height: 1.0,
                               color: Color(0xFF1677FF),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 ),
@@ -4799,7 +4800,7 @@ class _ZfbBlackTransferRecordsPageState
                         fontSize: 14,
                         height: 1.0,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),
@@ -4829,7 +4830,7 @@ class _ZfbBlackTransferRecordsPageState
                 height: 1.0,
                 fontWeight: active ? FontWeight.w500 : FontWeight.w400,
                 color: active ? blue : const Color(0xFF333333),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ),
     );
   }
@@ -4846,7 +4847,7 @@ class _ZfbBlackTransferRecordsPageState
                   height: 1.0,
                   fontWeight: FontWeight.w500,
                   color: Color(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
         Padding(
           padding: const EdgeInsets.only(left: 14, top: 13),
@@ -4857,14 +4858,14 @@ class _ZfbBlackTransferRecordsPageState
                       fontSize: 10.2,
                       height: 1.0,
                       color: Color(0xFF666666),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const SizedBox(width: 16),
               Text('收入 ¥${_money(income)}',
                   style: const TextStyle(
                       fontSize: 10.2,
                       height: 1.0,
                       color: Color(0xFF666666),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ],
           ),
         ),
@@ -4909,7 +4910,7 @@ class _ZfbBlackTransferRecordsPageState
                                 fontSize: 13.2,
                                 height: 1.0,
                                 color: Color(0xFF333333),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                       const SizedBox(width: 8),
                       Text('${negative ? '-' : '+'}${_money(b.money)}',
@@ -4917,7 +4918,7 @@ class _ZfbBlackTransferRecordsPageState
                               fontSize: 13.2,
                               height: 1.0,
                               color: Color(0xFF333333),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                   const SizedBox(height: 10),
@@ -4928,7 +4929,7 @@ class _ZfbBlackTransferRecordsPageState
                           fontSize: 10.2,
                           height: 1.0,
                           color: Color(0xFF999999),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(height: 3.3),
                   Text(_fmtTime(b.transferTime),
                       maxLines: 1,
@@ -4936,7 +4937,7 @@ class _ZfbBlackTransferRecordsPageState
                           fontSize: 10.2,
                           height: 1.0,
                           color: Color(0xFF999999),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ],
               ),
             ),
@@ -4977,7 +4978,7 @@ class _ZfbBlackSharePickPage extends StatelessWidget {
                       fontSize: 23,
                       height: 1.4,
                       color: Color(0xFF999999),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             const SizedBox(height: 14),
             Expanded(
@@ -5006,9 +5007,9 @@ class _ZfbBlackSharePickPage extends StatelessWidget {
                                     fontSize: 32.5,
                                     height: 1.0,
                                     color: Color(0xFF333333),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
-                          Image.asset('assets/img/zfb_msg_chevron.png',
+                          SecureImage.asset('assets/img/zfb_msg_chevron.png',
                               width: 12, height: 12, fit: BoxFit.contain),
                         ],
                       ),

@@ -4,6 +4,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「字体大小」页（对应 wei_act_set_font.xml）
 class WxSetFontPage extends StatefulWidget {
@@ -50,7 +51,7 @@ class _WxSetFontPageState extends State<WxSetFontPage> {
                             fontSize: 18,
                             height: 1.4,
                             color: dc(0xFF333333),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   const Spacer(),
                   Padding(
@@ -93,7 +94,7 @@ class _WxSetFontPageState extends State<WxSetFontPage> {
                 height: 30,
                 margin: const EdgeInsets.only(left: 10),
                 padding: const EdgeInsets.all(5),
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -104,7 +105,7 @@ class _WxSetFontPageState extends State<WxSetFontPage> {
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                     color: dc(0xFF171717),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Align(
             alignment: Alignment.centerRight,
@@ -121,7 +122,7 @@ class _WxSetFontPageState extends State<WxSetFontPage> {
                   style: TextStyle(
                       fontSize: 17,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ],

@@ -6,6 +6,7 @@ import '../../widgets/common/ui.dart';
 import 'zfb_chuxing_page.dart';
 import 'zfb_mobile_hall_page.dart';
 import 'zfb_shenghuo_jf_page.dart';
+import '../../res/secure_assets.dart';
 
 const String _gold = 'assets/img/ali_gold_';
 const String _g2 = 'assets/img/ali_gold2_';
@@ -110,7 +111,7 @@ class _ZfbGengduoPageState extends State<ZfbGengduoPage> {
                                       height: 1.0,
                                       fontWeight: FontWeight.w500,
                                       color: const Color(0xFF1A1A1A),
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                             ),
                           ),
                         ),
@@ -456,7 +457,7 @@ class _ZfbGengduoPageState extends State<ZfbGengduoPage> {
     bool circle = false,
     VoidCallback? onTap,
   }) {
-    Widget img = Image.asset(icon, width: d(108), height: d(108),
+    Widget img = SecureImage.asset(icon, width: d(108), height: d(108),
         fit: BoxFit.contain);
     if (filterColor != null) {
       img = ColorFiltered(
@@ -497,7 +498,7 @@ class _ZfbGengduoPageState extends State<ZfbGengduoPage> {
                             height: 1.0,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
             ],
@@ -524,7 +525,7 @@ class _ZfbGengduoPageState extends State<ZfbGengduoPage> {
                   height: 1.1,
                   fontWeight: FontWeight.w500,
                   color: const Color(0xFF1A1A1A),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ],
       ],
     );

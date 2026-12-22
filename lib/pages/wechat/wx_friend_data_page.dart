@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../data/wx_chat_store.dart';
@@ -9,6 +9,7 @@ import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_new_edit_dialog.dart';
+import '../../res/secure_assets.dart';
 
 /// 好友「朋友资料」页（原版星图 MuMu 实测 2026-12-19）：
 /// 导航 #EAEAEA 高 71.7；分组标题条 #EDEDED（备注 36 / 权限 35.5 / 更多信息 30）；
@@ -77,7 +78,7 @@ class _WxFriendDataPageState extends State<WxFriendDataPage> {
                           height: 1.2,
                           fontWeight: FontWeight.w500,
                           color: dc(0xFF111111),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 for (final o in options)
                   GestureDetector(
@@ -91,7 +92,7 @@ class _WxFriendDataPageState extends State<WxFriendDataPage> {
                           style: TextStyle(
                               fontSize: 16,
                               color: dc(0xFF111111),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 Container(height: 0.5, color: dc(0xFFEEEEEE)),
@@ -105,7 +106,7 @@ class _WxFriendDataPageState extends State<WxFriendDataPage> {
                           style: TextStyle(
                               fontSize: 16,
                               color: dc(0xFF576B95),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 ),
@@ -144,7 +145,7 @@ class _WxFriendDataPageState extends State<WxFriendDataPage> {
                                   height: 1.4,
                                   fontWeight: FontWeight.w500,
                                   color: dc(0xFF111111),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                         Positioned(
                           left: 0,
@@ -160,7 +161,7 @@ class _WxFriendDataPageState extends State<WxFriendDataPage> {
                               width: 52,
                               alignment: Alignment.centerLeft,
                               padding: const EdgeInsets.only(left: 16),
-                              child: Image.asset(da(RImg.wxNavBack),
+                              child: SecureImage.asset(da(RImg.wxNavBack),
                                   width: 17, height: 17, fit: BoxFit.contain),
                             ),
                           ),
@@ -263,7 +264,7 @@ class _WxFriendDataPageState extends State<WxFriendDataPage> {
               fontSize: 13,
               height: 1.2,
               color: dc(0xFF666666),
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 
@@ -291,7 +292,7 @@ class _WxFriendDataPageState extends State<WxFriendDataPage> {
                           height: 1.4,
                           fontWeight: FontWeight.w500,
                           color: dc(0xFF191919),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Text(value,
@@ -302,7 +303,7 @@ class _WxFriendDataPageState extends State<WxFriendDataPage> {
                             fontSize: 17,
                             height: 1.4,
                             color: dc(valueColor),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   if (chevron) ...[
                     const SizedBox(width: 2),

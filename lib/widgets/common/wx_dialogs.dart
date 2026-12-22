@@ -6,13 +6,15 @@ import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import 'ui.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 原 APK 通用弹窗集合（对标 module_comm/weight/dialog 下的三个 Dialog）
 /// - BottomMenuDialog  → dialog_bottom_menu.xml + item_bottom_menu.xml
 /// - TimeSelectDialog  → dialog_time_select.xml
 /// - SelectBankDialog  → dialog_select_bank.xml + item_select_bank.xml
 
-const String kWxSans = 'SourceHanSans';
+/// 原版星图未内置中文字体，微信文案统一走系统字体（iOS PingFang / Android 系统字体）
+const String? kWxSans = null;
 
 // ---------------------------------------------------------------- BottomMenu
 
@@ -457,7 +459,7 @@ class _WxMultiInputTabsDialogState extends State<_WxMultiInputTabsDialog> {
                                 _ctrl.selection =
                                     const TextSelection.collapsed(offset: 0);
                               },
-                              child: Image.asset(RImg.inputDel,
+                              child: SecureImage.asset(RImg.inputDel,
                                   width: 16, height: 16, fit: BoxFit.contain),
                             ),
                     ),
@@ -983,7 +985,7 @@ class _WxBankSelectDialogState extends State<_WxBankSelectDialog> {
                 padding: const EdgeInsets.only(left: 30),
                 child: Row(
                   children: [
-                    Image.asset(RImg.icEyes,
+                    SecureImage.asset(RImg.icEyes,
                         width: 15, height: 15, fit: BoxFit.contain),
                     Container(
                       margin: const EdgeInsets.only(left: 15),
@@ -1057,7 +1059,7 @@ class _WxBankSelectDialogState extends State<_WxBankSelectDialog> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Image.asset(b.$2, width: 30, height: 30, fit: BoxFit.contain),
+                SecureImage.asset(b.$2, width: 30, height: 30, fit: BoxFit.contain),
                 Text(b.$1,
                     style: TextStyle(
                         fontSize: 12,
@@ -1144,7 +1146,7 @@ class _WxBankSelectDialogState extends State<_WxBankSelectDialog> {
           width: double.infinity,
           padding: const EdgeInsets.symmetric(vertical: 15),
           alignment: Alignment.center,
-          child: Image.asset(RImg.iconWechatKeyboardDelete,
+          child: SecureImage.asset(RImg.iconWechatKeyboardDelete,
               fit: BoxFit.contain),
         ),
       );
@@ -1277,7 +1279,7 @@ class _WxSaveMoneyDialogState extends State<_WxSaveMoneyDialog> {
                     padding: const EdgeInsets.only(left: 5),
                     child: Row(
                       children: [
-                        Image.asset(RImg.iconWechatChangeDialog,
+                        SecureImage.asset(RImg.iconWechatChangeDialog,
                             width: 20, height: 20, fit: BoxFit.contain),
                         const SizedBox(width: 5),
                         Expanded(
@@ -1389,7 +1391,7 @@ class _WxSaveMoneyDialogState extends State<_WxSaveMoneyDialog> {
           alignment: Alignment.center,
           margin: const EdgeInsets.all(0.5),
           color: dc(0xFFF7F7F7),
-          child: Image.asset(RImg.iconWechatKeyboardDelete,
+          child: SecureImage.asset(RImg.iconWechatKeyboardDelete,
               width: 24, height: 24, fit: BoxFit.contain),
         ),
       );

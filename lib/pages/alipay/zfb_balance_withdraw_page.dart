@@ -7,6 +7,7 @@ import 'zfb_balance_withdraw_success_page.dart';
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 余额提现（zfb_act_balance_withdraw.xml）
 class ZfbBalanceWithdrawPage extends StatefulWidget {
@@ -98,7 +99,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.iconBackBlack,
+                child: SecureImage.asset(RImg.iconBackBlack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -108,13 +109,13 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                 style: TextStyle(
                     fontSize: 18,
                     color: Colors.black,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Align(
             alignment: Alignment.centerRight,
             child: Padding(
               padding: const EdgeInsets.all(15),
-              child: Image.asset(RImg.iconMoreBlack,
+              child: SecureImage.asset(RImg.iconMoreBlack,
                   width: 20, height: 20, fit: BoxFit.contain),
             ),
           ),
@@ -126,7 +127,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
   Widget _bankRow() {
     final bank = _banks[_bankIndex];
     const nameStyle = TextStyle(
-        fontSize: 17, color: Color(0xFF333333), fontFamily: 'SourceHanSans');
+        fontSize: 17, color: Color(0xFF333333), fontFamily: null);
     // 对标 zfb_act_balance_withdraw.xml：页面灰底，「2小时内到账」是
     // 银行名下方的独立行（tv_time marginTop2、起点与 tv_bank 对齐 x=48），
     // 箭头 marginEnd=28；cl_withdraw 以 tv_bank 底为锚 marginTop=43
@@ -138,7 +139,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
         children: [
           const Text('到账银行卡',
               style: TextStyle(
-                  fontSize: 17, color: Color(0xFF000000), fontFamily: 'SourceHanSans')),
+                  fontSize: 17, color: Color(0xFF000000), fontFamily: null)),
           const SizedBox(height: 8),
           SizedBox(
             height: 22,
@@ -150,7 +151,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                   onTap: _showBankSheet,
                   child: Row(
                     children: [
-                      Image.asset(bank.$1,
+                      SecureImage.asset(bank.$1,
                           width: 18, height: 18, fit: BoxFit.contain),
                       const SizedBox(width: 7),
                       Text('${bank.$2}(', style: nameStyle),
@@ -174,7 +175,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                   onTap: _showBankSheet,
                   child: Padding(
                     padding: const EdgeInsets.only(right: 28),
-                    child: Image.asset(RImg.iconArrawRight,
+                    child: SecureImage.asset(RImg.iconArrawRight,
                         width: 6, height: 9, fit: BoxFit.contain),
                   ),
                 ),
@@ -194,7 +195,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                     onTap: _showBankSheet,
                     child: const Text('2小时内到账',
                         style: TextStyle(
-                            fontSize: 15, color: Color(0xFF999999), fontFamily: 'SourceHanSans')),
+                            fontSize: 15, color: Color(0xFF999999), fontFamily: null)),
                   ),
                 ),
               ],
@@ -233,7 +234,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                       fontSize: 17,
                       color: Color(0xFF333333),
                       fontWeight: FontWeight.w500,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             const SizedBox(height: 1, child: ColoredBox(color: Color(0xFFF0F0F0))),
             for (var i = 0; i < _banks.length; i++)
@@ -248,14 +249,14 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Row(
                     children: [
-                      Image.asset(_banks[i].$1,
+                      SecureImage.asset(_banks[i].$1,
                           width: 22, height: 22, fit: BoxFit.contain),
                       const SizedBox(width: 12),
                       Text('${_banks[i].$2}(${_numOf(i)})',
                           style: const TextStyle(
                               fontSize: 15,
                               color: Color(0xFF333333),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       const Spacer(),
                       if (i == _bankIndex)
                         const Icon(Icons.check,
@@ -293,7 +294,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                 style: TextStyle(
                     fontSize: 15,
                     color: Color(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           // ¥ 符号：marginStart5+paddingLeft5 → 文字可视 x=10；底贴分割线上方4dp
           const Positioned(
@@ -342,7 +343,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                     style: TextStyle(
                         fontSize: 12,
                         color: Color(0xFF1777FE),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),
@@ -357,7 +358,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                   style: const TextStyle(
                       fontSize: 12,
                       color: Color(0xFFCCCCCC),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           // 分割线：top 126，左右边距12
@@ -378,20 +379,20 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                     style: TextStyle(
                         fontSize: 15,
                         color: Color(0xFF999999),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(width: 3),
                 const Text('¥',
                     style: TextStyle(
                         fontSize: 15,
                         color: Color(0xFF999999),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const Text('0.00',
                     style: TextStyle(
                         fontSize: 15,
                         color: Color(0xFF999999),
                         fontFamily: 'AlipayNumber')),
                 const SizedBox(width: 5),
-                Image.asset(RImg.iconAlipayBalanceWithdrawFeedTipBg,
+                SecureImage.asset(RImg.iconAlipayBalanceWithdrawFeedTipBg,
                     width: 13, height: 13, fit: BoxFit.contain),
               ],
             ),
@@ -404,7 +405,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
                 style: TextStyle(
                     fontSize: 15,
                     color: Color(0xFF4E6C9B),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -458,7 +459,7 @@ class _ZfbBalanceWithdrawPageState extends State<ZfbBalanceWithdrawPage> {
         ),
         child: const Text('提现',
             style: TextStyle(
-                fontSize: 18, color: Colors.white, fontFamily: 'SourceHanSans')),
+                fontSize: 18, color: Colors.white, fontFamily: null)),
       ),
     );
   }

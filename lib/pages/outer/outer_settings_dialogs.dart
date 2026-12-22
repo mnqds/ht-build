@@ -25,14 +25,14 @@ Future<bool?> showOuterConfirmDialog(
                     fontSize: 15.5,
                     fontWeight: FontWeight.w600,
                     color: Color(0xFF171717),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 12),
             Text(message,
                 style: const TextStyle(
                     fontSize: 12.5,
                     height: 1.45,
                     color: Color(0xFF4A4A4A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 14),
             _primaryButton(confirmText, () => Navigator.of(context).pop(true)),
             const SizedBox(height: 8),
@@ -45,7 +45,7 @@ Future<bool?> showOuterConfirmDialog(
                     style: TextStyle(
                         fontSize: 14,
                         color: Color(0xFF171717),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ],
@@ -76,14 +76,14 @@ Future<String?> showOuterAppLockDialog(BuildContext context) {
                     fontSize: 15.5,
                     fontWeight: FontWeight.w600,
                     color: Color(0xFF171717),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 14),
             TextField(
               controller: controller,
               autofocus: true,
               keyboardType: TextInputType.number,
               maxLength: 6,
-              style: const TextStyle(fontSize: 13, fontFamily: 'SourceHanSans'),
+              style: const TextStyle(fontSize: 13, fontFamily: null),
               decoration: const InputDecoration(
                 hintText: '请输入4/6位数密码',
                 counterText: '',
@@ -112,7 +112,7 @@ Future<String?> showOuterAppLockDialog(BuildContext context) {
                     style: TextStyle(
                         fontSize: 14,
                         color: Color(0xFF171717),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ],
@@ -138,7 +138,7 @@ Widget _primaryButton(String text, VoidCallback onTap) {
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: Colors.white,
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     ),
   );
 }
@@ -161,7 +161,7 @@ Future<bool?> showOuterLogoutSheet(BuildContext context) {
               style: TextStyle(
                   fontSize: 12.5,
                   color: Color(0xFF9A9A9A),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(height: 8),
           InkWell(
             onTap: () => Navigator.of(context).pop(true),
@@ -172,7 +172,7 @@ Future<bool?> showOuterLogoutSheet(BuildContext context) {
                   style: TextStyle(
                       fontSize: 15.5,
                       color: Color(0xFFFF3B30),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           Container(height: 8, color: const Color(0xFFF2F2F2)),
@@ -185,7 +185,7 @@ Future<bool?> showOuterLogoutSheet(BuildContext context) {
                   style: TextStyle(
                       fontSize: 15.5,
                       color: Color(0xFF171717),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           SizedBox(height: MediaQuery.of(context).padding.bottom),

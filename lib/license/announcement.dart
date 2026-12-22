@@ -40,13 +40,13 @@ class _Dialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(title,
-                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.black, fontFamily: 'SourceHanSans')),
+                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.black, fontFamily: null)),
             const SizedBox(height: 14),
             Container(
               constraints: const BoxConstraints(maxHeight: 220),
               child: SingleChildScrollView(
                 child: Text(content,
-                    style: const TextStyle(fontSize: 15, color: Color(0xFF333333), height: 1.6, fontFamily: 'SourceHanSans')),
+                    style: const TextStyle(fontSize: 15, color: Color(0xFF333333), height: 1.6, fontFamily: null)),
               ),
             ),
             const SizedBox(height: 18),

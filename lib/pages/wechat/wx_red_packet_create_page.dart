@@ -11,6 +11,7 @@ import '../../widgets/pay_verify_sheet.dart';
 import 'wx_money_input_page.dart';
 import 'wx_trans_money_success_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 发红包结果：金额 + 祝福语（对应 et_money / et_desc）
 class WxRedPacketDraft {
@@ -160,7 +161,7 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
                         style: TextStyle(
                             fontSize: 13,
                             color: dc(0xFF666666),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ],
               ),
@@ -189,7 +190,7 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
                   width: 30,
                   height: 35,
                   padding: const EdgeInsets.all(10),
-                  child: Image.asset(da(RImg.icBack), fit: BoxFit.contain),
+                  child: SecureImage.asset(da(RImg.icBack), fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -200,8 +201,8 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: dc(0xFF171717),
-                    fontFamily: 'WeChatSans',
-                    fontFamilyFallback: ['SourceHanSans'])),
+                    fontFamily: null,
+                    fontFamilyFallback: null)),
           ),
           Positioned(
             right: 15,
@@ -247,7 +248,7 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: dc(0xFF191919),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.only(left: 15, right: 17),
@@ -259,8 +260,8 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
                       color: _amount.isEmpty
                           ? dc(0xFFA0A0A0)
                           : dc(0xFF191919),
-                      fontFamily: 'WeChatSans',
-                      fontFamilyFallback: ['SourceHanSans']),
+                      fontFamily: null,
+                      fontFamilyFallback: null),
                 ),
               ),
             ),
@@ -306,8 +307,8 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
               style: TextStyle(
                   fontSize: 17,
                   color: dc(0xFF333333),
-                  fontFamily: 'WeChatSans',
-                  fontFamilyFallback: ['SourceHanSans']),
+                  fontFamily: null,
+                  fontFamilyFallback: null),
               decoration: InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
@@ -316,14 +317,14 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
                 hintStyle: TextStyle(
                     fontSize: 17,
                     color: dc(0xFFA7A7A7),
-                    fontFamily: 'WeChatSans',
-                    fontFamilyFallback: ['SourceHanSans']),
+                    fontFamily: null,
+                    fontFamilyFallback: null),
               ),
             ),
           ),
           Padding(
             padding: const EdgeInsets.only(right: 14),
-            child: Image.asset(da(RImg.icWechatRedPacketEmojiTipBg),
+            child: SecureImage.asset(da(RImg.icWechatRedPacketEmojiTipBg),
                 width: 24, height: 24, fit: BoxFit.contain),
           ),
         ],
@@ -349,11 +350,11 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: dc(0xFF191919),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const Spacer(),
           Padding(
             padding: const EdgeInsets.only(right: 15),
-            child: Image.asset(RImg.iconArrawRight,
+            child: SecureImage.asset(RImg.iconArrawRight,
                 width: 6, height: 12, fit: BoxFit.contain),
           ),
         ],
@@ -374,8 +375,8 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
                 color: dc(0xFF191919),
-                fontFamily: 'WeChatSans',
-                fontFamilyFallback: ['SourceHanSans'])),
+                fontFamily: null,
+                fontFamilyFallback: null)),
         const SizedBox(width: 2),
         Text(text,
             style: TextStyle(
@@ -383,8 +384,8 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
                 height: 1.05,
                 fontWeight: FontWeight.bold,
                 color: dc(0xFF191919),
-                fontFamily: 'WeChatSans',
-                fontFamilyFallback: ['SourceHanSans'])),
+                fontFamily: null,
+                fontFamilyFallback: null)),
       ],
     );
   }
@@ -407,8 +408,8 @@ class _WxRedPacketCreatePageState extends State<WxRedPacketCreatePage> {
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
                 color: Colors.white,
-                fontFamily: 'WeChatSans',
-                fontFamilyFallback: ['SourceHanSans'])),
+                fontFamily: null,
+                fontFamilyFallback: null)),
       ),
     );
   }
@@ -435,7 +436,7 @@ class WxRedPacketSuccessPage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Image(
-                    image: AssetImage('assets/img/icon_wechat_pay_succeed.webp'),
+                    image: SecureAssetImage('assets/img/icon_wechat_pay_succeed.webp'),
                     width: 20,
                     height: 20),
                 SizedBox(width: 4),
@@ -444,7 +445,7 @@ class WxRedPacketSuccessPage extends StatelessWidget {
                         fontSize: 19,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF1DC160),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ],
             ),
             const SizedBox(height: 72),
@@ -453,7 +454,7 @@ class WxRedPacketSuccessPage extends StatelessWidget {
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: dc(0xFF18191A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 26),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -465,8 +466,8 @@ class WxRedPacketSuccessPage extends StatelessWidget {
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
                         color: dc(0xFF18191A),
-                        fontFamily: 'WeChatSans',
-                        fontFamilyFallback: ['SourceHanSans'])),
+                        fontFamily: null,
+                        fontFamilyFallback: null)),
                 const SizedBox(width: 6),
                 Text(amount,
                     style: TextStyle(
@@ -474,8 +475,8 @@ class WxRedPacketSuccessPage extends StatelessWidget {
                         letterSpacing: -0.5,
                         fontWeight: FontWeight.bold,
                         color: dc(0xFF18191A),
-                        fontFamily: 'WeChatSans',
-                        fontFamilyFallback: ['SourceHanSans'])),
+                        fontFamily: null,
+                        fontFamilyFallback: null)),
               ],
             ),
             const Spacer(),
@@ -499,7 +500,7 @@ class WxRedPacketSuccessPage extends StatelessWidget {
                             fontSize: 17,
                             fontWeight: FontWeight.w500,
                             color: Color(0xFF07C160),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
               ),
@@ -567,7 +568,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                 child: ColorFiltered(
                   colorFilter:
                       ColorFilter.mode(dc(0xFF333333), BlendMode.srcIn),
-                  child: Image.asset(RImg.iconDialogTransMoneyClose,
+                  child: SecureImage.asset(RImg.iconDialogTransMoneyClose,
                       fit: BoxFit.contain),
                 ),
               ),
@@ -580,7 +581,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
                   color: dc(0xFF000000),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(height: 14),
           // 金额：¥ 与数字同高 + 32 bold 纯黑（基线对齐）
           Row(
@@ -593,8 +594,8 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
                       color: dc(0xFF000000),
-                      fontFamily: 'WeChatSans',
-                      fontFamilyFallback: ['SourceHanSans'])),
+                      fontFamily: null,
+                      fontFamilyFallback: null)),
               const SizedBox(width: 3),
               Text(widget.amount,
                   style: TextStyle(
@@ -602,8 +603,8 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                       height: 1.15,
                       fontWeight: FontWeight.bold,
                       color: dc(0xFF000000),
-                      fontFamily: 'WeChatSans',
-                      fontFamilyFallback: ['SourceHanSans'])),
+                      fontFamily: null,
+                      fontFamilyFallback: null)),
             ],
           ),
           // 分割线 #E5E5E5，左右内缩 25pt
@@ -621,17 +622,17 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                     style: TextStyle(
                         fontSize: 11.5,
                         color: dc(0xFF707070),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const Spacer(),
                 Text('更改',
                     style: TextStyle(
                         fontSize: 11.5,
                         color: dc(0xFF707070),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(width: 5),
                 Transform.rotate(
                   angle: 3.1415926 / 2, // rotation 90°
-                  child: Image.asset(RImg.iconArrawRight,
+                  child: SecureImage.asset(RImg.iconArrawRight,
                       width: 5, height: 10, fit: BoxFit.contain),
                 ),
               ],
@@ -648,18 +649,18 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
             child: Row(
               children: [
                 const SizedBox(width: 14.5),
-                Image.asset(RImg.iconWechatLooseChange,
+                SecureImage.asset(RImg.iconWechatLooseChange,
                     width: 17, height: 17, fit: BoxFit.contain),
                 const SizedBox(width: 10),
                 Text('零钱',
                     style: TextStyle(
                         fontSize: 11.5,
                         color: dc(0xFF707070),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const Spacer(),
                 Padding(
                   padding: const EdgeInsets.only(right: 22),
-                  child: Image.asset(RImg.iconWechatPayTypeSelectTipBg,
+                  child: SecureImage.asset(RImg.iconWechatPayTypeSelectTipBg,
                       width: 11, height: 11, fit: BoxFit.contain),
                 ),
               ],
@@ -733,7 +734,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                 child: ColorFiltered(
                   colorFilter:
                       ColorFilter.mode(dc(0xFF333333), BlendMode.srcIn),
-                  child: Image.asset(RImg.iconDialogTransMoneyClose,
+                  child: SecureImage.asset(RImg.iconDialogTransMoneyClose,
                       fit: BoxFit.contain),
                 ),
               ),
@@ -745,7 +746,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(height: 0),
           SizedBox(
             height: 50,
@@ -759,8 +760,8 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
                         color: dc(0xFF333333),
-                        fontFamily: 'WeChatSans',
-                        fontFamilyFallback: ['SourceHanSans'])),
+                        fontFamily: null,
+                        fontFamilyFallback: null)),
                 const SizedBox(width: 4),
                 Text(widget.amount,
                     style: TextStyle(
@@ -768,8 +769,8 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                         height: 1.15,
                         fontWeight: FontWeight.bold,
                         color: dc(0xFF333333),
-                        fontFamily: 'WeChatSans',
-                        fontFamilyFallback: ['SourceHanSans'])),
+                        fontFamily: null,
+                        fontFamilyFallback: null)),
               ],
             ),
           ),
@@ -786,17 +787,17 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                     style: TextStyle(
                         fontSize: 13,
                         color: dc(0xFF707070),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const Spacer(),
                 Text('更改',
                     style: TextStyle(
                         fontSize: 13,
                         color: dc(0xFF707070),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(width: 7),
                 Transform.rotate(
                   angle: 3.1415926 / 2,
-                  child: Image.asset(RImg.iconArrawRight,
+                  child: SecureImage.asset(RImg.iconArrawRight,
                       width: 6, height: 12, fit: BoxFit.contain),
                 ),
               ],
@@ -812,7 +813,7 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
             child: Row(
               children: [
                 const SizedBox(width: 12),
-                Image.asset(RImg.iconWechatLooseChange,
+                SecureImage.asset(RImg.iconWechatLooseChange,
                     width: 19, height: 19, fit: BoxFit.contain),
                 const SizedBox(width: 6),
                 Text('零钱',
@@ -820,11 +821,11 @@ class _RedPacketPaySheetState extends State<_RedPacketPaySheet> {
                         fontSize: 15,
                         fontWeight: FontWeight.w500,
                         color: dc(0xFF333333),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const Spacer(),
                 Padding(
                   padding: const EdgeInsets.only(right: 18),
-                  child: Image.asset(RImg.iconWechatPayTypeSelectTipBg,
+                  child: SecureImage.asset(RImg.iconWechatPayTypeSelectTipBg,
                       width: 20, height: 20, fit: BoxFit.contain),
                 ),
               ],

@@ -19,6 +19,7 @@ import '../zfb_yuebao_page.dart';
 import '../zfb_zhima_credit_page.dart';
 import 'zfb_black_licai_page.dart' show showZfbBlackLevelMenu;
 import '../../../res/app_transitions.dart';
+import '../../../res/secure_assets.dart';
 
 /// 设计稿基准宽度（1206px @3x = 402dp），页面内所有尺寸均按 402dp 等比缩放
 const double _designW = 402;
@@ -111,7 +112,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     SizedBox(
                       width: double.infinity,
                       height: _s(240),
-                      child: Image.asset(RImg.iconAlipayBlackMineMyBg,
+                      child: SecureImage.asset(RImg.iconAlipayBlackMineMyBg,
                           fit: BoxFit.fill,
                           alignment: Alignment.topCenter),
                     ),
@@ -171,7 +172,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               child: SizedBox(
                 width: size,
                 height: size,
-                child: Image.asset(RImg.iconSettingAli, fit: BoxFit.contain),
+                child: SecureImage.asset(RImg.iconSettingAli, fit: BoxFit.contain),
               ),
             ),
           ),
@@ -181,7 +182,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
             child: SizedBox(
               width: size,
               height: size,
-              child: Image.asset(RImg.iconAlipayMineServiceBg,
+              child: SecureImage.asset(RImg.iconAlipayMineServiceBg,
                   fit: BoxFit.contain),
             ),
           ),
@@ -212,7 +213,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(_s(8)),
                   child: store.blackMineHead.isEmpty
-                      ? Image.asset(RImg.iconWechatDefaultHeadImage,
+                      ? SecureImage.asset(RImg.iconWechatDefaultHeadImage,
                           width: _s(67.3), height: _s(67.3), fit: BoxFit.cover)
                       : avatarImage(store.blackMineHead,
                           width: _s(67.3), height: _s(67.3)),
@@ -228,7 +229,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                         height: 1.0,
                         fontWeight: FontWeight.w600,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               // 证件 / 银行卡 胶囊（原版实测：证件 [256,287]-[456,352]，银行卡 [472,287]-[656,352]）
               Positioned(
@@ -271,7 +272,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(6),
                 child: store.blackMineHead.isEmpty
-                    ? Image.asset(RImg.iconWechatDefaultHeadImage,
+                    ? SecureImage.asset(RImg.iconWechatDefaultHeadImage,
                         width: 55, height: 55, fit: BoxFit.cover)
                     : avatarImage(store.blackMineHead, width: 55, height: 55),
               ),
@@ -284,7 +285,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             Positioned(
               left: 87,
@@ -304,7 +305,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                         style: const TextStyle(
                             fontSize: 12,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   const SizedBox(width: 3),
                   Container(
@@ -317,16 +318,16 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Image.asset(RImg.meCardbag,
+                        SecureImage.asset(RImg.meCardbag,
                             width: 9, height: 9, fit: BoxFit.contain),
                         const SizedBox(width: 2),
                         const Text('证件',
                             style: TextStyle(
                                 fontSize: 10.5,
                                 color: Colors.white,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                         const SizedBox(width: 3),
-                        Image.asset(RImg.iconAlipayMineBackWhite,
+                        SecureImage.asset(RImg.iconAlipayMineBackWhite,
                             width: 5.5, height: 9.5, fit: BoxFit.contain),
                       ],
                     ),
@@ -337,7 +338,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
             Positioned(
               right: 24,
               top: 36,
-              child: Image.asset(RImg.iconAlipayMineBackWhite,
+              child: SecureImage.asset(RImg.iconAlipayMineBackWhite,
                   width: 6.76, height: 12.4, fit: BoxFit.contain),
             ),
           ],
@@ -367,7 +368,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               ColorFiltered(
                 colorFilter:
                     const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-                child: Image.asset('assets/img/ali_certificate.png',
+                child: SecureImage.asset('assets/img/ali_certificate.png',
                     width: _s(16), height: _s(16), fit: BoxFit.contain),
               ),
               SizedBox(width: _s(3.2)),
@@ -378,10 +379,10 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     height: 1.0,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             SizedBox(width: _s(4)),
             // 原版箭头 19×30px（7×11.2D），约 60% 白
-            Image.asset(RImg.saiSetChevron,
+            SecureImage.asset(RImg.saiSetChevron,
                 width: _s(7),
                 height: _s(11.2),
                 fit: BoxFit.fill,
@@ -461,25 +462,25 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           SizedBox(
             width: _s(24),
             height: _s(24),
-            child: Image.asset(RImg.meMember, fit: BoxFit.contain),
+            child: SecureImage.asset(RImg.meMember, fit: BoxFit.contain),
           ),
           SizedBox(width: _s(14.7)),
           Text('支付宝会员',
               style: TextStyle(
                   fontSize: _s(18),
                   color: _cText,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           SizedBox(width: _s(4.3)),
-          Image.asset(_wealthBadge,
+          SecureImage.asset(_wealthBadge,
               width: _s(68.7), height: _s(14.7), fit: BoxFit.fill),
           const Spacer(),
           Text('${store.blackJifen}积分待领取',
               style: TextStyle(
                   fontSize: _s(16.5),
                   color: _cHint,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           SizedBox(width: _s(4)),
-          Image.asset(RImg.iconAlipayMineBackBlack,
+          SecureImage.asset(RImg.iconAlipayMineBackBlack,
               width: _s(7.8), height: _s(13.4), fit: BoxFit.contain),
           SizedBox(width: _s(20)),
         ],
@@ -502,16 +503,16 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                 SizedBox(
                   width: _s(24),
                   height: _s(24),
-                  child: Image.asset(RImg.meMerchant, fit: BoxFit.contain),
+                  child: SecureImage.asset(RImg.meMerchant, fit: BoxFit.contain),
                 ),
                 SizedBox(width: _s(14.7)),
                 Text('商家服务',
                     style: TextStyle(
                         fontSize: _s(18),
                         color: _cText,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const Spacer(),
-                Image.asset(RImg.iconAlipayMineBackBlack,
+                SecureImage.asset(RImg.iconAlipayMineBackBlack,
                     width: _s(7.8), height: _s(13.4), fit: BoxFit.contain),
                 SizedBox(width: _s(20)),
               ],
@@ -552,14 +553,14 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                   color: _cHint,
                   height: 1.15,
                   fontWeight: FontWeight.w500,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           SizedBox(height: _s(9.3)),
           Text(value,
               style: TextStyle(
                   fontSize: _s(17),
                   color: _cText,
                   height: 1.2,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ],
       ),
     );
@@ -690,7 +691,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
         ),
         Padding(
           padding: EdgeInsets.symmetric(vertical: _s(34)),
-          child: Image.asset(RImg.iconAliMineBottom,
+          child: SecureImage.asset(RImg.iconAliMineBottom,
               width: _s(89), height: _s(13), fit: BoxFit.contain),
         ),
       ],
@@ -787,7 +788,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           SizedBox(
               width: _s(iconSize),
               height: _s(iconSize),
-              child: Image.asset(icon, fit: BoxFit.contain)),
+              child: SecureImage.asset(icon, fit: BoxFit.contain)),
           SizedBox(height: _s(4.5)),
           Text(name,
               maxLines: 1,
@@ -796,7 +797,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                   fontSize: _s(16),
                   color: _cText,
                   height: 1.2,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           if (sub != null) ...[
             SizedBox(height: _s(1)),
             Text(sub,
@@ -806,7 +807,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                     fontSize: _s(11.5),
                     color: subColor ?? const Color(0xFF569CFF),
                     height: 1.2,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ],
       ),
@@ -830,7 +831,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                       fontSize: _s(16.5),
                       fontWeight: FontWeight.w600,
                       color: _cText,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             SizedBox(height: _s(12.5)),
             Row(
@@ -861,7 +862,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
               style: TextStyle(
                   fontSize: _s(13),
                   color: const Color(0xFF9A9A9A),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
         IntrinsicHeight(
           child: Row(
@@ -907,7 +908,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           fontSize: _s(18),
           fontWeight: FontWeight.w600,
           color: _cText,
-          fontFamily: 'SourceHanSans'));
+          fontFamily: null));
 
   Widget _guardCard() {
     return _moreCardBox(Column(
@@ -919,18 +920,18 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
             style: TextStyle(
                 fontSize: _s(20),
                 color: _cText,
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         SizedBox(height: _s(4)),
         Text('已守护天数',
             style: TextStyle(
                 fontSize: _s(12),
                 color: const Color(0xFF9A9A9A),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         SizedBox(height: _s(12)),
         SizedBox(
             width: _s(26),
             height: _s(26),
-            child: Image.asset(RImg.meGuardPlus, fit: BoxFit.contain)),
+            child: SecureImage.asset(RImg.meGuardPlus, fit: BoxFit.contain)),
         SizedBox(height: _s(8)),
         Row(
           children: [
@@ -938,7 +939,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                 style: TextStyle(
                     fontSize: _s(11),
                     color: const Color(0xFF9A9A9A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             SizedBox(width: _s(2)),
             Icon(Icons.chevron_right, size: _s(13),
                 color: const Color(0xFF9A9A9A)),
@@ -958,15 +959,15 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
             style: TextStyle(
                 fontSize: _s(20),
                 color: _cText,
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         SizedBox(height: _s(4)),
         Text('爱心行为（次）',
             style: TextStyle(
                 fontSize: _s(12),
                 color: const Color(0xFF9A9A9A),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         SizedBox(height: _s(10)),
-        Image.asset(RImg.meCharityDemo,
+        SecureImage.asset(RImg.meCharityDemo,
             height: _s(44), fit: BoxFit.contain,
             alignment: Alignment.centerLeft),
         SizedBox(height: _s(8)),
@@ -976,7 +977,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
                 style: TextStyle(
                     fontSize: _s(11),
                     color: const Color(0xFF9A9A9A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             SizedBox(width: _s(2)),
             Icon(Icons.chevron_right, size: _s(13),
                 color: const Color(0xFF9A9A9A)),
@@ -996,7 +997,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(_s(12)),
-              child: Image.asset(RImg.meSkinPreview,
+              child: SecureImage.asset(RImg.meSkinPreview,
                   width: _s(62), height: _s(62), fit: BoxFit.cover),
             ),
             SizedBox(width: _s(10)),
@@ -1018,7 +1019,7 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
             style: TextStyle(
                 fontSize: _s(12),
                 color: const Color(0xFF9A9A9A),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ],
     ));
   }
@@ -1051,22 +1052,22 @@ class _ZfbBlackMinePageState extends State<ZfbBlackMinePage> {
           SizedBox(
               width: _s(24),
               height: _s(24),
-              child: Image.asset(icon, fit: BoxFit.contain)),
+              child: SecureImage.asset(icon, fit: BoxFit.contain)),
           SizedBox(width: _s(14.7)),
           Text(title,
               style: TextStyle(
                   fontSize: _s(18),
                   color: _cText,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const Spacer(),
           if (hint != null)
             Text(hint,
                 style: TextStyle(
                     fontSize: _s(16.5),
                     color: hintColor ?? _cHint,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           SizedBox(width: _s(4)),
-          Image.asset(RImg.iconAlipayMineBackBlack,
+          SecureImage.asset(RImg.iconAlipayMineBackBlack,
               width: _s(7.8), height: _s(13.4), fit: BoxFit.contain),
           SizedBox(width: _s(20)),
         ],
@@ -1192,7 +1193,7 @@ class _UserInfoDialogState extends State<_UserInfoDialog> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(6),
                           child: _head.isEmpty
-                              ? Image.asset(
+                              ? SecureImage.asset(
                                   RImg.iconWechatDefaultHeadImage,
                                   width: 80,
                                   height: 80,
@@ -1217,7 +1218,7 @@ class _UserInfoDialogState extends State<_UserInfoDialog> {
                                   color: Color(0xFFF1F1F1),
                                   shape: BoxShape.circle,
                                 ),
-                                child: Image.asset(
+                                child: SecureImage.asset(
                                     RImg.iconWechatCompilePersonalNetImage,
                                     fit: BoxFit.contain),
                               ),
@@ -1227,7 +1228,7 @@ class _UserInfoDialogState extends State<_UserInfoDialog> {
                                 style: TextStyle(
                                     fontSize: 9,
                                     color: Color(0xFF959595),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ],
                         ),
                       ),
@@ -1248,7 +1249,7 @@ class _UserInfoDialogState extends State<_UserInfoDialog> {
                                   color: Color(0xFFF1F1F1),
                                   shape: BoxShape.circle,
                                 ),
-                                child: Image.asset(
+                                child: SecureImage.asset(
                                     RImg.iconWechatCompilePersonalLocalImage,
                                     fit: BoxFit.contain),
                               ),
@@ -1258,7 +1259,7 @@ class _UserInfoDialogState extends State<_UserInfoDialog> {
                                 style: TextStyle(
                                     fontSize: 10,
                                     color: Color(0xFF959595),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ],
                         ),
                       ),
@@ -1307,7 +1308,7 @@ class _UserInfoDialogState extends State<_UserInfoDialog> {
                             style: TextStyle(
                                 fontSize: 13,
                                 color: Color(0xFFCBCBCB),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -1326,7 +1327,7 @@ class _UserInfoDialogState extends State<_UserInfoDialog> {
                             style: TextStyle(
                                 fontSize: 13,
                                 color: Color(0xFF42CAC1),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -1354,7 +1355,7 @@ class _UserInfoDialogState extends State<_UserInfoDialog> {
               style: const TextStyle(
                   fontSize: 11,
                   color: Color(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           Expanded(
             child: TextField(
               controller: ctrl,
@@ -1363,13 +1364,13 @@ class _UserInfoDialogState extends State<_UserInfoDialog> {
               style: const TextStyle(
                   fontSize: 11,
                   color: Color(0xFF333333),
-                  fontFamily: 'SourceHanSans'),
+                  fontFamily: null),
               decoration: InputDecoration(
                 hintText: hint,
                 hintStyle: const TextStyle(
                     fontSize: 11,
                     color: Color(0xFFCCCCCC),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
                 border: InputBorder.none,
                 isDense: true,
                 contentPadding:

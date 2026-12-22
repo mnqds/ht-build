@@ -14,6 +14,7 @@ import 'wx_moments_dialogs.dart';
 import 'wx_moments_edit_page.dart';
 import 'wx_virtual_video_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 class WxMomentsPage extends StatefulWidget {
   const WxMomentsPage({super.key});
@@ -102,7 +103,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                     style: TextStyle(
                         fontSize: 11,
                         color: dc(0xFFAAAAAA),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               const SizedBox(height: 26),
               _opRow(RImg.iconWechatDialog2,
@@ -151,13 +152,13 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Row(
           children: [
-            Image.asset(icon, width: 20, height: 20, fit: BoxFit.contain),
+            SecureImage.asset(icon, width: 20, height: 20, fit: BoxFit.contain),
             const SizedBox(width: 16),
             Text(label,
                 style: TextStyle(
                     fontSize: 11,
                     color: red ? const Color(0xFFFF4243) : dc(0xFF000000),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),
@@ -243,7 +244,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
               child: cover != null
                   ? Image.file(File(cover),
                       width: width, height: _coverH, fit: BoxFit.cover)
-                  : Image.asset(RImg.wxMomentsCoverPhoto,
+                  : SecureImage.asset(RImg.wxMomentsCoverPhoto,
                       width: width, height: _coverH, fit: BoxFit.cover),
             ),
           ),
@@ -272,7 +273,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                   color: Colors.white,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                   shadows: [
                     Shadow(
                         color: Color(0x66000000),
@@ -301,7 +302,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
               style: TextStyle(
                   fontSize: 13,
                   color: dc(0xFF737373),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
         const SizedBox(height: 32),
       ],
@@ -339,7 +340,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                           fontSize: 17,
                           color: dc(0xFF576B95),
                           fontWeight: FontWeight.bold,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 // 正文 15sp #191919 maxLines5
                 Padding(
@@ -351,7 +352,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                     style: TextStyle(
                         fontSize: 15,
                         color: dc(0xFF191919),
-                        fontFamily: 'SourceHanSans'),
+                        fontFamily: null),
                   ),
                 ),
                 // 全文
@@ -362,7 +363,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                         style: TextStyle(
                             fontSize: 17,
                             color: dc(0xFF576B95),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 // 配图（对标 cl_pic：marginTop10，单图100/多图3列79）
                 if (m.images.isNotEmpty)
@@ -378,7 +379,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                         style: TextStyle(
                             fontSize: 10,
                             color: dc(0xFF838383),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 // 时间行 h30
                 SizedBox(
@@ -389,7 +390,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                           style: TextStyle(
                               fontSize: 11,
                               color: dc(0xFF838383),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       const Spacer(),
                       // 自己的动态：删除图标 iv_delete 27x22 paddingH8；
                       // 别人的：更多按钮 iv_more 30x28（对标 Java 显隐规则）
@@ -403,7 +404,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                                 child: SizedBox(
                                   width: 27,
                                   height: 22,
-                                  child: Image.asset(
+                                  child: SecureImage.asset(
                                       RImg.iconWechatMomentDeleteNormalBg,
                                       fit: BoxFit.contain),
                                 ),
@@ -414,7 +415,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                               child: SizedBox(
                                 width: 30,
                                 height: 28,
-                                child: Image.asset(da(RImg.iconWechatOperations),
+                                child: SecureImage.asset(da(RImg.iconWechatOperations),
                                     fit: BoxFit.contain),
                               ),
                             ),
@@ -438,7 +439,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                             children: [
                               Padding(
                                 padding: const EdgeInsets.only(top: 2, right: 6),
-                                child: Image.asset(RImg.iconMomentPraise,
+                                child: SecureImage.asset(RImg.iconMomentPraise,
                                     width: 13,
                                     height: 13,
                                     color: dc(0xFF576B95),
@@ -450,7 +451,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                                         fontSize: 15,
                                         fontWeight: FontWeight.bold,
                                         color: dc(0xFF576B95),
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                               ),
                             ],
                           ),
@@ -482,7 +483,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
           style: TextStyle(
               fontSize: 15,
               color: dc(0xFF191919),
-              fontFamily: 'SourceHanSans'));
+              fontFamily: null));
     }
     final name = c.substring(0, idx);
     final rest = c.substring(idx + 1);
@@ -498,32 +499,32 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                   color: dc(0xFF576B95),
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           TextSpan(
               text: '回复',
               style: TextStyle(
                   color: dc(0xFF191919),
                   fontSize: 15,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           TextSpan(
               text: replyTo,
               style: TextStyle(
                   color: dc(0xFF576B95),
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           TextSpan(
               text: '：',
               style: TextStyle(
                   color: dc(0xFF191919),
                   fontSize: 15,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           TextSpan(
               text: rest,
               style: TextStyle(
                   color: dc(0xFF191919),
                   fontSize: 15,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ]),
       );
     }
@@ -535,19 +536,19 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                 color: dc(0xFF576B95),
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         TextSpan(
             text: '：',
             style: TextStyle(
                 color: dc(0xFF191919),
                 fontSize: 15,
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         TextSpan(
             text: rest,
             style: TextStyle(
                 color: dc(0xFF191919),
                 fontSize: 15,
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ]),
     );
   }
@@ -583,7 +584,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                           colorFilter: ColorFilter.mode(
                               dark ? const Color(0xFF1A1A1A) : Colors.white,
                               BlendMode.srcIn),
-                          child: Image.asset(da(RImg.icBack),
+                          child: SecureImage.asset(da(RImg.icBack),
                               height: 18, fit: BoxFit.contain),
                         ),
                       ),
@@ -596,7 +597,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                           style: TextStyle(
                               fontSize: 17,
                               color: dc(0xFF171717),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                   Positioned(
@@ -613,7 +614,7 @@ class _WxMomentsPageState extends State<WxMomentsPage> {
                         colorFilter: ColorFilter.mode(
                             dark ? const Color(0xFF1A1A1A) : Colors.white,
                             BlendMode.srcIn),
-                        child: Image.asset(RImg.icWxMineCamera,
+                        child: SecureImage.asset(RImg.icWxMineCamera,
                             width: 24, height: 24, fit: BoxFit.contain),
                       ),
                     ),

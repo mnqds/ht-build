@@ -10,6 +10,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart';
 import 'wx_select_address_book_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「新建朋友圈动态」页（对应 wei_act_moments_edit.xml）
 /// type 0=图文（图片宫格）/ 2=链接（标题+链接图），对标 MomentEditActivity.showDataByType
@@ -156,7 +157,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(right: 10),
-                          child: Image.asset(RImg.iconWechatInputbarFaces,
+                          child: SecureImage.asset(RImg.iconWechatInputbarFaces,
                               width: 30, height: 30, fit: BoxFit.contain),
                         ),
                       ],
@@ -192,7 +193,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
         style: TextStyle(
             fontSize: 15,
             color: dc(0xFF1A1A1A),
-            fontFamily: 'SourceHanSans'),
+            fontFamily: null),
         decoration: InputDecoration(
           isCollapsed: true,
           border: InputBorder.none,
@@ -200,7 +201,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
           hintStyle: TextStyle(
               fontSize: 15,
               color: dc(0xFFA7A7A7),
-              fontFamily: 'SourceHanSans'),
+              fontFamily: null),
         ),
       ),
     );
@@ -245,7 +246,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
               child: isAdd
                   ? Padding(
                       padding: const EdgeInsets.all(8),
-                      child: Image.asset(RImg.iconAddImage,
+                      child: SecureImage.asset(RImg.iconAddImage,
                           fit: BoxFit.contain),
                     )
                   : ClipRect(
@@ -260,7 +261,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => setState(() => _images.removeAt(index)),
-                  child: Image.asset(RImg.iconVipToolClose,
+                  child: SecureImage.asset(RImg.iconVipToolClose,
                       width: 30, height: 30, fit: BoxFit.contain),
                 ),
               ),
@@ -327,7 +328,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                 color: dc(0xFFD8D8D8),
                 child: _linkPic != null
                     ? Image.file(File(_linkPic!), fit: BoxFit.cover)
-                    : Image.asset(RImg.iconWechatMomentLinkDefaultImg,
+                    : SecureImage.asset(RImg.iconWechatMomentLinkDefaultImg,
                         width: 60, height: 60, fit: BoxFit.cover),
               ),
             ),
@@ -339,7 +340,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                 style: TextStyle(
                     fontSize: 15,
                     color: dc(0xFF999999),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
                 decoration: InputDecoration(
                   isCollapsed: true,
                   border: InputBorder.none,
@@ -347,7 +348,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                   hintStyle: TextStyle(
                       fontSize: 15,
                       color: dc(0xFF999999),
-                      fontFamily: 'SourceHanSans'),
+                      fontFamily: null),
                 ),
               ),
             ),
@@ -367,10 +368,10 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
           hintStyle: TextStyle(
               fontSize: 15,
               color: dc(0xFFA7A7A7),
-              fontFamily: 'SourceHanSans'),
+              fontFamily: null),
         );
     final textStyle = TextStyle(
-        fontSize: 15, color: dc(0xFF000000), fontFamily: 'SourceHanSans');
+        fontSize: 15, color: dc(0xFF000000), fontFamily: null);
     return SizedBox(
       height: 50,
       child: Row(
@@ -380,7 +381,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFF000000),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           // edt_address_before：marginRight11，右对齐
           Expanded(
             child: Padding(
@@ -401,7 +402,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                   style: TextStyle(
                       fontSize: 15,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           // edt_address_after：marginHorizontal11，右对齐
@@ -418,7 +419,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
           ),
           Padding(
             padding: const EdgeInsets.only(right: 15),
-            child: Image.asset(RImg.iconArrawRight,
+            child: SecureImage.asset(RImg.iconArrawRight,
                 width: 6, height: 12, fit: BoxFit.contain),
           ),
         ],
@@ -448,15 +449,15 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                   style: TextStyle(
                       fontSize: 15,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const Spacer(),
               Text(_timeText,
                   style: TextStyle(
                       fontSize: 15,
                       color: dc(0xFFAFAFAF),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const SizedBox(width: 11),
-              Image.asset(RImg.iconArrawRight,
+              SecureImage.asset(RImg.iconArrawRight,
                   width: 6, height: 12, fit: BoxFit.contain),
               const SizedBox(width: 15),
             ],
@@ -482,7 +483,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                 style: TextStyle(
                     fontSize: 15,
                     color: dc(0xFF000000),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Row(
             children: [
@@ -505,7 +506,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                                   child: avatarImage(_sender!.avatar,
                                       fit: BoxFit.cover),
                                 )
-                              : Image.asset(RImg.iconWechatSelectAf,
+                              : SecureImage.asset(RImg.iconWechatSelectAf,
                                   fit: BoxFit.contain),
                         ),
                       ),
@@ -514,7 +515,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                       width: 36,
                       height: 46,
                       child: Center(
-                        child: Image.asset(
+                        child: SecureImage.asset(
                             hasSender
                                 ? RImg.iconWechantSelectFriendSelected
                                 : RImg.iconWechantSelectFriendUnselect,
@@ -537,7 +538,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                       width: 36,
                       height: 46,
                       child: Center(
-                        child: Image.asset(
+                        child: SecureImage.asset(
                             hasSender
                                 ? RImg.iconWechantSelectFriendUnselect
                                 : RImg.iconWechantSelectFriendSelected,
@@ -553,7 +554,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                         height: 50,
                         child: Padding(
                           padding: const EdgeInsets.all(5),
-                          child: Image.asset(RImg.iconWechatDefaultHeadImage,
+                          child: SecureImage.asset(RImg.iconWechatDefaultHeadImage,
                               fit: BoxFit.contain),
                         ),
                       ),
@@ -575,7 +576,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                       style: TextStyle(
                           fontSize: 12,
                           color: dc(0xFF000000),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 const Spacer(),
                 Padding(
@@ -584,7 +585,7 @@ class _WxMomentsEditPageState extends State<WxMomentsEditPage> {
                       style: TextStyle(
                           fontSize: 12,
                           color: dc(0xFF000000),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ],
             ),
@@ -635,7 +636,7 @@ class MomentImagesGrid extends StatelessWidget {
 /// 动态配图：asset 或本地文件路径
 Widget momentImage(String path, {BoxFit fit = BoxFit.cover}) {
   if (path.startsWith('assets/')) {
-    return Image.asset(path, fit: fit);
+    return SecureImage.asset(path, fit: fit);
   }
   return Image.file(File(path), fit: fit);
 }

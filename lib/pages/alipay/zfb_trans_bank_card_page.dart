@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 转到银行卡（zfb_act_trans_bank_card.xml）
 class ZfbTransBankCardPage extends StatelessWidget {
@@ -24,7 +25,7 @@ class ZfbTransBankCardPage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 30),
                 child: Center(
-                  child: Image.asset(RImg.iconBtnNextAli,
+                  child: SecureImage.asset(RImg.iconBtnNextAli,
                       width: 340, height: 49, fit: BoxFit.fill),
                 ),
               ),
@@ -47,7 +48,7 @@ class ZfbTransBankCardPage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.icBack,
+                child: SecureImage.asset(RImg.icBack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -58,14 +59,14 @@ class ZfbTransBankCardPage extends StatelessWidget {
               padding: EdgeInsets.only(left: 36),
               child: Text('转到银行卡',
                   style: TextStyle(
-                      fontSize: 18, color: Color(0xFF333333), fontFamily: 'SourceHanSans')),
+                      fontSize: 18, color: Color(0xFF333333), fontFamily: null)),
             ),
           ),
           Align(
             alignment: Alignment.centerRight,
             child: Padding(
               padding: const EdgeInsets.all(15),
-              child: Image.asset(RImg.iconAliQuestionMark,
+              child: SecureImage.asset(RImg.iconAliQuestionMark,
                   width: 20, height: 20, fit: BoxFit.contain),
             ),
           ),
@@ -100,17 +101,17 @@ class ZfbTransBankCardPage extends StatelessWidget {
           const SizedBox(width: 27),
           Text(label,
               style: const TextStyle(
-                  fontSize: 17, color: Colors.black, fontFamily: 'SourceHanSans')),
+                  fontSize: 17, color: Colors.black, fontFamily: null)),
           const SizedBox(width: 12),
           Expanded(
             child: Text(hint,
                 style: const TextStyle(
-                    fontSize: 17, color: Color(0xFFA3A7A8), fontFamily: 'SourceHanSans')),
+                    fontSize: 17, color: Color(0xFFA3A7A8), fontFamily: null)),
           ),
           if (icon != null)
             Padding(
               padding: const EdgeInsets.only(right: 27),
-              child: Image.asset(icon, width: 21, height: 21, fit: BoxFit.contain),
+              child: SecureImage.asset(icon, width: 21, height: 21, fit: BoxFit.contain),
             ),
         ],
       ),
@@ -125,15 +126,15 @@ class ZfbTransBankCardPage extends StatelessWidget {
           const SizedBox(width: 27),
           Text(label,
               style: const TextStyle(
-                  fontSize: 17, color: Colors.black, fontFamily: 'SourceHanSans')),
+                  fontSize: 17, color: Colors.black, fontFamily: null)),
           const Spacer(),
           Text(value,
               style: const TextStyle(
-                  fontSize: 15, color: Color(0xFFA3A7A8), fontFamily: 'SourceHanSans')),
+                  fontSize: 15, color: Color(0xFFA3A7A8), fontFamily: null)),
           const SizedBox(width: 12),
           Padding(
             padding: const EdgeInsets.only(right: 27),
-            child: Image.asset(RImg.iconAlipayMineBackBlack,
+            child: SecureImage.asset(RImg.iconAlipayMineBackBlack,
                 width: 7.38, height: 12.89, fit: BoxFit.contain),
           ),
         ],
@@ -156,14 +157,14 @@ class ZfbTransBankCardPage extends StatelessWidget {
             const SizedBox(width: 27),
             const Text('金额',
                 style: TextStyle(
-                    fontSize: 17, color: Colors.black, fontFamily: 'SourceHanSans')),
+                    fontSize: 17, color: Colors.black, fontFamily: null)),
             const SizedBox(width: 12),
             Expanded(
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text('请输入金额',
                     style: const TextStyle(
-                        fontSize: 17, color: Color(0xFFA3A7A8), fontFamily: 'SourceHanSans')),
+                        fontSize: 17, color: Color(0xFFA3A7A8), fontFamily: null)),
               ),
             ),
             const SizedBox(width: 27),
@@ -181,7 +182,7 @@ class ZfbTransBankCardPage extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: const Text('收取0.1%服务费，最低0.10元',
           style: TextStyle(
-              fontSize: 17, color: Color(0xFF979A9A), fontFamily: 'SourceHanSans')),
+              fontSize: 17, color: Color(0xFF979A9A), fontFamily: null)),
     );
   }
 }

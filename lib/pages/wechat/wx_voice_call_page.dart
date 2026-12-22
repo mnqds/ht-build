@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_edit_dialog.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「语音通话」页（对应 wei_act_voice_call.xml + VoiceCallActivity）
 /// 返回 int 类型通话秒数（对标 setResult extra "time"）
@@ -61,7 +62,7 @@ class _WxVoiceCallPageState extends State<WxVoiceCallPage> {
             Positioned(
               top: 40,
               left: 13,
-              child: Image.asset(RImg.iconShouxiao,
+              child: SecureImage.asset(RImg.iconShouxiao,
                   width: 22, height: 22, fit: BoxFit.contain),
             ),
             Positioned(
@@ -73,7 +74,7 @@ class _WxVoiceCallPageState extends State<WxVoiceCallPage> {
                     style: const TextStyle(
                         fontSize: 15,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
             Align(
@@ -84,7 +85,7 @@ class _WxVoiceCallPageState extends State<WxVoiceCallPage> {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: widget.peerAvatar.isEmpty
-                        ? Image.asset(RImg.iconWechatDefaultHeadImage,
+                        ? SecureImage.asset(RImg.iconWechatDefaultHeadImage,
                             width: 91, height: 91, fit: BoxFit.cover)
                         : avatarImage(widget.peerAvatar,
                             width: 91, height: 91),
@@ -95,7 +96,7 @@ class _WxVoiceCallPageState extends State<WxVoiceCallPage> {
                         style: const TextStyle(
                             fontSize: 21,
                             color: Color(0xFFD7DCE3),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ],
               ),
@@ -144,7 +145,7 @@ class _WxVoiceCallPageState extends State<WxVoiceCallPage> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(icon,
+          SecureImage.asset(icon,
               width: isHangUp ? 70 : 40,
               height: isHangUp ? 70 : 40,
               fit: BoxFit.contain),
@@ -154,7 +155,7 @@ class _WxVoiceCallPageState extends State<WxVoiceCallPage> {
                 style: const TextStyle(
                     fontSize: 12,
                     color: Color(0xFFD7DCE3),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),

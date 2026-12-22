@@ -5,6 +5,7 @@ import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「编辑个人信息」页（对应 wei_act_personal_info_edit.xml）
 /// 可编辑：头像、昵称、拍一拍、微信号、性别、地址、手机号、签名
@@ -127,7 +128,7 @@ class _WxPersonalInfoEditPageState extends State<WxPersonalInfoEditPage> {
             style: TextStyle(
                 fontSize: 17,
                 color: dc(0xFF333333),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ),
     );
   }
@@ -186,14 +187,14 @@ class _WxPersonalInfoEditPageState extends State<WxPersonalInfoEditPage> {
                 style: TextStyle(
                     fontSize: 17,
                     color: dc(0xFF222222),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const Spacer(),
             ClipRRect(
               borderRadius: BorderRadius.circular(6),
               child: avatarImage(_avatar, width: 55, height: 55),
             ),
             const SizedBox(width: 8),
-            Image.asset(RImg.iconArrawRight,
+            SecureImage.asset(RImg.iconArrawRight,
                 width: 6, height: 12, fit: BoxFit.contain),
           ],
         ),
@@ -215,7 +216,7 @@ class _WxPersonalInfoEditPageState extends State<WxPersonalInfoEditPage> {
                 style: TextStyle(
                     fontSize: 17,
                     color: dc(0xFF222222),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Expanded(
             child: TextField(
@@ -224,7 +225,7 @@ class _WxPersonalInfoEditPageState extends State<WxPersonalInfoEditPage> {
               style: TextStyle(
                   fontSize: 17,
                   color: dc(0xFF222222),
-                  fontFamily: 'SourceHanSans'),
+                  fontFamily: null),
               decoration: const InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
@@ -251,7 +252,7 @@ class _WxPersonalInfoEditPageState extends State<WxPersonalInfoEditPage> {
                 style: TextStyle(
                     fontSize: 17,
                     color: dc(0xFF222222),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Expanded(
             child: Text(_gender,
@@ -259,7 +260,7 @@ class _WxPersonalInfoEditPageState extends State<WxPersonalInfoEditPage> {
                 style: TextStyle(
                     fontSize: 17,
                     color: dc(0xFF222222),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -293,7 +294,7 @@ class _WxPersonalInfoEditPageState extends State<WxPersonalInfoEditPage> {
                                 style: TextStyle(
                                     fontSize: 17,
                                     color: dc(0xFF222222),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                     ],
@@ -302,7 +303,7 @@ class _WxPersonalInfoEditPageState extends State<WxPersonalInfoEditPage> {
               );
               if (v != null) setState(() => _gender = v);
             },
-            child: Image.asset(RImg.iconArrawRight,
+            child: SecureImage.asset(RImg.iconArrawRight,
                 width: 6, height: 12, fit: BoxFit.contain),
           ),
         ],

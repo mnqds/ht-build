@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 处理中（zfb_act_being_processed.xml）
 class ZfbBeingProcessedPage extends StatelessWidget {
@@ -22,7 +23,7 @@ class ZfbBeingProcessedPage extends StatelessWidget {
               _content(),
               const SizedBox(height: 61),
               Center(
-                child: Image.asset(RImg.iconBeingProcessed,
+                child: SecureImage.asset(RImg.iconBeingProcessed,
                     width: 328, height: 77, fit: BoxFit.contain),
               ),
             ],
@@ -47,7 +48,7 @@ class ZfbBeingProcessedPage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 17,
                         color: Color(0xFF1578FC),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),
@@ -62,7 +63,7 @@ class ZfbBeingProcessedPage extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image.asset(RImg.iconAliDrawDetail,
+          SecureImage.asset(RImg.iconAliDrawDetail,
               width: 66, height: 182, fit: BoxFit.contain),
           const SizedBox(width: 8),
           Expanded(
@@ -71,17 +72,17 @@ class ZfbBeingProcessedPage extends StatelessWidget {
               children: [
                 const Text('转账申请已提交',
                     style: TextStyle(
-                        fontSize: 15, color: Color(0xFF000001), fontFamily: 'SourceHanSans')),
+                        fontSize: 15, color: Color(0xFF000001), fontFamily: null)),
                 const Text('￥1.00',
                     style: TextStyle(
-                        fontSize: 13, color: Color(0xFF98999A), fontFamily: 'SourceHanSans')),
+                        fontSize: 13, color: Color(0xFF98999A), fontFamily: null)),
                 const Text('中国工商银行',
                     style: TextStyle(
-                        fontSize: 13, color: Color(0xFF98999A), fontFamily: 'SourceHanSans')),
+                        fontSize: 13, color: Color(0xFF98999A), fontFamily: null)),
                 const Spacer(),
                 const Text('银行处理中',
                     style: TextStyle(
-                        fontSize: 15, color: Colors.black, fontFamily: 'SourceHanSans')),
+                        fontSize: 15, color: Colors.black, fontFamily: null)),
                 const Padding(
                   padding: EdgeInsets.only(bottom: 4),
                   child: Column(
@@ -91,12 +92,12 @@ class ZfbBeingProcessedPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 17,
                               color: Color(0xFF000001),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       Text('如信息填写错误，资金将原路退回',
                           style: TextStyle(
                               fontSize: 13,
                               color: Color(0xFF98999A),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                 ),

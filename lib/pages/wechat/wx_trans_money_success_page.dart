@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../widgets/common/ui.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信支付到账通知条（原版实测：左右 15dp、顶 24dp、高 55dp、圆角 12 #F5F5F5，
 /// 绿色圆角图标 38dp + 白色气泡绿勾，标题「微信支付」17sp #111、副标题「已支付¥xx」13sp #888）
@@ -67,7 +68,7 @@ class _WxWechatPayToastState extends State<WxWechatPayToast> {
                   ),
                   alignment: Alignment.center,
                   // 原版图标：绿色圆角方块 + 白色气泡绿勾（由原包 payment-service 反色生成）
-                  child: Image.asset(RImg.wxPayIcon,
+                  child: SecureImage.asset(RImg.wxPayIcon,
                       width: 23, height: 23, fit: BoxFit.contain),
                 ),
                 const SizedBox(width: 9),
@@ -83,7 +84,7 @@ class _WxWechatPayToastState extends State<WxWechatPayToast> {
                               height: 1.15,
                               fontWeight: FontWeight.w600,
                               color: Color(0xFF111111),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       const SizedBox(height: 2),
                       Text('已支付¥${widget.amount}',
                           maxLines: 1,
@@ -91,7 +92,7 @@ class _WxWechatPayToastState extends State<WxWechatPayToast> {
                               fontSize: 13,
                               height: 1.15,
                               color: Color(0xFF888888),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                 ),
@@ -149,7 +150,7 @@ class WxTransMoneySuccessPage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image(
-                image: AssetImage('assets/img/icon_wechat_pay_succeed.webp'),
+                image: SecureAssetImage('assets/img/icon_wechat_pay_succeed.webp'),
                 width: 18,
                 height: 18),
             SizedBox(width: 3),
@@ -158,7 +159,7 @@ class WxTransMoneySuccessPage extends StatelessWidget {
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF1DC160),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
         // 原版实测标题字形顶部 139dp、字号 17
@@ -172,7 +173,7 @@ class WxTransMoneySuccessPage extends StatelessWidget {
               style: TextStyle(
                   fontSize: 17,
                   color: dc(0xFF18191A),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
         const SizedBox(height: 12),
         Row(
@@ -185,16 +186,16 @@ class WxTransMoneySuccessPage extends StatelessWidget {
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
                     color: dc(0xFF18191A),
-                    fontFamily: 'WeChatSans',
-                    fontFamilyFallback: ['SourceHanSans'])),
+                    fontFamily: null,
+                    fontFamilyFallback: null)),
             const SizedBox(width: 2),
             Text(_amountFmt,
                 style: TextStyle(
                     fontSize: 42,
                     fontWeight: FontWeight.bold,
                     color: dc(0xFF18191A),
-                    fontFamily: 'WeChatSans',
-                    fontFamilyFallback: ['SourceHanSans'])),
+                    fontFamily: null,
+                    fontFamilyFallback: null)),
           ],
         ),
         const Spacer(),
@@ -216,7 +217,7 @@ class WxTransMoneySuccessPage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 15,
                         color: dc(0xFF000000),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),

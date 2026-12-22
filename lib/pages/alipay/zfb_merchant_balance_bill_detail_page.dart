@@ -197,7 +197,7 @@ class _ZfbMerchantBalanceBillDetailPageState
                     height: 1.1,
                     fontWeight: FontWeight.w700,
                     color: _text,
-                    fontFamily: 'WeChatSans')),
+                    fontFamily: null)),
           ),
           const SizedBox(height: 33.3),
           _row('支付时间', timeText,

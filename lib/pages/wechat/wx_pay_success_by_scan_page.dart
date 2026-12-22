@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-扫码支付成功（对标 wei_act_wechat_pay_success_by_scan.xml）
 class WxPaySuccessByScanPage extends StatelessWidget {
@@ -19,7 +20,7 @@ class WxPaySuccessByScanPage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset(RImg.iconWechatPaySucceed,
+                SecureImage.asset(RImg.iconWechatPaySucceed,
                     width: 18, height: 18, fit: BoxFit.contain),
                 const SizedBox(width: 6),
                 const Text('支付成功',
@@ -27,7 +28,7 @@ class WxPaySuccessByScanPage extends StatelessWidget {
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF1DC160),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ],
             ),
             const SizedBox(height: 80),
@@ -35,13 +36,13 @@ class WxPaySuccessByScanPage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 15,
                     color: dc(0xFF18191A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 7),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Image.asset(RImg.iconMoneySymbol,
+                SecureImage.asset(RImg.iconMoneySymbol,
                     width: 25, height: 47, fit: BoxFit.contain),
                 const SizedBox(width: 5),
                 Text('0.00',
@@ -67,7 +68,7 @@ class WxPaySuccessByScanPage extends StatelessWidget {
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: dc(0xFF18191A),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ],
         ),

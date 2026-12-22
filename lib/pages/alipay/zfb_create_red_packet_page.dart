@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 发红包（zfb_act_create_red_packet.xml）
 class ZfbCreateRedPacketPage extends StatelessWidget {
@@ -43,7 +44,7 @@ class ZfbCreateRedPacketPage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(13),
-                child: Image.asset(RImg.iconBackMomentsBlack,
+                child: SecureImage.asset(RImg.iconBackMomentsBlack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -54,7 +55,7 @@ class ZfbCreateRedPacketPage extends StatelessWidget {
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           const Align(
             alignment: Alignment.centerRight,
@@ -62,7 +63,7 @@ class ZfbCreateRedPacketPage extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 15),
               child: Text('完成',
                   style: TextStyle(
-                      fontSize: 17, color: Colors.black, fontFamily: 'SourceHanSans')),
+                      fontSize: 17, color: Colors.black, fontFamily: null)),
             ),
           ),
         ],
@@ -80,7 +81,7 @@ class ZfbCreateRedPacketPage extends StatelessWidget {
         children: [
           const Text('红包金额',
               style: TextStyle(
-                  fontSize: 12, color: Colors.black, fontFamily: 'SourceHanSans')),
+                  fontSize: 12, color: Colors.black, fontFamily: null)),
           Row(
             children: const [
               Text('¥',
@@ -106,7 +107,7 @@ class ZfbCreateRedPacketPage extends StatelessWidget {
       alignment: Alignment.topLeft,
       child: const Text('恭喜发财，大吉大利',
           style: TextStyle(
-              fontSize: 13, color: Color(0xFF333333), fontFamily: 'SourceHanSans')),
+              fontSize: 13, color: Color(0xFF333333), fontFamily: null)),
     );
   }
 
@@ -121,11 +122,11 @@ class ZfbCreateRedPacketPage extends StatelessWidget {
           const SizedBox(width: 4),
           Text(label,
               style: const TextStyle(
-                  fontSize: 12, color: Color(0xFF333333), fontFamily: 'SourceHanSans')),
+                  fontSize: 12, color: Color(0xFF333333), fontFamily: null)),
           const Spacer(),
           Text(unit,
               style: const TextStyle(
-                  fontSize: 12, color: Color(0xFF333333), fontFamily: 'SourceHanSans')),
+                  fontSize: 12, color: Color(0xFF333333), fontFamily: null)),
           const SizedBox(width: 5),
         ],
       ),
@@ -144,7 +145,7 @@ class ZfbCreateRedPacketPage extends StatelessWidget {
             padding: EdgeInsets.all(5),
             child: Text('选择发送人',
                 style: TextStyle(
-                    fontSize: 17, color: Colors.black, fontFamily: 'SourceHanSans')),
+                    fontSize: 17, color: Colors.black, fontFamily: null)),
           ),
           Row(
             children: [
@@ -163,11 +164,11 @@ class ZfbCreateRedPacketPage extends StatelessWidget {
         Stack(
           clipBehavior: Clip.none,
           children: [
-            Image.asset(icon, width: 50, height: 50, fit: BoxFit.cover),
+            SecureImage.asset(icon, width: 50, height: 50, fit: BoxFit.cover),
             Positioned(
               top: -2,
               right: 8,
-              child: Image.asset(
+              child: SecureImage.asset(
                 checked ? RImg.icMediaBtnSelected : RImg.icMediaBtnUnselected,
                 width: 16,
                 height: 16,
@@ -178,7 +179,7 @@ class ZfbCreateRedPacketPage extends StatelessWidget {
         ),
         Text(label,
             style: const TextStyle(
-                fontSize: 12, color: Colors.black, fontFamily: 'SourceHanSans')),
+                fontSize: 12, color: Colors.black, fontFamily: null)),
       ],
     );
   }

@@ -6,6 +6,7 @@ import '../../data/zfb_service_msg_store.dart';
 import '../../res/app_transitions.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_msg_edit_page.dart';
+import '../../res/secure_assets.dart';
 
 const _cBg = Color(0xFFF4F4F4);
 const _cInk = Color(0xFF333333);
@@ -331,7 +332,7 @@ class _ZfbBlackServiceMsgPageState extends State<ZfbBlackServiceMsgPage> {
               top: 10.3333,
               width: 32,
               height: 32,
-              child: Image.asset(icon, fit: BoxFit.fill),
+              child: SecureImage.asset(icon, fit: BoxFit.fill),
             ),
             Positioned(
               left: 64.6,
@@ -724,7 +725,7 @@ class _ZfbBlackServiceMsgPageState extends State<ZfbBlackServiceMsgPage> {
           avatar: ClipOval(
             child: Container(
               color: const Color(0xFFF2F2F2),
-              child: Image.asset('assets/img/icon_alipay_ant.jpg',
+              child: SecureImage.asset('assets/img/icon_alipay_ant.jpg',
                   fit: BoxFit.cover),
             ),
           ),
@@ -778,7 +779,7 @@ class _ZfbBlackServiceMsgPageState extends State<ZfbBlackServiceMsgPage> {
         _msgHead(
           avatar: Align(
             alignment: Alignment.bottomCenter,
-            child: Image.asset('assets/img/zfb_service_wealth.png',
+            child: SecureImage.asset('assets/img/zfb_service_wealth.png',
                 height: 27, fit: BoxFit.contain),
           ),
           name: m['wName'] ?? '',
@@ -976,7 +977,7 @@ class _ZfbBlackServiceMsgPageState extends State<ZfbBlackServiceMsgPage> {
         _msgHead(
           avatar: Align(
             alignment: Alignment.bottomCenter,
-            child: Image.asset('assets/img/me_merchant.png',
+            child: SecureImage.asset('assets/img/me_merchant.png',
                 height: 21, fit: BoxFit.contain),
           ),
           name: m['mName'] ?? '',
@@ -1069,7 +1070,7 @@ class _ZfbBlackServiceMsgPageState extends State<ZfbBlackServiceMsgPage> {
         decoration:
             const BoxDecoration(color: _cBlue, shape: BoxShape.circle),
         padding: const EdgeInsets.all(2.6),
-        child: Image.asset(
+        child: SecureImage.asset(
           'assets/img/zfb_chat_transfer.png',
           fit: BoxFit.contain,
           color: Colors.white,
@@ -1176,7 +1177,7 @@ class _ZfbBlackServiceMsgPageState extends State<ZfbBlackServiceMsgPage> {
                           w: FontWeight.w500, h: 1.4, bold: true)),
                 ),
                 const SizedBox(width: 10),
-                Image.asset(right, width: 56, height: 56, fit: BoxFit.contain),
+                SecureImage.asset(right, width: 56, height: 56, fit: BoxFit.contain),
               ],
             )
           else
@@ -1275,18 +1276,18 @@ class _ZfbBlackServiceMsgPageState extends State<ZfbBlackServiceMsgPage> {
     if (a == 'merchant') {
       return Align(
         alignment: Alignment.bottomCenter,
-        child: Image.asset('assets/img/me_merchant.png',
+        child: SecureImage.asset('assets/img/me_merchant.png',
             height: 21, fit: BoxFit.contain),
       );
     }
-    if (a.isNotEmpty) return Image.asset(a, fit: BoxFit.contain);
+    if (a.isNotEmpty) return SecureImage.asset(a, fit: BoxFit.contain);
     if (m['type'] == 'farm') {
-      return Image.asset('assets/img/zfb_msg_farm.png', fit: BoxFit.contain);
+      return SecureImage.asset('assets/img/zfb_msg_farm.png', fit: BoxFit.contain);
     }
     return ClipOval(
       child: Container(
         color: const Color(0xFFF2F2F2),
-        child: Image.asset('assets/img/icon_alipay_ant.jpg',
+        child: SecureImage.asset('assets/img/icon_alipay_ant.jpg',
             fit: BoxFit.cover),
       ),
     );

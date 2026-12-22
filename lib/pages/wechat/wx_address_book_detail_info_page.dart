@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信"通讯录详情信息"页（对应 wei_act_address_book_detail_info.xml）
 class WxAddressBookDetailInfoPage extends StatelessWidget {
@@ -49,7 +50,7 @@ class WxAddressBookDetailInfoPage extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 15.33,
                                   color: dc(0xFF000000),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                         Expanded(
                           child: Text('',
@@ -57,12 +58,12 @@ class WxAddressBookDetailInfoPage extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 15.33,
                                   color: dc(0xFF7F7F7F),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                         const SizedBox(width: 14),
                         Padding(
                           padding: const EdgeInsets.only(right: 16),
-                          child: Image.asset(RImg.iconArrawRight,
+                          child: SecureImage.asset(RImg.iconArrawRight,
                               width: 6, height: 12, fit: BoxFit.contain),
                         ),
                       ],
@@ -97,7 +98,7 @@ class WxAddressBookDetailInfoPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 15.33,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           Align(
@@ -110,7 +111,7 @@ class WxAddressBookDetailInfoPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 15.33,
                       color: dc(0xFF7F7F7F),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           if (showArrow || showArrowOnly)
@@ -118,7 +119,7 @@ class WxAddressBookDetailInfoPage extends StatelessWidget {
               alignment: Alignment.centerRight,
               child: Padding(
                 padding: const EdgeInsets.only(right: 16),
-                child: Image.asset(RImg.iconArrawRight,
+                child: SecureImage.asset(RImg.iconArrawRight,
                     width: 6, height: 12, fit: BoxFit.contain),
               ),
             ),
@@ -145,7 +146,7 @@ class _SectionTitle extends StatelessWidget {
           style: TextStyle(
               fontSize: 13.33,
               color: dc(0xFF7F7F7F),
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 }

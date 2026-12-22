@@ -7,6 +7,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_create_dialogs.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信"新的朋友"页（对标 wei_act_add_friend.xml + AddFriendActivity）
 class WxAddFriendPage extends StatelessWidget {
@@ -59,7 +60,7 @@ class WxAddFriendPage extends StatelessWidget {
                     fontSize: 17,
                     color: dc(0xFF171717),
                     fontWeight: FontWeight.bold,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Positioned(
             left: 5,
@@ -72,7 +73,7 @@ class WxAddFriendPage extends StatelessWidget {
                 width: 50,
                 height: 50,
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 24, height: 24, fit: BoxFit.contain),
               ),
             ),
@@ -93,7 +94,7 @@ class WxAddFriendPage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 15,
                         color: dc(0xFF333333),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),
@@ -119,14 +120,14 @@ class WxAddFriendPage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(RImg.iconWechatAddFriendFind,
+          SecureImage.asset(RImg.iconWechatAddFriendFind,
               width: 15, height: 15, fit: BoxFit.contain),
           const SizedBox(width: 8),
           Text('搜索 账号/手机号',
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFFA7A7A7),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ],
       ),
     );
@@ -143,7 +144,7 @@ class WxAddFriendPage extends StatelessWidget {
         child: Row(
           children: [
             const SizedBox(width: 15),
-            Image.asset(RImg.iconWechatAddFriendAd,
+            SecureImage.asset(RImg.iconWechatAddFriendAd,
                 width: 18, height: 18, fit: BoxFit.contain),
             const SizedBox(width: 17),
             Expanded(
@@ -151,11 +152,11 @@ class WxAddFriendPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 17,
                       color: dc(0xFF222222),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             Padding(
               padding: const EdgeInsets.only(right: 15),
-              child: Image.asset(RImg.iconArrawRight,
+              child: SecureImage.asset(RImg.iconArrawRight,
                   width: 6, height: 12, fit: BoxFit.contain),
             ),
           ],
@@ -213,7 +214,7 @@ class WxAddFriendPage extends StatelessWidget {
           style: TextStyle(
               fontSize: 12,
               color: dc(0xFFAAAAAA),
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 
@@ -230,7 +231,7 @@ class WxAddFriendPage extends StatelessWidget {
         padding: EdgeInsets.only(left: 16, right: 16, bottom: bottom),
         child: Row(
           children: [
-            Image.asset(icon, width: 24, height: 24, fit: BoxFit.contain),
+            SecureImage.asset(icon, width: 24, height: 24, fit: BoxFit.contain),
             const SizedBox(width: 12),
             Expanded(
               child: Text(title,
@@ -238,7 +239,7 @@ class WxAddFriendPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 15,
                       color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ],
         ),
@@ -265,7 +266,7 @@ class _SectionTitle extends StatelessWidget {
           style: TextStyle(
               fontSize: 15,
               color: dc(0xFF333333),
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 }
@@ -305,7 +306,7 @@ class _FriendRow extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 17,
                               color: dc(0xFF000000),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       const SizedBox(height: 3),
                       _ApplyLine(contact.applyNote),
                     ],
@@ -337,14 +338,14 @@ class _FriendRow extends StatelessWidget {
           if (contact.isMeAdd)
             Padding(
               padding: const EdgeInsets.only(right: 10),
-              child: Image.asset(RImg.iconWechatAddFriendByMeBg,
+              child: SecureImage.asset(RImg.iconWechatAddFriendByMeBg,
                   width: 12, height: 12, fit: BoxFit.contain),
             ),
           Text('已添加',
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFF7F7F7F),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ],
       );
     }
@@ -354,14 +355,14 @@ class _FriendRow extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(right: 10),
-            child: Image.asset(RImg.iconWechatAddFriendByMeBg,
+            child: SecureImage.asset(RImg.iconWechatAddFriendByMeBg,
                 width: 12, height: 12, fit: BoxFit.contain),
           ),
           Text('等待验证',
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFF7F7F7F),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ],
       );
     }
@@ -380,7 +381,7 @@ class _FriendRow extends StatelessWidget {
             style: TextStyle(
                 fontSize: 15,
                 color: dc(0xFF444444),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ),
     );
   }
@@ -404,7 +405,7 @@ class _FriendRow extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 15,
                       color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             Container(height: 0.5, color: dc(0xFFEEEEEE)),
             SizedBox(
@@ -420,7 +421,7 @@ class _FriendRow extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 15,
                                 color: dc(0xFF888888),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -437,7 +438,7 @@ class _FriendRow extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 15,
                                 color: dc(0xFF333333),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -480,7 +481,7 @@ class _ApplyLineState extends State<_ApplyLine> {
               style: TextStyle(
                   fontSize: 13,
                   color: dc(0xFF7F7F7F),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
         if (!_expanded)
           GestureDetector(
@@ -492,7 +493,7 @@ class _ApplyLineState extends State<_ApplyLine> {
                   style: TextStyle(
                       fontSize: 15,
                       color: Color(0xFF5B6A91),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
       ],

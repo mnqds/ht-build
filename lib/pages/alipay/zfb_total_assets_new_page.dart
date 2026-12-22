@@ -7,6 +7,7 @@ import '../../data/zfb_theme_store.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_advisor_edit.dart';
 import 'zfb_main_page.dart';
+import '../../res/secure_assets.dart';
 
 String _wa(String name) => 'assets/img/xingtu_ali_wealth_$name';
 String _ta(String name) => 'assets/images/alipay/total_assets/$name';
@@ -264,7 +265,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                           height: 1.0,
                           fontWeight: FontWeight.w600,
                           color: blue,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             );
@@ -288,7 +289,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                           height: 1.0,
                           fontWeight: FontWeight.w700,
                           color: ink,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   if (subtitle != null) ...[
                     SizedBox(height: d(35)),
                     Text(subtitle,
@@ -296,7 +297,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                             fontSize: d(38),
                             height: 1.0,
                             color: const Color(0xFF666666),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                   SizedBox(height: d(subtitle != null ? 93 : 96)),
                   Container(
@@ -425,7 +426,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                             height: 1.0,
                             fontWeight: FontWeight.w600,
                             color: ink,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                     if (sub != null) ...[
                       SizedBox(height: d(20)),
                       Text(sub,
@@ -433,7 +434,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                               fontSize: d(34),
                               height: 1.0,
                               color: grey,
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ],
                 ),
@@ -458,7 +459,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                           height: 1.0,
                           fontWeight: FontWeight.w500,
                           color: grey,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
               line(),
@@ -483,7 +484,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                             height: 1.0,
                             fontWeight: FontWeight.w500,
                             color: ink,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
               ),
@@ -654,7 +655,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                           height: 1.0,
                           fontWeight: FontWeight.w600,
                           color: const Color(0xFF1A1A1A),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             ),
@@ -672,7 +673,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                           height: 1.0,
                           fontWeight: FontWeight.w600,
                           color: const Color(0xFF1A1A1A),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             ),
@@ -795,7 +796,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
               top: 0,
               right: 0,
               height: d(427),
-              child: Image.asset(
+              child: SecureImage.asset(
                 _wa(lv == 5 ? 'card-bg.jpg' : 's2-reflection.png'),
                 fit: BoxFit.cover,
               ),
@@ -816,7 +817,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Image.asset(_wa('shield-white.png'),
+                    SecureImage.asset(_wa('shield-white.png'),
                         width: d(26), height: d(26)),
                     SizedBox(width: d(18)),
                     Text(lv == 3 ? '升百万保障' : '保障中',
@@ -1032,7 +1033,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                           w: FontWeight.w400,
                           height: 1.0,
                           font: 'SourceHanSans'))
-                  : Image.asset(_wa('heika_text.png'),
+                  : SecureImage.asset(_wa('heika_text.png'),
                       height: d(32), fit: BoxFit.contain),
             ),
             Container(
@@ -1079,7 +1080,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
           Positioned(
             left: d(29),
             top: d(26),
-            child: Image.asset(_ta('sanbiqian.jpg'),
+            child: SecureImage.asset(_ta('sanbiqian.jpg'),
                 width: d(57), height: d(65), fit: BoxFit.contain),
           ),
           Positioned(
@@ -1247,7 +1248,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
               behavior: HitTestBehavior.opaque,
               onTap: () => setState(() => _collapsed = !_collapsed),
               child: Center(
-                child: Image.asset(_ta('arrow.jpg'),
+                child: SecureImage.asset(_ta('arrow.jpg'),
                     width: d(40), height: d(40), fit: BoxFit.contain),
               ),
             ),
@@ -1434,7 +1435,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                     Positioned(
                       left: d(-8),
                       bottom: 0,
-                      child: Image.asset(_wa('chat.png'),
+                      child: SecureImage.asset(_wa('chat.png'),
                           width: d(80), height: d(80)),
                     ),
                     Positioned(
@@ -1464,7 +1465,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                 behavior: HitTestBehavior.opaque,
                 onTap: () => showAppToast(context, '模拟页面'),
                 child:
-                    Image.asset(_wa('call.png'), width: d(78), height: d(78)),
+                    SecureImage.asset(_wa('call.png'), width: d(78), height: d(78)),
               ),
             ),
           Positioned(
@@ -1973,7 +1974,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
           Positioned(
             left: d(40),
             top: d(43),
-            child: Image.asset(_ta('licaizc.png'),
+            child: SecureImage.asset(_ta('licaizc.png'),
                 width: d(68), height: d(68), fit: BoxFit.contain),
           ),
           Positioned(
@@ -2226,7 +2227,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(_wa('shield-white.png'),
+          SecureImage.asset(_wa('shield-white.png'),
               width: d(26), height: d(26)),
           SizedBox(width: d(8)),
           Text('升百万保障',
@@ -2465,7 +2466,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(d(24)),
               child: _blueTab < 3
-                  ? Image.asset(
+                  ? SecureImage.asset(
                       const [
                         'assets/img/ali_total_tab_reward.png',
                         'assets/img/ali_total_tab_upgrade.png',
@@ -2574,7 +2575,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
           Positioned(
             left: d(36),
             top: d(44),
-            child: Image.asset(_ta('licaizc.png'),
+            child: SecureImage.asset(_ta('licaizc.png'),
                 width: d(60), height: d(60), fit: BoxFit.contain),
           ),
           Positioned(
@@ -2646,7 +2647,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
               child: Center(
                 child: Transform.rotate(
                   angle: _blueAssetOpen ? 0 : 3.1415926,
-                  child: Image.asset(_ta('arrow.jpg'),
+                  child: SecureImage.asset(_ta('arrow.jpg'),
                       width: d(40), height: d(40), fit: BoxFit.contain),
                 ),
               ),
@@ -2688,7 +2689,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
           Positioned(
             left: d(32),
             top: d(42),
-            child: Image.asset(_wa('tb-protect.png'),
+            child: SecureImage.asset(_wa('tb-protect.png'),
                 width: d(56), height: d(56), fit: BoxFit.contain),
           ),
           Positioned(
@@ -2793,7 +2794,7 @@ class _ZfbTotalAssetsNewPageState extends State<ZfbTotalAssetsNewPage> {
                   Positioned(
                     right: d(26),
                     bottom: d(47),
-                    child: Image.asset(_ta('ali_total_piggy.png'),
+                    child: SecureImage.asset(_ta('ali_total_piggy.png'),
                         width: d(250), height: d(180), fit: BoxFit.contain),
                   ),
                 ],

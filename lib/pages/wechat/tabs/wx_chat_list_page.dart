@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 import '../../../data/ios_preview_flag.dart';
 
 import 'package:flutter/material.dart';
@@ -23,6 +23,7 @@ import '../wx_wechat_pay_page.dart';
 import '../wx_create_dialogs.dart';
 import '../wx_plus_menu.dart';
 import '../../../res/app_transitions.dart';
+import '../../../res/secure_assets.dart';
 
 class WxChatListPage extends StatelessWidget {
   const WxChatListPage({super.key});
@@ -64,7 +65,7 @@ class WxChatListPage extends StatelessWidget {
                                   fontSize: 17.5,
                                   fontWeight: FontWeight.w400,
                                   color: dc(0xFF111111),
-                                  fontFamily: 'SourceHanSans',
+                                  fontFamily: null,
                                 ),
                               );
                             },
@@ -158,7 +159,7 @@ class WxChatListPage extends StatelessWidget {
         margin: EdgeInsets.only(right: right),
         alignment: Alignment.center,
         child: img == RImg.wxNavSearch
-            ? Image.asset(RImg.wxNavSearch, width: 21.3, height: 21.3)
+            ? SecureImage.asset(RImg.wxNavSearch, width: 21.3, height: 21.3)
             : shrunkcirclePlus(dc(0xFF111111), 19),
       ),
     );
@@ -189,7 +190,7 @@ class WxChatListPage extends StatelessWidget {
       child: Row(
         children: [
           const SizedBox(width: 31),
-          Image.asset(RImg.iconComputer, width: 19.7, height: 19.7),
+          SecureImage.asset(RImg.iconComputer, width: 19.7, height: 19.7),
           const SizedBox(width: 22),
           Text(
             text,
@@ -197,7 +198,7 @@ class WxChatListPage extends StatelessWidget {
               fontSize: 15.0,
               fontWeight: FontWeight.w400,
               color: dc(0xFF888888),
-              fontFamily: 'SourceHanSans',
+              fontFamily: null,
             ),
           ),
         ],
@@ -336,7 +337,7 @@ class _SessionRow extends StatelessWidget {
                                       height: 1.2,
                                       fontWeight: FontWeight.w400,
                                       color: dc(0xFF111111),
-                                      fontFamily: 'SourceHanSans',
+                                      fontFamily: null,
                                     ),
                                   ),
                                 ),
@@ -345,7 +346,7 @@ class _SessionRow extends StatelessWidget {
                                 if (session.chatType == ChatType.single &&
                                     session.hasState) ...[
                                   const SizedBox(width: 4),
-                                  Image.asset(
+                                  SecureImage.asset(
                                     kStateEmojiAssets[
                                         session.statePic.clamp(0, 30)],
                                     width: 16,
@@ -370,8 +371,8 @@ class _SessionRow extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 10.5,
                                   color: dc(0xFFB0B0B0),
-                                  fontFamily: 'WeChatSans',
-                                  fontFamilyFallback: const ['SourceHanSans'],
+                                  fontFamily: null,
+                                  fontFamilyFallback: null,
                                 ),
                               ),
                             ),
@@ -411,8 +412,8 @@ class _SessionRow extends StatelessWidget {
       fontSize: 14,
       height: 1.2,
       color: dc(0xFF9A9A9A),
-      fontFamily: 'WeChatSans',
-      fontFamilyFallback: const ['SourceHanSans'],
+      fontFamily: null,
+      fontFamilyFallback: null,
     );
     if (session.draft.isNotEmpty) {
       return Text('草稿：${session.draft}',
@@ -477,7 +478,7 @@ class _SessionRow extends StatelessWidget {
       decoration: img != null
           ? BoxDecoration(
               image: DecorationImage(
-                  image: AssetImage(img), fit: BoxFit.fill),
+                  image: SecureAssetImage(img), fit: BoxFit.fill),
             )
           : const BoxDecoration(color: C.wxRed, shape: BoxShape.circle),
       alignment: Alignment.center,
@@ -487,8 +488,8 @@ class _SessionRow extends StatelessWidget {
               fontSize: size >= 22 ? 11 : 10,
               height: 1.0,
               fontWeight: FontWeight.w500,
-              fontFamily: 'WeChatSans',
-              fontFamilyFallback: const ['SourceHanSans'])),
+              fontFamily: null,
+              fontFamilyFallback: null)),
     );
   }
 
@@ -531,7 +532,7 @@ class _FaceIdRowState extends State<_FaceIdRow> {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Row(
           children: [
-            Image.asset(RImg.iconWechatDialog18,
+            SecureImage.asset(RImg.iconWechatDialog18,
                 width: 30, height: 30, fit: BoxFit.contain),
             const SizedBox(width: 16),
             Expanded(
@@ -541,7 +542,7 @@ class _FaceIdRowState extends State<_FaceIdRow> {
                   style: TextStyle(
                       fontSize: 11,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             ListenableBuilder(
               listenable: PayVerifyStore.instance,
@@ -602,7 +603,7 @@ class _AddMenuDialog extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 11,
                     color: dc(0xFFAAAAAA),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Flexible(
             child: SingleChildScrollView(
@@ -645,7 +646,7 @@ class _AddMenuDialog extends StatelessWidget {
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -655,7 +656,7 @@ class _AddMenuDialog extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 11,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ],
         ),
@@ -674,7 +675,7 @@ class _AddMenuDialog extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Row(
           children: [
-            Image.asset(op.icon, width: 30, height: 30, fit: BoxFit.contain),
+            SecureImage.asset(op.icon, width: 30, height: 30, fit: BoxFit.contain),
             const SizedBox(width: 16),
             Expanded(
               child: Text(op.label,
@@ -683,14 +684,14 @@ class _AddMenuDialog extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 11,
                       color: op.red ? _red : dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             if (op.right != null)
               Text(op.right!,
                   style: const TextStyle(
                       fontSize: 12,
                       color: Color(0xFFF04848),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
           ],
         ),
       ),
@@ -798,7 +799,7 @@ class _AddMenuDialog extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 15,
                           color: dc(0xFF333333),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
           ],
@@ -876,7 +877,7 @@ class _LongPressSheet extends StatelessWidget {
                         style: TextStyle(
                             color: dc(0xFF000000),
                             fontSize: 13,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
             ],
@@ -960,7 +961,7 @@ class _MiniInputDialog extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 11,
                       color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans'),
+                      fontFamily: null),
                   decoration: InputDecoration(
                     isDense: true,
                     border: InputBorder.none,
@@ -970,7 +971,7 @@ class _MiniInputDialog extends StatelessWidget {
                     hintStyle: TextStyle(
                         fontSize: 11,
                         color: dc(0xFF333333),
-                        fontFamily: 'SourceHanSans'),
+                        fontFamily: null),
                   ),
                 ),
               ),
@@ -989,7 +990,7 @@ class _MiniInputDialog extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 11,
                                 color: dc(0xFF888888),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -1005,7 +1006,7 @@ class _MiniInputDialog extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 11,
                                 color: dc(0xFF333333),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -1078,7 +1079,7 @@ class _BatchAddHintState extends State<_BatchAddHint> {
                     height: 1.1,
                     fontWeight: FontWeight.w500,
                     color: green,
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                   )),
               const SizedBox(width: 5),
               GestureDetector(

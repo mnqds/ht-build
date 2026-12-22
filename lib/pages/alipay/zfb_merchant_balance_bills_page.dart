@@ -197,7 +197,7 @@ class _ZfbMerchantBalanceBillsPageState
                   height: 1.0,
                   fontWeight: FontWeight.w700,
                   color: _text,
-                  fontFamily: 'WeChatSans')),
+                  fontFamily: null)),
           const SizedBox(width: 1),
           const Text('月',
               style: TextStyle(

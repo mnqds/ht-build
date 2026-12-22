@@ -6,6 +6,7 @@ import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-提现编辑（对标 wei_act_wechat_pay_withdraw_update.xml + WechatPayWithdrawUpdateActivity）
 ///  - edt_money 预填 money/100（BigDecimal(long).divide(100) 原样拼接）
@@ -149,7 +150,7 @@ class _WxWechatPayWithdrawUpdatePageState
             child: Text('提现金额',
                 style: TextStyle(
                     fontSize: 15,
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                     color: dc(0xFF000000))),
           ),
           const SizedBox(width: 12),
@@ -164,7 +165,7 @@ class _WxWechatPayWithdrawUpdatePageState
               ],
               style: TextStyle(
                   fontSize: 15,
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                   color: dc(0xFF000000)),
               decoration: InputDecoration(
                 isDense: true,
@@ -173,7 +174,7 @@ class _WxWechatPayWithdrawUpdatePageState
                 hintText: '未选择',
                 hintStyle: TextStyle(
                     fontSize: 15,
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                     color: dc(0xFF000000)),
               ),
             ),
@@ -199,14 +200,14 @@ class _WxWechatPayWithdrawUpdatePageState
               child: Text(label,
                   style: TextStyle(
                       fontSize: 15,
-                      fontFamily: 'SourceHanSans',
+                      fontFamily: null,
                       color: dc(0xFF000000))),
             ),
             const Spacer(),
             Text(value,
                 style: TextStyle(
                     fontSize: 15,
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                     color: dc(0xFF000000))),
             const _rowArrow(),
           ],
@@ -227,7 +228,7 @@ class _WxWechatPayWithdrawUpdatePageState
         child: const Text('确定',
             style: TextStyle(
                 fontSize: 15,
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
                 color: Colors.white)),
       ),
     );
@@ -248,7 +249,7 @@ class _rowArrow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(right: 12),
-      child: Image.asset(RImg.iconAlipayMineBackBlack,
+      child: SecureImage.asset(RImg.iconAlipayMineBackBlack,
           width: 7.38, height: 12.89, fit: BoxFit.contain),
     );
   }

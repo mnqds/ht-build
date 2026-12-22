@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../res/app_transitions.dart';
@@ -7,6 +7,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart';
 import '../../widgets/common/wx_new_edit_dialog.dart';
+import '../../res/secure_assets.dart';
 
 /// 银行卡（原版星图 MuMu 实测 2026-12-19）：
 /// 导航 #EAEAEA 高 71.7，标题「银行卡」18sp Medium，右「…」；
@@ -122,7 +123,7 @@ class _WxBankCardsPageState extends State<WxBankCardsPage> {
                           height: 1.2,
                           fontWeight: FontWeight.w500,
                           color: dc(0xFF111111),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 for (final e in const [
                   [0, '修改银行卡信息'],
@@ -142,7 +143,7 @@ class _WxBankCardsPageState extends State<WxBankCardsPage> {
                               color: e[0] == 2
                                   ? dc(0xFFFA5151)
                                   : dc(0xFF111111),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 Container(height: 0.5, color: dc(0xFFEEEEEE)),
@@ -156,7 +157,7 @@ class _WxBankCardsPageState extends State<WxBankCardsPage> {
                           style: TextStyle(
                               fontSize: 16,
                               color: dc(0xFF576B95),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 ),
@@ -244,7 +245,7 @@ class _WxBankCardsPageState extends State<WxBankCardsPage> {
                                   height: 1.4,
                                   fontWeight: FontWeight.w500,
                                   color: dc(0xFF191919),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                         Positioned(
                           left: 0,
@@ -260,7 +261,7 @@ class _WxBankCardsPageState extends State<WxBankCardsPage> {
                               width: 52,
                               alignment: Alignment.centerLeft,
                               padding: const EdgeInsets.only(left: 16),
-                              child: Image.asset(RImg.wxNavBack,
+                              child: SecureImage.asset(RImg.wxNavBack,
                                   width: 21, height: 21, fit: BoxFit.contain),
                             ),
                           ),
@@ -326,7 +327,7 @@ class _WxBankCardsPageState extends State<WxBankCardsPage> {
           Positioned(
             left: 14.7,
             top: 13,
-            child: Image.asset(c.logo,
+            child: SecureImage.asset(c.logo,
                 width: 23, height: 23, fit: BoxFit.contain),
           ),
           Positioned(
@@ -338,7 +339,7 @@ class _WxBankCardsPageState extends State<WxBankCardsPage> {
                     height: 1.0,
                     fontWeight: FontWeight.w500,
                     color: Colors.white,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Positioned(
             left: 47.7,
@@ -349,7 +350,7 @@ class _WxBankCardsPageState extends State<WxBankCardsPage> {
                     height: 1.0,
                     fontWeight: FontWeight.w500,
                     color: Color(0xD9FFFFFF),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Positioned(
             left: 47.7,
@@ -364,14 +365,14 @@ class _WxBankCardsPageState extends State<WxBankCardsPage> {
                         height: 1.0,
                         fontWeight: FontWeight.w500,
                         color: Colors.white,
-                        fontFamily: 'WeChatSans')),
+                        fontFamily: null)),
                 Text(c.last4,
                     style: const TextStyle(
                         fontSize: 19.5,
                         height: 1.0,
                         fontWeight: FontWeight.w500,
                         color: Colors.white,
-                        fontFamily: 'WeChatSans')),
+                        fontFamily: null)),
               ],
             ),
           ),
@@ -385,7 +386,7 @@ class _WxBankCardsPageState extends State<WxBankCardsPage> {
                       height: 1.0,
                       fontWeight: FontWeight.w500,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
         ],
       ),
@@ -424,7 +425,7 @@ class _WxBankCardsPageState extends State<WxBankCardsPage> {
                     height: 1.4,
                     fontWeight: FontWeight.w500,
                     color: dc(0xFF191919),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),

@@ -153,7 +153,7 @@ class _WxSystemMessagePageState extends State<WxSystemMessagePage> {
                           style: TextStyle(
                               fontSize: 15,
                               color: Color(0xFF3484FF),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 ),
@@ -166,7 +166,7 @@ class _WxSystemMessagePageState extends State<WxSystemMessagePage> {
                   style: TextStyle(
                       fontSize: 15,
                       color: dc(0xFF222222),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             Expanded(child: _templateList()),
           ],
@@ -186,7 +186,7 @@ class _WxSystemMessagePageState extends State<WxSystemMessagePage> {
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFF222222),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(height: 12),
           Container(
             width: double.infinity,
@@ -224,7 +224,7 @@ class _WxSystemMessagePageState extends State<WxSystemMessagePage> {
               style: TextStyle(
                   fontSize: 11,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(width: 4),
           Expanded(
             child: TextField(
@@ -232,7 +232,7 @@ class _WxSystemMessagePageState extends State<WxSystemMessagePage> {
               style: TextStyle(
                   fontSize: 11,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans'),
+                  fontFamily: null),
               decoration: InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
@@ -241,7 +241,7 @@ class _WxSystemMessagePageState extends State<WxSystemMessagePage> {
                 hintStyle: TextStyle(
                     fontSize: 11,
                     color: dc(0xFF999999),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
               ),
             ),
           ),
@@ -283,7 +283,7 @@ class _WxSystemMessagePageState extends State<WxSystemMessagePage> {
     final baseStyle = TextStyle(
       fontSize: 15,
       color: dc(0xFF000000),
-      fontFamily: 'SourceHanSans',
+      fontFamily: null,
     );
     final blueStyle = TextStyle(color: dc(0xFF566B95));
     final pattern = RegExp(r"<font color='#566B95'>(.*?)</font>");

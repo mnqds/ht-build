@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 支付成功（zfb_act_pay_success.xml）
 class ZfbPaySuccessPage extends StatelessWidget {
@@ -17,7 +18,7 @@ class ZfbPaySuccessPage extends StatelessWidget {
           body: Stack(
             children: [
               Positioned.fill(
-                child: Image.asset(RImg.iconAlipayPaySuccessBackBg,
+                child: SecureImage.asset(RImg.iconAlipayPaySuccessBackBg,
                     fit: BoxFit.fill),
               ),
               Positioned.fill(
@@ -33,7 +34,7 @@ class ZfbPaySuccessPage extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 15,
                           color: Colors.white,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
               Positioned(
@@ -49,21 +50,21 @@ class ZfbPaySuccessPage extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Image.asset(RImg.iconAlipayPaySuccessTipBg,
+                          SecureImage.asset(RImg.iconAlipayPaySuccessTipBg,
                               width: 18, height: 18, fit: BoxFit.contain),
                           const SizedBox(width: 3),
                           const Text('支付成功',
                               style: TextStyle(
                                   fontSize: 18,
                                   color: Colors.white,
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ],
                       ),
                       const SizedBox(height: 20),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Image.asset(RImg.iconAliMoneySymbol,
+                          SecureImage.asset(RImg.iconAliMoneySymbol,
                               width: 21, height: 27, fit: BoxFit.contain),
                           const SizedBox(width: 2),
                           const Text('0.00',
@@ -81,7 +82,7 @@ class ZfbPaySuccessPage extends StatelessWidget {
                       const SizedBox(height: 12),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 11),
-                        child: Image.asset(RImg.iconAliSuccessfulPayCenterBg2,
+                        child: SecureImage.asset(RImg.iconAliSuccessfulPayCenterBg2,
                             width: double.infinity, height: 308, fit: BoxFit.fill),
                       ),
                     ],
@@ -105,7 +106,7 @@ class ZfbPaySuccessPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 18,
                             color: Color(0xFF1576FF),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
               ),
@@ -126,11 +127,11 @@ class ZfbPaySuccessPage extends StatelessWidget {
         children: [
           Text(label,
               style: const TextStyle(
-                  fontSize: 15, color: Colors.white, fontFamily: 'SourceHanSans')),
+                  fontSize: 15, color: Colors.white, fontFamily: null)),
           const Spacer(),
           Text(value,
               style: const TextStyle(
-                  fontSize: 15, color: Colors.white, fontFamily: 'SourceHanSans')),
+                  fontSize: 15, color: Colors.white, fontFamily: null)),
         ],
       ),
     );

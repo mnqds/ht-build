@@ -9,7 +9,6 @@ import 'data/ios_preview_flag.dart';
 import 'data/wx_dark_store.dart';
 import 'data/zfb_theme_store.dart';
 import 'license/auth_page.dart';
-import 'license/invite_gate_page.dart';
 import 'license/license_repository.dart';
 import 'license/watermark_overlay.dart';
 import 'pages/home_page.dart';
@@ -109,7 +108,7 @@ class SocialSimulatorApp extends StatelessWidget {
         scaffoldBackgroundColor: Colors.white,
         splashColor: Colors.transparent,
         highlightColor: const Color(0x14000000),
-        fontFamily: 'SourceHanSans',
+        fontFamily: null,
         // 底部菜单统一形态（对标 iOS：12 圆角 + 顶部指示条 + 白底）
         bottomSheetTheme: const BottomSheetThemeData(
           backgroundColor: Colors.white,

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../data/wx_wallet_store.dart';
@@ -14,6 +14,7 @@ import 'wx_identity_information_page.dart';
 import 'wx_wallet_detail_history_page.dart';
 import 'wx_recharge_withdraw_pages.dart';
 import 'wx_wallet_through_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-钱包（原版星图 MuMu 实测 2026-12-19）：
 /// 导航 #EAEAEA 高 71.7，标题 钱包 18sp Medium #191919，右「账单」16sp；
@@ -53,7 +54,7 @@ class WxWalletPage extends StatelessWidget {
                                   height: 1.4,
                                   fontWeight: FontWeight.w500,
                                   color: dc(0xFF191919),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                         Positioned(
                           left: 0,
@@ -69,7 +70,7 @@ class WxWalletPage extends StatelessWidget {
                               width: 52,
                               alignment: Alignment.centerLeft,
                               padding: const EdgeInsets.only(left: 16),
-                              child: Image.asset(RImg.wxNavBack,
+                              child: SecureImage.asset(RImg.wxNavBack,
                                   width: 21, height: 21, fit: BoxFit.contain),
                             ),
                           ),
@@ -93,7 +94,7 @@ class WxWalletPage extends StatelessWidget {
                                       fontSize: 14.5,
                                       height: 1.4,
                                       color: dc(0xFF191919),
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                             ),
                           ),
                         ),
@@ -211,7 +212,7 @@ class WxWalletPage extends StatelessWidget {
               padding: const EdgeInsets.only(left: 15.7, right: 15),
               child: Row(
                 children: [
-                  Image.asset(icon,
+                  SecureImage.asset(icon,
                       width: 20, height: 20, fit: BoxFit.contain),
                   const SizedBox(width: 13),
                   Text(title,
@@ -220,7 +221,7 @@ class WxWalletPage extends StatelessWidget {
                           height: 1.4,
                           fontWeight: FontWeight.w400,
                           color: dc(0xFF191919),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   if (yieldText != null) ...[
                     const SizedBox(width: 8.7),
                     Text(yieldText,
@@ -229,7 +230,7 @@ class WxWalletPage extends StatelessWidget {
                             height: 1.4,
                             fontWeight: FontWeight.w400,
                             color: dc(0xFFFA9E3F),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                   const Spacer(),
                   if (amount != null) ...[
@@ -239,7 +240,7 @@ class WxWalletPage extends StatelessWidget {
                             height: 1.4,
                             fontWeight: FontWeight.w400,
                             color: dc(0xFF191919),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                     const SizedBox(width: 8.3),
                   ],
                   Icon(Icons.chevron_right,
@@ -322,7 +323,7 @@ class _WxChangePageState extends State<WxChangePage> {
                             width: 52,
                             alignment: Alignment.centerLeft,
                             padding: const EdgeInsets.only(left: 16),
-                            child: Image.asset(RImg.wxNavBack,
+                            child: SecureImage.asset(RImg.wxNavBack,
                                 width: 21, height: 21, fit: BoxFit.contain),
                           ),
                         ),
@@ -348,7 +349,7 @@ class _WxChangePageState extends State<WxChangePage> {
                                     height: 1.4,
                                     fontWeight: FontWeight.w500,
                                     color: dc(0xFF191919),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                       ),
@@ -370,7 +371,7 @@ class _WxChangePageState extends State<WxChangePage> {
                           height: 1.0,
                           fontWeight: FontWeight.w500,
                           color: Colors.white,
-                          fontFamily: 'WeChatSans')),
+                          fontFamily: null)),
                 ),
                 const SizedBox(height: 35.4),
                 Text('我的零钱',
@@ -379,7 +380,7 @@ class _WxChangePageState extends State<WxChangePage> {
                         height: 1.2,
                         fontWeight: FontWeight.w500,
                         color: dc(0xFF191919),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(height: 15.1),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -392,7 +393,7 @@ class _WxChangePageState extends State<WxChangePage> {
                             height: 1.0,
                             fontWeight: FontWeight.w500,
                             color: dc(0xFF191919),
-                            fontFamily: 'WeChatSans')),
+                            fontFamily: null)),
                     const SizedBox(width: 2),
                     Text((cents / 100).toStringAsFixed(2),
                         style: TextStyle(
@@ -400,7 +401,7 @@ class _WxChangePageState extends State<WxChangePage> {
                             height: 1.0,
                             fontWeight: FontWeight.w500,
                             color: dc(0xFF191919),
-                            fontFamily: 'WeChatSans')),
+                            fontFamily: null)),
                   ],
                 ),
                 const SizedBox(height: 14.3),
@@ -416,7 +417,7 @@ class _WxChangePageState extends State<WxChangePage> {
                           height: 1.2,
                           fontWeight: FontWeight.w400,
                           color: dc(0xFFFFB900),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 const SizedBox(height: 207.3),
                 GestureDetector(
@@ -440,7 +441,7 @@ class _WxChangePageState extends State<WxChangePage> {
                             height: 1.4,
                             fontWeight: FontWeight.w500,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
                 const SizedBox(height: 15.4),
@@ -465,7 +466,7 @@ class _WxChangePageState extends State<WxChangePage> {
                             height: 1.4,
                             fontWeight: FontWeight.w500,
                             color: dc(0xFF191919),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
                 const SizedBox(height: 79.2),
@@ -481,7 +482,7 @@ class _WxChangePageState extends State<WxChangePage> {
                           height: 1.4,
                           fontWeight: FontWeight.w500,
                           color: dc(0xFF576B95),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 const SizedBox(height: 8.7),
                 Text('本服务由财付通提供',
@@ -489,7 +490,7 @@ class _WxChangePageState extends State<WxChangePage> {
                         fontSize: 12,
                         height: 1.2,
                         color: dc(0xFF999999),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(height: 5),
               ],
             );

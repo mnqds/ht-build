@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../res/r_img.dart';
 import '../../../widgets/common/ui.dart';
+import '../../../res/secure_assets.dart';
 
 /// 「我的」页新版各区块（我的民生保障 / 企业服务 / 我的订单 / 更多服务），
 /// 黑卡版与普通版共用。
@@ -20,7 +21,7 @@ Widget zfbMineGridItem(
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(icon, width: 27, height: 27, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 27, height: 27, fit: BoxFit.contain),
         const SizedBox(height: 6),
         Text(name,
             maxLines: 1,
@@ -28,7 +29,7 @@ Widget zfbMineGridItem(
             style: const TextStyle(
                 fontSize: 12,
                 color: Color(0xFF3E3E3E),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         if (sub != null) ...[
           const SizedBox(height: 2),
           Text(sub,
@@ -37,7 +38,7 @@ Widget zfbMineGridItem(
               style: TextStyle(
                   fontSize: 9.5,
                   color: subColor ?? const Color(0xFF4C8DFF),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ],
       ],
     ),
@@ -85,7 +86,7 @@ Widget _card(String title, List<Widget> items) {
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: Color(0xFF3E3E3E),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(7, 0, 7, 8),
@@ -115,7 +116,7 @@ Widget _moreTitle(String t) => Text(t,
         fontSize: 15,
         fontWeight: FontWeight.w600,
         color: Color(0xFF3E3E3E),
-        fontFamily: 'SourceHanSans'));
+        fontFamily: null));
 
 Widget _arrowText(String t) => Row(
       children: [
@@ -123,7 +124,7 @@ Widget _arrowText(String t) => Row(
             style: const TextStyle(
                 fontSize: 11,
                 color: Color(0xFF9A9A9A),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         const SizedBox(width: 2),
         const Icon(Icons.chevron_right, size: 13, color: Color(0xFF9A9A9A)),
       ],
@@ -140,7 +141,7 @@ Widget zfbMineMoreServices() {
             style: TextStyle(
                 fontSize: 13,
                 color: Color(0xFF9A9A9A),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ),
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,15 +158,15 @@ Widget zfbMineMoreServices() {
                       style: TextStyle(
                           fontSize: 20,
                           color: Color(0xFF3E3E3E),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(height: 4),
                   const Text('已守护天数',
                       style: TextStyle(
                           fontSize: 12,
                           color: Color(0xFF9A9A9A),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(height: 12),
-                  Image.asset(RImg.meGuardPlus,
+                  SecureImage.asset(RImg.meGuardPlus,
                       width: 26, height: 26, fit: BoxFit.contain),
                   const SizedBox(height: 8),
                   _arrowText('开启防诈骗功能'),
@@ -185,15 +186,15 @@ Widget zfbMineMoreServices() {
                       style: TextStyle(
                           fontSize: 20,
                           color: Color(0xFF3E3E3E),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(height: 4),
                   const Text('爱心行为（次）',
                       style: TextStyle(
                           fontSize: 12,
                           color: Color(0xFF9A9A9A),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(height: 10),
-                  Image.asset(RImg.meCharityDemo,
+                  SecureImage.asset(RImg.meCharityDemo,
                       height: 44,
                       fit: BoxFit.contain,
                       alignment: Alignment.centerLeft),
@@ -216,7 +217,7 @@ Widget zfbMineMoreServices() {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: Image.asset(RImg.meSkinPreview,
+                  child: SecureImage.asset(RImg.meSkinPreview,
                       width: 62, height: 62, fit: BoxFit.cover),
                 ),
                 const SizedBox(width: 10),
@@ -238,7 +239,7 @@ Widget zfbMineMoreServices() {
                 style: TextStyle(
                     fontSize: 12,
                     color: Color(0xFF9A9A9A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         )),
       ),

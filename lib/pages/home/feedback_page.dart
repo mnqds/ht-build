@@ -64,7 +64,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                 style: TextStyle(
                     fontSize: 15,
                     color: Color(0xFFD1D1D6),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
               ),
             ),
             Container(
@@ -82,13 +82,13 @@ class _FeedbackPageState extends State<FeedbackPage> {
                 style: const TextStyle(
                     fontSize: 15,
                     color: Color(0xFF333333),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
                 decoration: const InputDecoration(
                   hintText: '最多可输入200个字',
                   hintStyle: TextStyle(
                       fontSize: 15,
                       color: Color(0xFFD1D1D6),
-                      fontFamily: 'SourceHanSans'),
+                      fontFamily: null),
                   border: InputBorder.none,
                   counterText: '',
                 ),
@@ -111,7 +111,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                     style: const TextStyle(
                         fontSize: 17,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ],

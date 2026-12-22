@@ -3,6 +3,7 @@ import '../../models/chat.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 转账成功页（对标原版 Android 当前版本：
 /// 蓝色渐变背景 + 回首页 + 转账成功 + 大金额 + 收款方/付款方式 +
@@ -97,7 +98,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                                     fontSize: 16.5,
                                     fontWeight: FontWeight.w600,
                                     color: Colors.white,
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                       ),
@@ -127,7 +128,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                                   fontSize: 17,
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white,
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ],
                       ),
                     ),
@@ -172,14 +173,14 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 16,
                                   color: Color(0xE6FFFFFF),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           const Spacer(),
                           Text(_displayName,
                               style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white,
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ],
                       ),
                     ),
@@ -192,14 +193,14 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 16,
                                   color: Color(0xE6FFFFFF),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           Spacer(),
                           Text('账户余额',
                               style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white,
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ],
                       ),
                     ),
@@ -247,7 +248,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                                   fontSize: 18,
                                   fontWeight: FontWeight.w600,
                                   color: Color(0xFF1677FF),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                       ),
                     ),
@@ -283,7 +284,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                           fontSize: 17,
                           fontWeight: FontWeight.bold,
                           color: Color(0xFF111111),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const Spacer(),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
@@ -294,9 +295,9 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 15,
                                 color: Color(0xFF999999),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                         const SizedBox(width: 2),
-                        Image.asset(RImg.iconArrawRight,
+                        SecureImage.asset(RImg.iconArrawRight,
                             width: 6,
                             height: 10,
                             fit: BoxFit.contain,
@@ -344,7 +345,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                                       fontSize: 17,
                                       fontWeight: FontWeight.w500,
                                       color: Color(0xFF111111),
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                             ),
                             const SizedBox(width: 6),
                             const Text('备注',
@@ -352,7 +353,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                                     fontSize: 15,
                                     fontWeight: FontWeight.w500,
                                     color: Color(0xFF1677FF),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ],
                         ),
                         const SizedBox(height: 4),
@@ -360,7 +361,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 13,
                                 color: Color(0xFF999999),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ],
                     ),
                   ),
@@ -381,7 +382,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
                               color: Colors.white,
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 ],
@@ -426,7 +427,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF222222),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(height: 4),
                 Row(
                   children: [
@@ -441,14 +442,14 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 12,
                               color: Color(0xFFFF6A3D),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     const SizedBox(width: 6),
                     const Text('五年定投记录可查',
                         style: TextStyle(
                             fontSize: 12.5,
                             color: Color(0xFF999999),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                 ),
               ],
@@ -470,7 +471,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ],
@@ -521,7 +522,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF222222),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(height: 4),
                 Row(
                   children: [
@@ -536,14 +537,14 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                           style: const TextStyle(
                               fontSize: 12,
                               color: Color(0xFFFF6A3D),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     const SizedBox(width: 6),
                     Text(limit,
                         style: const TextStyle(
                             fontSize: 12.5,
                             color: Color(0xFF999999),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                 ),
               ],
@@ -559,7 +560,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                       color: Color(0xFFFF3B30),
                       height: 1.0,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const SizedBox(height: 5),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -577,7 +578,7 @@ class ZfbTransMoneySuccessPage extends StatelessWidget {
                           fontSize: 12.5,
                           fontWeight: FontWeight.w600,
                           color: Colors.white,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             ],

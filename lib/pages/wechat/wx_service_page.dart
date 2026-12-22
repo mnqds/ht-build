@@ -6,6 +6,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_pay_qrcode_page.dart';
 import 'wx_wallet_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-服务页（严格对标 wei_act_mine_pay.xml）
 class WxServicePage extends StatelessWidget {
@@ -33,8 +34,8 @@ class WxServicePage extends StatelessWidget {
                                   fontSize: 17,
                                   color: dc(0xFF333333),
                                   fontWeight: FontWeight.w500,
-                                  fontFamily: 'WeChatSans',
-                                  fontFamilyFallback: const ['SourceHanSans'])),
+                                  fontFamily: null,
+                                  fontFamilyFallback: null)),
                         ),
                         Positioned(
                           left: 5,
@@ -47,7 +48,7 @@ class WxServicePage extends StatelessWidget {
                               width: 40,
                               padding: const EdgeInsets.only(left: 5, right: 10),
                               alignment: Alignment.centerLeft,
-                              child: Image.asset(da(RImg.icBack),
+                              child: SecureImage.asset(da(RImg.icBack),
                                   height: 18, fit: BoxFit.contain),
                             ),
                           ),
@@ -60,7 +61,7 @@ class WxServicePage extends StatelessWidget {
                             width: 50,
                             padding: const EdgeInsets.all(15),
                             alignment: Alignment.center,
-                            child: Image.asset(da(RImg.iconMore),
+                            child: SecureImage.asset(da(RImg.iconMore),
                                 fit: BoxFit.contain),
                           ),
                         ),
@@ -101,7 +102,7 @@ class WxServicePage extends StatelessWidget {
                                       style: TextStyle(
                                           color: Colors.white,
                                           fontSize: 17,
-                                          fontFamily: 'SourceHanSans')),
+                                          fontFamily: null)),
                                 ],
                               ),
                             ),
@@ -122,7 +123,7 @@ class WxServicePage extends StatelessWidget {
                                       style: TextStyle(
                                           color: Colors.white,
                                           fontSize: 17,
-                                          fontFamily: 'SourceHanSans')),
+                                          fontFamily: null)),
                                   const SizedBox(height: 1),
                                   ListenableBuilder(
                                     listenable: WxWalletStore.instance,
@@ -142,7 +143,7 @@ class WxServicePage extends StatelessWidget {
                       ),
                     ),
                     // 底部整图（原 APK 即整张九宫格位图）
-                    Image.asset(
+                    SecureImage.asset(
                       RImg.bgWechatMinePayBottomComp2,
                       width: double.infinity,
                       fit: BoxFit.fitWidth,
@@ -164,6 +165,6 @@ class _TopIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(img, width: 30, height: 25, fit: BoxFit.contain);
+    return SecureImage.asset(img, width: 30, height: 25, fit: BoxFit.contain);
   }
 }

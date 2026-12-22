@@ -3,6 +3,7 @@ import '../../data/zfb_theme_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 会员等级（zfb_act_vip_grade.xml + VipGradeActivity）
 /// 点击档位：保存 no1.d.j 后 finish；积分输入实时保存 no1.d.k
@@ -65,7 +66,7 @@ class ZfbVipGradePage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(13),
-                child: Image.asset(RImg.iconBackMomentsBlack,
+                child: SecureImage.asset(RImg.iconBackMomentsBlack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -76,7 +77,7 @@ class ZfbVipGradePage extends StatelessWidget {
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -95,11 +96,11 @@ class ZfbVipGradePage extends StatelessWidget {
             Expanded(
               child: Text(title,
                   style: const TextStyle(
-                      fontSize: 17, color: Color(0xFF181818), fontFamily: 'SourceHanSans')),
+                      fontSize: 17, color: Color(0xFF181818), fontFamily: null)),
             ),
-            Image.asset(gradeIcon, width: 48, height: 12, fit: BoxFit.contain),
+            SecureImage.asset(gradeIcon, width: 48, height: 12, fit: BoxFit.contain),
             const SizedBox(width: 10),
-            Image.asset(RImg.iconAlipayMineBackBlack,
+            SecureImage.asset(RImg.iconAlipayMineBackBlack,
                 width: 7.38, height: 12.89, fit: BoxFit.contain),
             const SizedBox(width: 30),
           ],
@@ -125,18 +126,18 @@ class ZfbVipGradePage extends StatelessWidget {
           const SizedBox(width: 30),
           const Text('积分',
               style: TextStyle(
-                  fontSize: 17, color: Color(0xFF181818), fontFamily: 'SourceHanSans')),
+                  fontSize: 17, color: Color(0xFF181818), fontFamily: null)),
           const SizedBox(width: 12),
           Expanded(
             child: TextField(
               keyboardType: TextInputType.number,
               textAlign: TextAlign.right,
               style: const TextStyle(
-                  fontSize: 15, color: Colors.black, fontFamily: 'SourceHanSans'),
+                  fontSize: 15, color: Colors.black, fontFamily: null),
               decoration: const InputDecoration(
                 hintText: '未添加',
                 hintStyle: TextStyle(
-                    fontSize: 15, color: Colors.black, fontFamily: 'SourceHanSans'),
+                    fontSize: 15, color: Colors.black, fontFamily: null),
                 border: InputBorder.none,
                 isDense: true,
                 contentPadding: EdgeInsets.zero,
@@ -149,7 +150,7 @@ class ZfbVipGradePage extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          Image.asset(RImg.iconAlipayMineBackBlack,
+          SecureImage.asset(RImg.iconAlipayMineBackBlack,
               width: 7.38, height: 12.89, fit: BoxFit.contain),
           const SizedBox(width: 30),
         ],

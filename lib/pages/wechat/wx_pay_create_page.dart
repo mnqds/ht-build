@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-添加提现（对标 wei_act_wechat_pay_create.xml）
 /// 可见行：提现金额、提现时间、提现银行；其余 gone 不渲染。
@@ -40,7 +41,7 @@ class WxPayCreatePage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 15,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ],
         ),
@@ -62,15 +63,15 @@ class WxPayCreatePage extends StatelessWidget {
         children: [
           Text(label,
               style: TextStyle(
-                  color: dc(0xFF000000), fontFamily: 'SourceHanSans')),
+                  color: dc(0xFF000000), fontFamily: null)),
           const Spacer(),
           Text(value,
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFF000000),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(width: 12),
-          Image.asset(RImg.iconAlipayMineBackBlack,
+          SecureImage.asset(RImg.iconAlipayMineBackBlack,
               width: 7.4, height: 12.9, fit: BoxFit.contain),
         ],
       ),
@@ -85,7 +86,7 @@ class WxPayCreatePage extends StatelessWidget {
         children: [
           Text(label,
               style: TextStyle(
-                  color: dc(0xFF000000), fontFamily: 'SourceHanSans')),
+                  color: dc(0xFF000000), fontFamily: null)),
           const SizedBox(width: 12),
           Expanded(
             child: Text('未选择',
@@ -93,10 +94,10 @@ class WxPayCreatePage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 15,
                     color: dc(0xFFB2B2B2),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           const SizedBox(width: 12),
-          Image.asset(RImg.iconAlipayMineBackBlack,
+          SecureImage.asset(RImg.iconAlipayMineBackBlack,
               width: 7.4, height: 12.9, fit: BoxFit.contain),
         ],
       ),

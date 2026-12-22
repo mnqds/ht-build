@@ -25,7 +25,7 @@ class StickUpPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 15,
                       color: Color(0xFFCEA976),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             const Padding(
               padding: EdgeInsets.fromLTRB(9, 9, 9, 0),
@@ -34,7 +34,7 @@ class StickUpPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 9,
                       color: Color(0xFF9A9898),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             // 套餐列表（空白演示）
             const SizedBox(height: 22),
@@ -48,7 +48,7 @@ class StickUpPage extends StatelessWidget {
               ),
               child: const Text('立即开通',
                   style: TextStyle(
-                      fontSize: 17, color: Colors.white, fontFamily: 'SourceHanSans')),
+                      fontSize: 17, color: Colors.white, fontFamily: null)),
             ),
           ],
         ),

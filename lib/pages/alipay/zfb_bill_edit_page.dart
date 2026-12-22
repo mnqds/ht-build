@@ -8,6 +8,7 @@ import '../../data/zfb_theme_store.dart';
 import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_bill_detail_page.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 const _blue = Color(0xFF1677FF);
 const _ink = Color(0xFF222222);
@@ -81,7 +82,7 @@ Future<void> showZfbBillActionSheet(BuildContext context, int billIndex) async {
                   style: TextStyle(
                     fontSize: 16,
                     color: color,
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                   ),
                 ),
               ),
@@ -346,7 +347,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
                       names[i],
                       style: TextStyle(
                         fontSize: D(42),
-                        fontFamily: 'SourceHanSans',
+                        fontFamily: null,
                         fontWeight:
                             i == _tab ? FontWeight.w600 : FontWeight.w400,
                         color: i == _tab ? _blue : const Color(0xFF999999),
@@ -396,7 +397,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
             fontSize: D(42),
             fontWeight: FontWeight.w600,
             color: _ink,
-            fontFamily: 'SourceHanSans',
+            fontFamily: null,
           ),
         ),
       ),
@@ -431,7 +432,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
                       fontSize: D(40),
                       color: const Color(0xFF333333),
                       fontWeight: boldLabel ? FontWeight.w600 : FontWeight.w400,
-                      fontFamily: 'SourceHanSans',
+                      fontFamily: null,
                     ),
                   ),
                 ),
@@ -447,7 +448,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
                         fontSize: D(40),
                         color: _ink,
                         fontWeight: FontWeight.w600,
-                        fontFamily: 'SourceHanSans',
+                        fontFamily: null,
                       ),
                     ),
                   ),
@@ -471,7 +472,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
               style: TextStyle(
                 fontSize: D(30),
                 color: const Color(0xFF999999),
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
               ),
             ),
           ),
@@ -520,7 +521,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
             fontSize: D(34),
             color: Colors.white,
             fontWeight: FontWeight.w600,
-            fontFamily: 'SourceHanSans',
+            fontFamily: null,
           ),
         ),
       ),
@@ -538,7 +539,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
           ? 'assets/img/ali_bl_avatar_testbz.png'
           : 'assets/img/ali_bl_avatar_testbz2.png';
     }
-    return Image.asset(path,
+    return SecureImage.asset(path,
         width: D(82),
         height: D(82),
         fit: BoxFit.fill,
@@ -682,7 +683,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
           style: TextStyle(
             fontSize: D(34),
             color: const Color(0xFFAAAAAA),
-            fontFamily: 'SourceHanSans',
+            fontFamily: null,
           ),
         ),
         SizedBox(height: D(20)),
@@ -703,7 +704,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
                 fontSize: D(30),
                 color: const Color(0xFF999999),
                 height: 1.35,
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
               ),
             ),
           ),
@@ -783,7 +784,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
                         style: TextStyle(
                           fontSize: D(28),
                           color: const Color(0xFF999999),
-                          fontFamily: 'SourceHanSans',
+                          fontFamily: null,
                         ),
                       ),
                     ],
@@ -890,7 +891,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
             style: TextStyle(
               fontSize: D(34),
               color: const Color(0xFFAAAAAA),
-              fontFamily: 'SourceHanSans',
+              fontFamily: null,
             ),
           ),
         ),
@@ -926,7 +927,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
                               style: TextStyle(
                                   fontSize: D(36),
                                   color: const Color(0xFF2F5DA8),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                         GestureDetector(
                           behavior: HitTestBehavior.opaque,
@@ -969,7 +970,7 @@ class _ZfbBillEditPageState extends State<ZfbBillEditPage> {
                               style: TextStyle(
                                   fontSize: D(36),
                                   color: const Color(0xFF2F5DA8),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                         GestureDetector(
                           behavior: HitTestBehavior.opaque,

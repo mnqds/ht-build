@@ -5,6 +5,7 @@ import '../../widgets/common/ui.dart';
 import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
+import '../../res/secure_assets.dart';
 
 /// 通讯录二级页（原版星图实测 2026-12-19）：
 /// - 群聊：无分组标题，空态居中两行提示「你可以通过群聊中的“保存到通讯录”选项，将其保存到这里」
@@ -67,7 +68,7 @@ class WxContactsSubPage extends StatelessWidget {
                             height: 1.0,
                             fontWeight: FontWeight.w500,
                             color: dc(0xFF111111),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   Positioned(
                     left: 0,
@@ -83,7 +84,7 @@ class WxContactsSubPage extends StatelessWidget {
                         width: 52,
                         alignment: Alignment.centerLeft,
                         padding: const EdgeInsets.only(left: 16),
-                        child: Image.asset(da(RImg.wxNavBack),
+                        child: SecureImage.asset(da(RImg.wxNavBack),
                             width: 17, height: 17, fit: BoxFit.contain),
                       ),
                     ),
@@ -101,7 +102,7 @@ class WxContactsSubPage extends StatelessWidget {
                           fontSize: 13,
                           height: 1.2,
                           color: dc(0xFF7F7F7F),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             Expanded(
@@ -117,7 +118,7 @@ class WxContactsSubPage extends StatelessWidget {
                               fontSize: 14,
                               height: 1.17,
                               color: dc(0xFF999999),
-                              fontFamily: 'SourceHanSans'),
+                              fontFamily: null),
                         ),
                       ),
                     )
@@ -130,7 +131,7 @@ class WxContactsSubPage extends StatelessWidget {
                                 fontSize: 14,
                                 height: 1.2,
                                 color: dc(0xFF999999),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
             ),

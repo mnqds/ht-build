@@ -5,6 +5,7 @@ import '../../models/chat.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 红包详情1（zfb_act_red_packet_detail_1.xml + ZfbRedPackageDetail1Activity）
 /// 本人发出的红包：顶部发送者信息 + 领取记录行 + 红包编号。
@@ -60,7 +61,7 @@ class ZfbRedPacketDetail1Page extends StatelessWidget {
                     style: const TextStyle(
                         fontSize: 18,
                         color: Colors.black,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               // tv_title：13sp #a5a5a5 居中（祝福语，原样，无额外间距）
               Center(
@@ -68,7 +69,7 @@ class ZfbRedPacketDetail1Page extends StatelessWidget {
                     style: const TextStyle(
                         fontSize: 13,
                         color: Color(0xFFA5A5A5),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               // tv_left_content：13sp #999999 ml17 mt30
               Padding(
@@ -77,7 +78,7 @@ class ZfbRedPacketDetail1Page extends StatelessWidget {
                     style: const TextStyle(
                         fontSize: 13,
                         color: Color(0xFF999999),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               const SizedBox(height: 16),
               Container(height: 1, color: const Color(0xFFF5F5F5)),
@@ -88,7 +89,7 @@ class ZfbRedPacketDetail1Page extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 17,
                         color: Color(0xFF118EEA),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               const SizedBox(height: 11),
               // tv_time_num：12sp #a9a9a9 居中 mb10
@@ -97,7 +98,7 @@ class ZfbRedPacketDetail1Page extends StatelessWidget {
                     style: const TextStyle(
                         fontSize: 12,
                         color: Color(0xFFA9A9A9),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               const SizedBox(height: 10),
             ],
@@ -114,7 +115,7 @@ class ZfbRedPacketDetail1Page extends StatelessWidget {
       height: 170 + extraTop,
       child: Stack(
         children: [
-          Image.asset(RImg.iconAliRedPackageTop,
+          SecureImage.asset(RImg.iconAliRedPackageTop,
               width: double.infinity, height: 138 + extraTop, fit: BoxFit.fill),
           Positioned(
             top: extraTop,
@@ -136,7 +137,7 @@ class ZfbRedPacketDetail1Page extends StatelessWidget {
               child: SizedBox(
                 width: double.infinity,
                 height: 29,
-                child: Image.asset(RImg.iconAliRedPackageClose,
+                child: SecureImage.asset(RImg.iconAliRedPackageClose,
                     fit: BoxFit.fill),
               ),
             ),
@@ -179,7 +180,7 @@ class ZfbRedPacketDetail1Page extends StatelessWidget {
                       style: const TextStyle(
                           fontSize: 15,
                           color: Color(0xFF050505),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
               const SizedBox(width: 8),
@@ -187,7 +188,7 @@ class ZfbRedPacketDetail1Page extends StatelessWidget {
                   style: const TextStyle(
                       fontSize: 17,
                       color: Color(0xFF050505),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const SizedBox(width: 17),
             ],
           ),
@@ -199,7 +200,7 @@ class ZfbRedPacketDetail1Page extends StatelessWidget {
                 style: const TextStyle(
                     fontSize: 13,
                     color: Color(0xFFB9B9B9),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           // v_line：1dp #f5f5f5 ml69 贴行底
           Positioned(

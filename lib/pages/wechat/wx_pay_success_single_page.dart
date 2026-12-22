@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-支付成功（单笔，对标 wei_act_wechat_pay_success_single.xml）
 class WxPaySuccessSinglePage extends StatelessWidget {
@@ -19,7 +20,7 @@ class WxPaySuccessSinglePage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset(RImg.iconWechatPaySucceed,
+                SecureImage.asset(RImg.iconWechatPaySucceed,
                     width: 18, height: 18, fit: BoxFit.contain),
                 const SizedBox(width: 9),
                 const Text('支付成功',
@@ -27,13 +28,13 @@ class WxPaySuccessSinglePage extends StatelessWidget {
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF07C160),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ],
             ),
             const SizedBox(height: 80),
             ClipRRect(
               borderRadius: BorderRadius.circular(4),
-              child: Image.asset(RImg.iconMainLoginDefaultImage,
+              child: SecureImage.asset(RImg.iconMainLoginDefaultImage,
                   width: 50, height: 50, fit: BoxFit.cover),
             ),
             const SizedBox(height: 15),
@@ -41,13 +42,13 @@ class WxPaySuccessSinglePage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 17,
                     color: dc(0xFF1F2122),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 29),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Image.asset(RImg.iconMoneySymbol,
+                SecureImage.asset(RImg.iconMoneySymbol,
                     width: 25, height: 47, fit: BoxFit.contain),
                 const SizedBox(width: 2),
                 Text('0.00',
@@ -72,7 +73,7 @@ class WxPaySuccessSinglePage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 15,
                       color: dc(0xFF18191A),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ],
         ),

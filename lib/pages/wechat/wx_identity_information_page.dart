@@ -1,10 +1,11 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_new_edit_dialog.dart';
+import '../../res/secure_assets.dart';
 
 /// 身份信息（原版星图 MuMu 实测 2026-12-19）：
 /// 导航 #EAEAEA 高 71.7 标题「身份信息」18sp Medium；页面 bg #EDEDED；
@@ -130,7 +131,7 @@ class _WxIdentityInformationPageState extends State<WxIdentityInformationPage> {
                                   height: 1.4,
                                   fontWeight: FontWeight.w500,
                                   color: dc(0xFF191919),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                         Positioned(
                           left: 0,
@@ -146,7 +147,7 @@ class _WxIdentityInformationPageState extends State<WxIdentityInformationPage> {
                               width: 52,
                               alignment: Alignment.centerLeft,
                               padding: const EdgeInsets.only(left: 16),
-                              child: Image.asset(RImg.wxNavBack,
+                              child: SecureImage.asset(RImg.wxNavBack,
                                   width: 21, height: 21, fit: BoxFit.contain),
                             ),
                           ),
@@ -190,7 +191,7 @@ class _WxIdentityInformationPageState extends State<WxIdentityInformationPage> {
                         height: 1.4,
                         fontWeight: FontWeight.w500,
                         color: dc(0xFF191919),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
             Expanded(
@@ -209,7 +210,7 @@ class _WxIdentityInformationPageState extends State<WxIdentityInformationPage> {
                             height: 1.2,
                             fontWeight: FontWeight.w500,
                             color: dc(0xFF576B95),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   const SizedBox(height: 18.5),
                   Text('本服务由财付通提供',
@@ -217,7 +218,7 @@ class _WxIdentityInformationPageState extends State<WxIdentityInformationPage> {
                           fontSize: 12,
                           height: 1.2,
                           color: dc(0xFF999999),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(height: 24.1),
                 ],
               ),
@@ -251,14 +252,14 @@ class _WxIdentityInformationPageState extends State<WxIdentityInformationPage> {
                           height: 1.4,
                           fontWeight: FontWeight.w500,
                           color: dc(0xFF191919),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const Spacer(),
                   Text(value,
                       style: TextStyle(
                           fontSize: 17,
                           height: 1.4,
                           color: dc(0xFF7F7F7F),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   if (chevron) ...[
                     const SizedBox(width: 2),
                     Icon(Icons.chevron_right,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 提现页，对应 home_act_withdraw_deposit.xml。
 class WithdrawDepositPage extends StatelessWidget {
@@ -32,7 +33,7 @@ class WithdrawDepositPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 17,
                       color: Color(0xFF000511),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ],
         ),
@@ -54,7 +55,7 @@ class WithdrawDepositPage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 13,
                     color: Color(0xFF000511),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Container(height: 1, color: const Color(0xFFEFEFEF)),
           SizedBox(
@@ -66,7 +67,7 @@ class WithdrawDepositPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 11,
                             color: Color(0xFFC1C1C1),
-                            fontFamily: 'SourceHanSans'))),
+                            fontFamily: null))),
                 Expanded(
                     flex: 2,
                     child: Text('',
@@ -74,7 +75,7 @@ class WithdrawDepositPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 11,
                             color: Color(0xFFC1C1C1),
-                            fontFamily: 'SourceHanSans'))),
+                            fontFamily: null))),
                 Expanded(child: SizedBox()),
               ],
             ),
@@ -92,13 +93,13 @@ class WithdrawDepositPage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(RImg.iconWithdrawDepositAddAccount,
+          SecureImage.asset(RImg.iconWithdrawDepositAddAccount,
               width: 22, height: 22, fit: BoxFit.contain),
           const Text('添加提现账户',
               style: TextStyle(
                   fontSize: 13,
                   color: Color(0xFF000511),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ],
       ),
     );
@@ -118,7 +119,7 @@ class WithdrawDepositPage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 11,
                     color: Color(0xFF8E8E8E),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Padding(
             padding: const EdgeInsets.only(top: 13),
@@ -127,7 +128,7 @@ class WithdrawDepositPage extends StatelessWidget {
               children: [
                 const Text('¥',
                     style: TextStyle(
-                        fontSize: 19, color: Colors.black, fontFamily: 'SourceHanSans')),
+                        fontSize: 19, color: Colors.black, fontFamily: null)),
                 const Expanded(
                   child: Padding(
                     padding: EdgeInsets.only(left: 7),
@@ -138,7 +139,7 @@ class WithdrawDepositPage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 10,
                         color: Color(0xFF8E8E8E),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ],
             ),
           ),
@@ -151,12 +152,12 @@ class WithdrawDepositPage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 11,
                         color: Color(0xFF8E8E8E),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 Text('',
                     style: TextStyle(
                         fontSize: 11,
                         color: Color(0xFF8E8E8E),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 Spacer(),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 2),
@@ -164,7 +165,7 @@ class WithdrawDepositPage extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 11,
                           color: Color(0xFF8BABFF),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ],
             ),

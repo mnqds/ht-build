@@ -12,6 +12,7 @@ import '../../widgets/common/ui.dart';
 import '../../widgets/pay_verify_sheet.dart';
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 发红包（zfb_act_chat_red_packet_create.xml + ZfbChatRedPacketCreateActivity）
 /// 页面展示的是【接收者】：默认显示对方，点头像切给自己，发送时镜像。
@@ -200,14 +201,14 @@ class _ZfbChatRedPacketCreatePageState
                               style: const TextStyle(
                                   fontSize: 15,
                                   color: Color(0xFF333333),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           const SizedBox(height: 3),
                           // 手机 13sp #666
                           Text(_maskPhone,
                               style: const TextStyle(
                                   fontSize: 13,
                                   color: Color(0xFF666666),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ],
                       ),
                     ),
@@ -263,7 +264,7 @@ class _ZfbChatRedPacketCreatePageState
                         style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
               ),
@@ -274,7 +275,7 @@ class _ZfbChatRedPacketCreatePageState
                       style: TextStyle(
                           fontSize: 14,
                           color: Color(0xFFB2B2B2),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
               const Spacer(),
@@ -302,7 +303,7 @@ class _ZfbChatRedPacketCreatePageState
                 height: 35,
                 child: Padding(
                   padding: const EdgeInsets.all(10),
-                  child: Image.asset(RImg.icAlipayLeftArrow,
+                  child: SecureImage.asset(RImg.icAlipayLeftArrow,
                       width: 10, height: 15, fit: BoxFit.contain),
                 ),
               ),
@@ -316,7 +317,7 @@ class _ZfbChatRedPacketCreatePageState
                   style: TextStyle(
                       fontSize: 17,
                       color: Color(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ],
@@ -345,7 +346,7 @@ class _ZfbChatRedPacketCreatePageState
                   style: TextStyle(
                       fontSize: 15,
                       color: Color(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             const Spacer(),
             // 空态：右对齐灰字「最高10000.00 元」；有值时金额深色右对齐
@@ -363,7 +364,7 @@ class _ZfbChatRedPacketCreatePageState
                   style: TextStyle(
                       fontSize: 15,
                       color: Color(0xFF999999),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ],
         ),
@@ -389,7 +390,7 @@ class _ZfbChatRedPacketCreatePageState
               style: const TextStyle(
                   fontSize: 15,
                   color: Color(0xFF333333),
-                  fontFamily: 'SourceHanSans'),
+                  fontFamily: null),
               decoration: const InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
@@ -397,13 +398,13 @@ class _ZfbChatRedPacketCreatePageState
                 hintStyle: TextStyle(
                     fontSize: 15,
                     color: Color(0xFF999999),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
                 contentPadding: EdgeInsets.symmetric(vertical: 12),
               ),
             ),
           ),
           const SizedBox(width: 16),
-          Image.asset(RImg.iconAlipayRedPackageCreateEditBg,
+          SecureImage.asset(RImg.iconAlipayRedPackageCreateEditBg,
               width: 20, height: 20, fit: BoxFit.contain),
         ],
       ),
@@ -429,7 +430,7 @@ class _ZfbChatRedPacketCreatePageState
                 style: TextStyle(
                     fontSize: 15,
                     color: Color(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const Spacer(),
             ClipRRect(
               borderRadius: BorderRadius.circular(4),
@@ -437,7 +438,7 @@ class _ZfbChatRedPacketCreatePageState
                   width: 36, height: 55, fit: BoxFit.cover),
             ),
             const SizedBox(width: 6),
-            Image.asset(RImg.iconAlipayRedPackageCreateRightBg,
+            SecureImage.asset(RImg.iconAlipayRedPackageCreateRightBg,
                 width: 9, height: 9, fit: BoxFit.contain),
             const SizedBox(width: 17),
           ],
@@ -463,7 +464,7 @@ class _ZfbChatRedPacketCreatePageState
             style: const TextStyle(
                 fontSize: 17,
                 color: Color(0xFF222222),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ),
     );
   }
@@ -560,7 +561,7 @@ class _RedPacketCoverPickerPage extends StatelessWidget {
                       height: 50,
                       child: Padding(
                         padding: const EdgeInsets.all(10),
-                        child: Image.asset(RImg.icBack, fit: BoxFit.contain),
+                        child: SecureImage.asset(RImg.icBack, fit: BoxFit.contain),
                       ),
                     ),
                   ),
@@ -571,7 +572,7 @@ class _RedPacketCoverPickerPage extends StatelessWidget {
                           fontSize: 17,
                           fontWeight: FontWeight.bold,
                           color: Color(0xFF333333),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ],
             ),
@@ -621,7 +622,7 @@ class _RedPacketCoverPickerPage extends StatelessWidget {
                               color: selected
                                   ? const Color(0xFF1677FF)
                                   : const Color(0xFF333333),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                 );

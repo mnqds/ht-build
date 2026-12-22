@@ -12,6 +12,7 @@ import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart';
 import 'wx_select_address_book_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-支付消息创建页（对标 wei_act_wechat_pay_create.xml + WechatPayCreateActivity）
 ///
@@ -184,7 +185,7 @@ class _WxWechatPayCreatePageState extends State<WxWechatPayCreatePage> {
                 ? ColoredBox(color: dcCard)
                 : Image(
                     image: _billHead!.startsWith('assets/')
-                        ? AssetImage(_billHead!)
+                        ? SecureAssetImage(_billHead!)
                         : FileImage(File(_billHead!)),
                     fit: BoxFit.cover,
                   ),
@@ -293,13 +294,13 @@ class _WxWechatPayCreatePageState extends State<WxWechatPayCreatePage> {
                 style: TextStyle(
                     fontSize: 17,
                     color: dc(0xFF000000),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(width: 12),
             Expanded(child: child),
             if (arrow)
               Padding(
                 padding: const EdgeInsets.only(left: 8),
-                child: Image.asset(RImg.iconAlipayMineBackBlack,
+                child: SecureImage.asset(RImg.iconAlipayMineBackBlack,
                     width: 7.38, height: 12.89, fit: BoxFit.contain),
               ),
           ],
@@ -315,7 +316,7 @@ class _WxWechatPayCreatePageState extends State<WxWechatPayCreatePage> {
       style: TextStyle(
           fontSize: 15,
           color: dc(0xFF000000),
-          fontFamily: 'SourceHanSans'),
+          fontFamily: null),
     );
   }
 
@@ -333,7 +334,7 @@ class _WxWechatPayCreatePageState extends State<WxWechatPayCreatePage> {
       style: TextStyle(
           fontSize: 15,
           color: dc(0xFF000000),
-          fontFamily: 'SourceHanSans'),
+          fontFamily: null),
       decoration: InputDecoration(
         border: InputBorder.none,
         isDense: true,
@@ -341,7 +342,7 @@ class _WxWechatPayCreatePageState extends State<WxWechatPayCreatePage> {
         hintStyle: TextStyle(
             fontSize: 15,
             color: dc(0xFF000000),
-            fontFamily: 'SourceHanSans'),
+            fontFamily: null),
       ),
       onChanged: onChanged,
     );
@@ -365,7 +366,7 @@ class _WxWechatPayCreatePageState extends State<WxWechatPayCreatePage> {
           style: TextStyle(
               fontSize: 15,
               color: Colors.white,
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 
@@ -494,7 +495,7 @@ class _WxWechatPayCreatePageState extends State<WxWechatPayCreatePage> {
                     Navigator.pop(ctx);
                     setState(() => _billHead = ic);
                   },
-                  child: Image.asset(ic, width: 48, height: 48, fit: BoxFit.contain),
+                  child: SecureImage.asset(ic, width: 48, height: 48, fit: BoxFit.contain),
                 ),
             ],
           ),

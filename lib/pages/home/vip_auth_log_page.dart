@@ -41,7 +41,7 @@ class VipAuthLogPage extends StatelessWidget {
     return Center(
       child: Text(text,
           style: const TextStyle(
-              fontSize: 15, color: Colors.white, fontFamily: 'SourceHanSans')),
+              fontSize: 15, color: Colors.white, fontFamily: null)),
     );
   }
 }

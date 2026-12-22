@@ -15,6 +15,7 @@ import 'tabs/zfb_black_licai_page.dart';
 import 'tabs/zfb_black_messages_page.dart';
 import 'tabs/zfb_black_mine_page.dart';
 import 'tabs/zfb_mine_page.dart';
+import '../../res/secure_assets.dart';
 
 class ZfbMainPage extends StatefulWidget {
   const ZfbMainPage({super.key, this.initialIndex = 0});
@@ -229,7 +230,7 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
                                   right: 0,
                                   top: 5.85 * k,
                                   child: Center(
-                                    child: Image.asset(
+                                    child: SecureImage.asset(
                                       icons[0],
                                       width: 40.3 * k,
                                       height: 40.3 * k,
@@ -291,7 +292,7 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
               right: 0,
               top: 4.2 * k,
               child: Center(
-                child: Image.asset(
+                child: SecureImage.asset(
                   icons[0],
                   width: 40.3 * k,
                   height: 40.3 * k,
@@ -314,7 +315,7 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
             child: Center(
               child: Transform.scale(
                 scale: selected ? 1.24 : 1.0,
-                child: Image.asset(icons[i],
+                child: SecureImage.asset(icons[i],
                     width: size, height: size, fit: BoxFit.contain),
               ),
             ),
@@ -332,7 +333,7 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
                 color: selected
                     ? const Color(0xFF9C7B62)
                     : const Color(0xFF253350),
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
               ),
             ),
           ),
@@ -356,7 +357,7 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
                     height: 1.0,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                   ),
                 ),
               ),
@@ -434,7 +435,7 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
             child: Center(
               child: Transform.scale(
                 scale: selected ? 1.15 : 1.0,
-                child: Image.asset(asset,
+                child: SecureImage.asset(asset,
                     width: size, height: size, fit: BoxFit.contain),
               ),
             ),
@@ -452,7 +453,7 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
                 color: selected
                     ? const Color(0xFFA88070)
                     : const Color(0xFF284060),
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
               ),
             ),
           ),
@@ -469,7 +470,7 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
         alignment: Alignment.topCenter,
         child: Padding(
           padding: const EdgeInsets.only(top: 10),
-          child: Image.asset(RImg.iconAlipayAppbarCheckedBig,
+          child: SecureImage.asset(RImg.iconAlipayAppbarCheckedBig,
               width: 35, height: 35, fit: BoxFit.contain),
         ),
       );
@@ -477,7 +478,7 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
     return Column(
       children: [
         const SizedBox(height: 10),
-        Image.asset(selected ? checked : uncheck,
+        SecureImage.asset(selected ? checked : uncheck,
             width: 23, height: 23, fit: BoxFit.contain),
         // iOS原IPA实测图标与文字间距约8dp（安卓对标原APK为3）
         SizedBox(height: ios ? 8 : 3),
@@ -487,7 +488,7 @@ class _ZfbMainPageState extends State<ZfbMainPage> {
             fontSize: 11,
             color: selected ? const Color(0xFF1678FF) : C.zfbTabText,
             fontFamily: 'SFProDisplay',
-            fontFamilyFallback: const ['SourceHanSans'],
+            fontFamilyFallback: null,
           ),
         ),
       ],
@@ -630,14 +631,14 @@ class _VideoPlaceholder extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(RImg.iconAlipayAddImage,
+        SecureImage.asset(RImg.iconAlipayAddImage,
             width: 42.19, height: 42.19, fit: BoxFit.contain),
         const SizedBox(height: 20),
         const Text('上传自己口碑截图',
             style: TextStyle(
                 fontSize: 12,
                 color: Color(0xFF666666),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ],
     );
   }
@@ -731,14 +732,14 @@ Widget _addPlaceholder(String title) {
   return Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Image.asset(RImg.iconAlipayAddImage,
+      SecureImage.asset(RImg.iconAlipayAddImage,
           width: 42.19, height: 42.19, fit: BoxFit.contain),
       const SizedBox(height: 20),
       Text(title,
           style: const TextStyle(
               fontSize: 12,
               color: Color(0xFF666666),
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     ],
   );
 }
@@ -772,8 +773,7 @@ class _ZfbLicaiPageState extends State<_ZfbLicaiPage> {
 
   Future<void> _sampleImage() async {
     try {
-      final bd = await rootBundle.load(RImg.zfbFinanceDetailTop);
-      final bytes = bd.buffer.asUint8List(bd.offsetInBytes, bd.lengthInBytes);
+      final bytes = await SecureAssets.loadBytes(RImg.zfbFinanceDetailTop);
       // 仅需 (1,1) 像素，小尺寸解码即可，避免整图解码占用内存
       final codec = await ui.instantiateImageCodec(bytes, targetWidth: 64);
       final frame = await codec.getNextFrame();
@@ -966,7 +966,7 @@ class _ZfbLicaiPageState extends State<_ZfbLicaiPage> {
                           if (isIOS) Container(height: 42, color: _barColor),
                           Stack(
                             children: [
-                              Image.asset(RImg.zfbFinanceDetailTop,
+                              SecureImage.asset(RImg.zfbFinanceDetailTop,
                                   width: w,
                                   height: topH,
                                   fit: BoxFit.fill,
@@ -1021,7 +1021,7 @@ class _ZfbLicaiPageState extends State<_ZfbLicaiPage> {
                           // （像素定位：红字行y3504-3612/8061，三列x见各列比例）
                           Stack(
                             children: [
-                              Image.asset(RImg.zfbFinanceDetailMiddle,
+                              SecureImage.asset(RImg.zfbFinanceDetailMiddle,
                                   width: w,
                                   height: midH,
                                   fit: BoxFit.fill,

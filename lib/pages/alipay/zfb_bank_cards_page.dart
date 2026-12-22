@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_add_bank_card_page.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 银行卡（我的页「银行卡」胶囊 / 服务网格「银行卡」进入）
 class ZfbBankCardsPage extends StatefulWidget {
@@ -99,7 +100,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                               fontSize: 16.5,
                               height: 1.0,
                               color: Color(0xFF111111),
-                              fontFamily: 'SourceHanSans'),
+                              fontFamily: null),
                           decoration: const InputDecoration(
                             border: InputBorder.none,
                             isCollapsed: true,
@@ -220,7 +221,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
           right: 0,
           top: 0,
           height: 470,
-          child: Image.asset('${_img}header-bg.jpg',
+          child: SecureImage.asset('${_img}header-bg.jpg',
               fit: BoxFit.cover, alignment: Alignment.topCenter),
         ),
         Positioned(
@@ -246,7 +247,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                         fontSize: 12,
                         height: 1.0,
                         color: Color(0xE6FFFFFF),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               const SizedBox(height: 11),
               SizedBox(
@@ -315,7 +316,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Image.asset('${_img}add-circle.png',
+                  SecureImage.asset('${_img}add-circle.png',
                       width: 11, height: 11, fit: BoxFit.contain),
                   const SizedBox(width: 3),
                   const Text('添加卡',
@@ -323,7 +324,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                           fontSize: 11.5,
                           height: 1.0,
                           color: Colors.white,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ],
               ),
             ),
@@ -367,7 +368,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
             decoration: const BoxDecoration(
                 color: Colors.white, shape: BoxShape.circle),
             alignment: Alignment.center,
-            child: Image.asset('$_img$icon',
+            child: SecureImage.asset('$_img$icon',
                 width: 24.6, height: 24.6, fit: BoxFit.contain),
           ),
           const SizedBox(height: 8.5),
@@ -376,7 +377,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                   fontSize: 13,
                   height: 1.0,
                   color: Colors.white,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ],
       ),
     );
@@ -395,7 +396,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
               right: 0,
               top: 0,
               height: 194.2,
-              child: Image.asset('${_img}panel-bg.jpg', fit: BoxFit.fill),
+              child: SecureImage.asset('${_img}panel-bg.jpg', fit: BoxFit.fill),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(9.5, 21.4, 10, 10),
@@ -445,7 +446,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                             () => _amountVisible = !_amountVisible),
                         child: Padding(
                           padding: const EdgeInsets.only(bottom: 14),
-                          child: Image.asset(
+                          child: SecureImage.asset(
                               '${_img}${_amountVisible ? 'eye-open.png' : 'eye-closed.png'}',
                               width: 18, height: 18, fit: BoxFit.contain),
                         ),
@@ -467,7 +468,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                                     height: 1.0,
                                     fontWeight: FontWeight.w500,
                                     color: Color(0xD9FEEACF),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                             const SizedBox(height: 8),
                             const Text('查看',
                                 style: TextStyle(
@@ -475,7 +476,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                                     height: 1.0,
                                     fontWeight: FontWeight.w600,
                                     color: Color(0xFFFEEACF),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ],
                         ),
                       ),
@@ -490,7 +491,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                                     height: 1.0,
                                     fontWeight: FontWeight.w500,
                                     color: Color(0xD9FEEACF),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                             const SizedBox(height: 8),
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
@@ -502,7 +503,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                                   decoration: const BoxDecoration(
                                       color: Colors.white,
                                       shape: BoxShape.circle),
-                                  child: Image.asset('${_img}pufayh-hd.png',
+                                  child: SecureImage.asset('${_img}pufayh-hd.png',
                                       fit: BoxFit.contain),
                                 ),
                                 const SizedBox(width: 3),
@@ -512,7 +513,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                                         height: 1.0,
                                         fontWeight: FontWeight.w600,
                                         color: Color(0xFFFEEACF),
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                               ],
                             ),
                           ],
@@ -528,7 +529,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                                     height: 1.0,
                                     fontWeight: FontWeight.w500,
                                     color: Color(0xD9FEEACF),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                             const SizedBox(height: 8),
                             Text(_amountVisible ? '3,268.50' : '****',
                                 style: const TextStyle(
@@ -573,7 +574,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                               fontSize: 13,
                               height: 1.0,
                               color: Colors.white,
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                   const SizedBox(height: 1),
@@ -616,7 +617,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
               SizedBox(
                 width: 21,
                 height: 14,
-                child: Image.asset('$_img$icon', fit: BoxFit.contain),
+                child: SecureImage.asset('$_img$icon', fit: BoxFit.contain),
               )
             else
               Container(
@@ -647,7 +648,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                                     height: 1.0,
                                     color: Colors.white))),
                       )
-                    : Image.asset('$_img$icon', fit: BoxFit.contain),
+                    : SecureImage.asset('$_img$icon', fit: BoxFit.contain),
               ),
             const SizedBox(width: 9.5),
             Expanded(
@@ -658,7 +659,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                       fontSize: 13.2,
                       height: 1.0,
                       color: Color(0xD9FFFFFF),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             if (rightText != null)
               Text(rightText,
@@ -666,7 +667,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                       fontSize: 12.5,
                       height: 1.0,
                       color: Color(0x61FFFFFF),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             if (badge != null)
               Container(
                 width: 13.5,
@@ -682,7 +683,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                         color: Colors.white)),
               ),
             const SizedBox(width: 2),
-            Image.asset('${_img}arrow-dim.png',
+            SecureImage.asset('${_img}arrow-dim.png',
                 width: 9, height: 9, fit: BoxFit.contain),
           ],
         ),
@@ -745,7 +746,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                                 decoration: const BoxDecoration(
                                     color: Colors.white,
                                     shape: BoxShape.circle),
-                                child: Image.asset(
+                                child: SecureImage.asset(
                                     '$_img${rest[i]['logo'] as String}',
                                     fit: BoxFit.contain),
                               ),
@@ -831,7 +832,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                   padding: const EdgeInsets.all(5),
                   decoration: const BoxDecoration(
                       color: Colors.white, shape: BoxShape.circle),
-                  child: Image.asset('$_img${card['logo'] as String}',
+                  child: SecureImage.asset('$_img${card['logo'] as String}',
                       fit: BoxFit.contain),
                 ),
                 const SizedBox(width: 9),
@@ -866,7 +867,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                 height: 1.0,
                 fontWeight: FontWeight.w600,
                 color: Colors.white,
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         if (card['default'] == true) ...[
           const SizedBox(height: 5),
           Container(
@@ -880,7 +881,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                     fontSize: 10,
                     height: 1.0,
                     color: Colors.white,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ],
@@ -1016,7 +1017,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                   height: 1.0,
                   fontWeight: FontWeight.w500,
                   color: Colors.white,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
       ),
     );
@@ -1058,7 +1059,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                           fontSize: 13.5,
                           height: 1.0,
                           color: Color(0xFF555555),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 const SizedBox(width: 2),
                 const Icon(Icons.chevron_right,
@@ -1092,7 +1093,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                             fontSize: 13,
                             height: 1.0,
                             color: Color(0xFF8A8A8A),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                     const Icon(Icons.chevron_right,
                         size: 16, color: Color(0xFF999999)),
                   ],
@@ -1153,7 +1154,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                       (v) => _lottery = int.tryParse(v) ?? _lottery),
                   child: Row(
                     children: [
-                      Image.asset('${_img}lottery.png',
+                      SecureImage.asset('${_img}lottery.png',
                           width: 64, height: 64, fit: BoxFit.contain),
                       const SizedBox(width: 8),
                       Expanded(
@@ -1163,20 +1164,20 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                               style: TextStyle(
                                   fontSize: 14.5,
                                   color: Color(0xFF1A1A1A),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           TextSpan(
                               text: '有$_lottery次',
                               style: const TextStyle(
                                   fontSize: 14.5,
                                   fontWeight: FontWeight.w600,
                                   color: Color(0xFFFF6A00),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           const TextSpan(
                               text: '抽奖机会',
                               style: TextStyle(
                                   fontSize: 14.5,
                                   color: Color(0xFF1A1A1A),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ])),
                       ),
                       _goButton('去抽奖'),
@@ -1207,7 +1208,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(6),
-                  child: Image.asset('${_img}invite.png',
+                  child: SecureImage.asset('${_img}invite.png',
                       width: 58, height: 58, fit: BoxFit.cover),
                 ),
                 const SizedBox(width: 10),
@@ -1221,14 +1222,14 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                               height: 1.0,
                               fontWeight: FontWeight.w600,
                               color: Color(0xFF1A1A1A),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       SizedBox(height: 6),
                       Text('邀请好友首次绑卡可得',
                           style: TextStyle(
                               fontSize: 12,
                               height: 1.0,
                               color: Color(0xFF8A8A8A),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                 ),
@@ -1262,7 +1263,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                         fontSize: 11,
                         height: 1.0,
                         color: Color(0xFFE8402A),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(height: 4),
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
@@ -1283,7 +1284,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                               fontSize: 11,
                               height: 1.0,
                               color: Color(0xFFE8402A),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                 ),
@@ -1296,7 +1297,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
               children: [
                 Row(
                   children: [
-                    Image.asset('$_img$logo',
+                    SecureImage.asset('$_img$logo',
                         width: 15, height: 15, fit: BoxFit.contain),
                     const SizedBox(width: 4),
                     Text(bank,
@@ -1305,7 +1306,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                             height: 1.0,
                             fontWeight: FontWeight.w600,
                             color: Color(0xFF1A1A1A),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                 ),
                 const SizedBox(height: 5),
@@ -1314,7 +1315,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                         fontSize: 12.5,
                         height: 1.0,
                         color: Color(0xFF333333),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 if (line2 != null) ...[
                   const SizedBox(height: 4),
                   Text(line2,
@@ -1322,7 +1323,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
                           fontSize: 11.5,
                           height: 1.0,
                           color: Color(0xFF999999),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ],
               ],
             ),
@@ -1351,7 +1352,7 @@ class _ZfbBankCardsPageState extends State<ZfbBankCardsPage> {
               height: 1.0,
               fontWeight: FontWeight.w500,
               color: Colors.white,
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 }

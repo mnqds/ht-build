@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 一键去水印页，对应 home_act_video_watermark.xml。
 class VideoWatermarkPage extends StatelessWidget {
@@ -19,7 +20,7 @@ class VideoWatermarkPage extends StatelessWidget {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    Image.asset(RImg.iconVideoWatermark,
+                    SecureImage.asset(RImg.iconVideoWatermark,
                         width: double.infinity, height: 150, fit: BoxFit.fill),
                     Padding(
                       padding: const EdgeInsets.only(top: 15),
@@ -39,7 +40,7 @@ class VideoWatermarkPage extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 15,
                                     color: Color(0xFFC1C1C1),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                           const Spacer(),
                           Container(
@@ -55,7 +56,7 @@ class VideoWatermarkPage extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 15,
                                     color: Colors.white,
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ],
                       ),
@@ -77,7 +78,7 @@ class VideoWatermarkPage extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 13,
                                   color: Colors.white,
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                         Container(
                           width: 115,
@@ -93,11 +94,11 @@ class VideoWatermarkPage extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 13,
                                   color: Color(0xFFF77624),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                       ],
                     ),
-                    Image.asset(RImg.iconVideoWatermarkBottom,
+                    SecureImage.asset(RImg.iconVideoWatermarkBottom,
                         width: double.infinity, height: 500, fit: BoxFit.fill),
                   ],
                 ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../alipay/zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 const _pageBg = Color(0xFFF5F6F8);
 const _ink = Color(0xFF171717);
@@ -36,7 +37,7 @@ class OuterAboutPage extends StatelessWidget {
           Center(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: Image.asset('assets/img/huantu_logo.png',
+              child: SecureImage.asset('assets/img/huantu_logo.png',
                   width: 44, height: 44),
             ),
           ),
@@ -47,17 +48,17 @@ class OuterAboutPage extends StatelessWidget {
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: _ink,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(height: 3),
           const Text('All Rights Reserved By Shenqi',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: 10.5, color: _sub, fontFamily: 'SourceHanSans')),
+                  fontSize: 10.5, color: _sub, fontFamily: null)),
           const SizedBox(height: 14),
           const Text('内部测试版本',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: 9, color: _sub, fontFamily: 'SourceHanSans')),
+                  fontSize: 9, color: _sub, fontFamily: null)),
         ],
       ),
     );
@@ -78,9 +79,9 @@ class OuterAboutPage extends StatelessWidget {
                     style: const TextStyle(
                         fontSize: 14.5,
                         color: _ink,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
-              Image.asset(RImg.saiSetChevron, width: 6, height: 11),
+              SecureImage.asset(RImg.saiSetChevron, width: 6, height: 11),
               const SizedBox(width: 12),
             ],
           ),
@@ -141,13 +142,13 @@ class _OuterBackupPageState extends State<OuterBackupPage> {
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(height: 2),
                 const Text('备份保存在此设备，卸载前请先导出。',
                     style: TextStyle(
                         fontSize: 10.5,
                         color: Color(0xFFB9C4D8),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const Spacer(),
                 GestureDetector(
                   onTap: () => showAppToast(context, '创建本地备份（待实现）'),
@@ -166,7 +167,7 @@ class _OuterBackupPageState extends State<OuterBackupPage> {
                             style: TextStyle(
                                 fontSize: 11.5,
                                 color: _ink,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ],
                     ),
                   ),
@@ -192,9 +193,9 @@ class _OuterBackupPageState extends State<OuterBackupPage> {
                         style: TextStyle(
                             fontSize: 14,
                             color: _ink,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
-                  Image.asset(RImg.saiSetChevron, width: 6, height: 11),
+                  SecureImage.asset(RImg.saiSetChevron, width: 6, height: 11),
                 ],
               ),
             ),
@@ -209,11 +210,11 @@ class _OuterBackupPageState extends State<OuterBackupPage> {
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: _ink,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 SizedBox(width: 6),
                 Text('0',
                     style: TextStyle(
-                        fontSize: 10, color: _sub, fontFamily: 'SourceHanSans')),
+                        fontSize: 10, color: _sub, fontFamily: null)),
               ],
             ),
           ),
@@ -230,7 +231,7 @@ class _OuterBackupPageState extends State<OuterBackupPage> {
                 SizedBox(height: 3),
                 Text('还没有本地备份',
                     style: TextStyle(
-                        fontSize: 11, color: _sub, fontFamily: 'SourceHanSans')),
+                        fontSize: 11, color: _sub, fontFamily: null)),
               ],
             ),
           ),
@@ -257,7 +258,7 @@ class _OuterBackupPageState extends State<OuterBackupPage> {
                   style: TextStyle(
                       fontSize: 12,
                       color: selected ? Colors.blue : _sub,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ],
           ),
         ),
@@ -288,7 +289,7 @@ Widget _page(BuildContext context,
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: _ink,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: GestureDetector(
@@ -299,7 +300,7 @@ Widget _page(BuildContext context,
                         child: Center(
                           child: Transform.rotate(
                             angle: 3.141592653589793,
-                            child: Image.asset(RImg.saiSetChevron,
+                            child: SecureImage.asset(RImg.saiSetChevron,
                                 width: 9, height: 15, color: _ink),
                           ),
                         ),

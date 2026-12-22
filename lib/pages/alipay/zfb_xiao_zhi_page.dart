@@ -15,6 +15,7 @@ import 'zfb_replace_app_icon_page.dart';
 import 'zfb_total_assets_new_page.dart';
 import 'zfb_trans_bank_card_page.dart';
 import 'zfb_zhima_credit_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 支付宝「小支」助手页（zfb_act_xiao_zhi.xml）
 class ZfbXiaoZhiPage extends StatelessWidget {
@@ -103,7 +104,7 @@ class ZfbXiaoZhiPage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(13),
-                child: Image.asset(RImg.iconBackMomentsBlack,
+                child: SecureImage.asset(RImg.iconBackMomentsBlack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -114,7 +115,7 @@ class ZfbXiaoZhiPage extends StatelessWidget {
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -130,11 +131,11 @@ class ZfbXiaoZhiPage extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(width: left),
-          Image.asset(img, width: w, height: h, fit: BoxFit.fill),
+          SecureImage.asset(img, width: w, height: h, fit: BoxFit.fill),
           const Spacer(),
           Padding(
             padding: const EdgeInsets.only(right: 15),
-            child: Image.asset(RImg.iconArrawRight,
+            child: SecureImage.asset(RImg.iconArrawRight,
                 width: 6, height: 12, fit: BoxFit.contain),
           ),
         ],
@@ -178,14 +179,14 @@ class ZfbXiaoZhiPage extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.all(7),
                       child:
-                          Image.asset(a.icon, fit: BoxFit.contain),
+                          SecureImage.asset(a.icon, fit: BoxFit.contain),
                     ),
                   ),
                   if (a.hot)
                     Positioned(
                       right: 0,
                       top: 0,
-                      child: Image.asset(RImg.iconHomeFire,
+                      child: SecureImage.asset(RImg.iconHomeFire,
                           width: 20, height: 20, fit: BoxFit.contain),
                     ),
                 ],
@@ -195,7 +196,7 @@ class ZfbXiaoZhiPage extends StatelessWidget {
                 style: const TextStyle(
                     fontSize: 9,
                     color: Color(0xFF283149),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),

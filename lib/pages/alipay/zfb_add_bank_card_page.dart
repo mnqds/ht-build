@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 添加银行卡（银行卡页右上角「添加卡」进入）
 class ZfbAddBankCardPage extends StatelessWidget {
@@ -76,7 +77,7 @@ class ZfbAddBankCardPage extends StatelessWidget {
                           height: 1.0,
                           fontWeight: FontWeight.w500,
                           color: Color(0xFF222222),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 const SizedBox(height: 8),
                 Row(
@@ -90,7 +91,7 @@ class ZfbAddBankCardPage extends StatelessWidget {
                             fontSize: 12.5,
                             height: 1.0,
                             color: Color(0xFF7C8B9B),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                 ),
                 const SizedBox(height: 15.4),
@@ -113,7 +114,7 @@ class ZfbAddBankCardPage extends StatelessWidget {
                                     height: 1.0,
                                     fontWeight: FontWeight.w500,
                                     color: Color(0xFF333333),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                             const SizedBox(height: 10.9),
                             for (var i = 0; i < _banks.length; i++) ...[
                               if (i > 0)
@@ -166,7 +167,7 @@ class ZfbAddBankCardPage extends StatelessWidget {
                                     height: 1.0,
                                     fontWeight: FontWeight.w500,
                                     color: Color(0xFF333333),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                             const SizedBox(height: 8.4),
                             Container(
                                 height: 0.5,
@@ -193,7 +194,7 @@ class ZfbAddBankCardPage extends StatelessWidget {
                                                 fontSize: 14.5,
                                                 height: 1.0,
                                                 color: Color(0xFF999999),
-                                                fontFamily: 'SourceHanSans')),
+                                                fontFamily: null)),
                                       ),
                                     ),
                                     GestureDetector(
@@ -262,7 +263,7 @@ class ZfbAddBankCardPage extends StatelessWidget {
                         height: 1.0,
                         fontWeight: FontWeight.w500,
                         color: Color(0xFFF25C26),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ],
             const Spacer(),
@@ -296,7 +297,7 @@ class ZfbAddBankCardPage extends StatelessWidget {
     return SizedBox(
       width: 17.5,
       height: 17.5,
-      child: Image.asset('$_img$icon', fit: BoxFit.contain),
+      child: SecureImage.asset('$_img$icon', fit: BoxFit.contain),
     );
   }
 }

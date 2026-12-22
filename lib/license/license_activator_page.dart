@@ -172,7 +172,7 @@ class _LicenseActivatorPageState extends State<LicenseActivatorPage> {
               children: [
                 SelectableText(
                   licenseRepo.deviceId ?? '无法获取，请检查系统权限',
-                  style: const TextStyle(fontSize: 12, color: Color(0xFF666666), fontFamily: 'SourceHanSans'),
+                  style: const TextStyle(fontSize: 12, color: Color(0xFF666666), fontFamily: null),
                 ),
               ],
             ),
@@ -241,7 +241,7 @@ class _Card extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: const TextStyle(fontSize: 13, color: Color(0xFF888888), fontFamily: 'SourceHanSans')),
+          Text(title, style: const TextStyle(fontSize: 13, color: Color(0xFF888888), fontFamily: null)),
           const SizedBox(height: 6),
           ...children,
         ],

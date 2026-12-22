@@ -5,6 +5,7 @@ import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 class ZfbYuebaoPage extends StatefulWidget {
   const ZfbYuebaoPage({super.key});
@@ -85,11 +86,11 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                                 fontSize: 11.5,
                                 height: 1.2,
                                 color: const Color(0xFFC6C6C2),
-                                fontFamily: 'SourceHanSans',
+                                fontFamily: null,
                               ),
                             ),
                             const SizedBox(width: 4),
-                            Image.asset(
+                            SecureImage.asset(
                               '$_assets/yiwen.png',
                               width: 10.667,
                               height: 10.667,
@@ -134,7 +135,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
           top: 32.667 + extraTop,
           width: 50.667,
           height: 18,
-          child: Image.asset('$_assets/title.png', fit: BoxFit.fill),
+          child: SecureImage.asset('$_assets/title.png', fit: BoxFit.fill),
         ),
         Positioned(
           left: 90,
@@ -171,7 +172,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                     fontSize: 12,
                     height: 1,
                     color: Colors.white,
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                   ),
                 ),
               ),
@@ -183,7 +184,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
           top: 30 + extraTop,
           width: 26,
           height: 26,
-          child: Image.asset('$_assets/pifu.png', fit: BoxFit.contain),
+          child: SecureImage.asset('$_assets/pifu.png', fit: BoxFit.contain),
         ),
         Positioned(
           left: 315,
@@ -238,7 +239,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                   fontSize: 12.5,
                   height: 1.2,
                   color: const Color(0xFF888888),
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
             ),
@@ -251,7 +252,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                 behavior: HitTestBehavior.opaque,
                 onTap: () => setState(() => _hidden = !_hidden),
                 child: Center(
-                  child: Image.asset(
+                  child: SecureImage.asset(
                     _hidden ? '$_assets/eye_off.png' : '$_assets/eye.png',
                     width: 18,
                     height: 18,
@@ -265,7 +266,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
               top: 29.667,
               width: 61.333,
               height: 16,
-              child: Image.asset('$_assets/zijinaq.png', fit: BoxFit.fill),
+              child: SecureImage.asset('$_assets/zijinaq.png', fit: BoxFit.fill),
             ),
             Positioned(
               left: 228,
@@ -275,7 +276,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => setState(() => _cardLv = (_cardLv + 1) % 4),
-                child: Image.asset(_heikaLogos[_cardLv], fit: BoxFit.contain),
+                child: SecureImage.asset(_heikaLogos[_cardLv], fit: BoxFit.contain),
               ),
             ),
             Positioned(
@@ -322,7 +323,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
               top: 116.333,
               width: 300.667,
               height: 62.333,
-              child: Image.asset('$_assets/keyongbg.png', fit: BoxFit.fill),
+              child: SecureImage.asset('$_assets/keyongbg.png', fit: BoxFit.fill),
             ),
             Positioned(
               left: 32,
@@ -333,7 +334,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                 onTap: () => _editTotal(context),
                 child: Row(
                   children: [
-                    Image.asset(
+                    SecureImage.asset(
                       '$_assets/keyong.png',
                       width: 24,
                       height: 13.6,
@@ -368,7 +369,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                 ),
                 child: Row(
                   children: [
-                    Image.asset(
+                    SecureImage.asset(
                       '$_assets/zanzhe2.png',
                       width: 24,
                       height: 13.6,
@@ -394,7 +395,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
               top: 132.667,
               width: 16.333,
               height: 16.333,
-              child: Image.asset('$_assets/add.png', fit: BoxFit.contain),
+              child: SecureImage.asset('$_assets/add.png', fit: BoxFit.contain),
             ),
             Positioned(
               left: 17.333,
@@ -407,11 +408,11 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                       fontSize: 11.5,
                       height: 1.2,
                       color: const Color(0xFF888888),
-                      fontFamily: 'SourceHanSans',
+                      fontFamily: null,
                     ),
                   ),
                   const SizedBox(width: 2),
-                  Image.asset('$_assets/yiwen.png', width: 5, height: 5),
+                  SecureImage.asset('$_assets/yiwen.png', width: 5, height: 5),
                 ],
               ),
             ),
@@ -424,7 +425,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                   fontSize: 11.5,
                   height: 1.2,
                   color: const Color(0xFF888888),
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
             ),
@@ -437,7 +438,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                   fontSize: 11.5,
                   height: 1.2,
                   color: const Color(0xFF888888),
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
             ),
@@ -496,7 +497,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
               top: 220,
               width: 53.667,
               height: 20.667,
-              child: Image.asset('$_assets/yqs.png', fit: BoxFit.fill),
+              child: SecureImage.asset('$_assets/yqs.png', fit: BoxFit.fill),
             ),
             Positioned(
               left: 21.667,
@@ -514,7 +515,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                   style: TextStyle(
                     fontSize: 14,
                     color: Color(0xFFE89A78),
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                   ),
                 ),
               ),
@@ -537,7 +538,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.white,
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                   ),
                 ),
               ),
@@ -564,7 +565,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                     fontSize: 13.25,
                     height: 1.2,
                     color: const Color(0xFF333333),
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                   ),
                 ),
               ),
@@ -587,7 +588,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
               top: 382.333,
               child: Row(
                 children: [
-                  Image.asset(
+                  SecureImage.asset(
                     '$_assets/dingshi.png',
                     width: 14.667,
                     height: 14.333,
@@ -600,7 +601,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                       fontSize: 14,
                       height: 1.2,
                       color: const Color(0xFF333333),
-                      fontFamily: 'SourceHanSans',
+                      fontFamily: null,
                     ),
                   ),
                   const SizedBox(width: 4),
@@ -622,7 +623,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                   height: 1.2,
                   fontWeight: FontWeight.w600,
                   color: Color(0xFF222222),
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
             ),
@@ -637,7 +638,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                       fontSize: 11,
                       height: 1.2,
                       color: const Color(0xFF888888),
-                      fontFamily: 'SourceHanSans',
+                      fontFamily: null,
                     ),
                   ),
                   const Icon(Icons.chevron_right, size: 12, color: Color(0xFFBDBDBD)),
@@ -673,7 +674,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                   height: 1.2,
                   fontWeight: FontWeight.w600,
                   color: Color(0xFF222222),
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
             ),
@@ -688,7 +689,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                       fontSize: 11,
                       height: 1.2,
                       color: const Color(0xFF888888),
-                      fontFamily: 'SourceHanSans',
+                      fontFamily: null,
                     ),
                   ),
                   const Icon(Icons.chevron_right, size: 12, color: Color(0xFFBDBDBD)),
@@ -748,7 +749,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                 height: 1.2,
                 fontWeight: FontWeight.w600,
                 color: Color(0xFF222222),
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
               ),
             ),
           ),
@@ -761,7 +762,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                 fontSize: 11,
                 height: 1.2,
                 color: Color(0xFF888888),
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
               ),
             ),
           ),
@@ -788,7 +789,7 @@ class _ZfbYuebaoPageState extends State<ZfbYuebaoPage> {
                 fontSize: 11,
                 height: 1.2,
                 color: Color(0xFF888888),
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
               ),
             ),
           ),

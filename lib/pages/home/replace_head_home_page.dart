@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 替换头像页，对应 home_act_replace_head_home.xml。
 class ReplaceHeadHomePage extends StatelessWidget {
@@ -23,7 +24,7 @@ class ReplaceHeadHomePage extends StatelessWidget {
                 child: Column(
                   children: [
                     const SizedBox(height: 30),
-                    Image.asset(RImg.icAddPic,
+                    SecureImage.asset(RImg.icAddPic,
                         width: 108, height: 108, fit: BoxFit.contain),
                     const Padding(
                       padding: EdgeInsets.only(top: 10),
@@ -31,7 +32,7 @@ class ReplaceHeadHomePage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 15,
                               color: Colors.black,
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     Container(
                       height: 1,
@@ -46,13 +47,13 @@ class ReplaceHeadHomePage extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 15,
                                   color: Colors.black,
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           Spacer(),
                           Text('3.新头像',
                               style: TextStyle(
                                   fontSize: 15,
                                   color: Colors.black,
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ],
                       ),
                     ),
@@ -60,7 +61,7 @@ class ReplaceHeadHomePage extends StatelessWidget {
                       padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
                       child: Row(
                         children: [
-                          Image.asset(RImg.icPlus,
+                          SecureImage.asset(RImg.icPlus,
                               width: 44, height: 44, fit: BoxFit.contain),
                           const Expanded(
                             child: Center(
@@ -68,10 +69,10 @@ class ReplaceHeadHomePage extends StatelessWidget {
                                   style: TextStyle(
                                       fontSize: 15,
                                       color: Colors.black,
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                             ),
                           ),
-                          Image.asset(RImg.icPlus,
+                          SecureImage.asset(RImg.icPlus,
                               width: 44, height: 44, fit: BoxFit.contain),
                         ],
                       ),
@@ -82,7 +83,7 @@ class ReplaceHeadHomePage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 12,
                               color: Color(0xFF999999),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     const SizedBox(height: 30),
                     _roundButton('视频教程', marginBottom: 10),
@@ -108,7 +109,7 @@ class ReplaceHeadHomePage extends StatelessWidget {
       ),
       child: Text(text,
           style: const TextStyle(
-              fontSize: 15, color: Colors.white, fontFamily: 'SourceHanSans')),
+              fontSize: 15, color: Colors.white, fontFamily: null)),
     );
   }
 }

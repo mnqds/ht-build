@@ -3,6 +3,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信红包详情页（对标 wei_act_red_package_detail.xml + RedPackageDetailActivity）
 class WxRedPacketDetailPage extends StatelessWidget {
@@ -54,10 +55,8 @@ class WxRedPacketDetailPage extends StatelessWidget {
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,
                                       color: dc(0xFF000000),
-                                      fontFamily: 'WeChatSans',
-                                      fontFamilyFallback: [
-                                        'SourceHanSans'
-                                      ])),
+                                      fontFamily: null,
+                                      fontFamilyFallback: null)),
                             ],
                           ),
                         ),
@@ -68,8 +67,8 @@ class WxRedPacketDetailPage extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 12,
                                   color: dc(0xFFB2B2B2),
-                                  fontFamily: 'WeChatSans',
-                                  fontFamilyFallback: ['SourceHanSans'])),
+                                  fontFamily: null,
+                                  fontFamilyFallback: null)),
                         ),
                         // ll_money marginTop 30：金额 54sp #CEAC75 + "元" 16sp
                         Padding(
@@ -83,18 +82,16 @@ class WxRedPacketDetailPage extends StatelessWidget {
                                       fontSize: 54,
                                       height: 1.0,
                                       color: Color(0xFFCEAC75),
-                                      fontFamily: 'WeChatSans',
-                                      fontFamilyFallback: ['SourceHanSans'])),
+                                      fontFamily: null,
+                                      fontFamilyFallback: null)),
                               Padding(
                                 padding: const EdgeInsets.only(left: 5, top: 8),
                                 child: const Text('元',
                                     style: TextStyle(
                                         fontSize: 17,
                                         color: Color(0xFFCEAC75),
-                                        fontFamily: 'WeChatSans',
-                                        fontFamilyFallback: [
-                                            'SourceHanSans'
-                                        ])),
+                                        fontFamily: null,
+                                        fontFamilyFallback: null)),
                               ),
                             ],
                           ),
@@ -109,12 +106,10 @@ class WxRedPacketDetailPage extends StatelessWidget {
                                   style: TextStyle(
                                       fontSize: 13,
                                       color: Color(0xFFCEAC75),
-                                      fontFamily: 'WeChatSans',
-                                      fontFamilyFallback: [
-                                          'SourceHanSans'
-                                      ])),
+                                      fontFamily: null,
+                                      fontFamilyFallback: null)),
                               const SizedBox(width: 6),
-                              Image.asset(RImg.iconWechatRedPackageDetail3,
+                              SecureImage.asset(RImg.iconWechatRedPackageDetail3,
                                   width: 5.4,
                                   height: 9.6,
                                   fit: BoxFit.contain),
@@ -151,7 +146,7 @@ class WxRedPacketDetailPage extends StatelessWidget {
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
                               image: DecorationImage(
-                                image: AssetImage(
+                                image: SecureAssetImage(
                                     da(RImg.iconWechatRedPackageHuifuBg)),
                                 fit: BoxFit.fill,
                               ),
@@ -159,17 +154,15 @@ class WxRedPacketDetailPage extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Image.asset(RImg.iconWechatRedPackageFace,
+                                SecureImage.asset(RImg.iconWechatRedPackageFace,
                                     width: 18, height: 18),
                                 const SizedBox(width: 10),
                                 const Text('回复表情到聊天',
                                     style: TextStyle(
                                         fontSize: 13,
                                         color: Color(0xFFC3A46E),
-                                        fontFamily: 'WeChatSans',
-                                        fontFamilyFallback: [
-                                            'SourceHanSans'
-                                        ])),
+                                        fontFamily: null,
+                                        fontFamilyFallback: null)),
                               ],
                             ),
                           ),
@@ -184,7 +177,7 @@ class WxRedPacketDetailPage extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 12,
                                   color: dc(0xFFADADAD),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                         const SizedBox(height: 4),
                         // recycle_view 领取人列表（item_wechat_red_package_detail.xml）
@@ -201,7 +194,7 @@ class WxRedPacketDetailPage extends StatelessWidget {
               left: 0,
               right: 0,
               height: topH + 88,
-              child: Image.asset(RImg.iconWechatRedPackageTop,
+              child: SecureImage.asset(RImg.iconWechatRedPackageTop,
                   width: double.infinity,
                   height: topH + 88,
                   fit: BoxFit.fill),
@@ -217,7 +210,7 @@ class WxRedPacketDetailPage extends StatelessWidget {
                   width: 43,
                   height: 43,
                   padding: const EdgeInsets.all(10),
-                  child: Image.asset(RImg.iconBackWhite, fit: BoxFit.contain),
+                  child: SecureImage.asset(RImg.iconBackWhite, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -233,7 +226,7 @@ class WxRedPacketDetailPage extends StatelessWidget {
                   height: 46,
                   padding: const EdgeInsets.all(10),
                   child:
-                      Image.asset(RImg.iconWechatMoreWhite, fit: BoxFit.contain),
+                      SecureImage.asset(RImg.iconWechatMoreWhite, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -270,7 +263,7 @@ class WxRedPacketDetailPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 17,
                               color: dc(0xFF050505),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       const SizedBox(height: 2),
                       Text(time,
                           maxLines: 1,
@@ -278,7 +271,7 @@ class WxRedPacketDetailPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 13,
                               color: dc(0xFFB9B9B9),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                 ),
@@ -288,7 +281,7 @@ class WxRedPacketDetailPage extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 17,
                           color: dc(0xFF050505),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ],
             ),

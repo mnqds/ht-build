@@ -3,6 +3,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../data/zfb_theme_store.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 理财师名字修改弹窗（原版样式：19/w700 标题 + #F4F4F5 输入框 + 取消/确认#2196F3）
 Future<void> showAdvisorNameDialog(BuildContext context) async {
@@ -48,7 +49,7 @@ Future<void> showAdvisorNameDialog(BuildContext context) async {
                             fontSize: 16.5,
                             height: 1.0,
                             color: Color(0xFF111111),
-                            fontFamily: 'SourceHanSans'),
+                            fontFamily: null),
                         decoration: const InputDecoration(
                           border: InputBorder.none,
                           isCollapsed: true,
@@ -182,7 +183,7 @@ Future<void> showAdvisorAvatarSheet(BuildContext context) async {
                         ),
                       ),
                       child: ClipOval(
-                        child: Image.asset(a, fit: BoxFit.cover),
+                        child: SecureImage.asset(a, fit: BoxFit.cover),
                       ),
                     ),
                   ),

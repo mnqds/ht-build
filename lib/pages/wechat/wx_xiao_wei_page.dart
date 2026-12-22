@@ -18,6 +18,7 @@ import 'wx_wallet_detail_history_page.dart';
 import 'wx_wallet_page.dart';
 import 'wx_wallet_through_page.dart';
 import 'wx_wechat_pay_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 小微助手页：顶部联系人卡片 + 4列×5行 20 个功能格子 + 深色模式开关
 /// 严格对标参考截图（安卓/iOS 共用同一布局）
@@ -105,7 +106,7 @@ class _WxXiaoWeiPageState extends State<WxXiaoWeiPage> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 13),
                 child: Center(
-                  child: Image.asset(RImg.iconBackMomentsBlack,
+                  child: SecureImage.asset(RImg.iconBackMomentsBlack,
                       width: 20, height: 20),
                 ),
               ),
@@ -138,7 +139,7 @@ class _WxXiaoWeiPageState extends State<WxXiaoWeiPage> {
               top: 14,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Image.asset(RImg.iconInformPreviewWeChat,
+                child: SecureImage.asset(RImg.iconInformPreviewWeChat,
                     width: 87, height: 87, fit: BoxFit.cover),
               ),
             ),
@@ -165,7 +166,7 @@ class _WxXiaoWeiPageState extends State<WxXiaoWeiPage> {
               top: 0,
               bottom: 0,
               child: Center(
-                child: Image.asset(RImg.iconXiaoweiArrowsRight,
+                child: SecureImage.asset(RImg.iconXiaoweiArrowsRight,
                     width: 24, height: 24),
               ),
             ),
@@ -208,14 +209,14 @@ class _WxXiaoWeiPageState extends State<WxXiaoWeiPage> {
                 Positioned.fill(
                   child: Padding(
                     padding: const EdgeInsets.all(12),
-                    child: Image.asset(act.icon, fit: BoxFit.contain),
+                    child: SecureImage.asset(act.icon, fit: BoxFit.contain),
                   ),
                 ),
                 if (act.hot)
                   Positioned(
                     right: 0,
                     top: 0,
-                    child: Image.asset(RImg.iconHomeFire, width: 20, height: 20),
+                    child: SecureImage.asset(RImg.iconHomeFire, width: 20, height: 20),
                   ),
               ],
             ),
@@ -235,7 +236,7 @@ class _WxXiaoWeiPageState extends State<WxXiaoWeiPage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(RImg.iconShengse, width: 30, height: 30),
+          SecureImage.asset(RImg.iconShengse, width: 30, height: 30),
           const SizedBox(width: 5),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),

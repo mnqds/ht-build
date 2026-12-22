@@ -32,6 +32,8 @@ class MainActivity : FlutterFragmentActivity() {
     private val PAY_NOTIFY_ID = "sai-payment-sound"
     private val PAY_NOTIFY_NOTI_ID = 341553579
     private var payWakeLock: PowerManager.WakeLock? = null
+    private var payNotifyChannelReady = false
+    private var payNotifyLargeIcon: android.graphics.Bitmap? = null
 
     private val aliases = listOf(
         "AliasDefault",
@@ -67,6 +69,11 @@ class MainActivity : FlutterFragmentActivity() {
             .setMethodCallHandler { call, result ->
                 try {
                     when (call.method) {
+                        "prepare" -> {
+                            // 预创建通知通道并缓存大图标，播报时直接 notify，避免首次下发延迟
+                            ensurePayNotifyReady()
+                            result.success(true)
+                        }
                         "notify" -> {
                             val title = call.argument<String>("title") ?: "微信"
                             val text = call.argument<String>("text") ?: ""
@@ -120,20 +127,30 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
     // ---------- 模拟收款到账通知 ----------
-    private fun postPayNotify(title: String, text: String) {
-        val nm = getSystemService(NotificationManager::class.java)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            var ch = nm.getNotificationChannel(PAY_NOTIFY_ID)
-            if (ch == null) {
-                ch = NotificationChannel(
-                    PAY_NOTIFY_ID, "模拟收款通知", NotificationManager.IMPORTANCE_HIGH
-                )
-                ch.description = "收款到账语音播报通知"
-                ch.enableVibration(true)
-                ch.enableLights(true)
-                nm.createNotificationChannel(ch)
+    private fun ensurePayNotifyReady() {
+        if (!payNotifyChannelReady) {
+            val nm = getSystemService(NotificationManager::class.java)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                var ch = nm.getNotificationChannel(PAY_NOTIFY_ID)
+                if (ch == null) {
+                    ch = NotificationChannel(
+                        PAY_NOTIFY_ID, "模拟收款通知", NotificationManager.IMPORTANCE_HIGH
+                    )
+                    ch.description = "收款到账语音播报通知"
+                    ch.enableVibration(true)
+                    ch.enableLights(true)
+                    nm.createNotificationChannel(ch)
+                }
             }
+            payNotifyLargeIcon =
+                android.graphics.BitmapFactory.decodeResource(resources, R.drawable.ic_stat_notify_large)
+            payNotifyChannelReady = true
         }
+    }
+
+    private fun postPayNotify(title: String, text: String) {
+        ensurePayNotifyReady()
+        val nm = getSystemService(NotificationManager::class.java)
         val launch = (packageManager.getLaunchIntentForPackage(packageName)
             ?: Intent(this, MainActivity::class.java)).apply {
             addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
@@ -142,8 +159,8 @@ class MainActivity : FlutterFragmentActivity() {
             this, 0, launch,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-        // 原版到账通知图标：小图标为蓝底白色「星」圆标，大图标为原版星空「星」应用图标
-        // （不再用 applicationInfo.icon，避免桌面启动图标被拉伸出黑边）
+        // 幻图到账通知图标：小图标为白色「幻」字形单色剪影（状态栏自动着色，无黑色圆底），
+        // 大图标为幻图应用图标（不再使用星图星空「星」图标）
         val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Notification.Builder(this, PAY_NOTIFY_ID)
         } else {
@@ -151,7 +168,7 @@ class MainActivity : FlutterFragmentActivity() {
             Notification.Builder(this)
         }
         builder.setSmallIcon(R.drawable.ic_stat_pay)
-            .setLargeIcon(android.graphics.BitmapFactory.decodeResource(resources, R.drawable.ic_stat_notify_large))
+            .setLargeIcon(payNotifyLargeIcon)
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))

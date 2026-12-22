@@ -8,6 +8,7 @@ import '../../widgets/common/wx_dialogs.dart' show showWxBottomMenu;
 import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_bank_edit_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 支付宝模块通用弹窗（严格对标原 APK dialog XML 规格）
 
@@ -161,7 +162,7 @@ class _AliKeyboardBodyState extends State<_AliKeyboardBody> {
         },
         child: Center(
           child: k == 'del'
-              ? Image.asset(RImg.iconAliPayDelete,
+              ? SecureImage.asset(RImg.iconAliPayDelete,
                   width: 23, fit: BoxFit.contain)
               : Text(label, style: _font),
         ),
@@ -211,7 +212,7 @@ class _AliKeyboardBodyState extends State<_AliKeyboardBody> {
                       style: TextStyle(
                           fontSize: 10,
                           color: Color(0xFFCCCCCC),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             // 40dp 返回头：点击关闭 + 下箭头
@@ -226,7 +227,7 @@ class _AliKeyboardBodyState extends State<_AliKeyboardBody> {
                 child: Center(
                   child: Transform.rotate(
                     angle: 3.14159 / 2,
-                    child: Image.asset(RImg.iconArrawRight,
+                    child: SecureImage.asset(RImg.iconArrawRight,
                         width: 7,
                         height: 12,
                         fit: BoxFit.contain,
@@ -341,7 +342,7 @@ class _AliKeyboardBodyState extends State<_AliKeyboardBody> {
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: Color(0xFF1677FF),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
@@ -350,7 +351,7 @@ class _AliKeyboardBodyState extends State<_AliKeyboardBody> {
                         width: 30,
                         height: 34.33,
                         child: Center(
-                          child: Image.asset(RImg.iconAliClose,
+                          child: SecureImage.asset(RImg.iconAliClose,
                               width: 12,
                               height: 12,
                               color: const Color(0xFF8AA7C0),
@@ -400,7 +401,7 @@ Future<void> showZfbPaySheet(
                 height: 35,
                 child: Padding(
                   padding: const EdgeInsets.all(10),
-                  child: Image.asset(RImg.iconAliClose, fit: BoxFit.contain),
+                  child: SecureImage.asset(RImg.iconAliClose, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -419,7 +420,7 @@ Future<void> showZfbPaySheet(
                     style: TextStyle(
                         fontSize: 15,
                         color: Color(0xFF546A8F),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ],
@@ -430,7 +431,7 @@ Future<void> showZfbPaySheet(
               style: const TextStyle(
                   fontSize: 15,
                   color: Color(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
         Padding(
           padding: const EdgeInsets.only(top: 12),
@@ -468,18 +469,18 @@ Future<void> showZfbPaySheet(
                 child: Row(
                   children: [
                     const SizedBox(width: 14),
-                    Image.asset(RImg.iconAlipayMine4,
+                    SecureImage.asset(RImg.iconAlipayMine4,
                         width: 18, height: 18, fit: BoxFit.contain),
                     const SizedBox(width: 8),
                     const Text('余额宝',
                         style: TextStyle(
                             fontSize: 15,
                             color: Color(0xFF333333),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                     const Spacer(),
                     Padding(
                       padding: const EdgeInsets.only(right: 20),
-                      child: Image.asset(RImg.iconAliPayDialogSelect,
+                      child: SecureImage.asset(RImg.iconAliPayDialogSelect,
                           width: 14, height: 10, fit: BoxFit.contain),
                     ),
                   ],
@@ -496,7 +497,7 @@ Future<void> showZfbPaySheet(
                 padding: const EdgeInsets.only(bottom: 15),
                 child: Transform.rotate(
                   angle: 3.14159 / 2,
-                  child: Image.asset(RImg.iconAlipayLeftTotalAssets,
+                  child: SecureImage.asset(RImg.iconAlipayLeftTotalAssets,
                       width: 6, height: 10, fit: BoxFit.contain),
                 ),
               ),
@@ -521,7 +522,7 @@ Future<void> showZfbPaySheet(
                 style: TextStyle(
                     fontSize: 18,
                     color: Colors.white,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ),
         const Padding(
@@ -530,7 +531,7 @@ Future<void> showZfbPaySheet(
               style: TextStyle(
                   fontSize: 13,
                   color: Color(0xFFCCCCCC),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
       ],
     ),
@@ -563,7 +564,7 @@ Future<void> showZfbPayVerifySheet(
                 height: 25,
                 child: Padding(
                   padding: const EdgeInsets.all(5),
-                  child: Image.asset(RImg.iconDialogTransMoneyClose,
+                  child: SecureImage.asset(RImg.iconDialogTransMoneyClose,
                       fit: BoxFit.contain, color: const Color(0xFF888888)),
                 ),
               ),
@@ -584,7 +585,7 @@ Future<void> showZfbPayVerifySheet(
                   style: TextStyle(
                       fontSize: 17,
                       color: Color(0xFF1678FF),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           const Positioned(
@@ -596,7 +597,7 @@ Future<void> showZfbPayVerifySheet(
                   style: TextStyle(
                       fontSize: 18,
                       color: Color(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           Positioned(
@@ -609,7 +610,7 @@ Future<void> showZfbPayVerifySheet(
                   Navigator.pop(context);
                   onSure();
                 },
-                child: Image.asset(RImg.iconAlipayFingerprintTipBg,
+                child: SecureImage.asset(RImg.iconAlipayFingerprintTipBg,
                     width: 58, height: 52, fit: BoxFit.contain),
               ),
             ),
@@ -744,7 +745,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
         child: Row(
           children: [
             SizedBox(width: widget.android ? 12 : 17),
-            Image.asset(m.$2,
+            SecureImage.asset(m.$2,
                 width: widget.android ? 17 : 18,
                 height: widget.android ? 17 : 18,
                 fit: BoxFit.contain),
@@ -758,13 +759,13 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                       style: const TextStyle(
                           fontSize: 14,
                           color: Color(0xFF1A1A1A),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(height: 2),
                   Text(isLink ? '银行卡' : (i == 0 ? '支付工具' : '银行卡'),
                       style: const TextStyle(
                           fontSize: 11,
                           color: Color(0xFF999999),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ],
               )
             else
@@ -772,15 +773,15 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                   style: const TextStyle(
                       fontSize: 15,
                       color: Color(0xFF1A1A1A),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             const Spacer(),
             Padding(
               padding: EdgeInsets.only(right: widget.android ? 14 : 19),
               child: isLink && widget.android
-                  ? Image.asset(RImg.iconArrawRight,
+                  ? SecureImage.asset(RImg.iconArrawRight,
                       width: 6, height: 10, fit: BoxFit.contain)
                   : i == _method
-                      ? Image.asset(RImg.iconAliPayDialogSelect,
+                      ? SecureImage.asset(RImg.iconAliPayDialogSelect,
                           width: widget.android ? 15 : 14.3,
                           height: widget.android ? 11 : 10.3,
                           fit: BoxFit.contain)
@@ -832,7 +833,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
         ),
       );
     }
-    return Image.asset(asset, width: 17, height: 17, fit: BoxFit.contain);
+    return SecureImage.asset(asset, width: 17, height: 17, fit: BoxFit.contain);
   }
 
   /// Android 支付方式行（原版实测：行高 55.3dp，选中行浅蓝 #E7EEFD r8，
@@ -874,14 +875,14 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                           fontSize: 16.5,
                           fontWeight: FontWeight.w500,
                           color: Color(0xFF111111),
-                          fontFamily: 'SourceHanSans',
+                          fontFamily: null,
                           height: 1.15)),
                   const SizedBox(height: 2.5),
                   Text(i == 0 ? '支付工具' : '银行卡',
                       style: const TextStyle(
                           fontSize: 12.5,
                           color: Color(0xFF999999),
-                          fontFamily: 'SourceHanSans',
+                          fontFamily: null,
                           height: 1.1)),
                 ],
               ),
@@ -889,7 +890,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
             if (isLink)
               Padding(
                 padding: const EdgeInsets.only(right: 8),
-                child: Image.asset(RImg.iconArrawRight,
+                child: SecureImage.asset(RImg.iconArrawRight,
                     width: 7,
                     height: 12,
                     fit: BoxFit.contain,
@@ -899,7 +900,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
             else if (selected)
               Padding(
                 padding: const EdgeInsets.only(right: 1),
-                child: Image.asset(RImg.iconAliPayDialogSelect,
+                child: SecureImage.asset(RImg.iconAliPayDialogSelect,
                     width: 21, height: 15, fit: BoxFit.contain),
               )
             else
@@ -989,7 +990,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                       width: 22,
                       height: 22,
                       child: Center(
-                        child: Image.asset(RImg.iconAliClose,
+                        child: SecureImage.asset(RImg.iconAliClose,
                             width: 10,
                             height: 10,
                             fit: BoxFit.contain,
@@ -1010,7 +1011,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFF1A1A1A),
-                      fontFamily: 'SourceHanSans',
+                      fontFamily: null,
                       height: 1.0)),
             ),
           ),
@@ -1066,7 +1067,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                       child: Center(
                         child: Transform.rotate(
                           angle: 3.14159 / 2,
-                          child: Image.asset(RImg.iconArrawRight,
+                          child: SecureImage.asset(RImg.iconArrawRight,
                               width: 11,
                               height: 18,
                               fit: BoxFit.contain,
@@ -1151,7 +1152,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
               bottomLine: false,
               bg: const Color(0xFFE3E6F0),
               onTap: _delete,
-              child: Image.asset('assets/img/keypad_delete_outline.png',
+              child: SecureImage.asset('assets/img/keypad_delete_outline.png',
                   width: 23, height: 16.5, fit: BoxFit.contain),
             )),
           ]),
@@ -1230,7 +1231,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                               fontSize: 17,
                               fontWeight: FontWeight.w500,
                               color: Color(0xFF111111),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                 ),
                 Positioned(
                   left: widget.android ? 6 : 10,
@@ -1242,7 +1243,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                       width: 35,
                       height: 35,
                       child: Center(
-                        child: Image.asset(RImg.iconAliClose,
+                        child: SecureImage.asset(RImg.iconAliClose,
                             width: widget.android ? 12 : 18,
                             height: widget.android ? 12 : 18,
                             fit: BoxFit.contain),
@@ -1265,7 +1266,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                               style: TextStyle(
                                   fontSize: 15,
                                   color: Color(0xFF3775F6),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                       ),
                     ),
@@ -1279,7 +1280,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
               style: TextStyle(
                   fontSize: widget.android ? 17 : 15,
                   color: const Color(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           SizedBox(height: widget.android ? 4 : 2),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -1340,7 +1341,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                     child: Center(
                       child: Transform.rotate(
                         angle: 3.14159 / 2,
-                        child: Image.asset(RImg.iconArrawRight,
+                        child: SecureImage.asset(RImg.iconArrawRight,
                             width: 8, height: 12, fit: BoxFit.contain),
                       ),
                     ),
@@ -1367,7 +1368,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                     style: TextStyle(
                         fontSize: 18,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
             SizedBox(height: 69 + bottomInset),
@@ -1456,7 +1457,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                           color: widget.android ? _kbGray : null,
                           alignment: Alignment.center,
                           child: widget.android
-                              ? Image.asset(RImg.iconAliPayDelete,
+                              ? SecureImage.asset(RImg.iconAliPayDelete,
                                   width: 23, fit: BoxFit.contain)
                               : Container(
                                   width: 36,
@@ -1466,7 +1467,7 @@ class _ZfbPayPasswordSheetState extends State<_ZfbPayPasswordSheet> {
                                     color: Color(0xFFECEDEE),
                                     shape: BoxShape.circle,
                                   ),
-                                  child: Image.asset(RImg.iconAliKeyboardDelete,
+                                  child: SecureImage.asset(RImg.iconAliKeyboardDelete,
                                       width: 22, fit: BoxFit.contain),
                                 ),
                         ),
@@ -1503,7 +1504,7 @@ void showZfbLoading(
         child: UnconstrainedBox(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(6),
-            child: Image.asset(RImg.gifAliLoadingPay2,
+            child: SecureImage.asset(RImg.gifAliLoadingPay2,
                 width: 128, height: 128, fit: BoxFit.contain),
           ),
         ),
@@ -1577,7 +1578,7 @@ class _ZfbRedPacketOpenDialogState extends State<_ZfbRedPacketOpenDialog> {
         height: rootH,
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(RImg.iconAliRedPackageBg),
+            image: SecureAssetImage(RImg.iconAliRedPackageBg),
             fit: BoxFit.fill,
           ),
         ),
@@ -1595,7 +1596,7 @@ class _ZfbRedPacketOpenDialogState extends State<_ZfbRedPacketOpenDialog> {
                   height: 30,
                   child: Padding(
                     padding: const EdgeInsets.all(10),
-                    child: Image.asset(RImg.iconCloseAliRedPack,
+                    child: SecureImage.asset(RImg.iconCloseAliRedPack,
                         fit: BoxFit.contain),
                   ),
                 ),
@@ -1619,7 +1620,7 @@ class _ZfbRedPacketOpenDialogState extends State<_ZfbRedPacketOpenDialog> {
                         style: const TextStyle(
                             fontSize: 18,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   Padding(
                     padding: const EdgeInsets.only(top: 10),
@@ -1628,7 +1629,7 @@ class _ZfbRedPacketOpenDialogState extends State<_ZfbRedPacketOpenDialog> {
                         style: const TextStyle(
                             fontSize: 20,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ],
               ),
@@ -1647,7 +1648,7 @@ class _ZfbRedPacketOpenDialogState extends State<_ZfbRedPacketOpenDialog> {
               right: 0,
               child: Center(
                 child: _opening
-                    ? Image.asset(RImg.alipayHongbaoAnimationNew,
+                    ? SecureImage.asset(RImg.alipayHongbaoAnimationNew,
                         width: imgSize, height: imgSize, fit: BoxFit.contain)
                     : GestureDetector(
                         behavior: HitTestBehavior.opaque,
@@ -1661,7 +1662,7 @@ class _ZfbRedPacketOpenDialogState extends State<_ZfbRedPacketOpenDialog> {
                             widget.onGoDetail?.call();
                           });
                         },
-                        child: Image.asset(RImg.iconBko,
+                        child: SecureImage.asset(RImg.iconBko,
                             width: imgSize,
                             height: imgSize,
                             fit: BoxFit.contain),
@@ -1706,7 +1707,7 @@ Future<(String, String)?> showZfbSystemMessageDialog(BuildContext context,
                             style: TextStyle(
                                 fontSize: 11,
                                 color: Color(0xFF888888),
-                                fontFamily: 'SourceHanSans'))),
+                                fontFamily: null))),
                   ),
                 ),
                 Container(width: 0.33, color: const Color(0xFFEEEEEE)),
@@ -1720,7 +1721,7 @@ Future<(String, String)?> showZfbSystemMessageDialog(BuildContext context,
                             style: TextStyle(
                                 fontSize: 11,
                                 color: Color(0xFF333333),
-                                fontFamily: 'SourceHanSans'))),
+                                fontFamily: null))),
                   ),
                 ),
               ],
@@ -1748,7 +1749,7 @@ Widget _sysRow(String label, TextEditingController ctrl) {
             style: const TextStyle(
                 fontSize: 11,
                 color: Color(0xFF333333),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         const SizedBox(width: 4),
         Expanded(
           child: TextField(
@@ -1756,7 +1757,7 @@ Widget _sysRow(String label, TextEditingController ctrl) {
             style: const TextStyle(
                 fontSize: 11,
                 color: Color(0xFF333333),
-                fontFamily: 'SourceHanSans'),
+                fontFamily: null),
             decoration: const InputDecoration(
               isDense: true,
               border: InputBorder.none,
@@ -1796,7 +1797,7 @@ Future<int?> showZfbVoiceDialog(BuildContext context, {String initial = ''}) {
                     style: TextStyle(
                         fontSize: 12,
                         color: Color(0xFF333333),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(width: 4),
                 Expanded(
                   child: TextField(
@@ -1806,7 +1807,7 @@ Future<int?> showZfbVoiceDialog(BuildContext context, {String initial = ''}) {
                     style: const TextStyle(
                         fontSize: 12,
                         color: Color(0xFF333333),
-                        fontFamily: 'SourceHanSans'),
+                        fontFamily: null),
                     decoration: const InputDecoration(
                       isDense: true,
                       border: InputBorder.none,
@@ -1830,7 +1831,7 @@ Future<int?> showZfbVoiceDialog(BuildContext context, {String initial = ''}) {
                             style: TextStyle(
                                 fontSize: 12,
                                 color: Color(0xFF888888),
-                                fontFamily: 'SourceHanSans'))),
+                                fontFamily: null))),
                   ),
                 ),
                 Container(width: 0.33, color: const Color(0xFFEEEEEE)),
@@ -1844,7 +1845,7 @@ Future<int?> showZfbVoiceDialog(BuildContext context, {String initial = ''}) {
                             style: TextStyle(
                                 fontSize: 12,
                                 color: Color(0xFF333333),
-                                fontFamily: 'SourceHanSans'))),
+                                fontFamily: null))),
                   ),
                 ),
               ],
@@ -1879,7 +1880,7 @@ Future<void> showZfbConfirmDialog(
                 style: TextStyle(
                     fontSize: 15,
                     color: Color(0xFF000000),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
@@ -1888,7 +1889,7 @@ Future<void> showZfbConfirmDialog(
                 style: const TextStyle(
                     fontSize: 13,
                     color: Color(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           const Divider(height: 0.5, thickness: 0.5, color: Color(0xFFEEEEEE)),
           SizedBox(
@@ -1901,7 +1902,7 @@ Future<void> showZfbConfirmDialog(
                       child: Text('取消',
                           style: TextStyle(
                               fontSize: 12,
-                              fontFamily: 'SourceHanSans',
+                              fontFamily: null,
                               color: Color(0xFF888888)))),
                 ),
               ),
@@ -1916,7 +1917,7 @@ Future<void> showZfbConfirmDialog(
                       child: Text(sureText,
                           style: const TextStyle(
                               fontSize: 12,
-                              fontFamily: 'SourceHanSans',
+                              fontFamily: null,
                               color: Color(0xFF333333)))),
                 ),
               ),
@@ -2014,7 +2015,7 @@ Future<void> showZfbBillTypeDialog(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           Container(height: 2, color: const Color(0xFFE6E6E6)),
@@ -2051,7 +2052,7 @@ Future<void> showZfbBillTypeDialog(
                   style: TextStyle(
                       fontSize: 13,
                       color: Colors.black,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ],
@@ -2082,7 +2083,7 @@ Widget _billTypeItem(
       ),
       child: Text(text,
           style: const TextStyle(
-              color: Colors.black, fontFamily: 'SourceHanSans')),
+              color: Colors.black, fontFamily: null)),
     ),
   );
 }

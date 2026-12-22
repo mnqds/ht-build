@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -15,6 +17,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // 目标 ABI：debug 默认 x86_64（MuMu），release 默认 arm64-v8a（真机）
+    val isReleaseBuild = gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) }
+    val targetAbi = System.getenv("TARGET_ABI")?.trim()?.takeIf { it.isNotEmpty() }
+        ?: if (isReleaseBuild) "arm64-v8a" else "x86_64"
+
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.simulator.social_simulator"
@@ -29,28 +36,42 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
 
-        // 调试/模拟器阶段只构建 x86_64（MuMu 模拟器主 ABI）：
-        // 单 ABI 可避免 jni 插件为多 ABI 并发配置 CMake 时，共享目录里 hash_key.txt
-        // 被并发读写导致的“拒绝访问”竞态，同时大幅缩短构建时间。
-        // 发布前恢复为 listOf("arm64-v8a", "armeabi-v7a", "x86_64")。
+        // 单 ABI 构建：debug 默认 x86_64（MuMu 模拟器），release 默认 arm64-v8a（真机）。
+        // 可用环境变量 TARGET_ABI 覆盖（如 release 测试包需要 x86_64）。
+        // 单 ABI 可避免 jni 插件多 ABI 并发配置 CMake 的竞态并大幅减小体积。
         ndk {
-            abiFilters += listOf("x86_64")
+            abiFilters += listOf(targetAbi)
         }
     }
 
     packaging {
         // AGP 8.11 起 abiFilters 不再过滤 AAR 依赖（腾讯地图等）自带的
-        // x86/x86_64 jniLibs，这里在打包阶段直接剔除
-        jniLibs.excludes += setOf("lib/x86/**", "lib/armeabi/**")
+        // 多 ABI jniLibs，这里在打包阶段按 targetAbi 剔除其余架构
+        jniLibs {
+            excludes += setOf("lib/x86/**", "lib/armeabi/**")
+            excludes += listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
+                .filter { it != targetAbi }
+                .map { "lib/$it/**" }
+        }
     }
 
     signingConfigs {
+        // 口令不入库：优先环境变量（KEYSTORE_PASS / KEYSTORE_ALIAS / KEYSTORE_KEY_PASS），
+        // 其次本地 android/key.properties（已 gitignore）
+        val kp = Properties()
+        val kpFile = rootProject.file("key.properties")
+        if (kpFile.exists()) kpFile.inputStream().use { kp.load(it) }
+        fun secret(key: String, env: String): String {
+            val v = System.getenv(env)
+            if (!v.isNullOrEmpty()) return v
+            return kp.getProperty(key) ?: ""
+        }
         // keystore 放在项目内，避免写入 Android SDK 目录被拒绝
         create("local") {
             storeFile = file("../keystore/local.jks")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
+            storePassword = secret("storePassword", "KEYSTORE_PASS")
+            keyAlias = secret("keyAlias", "KEYSTORE_ALIAS")
+            keyPassword = secret("keyPassword", "KEYSTORE_KEY_PASS")
         }
     }
 

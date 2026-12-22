@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 黑金支付宝首页 → 医保子页面
 /// 原版实测: 全白（从顶部一直白，没有深色渐变）
@@ -37,7 +38,7 @@ class ZfbYibaoPage extends StatelessWidget {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => Navigator.maybePop(context),
-                child: Image.asset(RImg.AliMedicalBack, fit: BoxFit.contain),
+                child: SecureImage.asset(RImg.AliMedicalBack, fit: BoxFit.contain),
               ),
             ),
 
@@ -56,7 +57,7 @@ class ZfbYibaoPage extends StatelessWidget {
                 decoration: BoxDecoration(color: const Color(0xFFF4F4F4), borderRadius: BorderRadius.circular(35 * u)),
                 child: Row(
                   children: [
-                    Image.asset(RImg.AliMedicalSearch, width: 32 * u, height: 32 * u),
+                    SecureImage.asset(RImg.AliMedicalSearch, width: 32 * u, height: 32 * u),
                     SizedBox(width: 12 * u),
                     Text('搜索药品/医生/医院', style: TextStyle(color: const Color(0xFF999999), fontSize: 26 * u)),
                   ],
@@ -93,7 +94,7 @@ class ZfbYibaoPage extends StatelessWidget {
               top: 640 * u, left: 18 * u, right: 18 * u, height: 120 * u,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16 * u),
-                child: Image.asset(RImg.AliMedicalBannerLeft, fit: BoxFit.cover),
+                child: SecureImage.asset(RImg.AliMedicalBannerLeft, fit: BoxFit.cover),
               ),
             ),
 
@@ -139,7 +140,7 @@ class ZfbYibaoPage extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Image.asset(icon, width: 72 * u, height: 72 * u, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 72 * u, height: 72 * u, fit: BoxFit.contain),
         SizedBox(height: 8 * u),
         Text(label, style: TextStyle(color: const Color(0xFF444444), fontSize: 22 * u)),
       ],
@@ -153,7 +154,7 @@ class ZfbYibaoPage extends StatelessWidget {
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16 * u)),
       child: Row(
         children: [
-          Image.asset(thumb, width: 160 * u, height: 100 * u, fit: BoxFit.cover),
+          SecureImage.asset(thumb, width: 160 * u, height: 100 * u, fit: BoxFit.cover),
           SizedBox(width: 16 * u),
           Expanded(child: Text(title, style: const TextStyle(fontSize: 28, color: Color(0xFF222222)))),
         ],
@@ -165,7 +166,7 @@ class ZfbYibaoPage extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Image.asset(icon, width: 48 * u, height: 48 * u, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 48 * u, height: 48 * u, fit: BoxFit.contain),
         SizedBox(height: 6 * u),
         Text(label, style: TextStyle(color: const Color(0xFF999999), fontSize: 22 * u)),
       ],

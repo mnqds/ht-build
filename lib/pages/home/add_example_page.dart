@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 添加案例页，对应 home_act_add_example.xml。
 class AddExamplePage extends StatelessWidget {
@@ -26,7 +27,7 @@ class AddExamplePage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 15,
                               color: Colors.black,
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       Container(
                         height: 34,
                         margin: const EdgeInsets.only(top: 10),
@@ -40,7 +41,7 @@ class AddExamplePage extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 15,
                                 color: Color(0xFFC1C1C1),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                       const Padding(
                         padding: EdgeInsets.only(top: 31),
@@ -48,7 +49,7 @@ class AddExamplePage extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 15,
                                 color: Colors.black,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                       // 上传图片列表（空白演示）
                       const SizedBox(height: 13),
@@ -67,7 +68,7 @@ class AddExamplePage extends StatelessWidget {
               ),
               child: const Text('完成',
                   style: TextStyle(
-                      fontSize: 19, color: Colors.white, fontFamily: 'SourceHanSans')),
+                      fontSize: 19, color: Colors.white, fontFamily: null)),
             ),
           ],
         ),
@@ -98,7 +99,7 @@ class AddExamplePage extends StatelessWidget {
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: GestureDetector(
@@ -106,7 +107,7 @@ class AddExamplePage extends StatelessWidget {
                     onTap: () => Navigator.maybePop(context),
                     child: Padding(
                       padding: const EdgeInsets.all(10),
-                      child: Image.asset(RImg.iconBackWhite,
+                      child: SecureImage.asset(RImg.iconBackWhite,
                           width: 20, height: 20, fit: BoxFit.contain),
                     ),
                   ),
@@ -122,7 +123,7 @@ class AddExamplePage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 15,
                               color: Colors.white,
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 开通会员页，对应 home_act_vip_center.xml。
 class VipCenterPage extends StatelessWidget {
@@ -29,7 +30,7 @@ class VipCenterPage extends StatelessWidget {
                       height: 17,
                       margin: const EdgeInsets.only(top: 10, bottom: 17),
                       color: Colors.transparent,
-                      child: Image.asset(RImg.iconVipCenterTop,
+                      child: SecureImage.asset(RImg.iconVipCenterTop,
                           fit: BoxFit.fill),
                     ),
                     // 价格卡片列表（空白演示）
@@ -56,7 +57,7 @@ class VipCenterPage extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(24, 28, 24, 0),
       decoration: BoxDecoration(
         image: DecorationImage(
-            image: AssetImage(RImg.iocnVipCenterBtn), fit: BoxFit.fill),
+            image: SecureAssetImage(RImg.iocnVipCenterBtn), fit: BoxFit.fill),
         borderRadius: BorderRadius.circular(20),
       ),
     );
@@ -76,7 +77,7 @@ class VipCenterPage extends StatelessWidget {
           style: TextStyle(
               fontSize: 17,
               color: Color(0xFF7A4607),
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 
@@ -85,13 +86,13 @@ class VipCenterPage extends StatelessWidget {
       padding: const EdgeInsets.only(left: 16, top: 32),
       child: Row(
         children: [
-          Image.asset(RImg.iconVipTitle, width: 16, height: 13),
+          SecureImage.asset(RImg.iconVipTitle, width: 16, height: 13),
           const SizedBox(width: 3),
           const Text('专享权益',
               style: TextStyle(
                   fontSize: 13,
                   color: Color(0xFFF7B53C),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ],
       ),
     );
@@ -113,7 +114,7 @@ class VipCenterPage extends StatelessWidget {
             style: TextStyle(
                 fontSize: 9,
                 color: Color(0xFF7A4607),
-                fontFamily: 'SourceHanSans'),
+                fontFamily: null),
           ),
         ),
       ],

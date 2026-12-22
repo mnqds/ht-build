@@ -7,6 +7,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart';
 import 'wx_select_address_book_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 新建评论返回结果
 class FriendsCommentResult {
@@ -95,7 +96,7 @@ class _WxFriendsCommentsPageState extends State<WxFriendsCommentsPage> {
                           style: TextStyle(
                               fontSize: 15,
                               color: dc(0xFF000000),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     Container(
                       width: double.infinity,
@@ -107,7 +108,7 @@ class _WxFriendsCommentsPageState extends State<WxFriendsCommentsPage> {
                           style: TextStyle(
                               fontSize: 9,
                               color: dc(0xFF576B95),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     const SizedBox(height: 30),
                     _memberRow(
@@ -134,7 +135,7 @@ class _WxFriendsCommentsPageState extends State<WxFriendsCommentsPage> {
                             height: 30,
                             padding: const EdgeInsets.all(5),
                             margin: const EdgeInsets.only(left: 5),
-                            child: Image.asset(RImg.iconWechatInputbarFaces,
+                            child: SecureImage.asset(RImg.iconWechatInputbarFaces,
                                 fit: BoxFit.contain),
                           ),
                         ],
@@ -171,14 +172,14 @@ class _WxFriendsCommentsPageState extends State<WxFriendsCommentsPage> {
                                   style: TextStyle(
                                       fontSize: 11,
                                       color: dc(0xFF333333),
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                               const SizedBox(width: 4),
                               Expanded(
                                 child: Text(_timeText,
                                     style: TextStyle(
                                         fontSize: 11,
                                         color: dc(0xFF333333),
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                               ),
                             ],
                           ),
@@ -222,7 +223,7 @@ class _WxFriendsCommentsPageState extends State<WxFriendsCommentsPage> {
                   style: TextStyle(
                       fontSize: 11,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ],
@@ -251,7 +252,7 @@ class _WxFriendsCommentsPageState extends State<WxFriendsCommentsPage> {
               style: TextStyle(
                   fontSize: 11,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(width: 4),
         ],
         Expanded(
@@ -261,7 +262,7 @@ class _WxFriendsCommentsPageState extends State<WxFriendsCommentsPage> {
             style: TextStyle(
                 fontSize: 11,
                 color: dc(0xFF333333),
-                fontFamily: 'SourceHanSans'),
+                fontFamily: null),
             decoration: InputDecoration(
               isDense: true,
               border: InputBorder.none,
@@ -269,7 +270,7 @@ class _WxFriendsCommentsPageState extends State<WxFriendsCommentsPage> {
               hintStyle: TextStyle(
                   fontSize: 11,
                   color: dc(0xFFBBBBBB),
-                  fontFamily: 'SourceHanSans'),
+                  fontFamily: null),
               contentPadding: const EdgeInsets.symmetric(vertical: 9),
             ),
           ),

@@ -36,7 +36,7 @@ Future<String?> showOuterOptionSheet(
                   style: const TextStyle(
                       fontSize: 12.5,
                       color: Color(0xFF9A9A9A),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           for (final o in options)
             InkWell(
@@ -54,7 +54,7 @@ Future<String?> showOuterOptionSheet(
                         style: const TextStyle(
                             fontSize: 15.5,
                             color: Color(0xFF171717),
-                            fontFamily: 'SourceHanSans'))
+                            fontFamily: null))
                     : Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -62,7 +62,7 @@ Future<String?> showOuterOptionSheet(
                               style: const TextStyle(
                                   fontSize: 15.5,
                                   color: Color(0xFF171717),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           const SizedBox(height: 2),
                           Text(o.subtitle!,
                               maxLines: 1,
@@ -70,7 +70,7 @@ Future<String?> showOuterOptionSheet(
                               style: const TextStyle(
                                   fontSize: 11,
                                   color: Color(0xFF9A9A9A),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ],
                       ),
               ),
@@ -85,7 +85,7 @@ Future<String?> showOuterOptionSheet(
                   style: TextStyle(
                       fontSize: 15.5,
                       color: Color(0xFF171717),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           SizedBox(height: MediaQuery.of(context).padding.bottom),

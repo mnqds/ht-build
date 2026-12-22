@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 转账-快捷（zfb_act_trans_money_quick.xml）
 class ZfbTransMoneyQuickPage extends StatelessWidget {
@@ -40,7 +41,7 @@ class ZfbTransMoneyQuickPage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(15, 10, 10, 10),
-                child: Image.asset(RImg.icBack,
+                child: SecureImage.asset(RImg.icBack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -51,14 +52,14 @@ class ZfbTransMoneyQuickPage extends StatelessWidget {
               padding: EdgeInsets.only(left: 45),
               child: Text('转账',
                   style: TextStyle(
-                      fontSize: 18, color: Color(0xFF333333), fontFamily: 'SourceHanSans')),
+                      fontSize: 18, color: Color(0xFF333333), fontFamily: null)),
             ),
           ),
           Align(
             alignment: Alignment.centerRight,
             child: Padding(
               padding: const EdgeInsets.only(right: 17),
-              child: Image.asset(RImg.iconSend,
+              child: SecureImage.asset(RImg.iconSend,
                   width: 53, height: 27, fit: BoxFit.contain),
             ),
           ),
@@ -82,7 +83,7 @@ class ZfbTransMoneyQuickPage extends StatelessWidget {
         children: [
           const Text('转账金额',
               style: TextStyle(
-                  fontSize: 12, color: Colors.black, fontFamily: 'SourceHanSans')),
+                  fontSize: 12, color: Colors.black, fontFamily: null)),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: const [
@@ -109,7 +110,7 @@ class ZfbTransMoneyQuickPage extends StatelessWidget {
       alignment: Alignment.topLeft,
       child: const Text('新增转账说明',
           style: TextStyle(
-              fontSize: 13, color: Color(0xFF333333), fontFamily: 'SourceHanSans')),
+              fontSize: 13, color: Color(0xFF333333), fontFamily: null)),
     );
   }
 
@@ -125,7 +126,7 @@ class ZfbTransMoneyQuickPage extends StatelessWidget {
             padding: EdgeInsets.all(5),
             child: Text('选择发送人',
                 style: TextStyle(
-                    fontSize: 17, color: Colors.black, fontFamily: 'SourceHanSans')),
+                    fontSize: 17, color: Colors.black, fontFamily: null)),
           ),
           Row(
             children: [
@@ -144,11 +145,11 @@ class ZfbTransMoneyQuickPage extends StatelessWidget {
         Stack(
           clipBehavior: Clip.none,
           children: [
-            Image.asset(icon, width: 50, height: 50, fit: BoxFit.cover),
+            SecureImage.asset(icon, width: 50, height: 50, fit: BoxFit.cover),
             Positioned(
               top: -2,
               right: 8,
-              child: Image.asset(
+              child: SecureImage.asset(
                 checked ? RImg.icMediaBtnSelected : RImg.icMediaBtnUnselected,
                 width: 16,
                 height: 16,
@@ -159,7 +160,7 @@ class ZfbTransMoneyQuickPage extends StatelessWidget {
         ),
         Text(label,
             style: const TextStyle(
-                fontSize: 12, color: Colors.black, fontFamily: 'SourceHanSans')),
+                fontSize: 12, color: Colors.black, fontFamily: null)),
       ],
     );
   }

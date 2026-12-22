@@ -11,11 +11,12 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_official_icon_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 原 App 的「创建单聊 / 创建群聊 / 批量新建好友」弹窗。
 /// 对标 dialog_wechat_create_single_chat.xml / create_group.xml / create_friend_num.xml。
 
-TextStyle get _labelStyle => TextStyle(fontSize: 11, color: dc(0xFF333333), fontFamily: 'SourceHanSans');
+TextStyle get _labelStyle => TextStyle(fontSize: 11, color: dc(0xFF333333), fontFamily: null);
 
 /// 预设头像（原 App「自动获取」循环切换；静态模拟器随机用户池也用这组头像）
 const List<String> _presetAvatars = [
@@ -657,7 +658,7 @@ Widget _sexItem(String label, bool selected, VoidCallback onTap) {
             style: TextStyle(
                 fontSize: 12,
                 color: dc(0xFF333333),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ],
     ),
   );
@@ -825,7 +826,7 @@ Widget _btn(String text, Color color, VoidCallback onTap) {
     child: Container(
       alignment: Alignment.center,
       child: Text(text,
-          style: TextStyle(fontSize: 11, color: color, fontFamily: 'SourceHanSans')),
+          style: TextStyle(fontSize: 11, color: color, fontFamily: null)),
     ),
   );
 }
@@ -945,14 +946,14 @@ class _AvatarPickerState extends State<_AvatarPicker> {
               shape: BoxShape.circle,
             ),
             child:
-                Image.asset(icon, width: 23, height: 23, fit: BoxFit.contain),
+                SecureImage.asset(icon, width: 23, height: 23, fit: BoxFit.contain),
           ),
           const SizedBox(height: 2),
           Text(label,
               style: TextStyle(
                   fontSize: label == '从相册选择' ? 10 : 9,
                   color: dc(0xFF666666),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ],
       ),
     );
@@ -1058,7 +1059,7 @@ class _UnreadCountPanelState extends State<_UnreadCountPanel> {
                 color: _input.isEmpty
                     ? dc(0xFFB2B2B2)
                     : dc(0xFF343436),
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
               ),
             ),
           ),
@@ -1085,7 +1086,7 @@ class _UnreadCountPanelState extends State<_UnreadCountPanel> {
               style: TextStyle(
                 fontSize: 12,
                 color: selected ? Colors.white : _unreadGreyText,
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
               ),
             ),
             // 选中段数字行隐藏（gone），未选段显示已设值（-1 显示 0）
@@ -1096,7 +1097,7 @@ class _UnreadCountPanelState extends State<_UnreadCountPanel> {
                 style: TextStyle(
                   fontSize: 11,
                   color: _unreadGreyText,
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
             ],
@@ -1114,13 +1115,13 @@ class _UnreadCountPanelState extends State<_UnreadCountPanel> {
             style: TextStyle(
                 fontSize: 22,
                 color: dc(0xFF333333),
-                fontFamily: 'SourceHanSans')), () => _onKey(k)),
+                fontFamily: null)), () => _onKey(k)),
       _key(
         Text(nextLabel,
             style: TextStyle(
                 fontSize: 15,
                 color: dc(0xFF333333),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         _onNextOrDone,
       ),
       _key(
@@ -1128,7 +1129,7 @@ class _UnreadCountPanelState extends State<_UnreadCountPanel> {
             style: TextStyle(
                 fontSize: 22,
                 color: dc(0xFF333333),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         () => _onKey('0'),
       ),
       _key(

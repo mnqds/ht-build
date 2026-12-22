@@ -10,6 +10,7 @@ import '../wechat/wx_create_dialogs.dart';
 import 'tabs/zfb_black_messages_page.dart';
 import 'zfb_scale.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 支付宝「聊天详情」页（对标 zfb_act_chat_setting.xml +
 /// ZfbChatSettingActivity）：
@@ -255,7 +256,7 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
                         style: TextStyle(
                             fontSize: 15,
                             color: Colors.black,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
                 SizedBox(
@@ -298,7 +299,7 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
                 height: 30,
                 margin: const EdgeInsets.only(left: 10),
                 padding: const EdgeInsets.all(5),
-                child: Image.asset(RImg.icBack, fit: BoxFit.contain),
+                child: SecureImage.asset(RImg.icBack, fit: BoxFit.contain),
               ),
             ),
           ),
@@ -308,7 +309,7 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Align(
             alignment: Alignment.centerRight,
@@ -322,7 +323,7 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
                 alignment: Alignment.center,
                 decoration: const BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage(RImg.iconButtonBgYellow),
+                    image: SecureAssetImage(RImg.iconButtonBgYellow),
                     fit: BoxFit.fill,
                   ),
                 ),
@@ -330,7 +331,7 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
                     style: TextStyle(
                         fontSize: 15,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),
@@ -401,14 +402,14 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
               color: Color(0xFFF1F1F1),
               shape: BoxShape.circle,
             ),
-            child: Image.asset(icon, fit: BoxFit.contain),
+            child: SecureImage.asset(icon, fit: BoxFit.contain),
           ),
           const SizedBox(height: 2),
           Text(label,
               style: TextStyle(
                   fontSize: fontSize,
                   color: const Color(0xFF666666),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ],
       ),
     );
@@ -429,7 +430,7 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
               style: const TextStyle(
                   fontSize: 15,
                   color: Colors.black,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(width: 5),
           Expanded(
             child: Container(
@@ -448,7 +449,7 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
                 style: const TextStyle(
                     fontSize: 11,
                     color: Color(0xFF333333),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
                 decoration: const InputDecoration(
                   isDense: true,
                   border: InputBorder.none,
@@ -474,7 +475,7 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
                 style: const TextStyle(
                     fontSize: 15,
                     color: Colors.black,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Transform.scale(
             scale: 0.75,
@@ -509,9 +510,9 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
                   style: const TextStyle(
                       fontSize: 15,
                       color: Colors.black,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
-            Image.asset(RImg.iconArrawRight,
+            SecureImage.asset(RImg.iconArrawRight,
                 width: 15, height: 15, fit: BoxFit.contain),
             const SizedBox(width: 13),
           ],
@@ -540,7 +541,7 @@ class _ZfbChatSettingPageState extends State<ZfbChatSettingPage> {
         ),
         child: Text(text,
             style: TextStyle(
-                fontSize: 15, color: color, fontFamily: 'SourceHanSans')),
+                fontSize: 15, color: color, fontFamily: null)),
       ),
     );
   }
@@ -577,7 +578,7 @@ class _NormalConfirmDialog extends StatelessWidget {
                   style: const TextStyle(
                       fontSize: 17,
                       color: Color(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             Container(height: 0.5, color: const Color(0xFFE5E5E5)),
             SizedBox(
@@ -593,7 +594,7 @@ class _NormalConfirmDialog extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 17,
                                 color: Color(0xFF333333),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -613,7 +614,7 @@ class _NormalConfirmDialog extends StatelessWidget {
                             style: const TextStyle(
                                 fontSize: 17,
                                 color: Color(0xFF3FB838),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),

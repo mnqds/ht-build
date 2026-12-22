@@ -4,6 +4,7 @@ import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_wallet_detail_history_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-零钱（对标 wei_act_wallet_detail.xml）
 class WxWalletDetailPage extends StatelessWidget {
@@ -21,20 +22,20 @@ class WxWalletDetailPage extends StatelessWidget {
               child: Column(
                 children: [
                   const SizedBox(height: 46),
-                  Image.asset(RImg.iconWechatChange,
+                  SecureImage.asset(RImg.iconWechatChange,
                       width: 48, height: 48, fit: BoxFit.contain),
                   const SizedBox(height: 35),
                   Text('我的零钱',
                       style: TextStyle(
                           fontSize: 15,
                           color: dc(0xFF222222),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(height: 10),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Image.asset(da(RImg.iconMoneySymbol),
+                      SecureImage.asset(da(RImg.iconMoneySymbol),
                           width: 25, height: 43, fit: BoxFit.contain),
                     ],
                   ),
@@ -46,30 +47,30 @@ class WxWalletDetailPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 13,
                               color: dc(0xFFEDA150),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       const SizedBox(width: 5),
-                      Image.asset(RImg.iconRightArrow,
+                      SecureImage.asset(RImg.iconRightArrow,
                           width: 6, height: 12, fit: BoxFit.contain),
                     ],
                   ),
                   const Spacer(),
-                  Image.asset(RImg.icWalletDetailButton1Bg,
+                  SecureImage.asset(RImg.icWalletDetailButton1Bg,
                       width: 166, height: 43, fit: BoxFit.fill),
                   const SizedBox(height: 15),
-                  Image.asset(da(RImg.icWalletDetailButton2Bg),
+                  SecureImage.asset(da(RImg.icWalletDetailButton2Bg),
                       width: 166, height: 46, fit: BoxFit.fill),
                   const SizedBox(height: 10),
                   Text('常见问题',
                       style: TextStyle(
                           fontSize: 12,
                           color: dc(0xFF616F95),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(height: 10),
                   Text('本服务由财付通提供',
                       style: TextStyle(
                           fontSize: 11,
                           color: dc(0xFFA6A6A6),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(height: 19),
                 ],
               ),
@@ -99,7 +100,7 @@ class WxWalletDetailPage extends StatelessWidget {
                     width: 40,
                     padding: const EdgeInsets.all(10),
                     alignment: Alignment.centerLeft,
-                    child: Image.asset(da(RImg.icBack),
+                    child: SecureImage.asset(da(RImg.icBack),
                         height: 18, fit: BoxFit.contain),
                   ),
                 ),
@@ -117,7 +118,7 @@ class WxWalletDetailPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 17,
                             color: dc(0xFF333333),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
               ),

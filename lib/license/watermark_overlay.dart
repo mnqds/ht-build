@@ -357,7 +357,7 @@ class _WMPaint extends CustomPainter {
           color: Color.fromARGB(alpha, 0, 0, 0),
           fontSize: fontSize,
           fontWeight: FontWeight.w500,
-          fontFamily: 'SourceHanSans',
+          fontFamily: null,
         ),
       ),
       textDirection: TextDirection.ltr,

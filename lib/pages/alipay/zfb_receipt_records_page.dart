@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 收款记录（原版 星图自媒体 · 商家收款记录，ali-receipt-records 资源）
 /// 实测：浅灰底 + 标题栏 + 开通助手横幅 + 全部/收钱码/经营码/自定义查询
@@ -267,7 +268,7 @@ class _ZfbReceiptRecordsPageState extends State<ZfbReceiptRecordsPage> {
               ),
               child: Row(
                 children: [
-                  Image.asset(RImg.rrChipCoin, width: 13, height: 13),
+                  SecureImage.asset(RImg.rrChipCoin, width: 13, height: 13),
                   const SizedBox(width: 4),
                   const Text('收钱攒积分',
                       style: TextStyle(
@@ -301,7 +302,7 @@ class _ZfbReceiptRecordsPageState extends State<ZfbReceiptRecordsPage> {
       ),
       child: Column(
         children: [
-          Image.asset(RImg.rrEmpty,
+          SecureImage.asset(RImg.rrEmpty,
               width: 76.7, height: 76.7, fit: BoxFit.contain),
           const SizedBox(height: 14.3),
           const Text('今天暂无收款记录',
@@ -422,7 +423,7 @@ class _ZfbReceiptRecordsPageState extends State<ZfbReceiptRecordsPage> {
                       color: _hint,
                       fontFamily: _font)),
               const Spacer(),
-              Image.asset(RImg.rrPointsCoin, width: 17, height: 17),
+              SecureImage.asset(RImg.rrPointsCoin, width: 17, height: 17),
               const SizedBox(width: 5),
               SizedBox(
                 width: 175,
@@ -438,7 +439,7 @@ class _ZfbReceiptRecordsPageState extends State<ZfbReceiptRecordsPage> {
                         fontFamily: _font)),
               ),
               const SizedBox(width: 7.7),
-              Image.asset(RImg.rrChevronBlue, width: 5, height: 9),
+              SecureImage.asset(RImg.rrChevronBlue, width: 5, height: 9),
             ],
           ),
           const SizedBox(height: 7),
@@ -451,7 +452,7 @@ class _ZfbReceiptRecordsPageState extends State<ZfbReceiptRecordsPage> {
                       color: _hint,
                       fontFamily: _font)),
               const Spacer(),
-              Image.asset(RImg.rrPerk, width: 16, height: 16.3),
+              SecureImage.asset(RImg.rrPerk, width: 16, height: 16.3),
               const SizedBox(width: 7.3),
               const SizedBox(
                 width: 175,
@@ -484,7 +485,7 @@ class _ZfbReceiptRecordsPageState extends State<ZfbReceiptRecordsPage> {
       child: Row(
         children: [
           ClipOval(
-            child: Image.asset(tx.avatar,
+            child: SecureImage.asset(tx.avatar,
                 width: 38.7, height: 38.7, fit: BoxFit.cover),
           ),
           const SizedBox(width: 9),

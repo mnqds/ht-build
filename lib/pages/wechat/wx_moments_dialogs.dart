@@ -103,7 +103,7 @@ Widget _menuItem(BuildContext dctx, BuildContext pageCtx, String text,
             style: TextStyle(
                 fontSize: 13,
                 color: dc(0xFF000000),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ),
     ),
   );
@@ -149,7 +149,7 @@ Future<void> _showAddLikesDialog(BuildContext context,
                       style: TextStyle(
                           fontSize: 15,
                           color: dc(0xFF000000),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 Container(
                   width: double.infinity,
@@ -162,7 +162,7 @@ Future<void> _showAddLikesDialog(BuildContext context,
                       style: TextStyle(
                           fontSize: 9,
                           color: dc(0xFF576B95),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 9, 20, 0),
@@ -185,7 +185,7 @@ Future<void> _showAddLikesDialog(BuildContext context,
                               style: TextStyle(
                                   fontSize: 11,
                                   color: dc(0xFF333333),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                       ),
                       const SizedBox(width: 4),
@@ -213,7 +213,7 @@ Future<void> _showAddLikesDialog(BuildContext context,
                               style: TextStyle(
                                   fontSize: 11,
                                   color: Colors.white,
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                       ),
                     ],
@@ -231,7 +231,7 @@ Future<void> _showAddLikesDialog(BuildContext context,
                                 style: TextStyle(
                                     fontSize: 11,
                                     color: dc(0xFF888888),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                       ),
@@ -254,7 +254,7 @@ Future<void> _showAddLikesDialog(BuildContext context,
                                 style: TextStyle(
                                     fontSize: 11,
                                     color: dc(0xFF333333),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                       ),
@@ -314,7 +314,7 @@ void _confirmDeleteMoment(BuildContext context, {required MomentItem moment}) {
                 style: TextStyle(
                     fontSize: 15,
                     color: dc(0xFF000000),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
@@ -323,7 +323,7 @@ void _confirmDeleteMoment(BuildContext context, {required MomentItem moment}) {
                 style: TextStyle(
                     fontSize: 13,
                     color: dc(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Divider(height: 0.5, thickness: 0.5, color: dc(0xFFEEEEEE)),
           SizedBox(
@@ -336,7 +336,7 @@ void _confirmDeleteMoment(BuildContext context, {required MomentItem moment}) {
                       child: Text('取消',
                           style: TextStyle(
                               fontSize: 12,
-                              fontFamily: 'SourceHanSans',
+                              fontFamily: null,
                               color: dc(0xFF888888)))),
                 ),
               ),
@@ -351,7 +351,7 @@ void _confirmDeleteMoment(BuildContext context, {required MomentItem moment}) {
                       child: Text('删除',
                           style: TextStyle(
                               fontSize: 12,
-                              fontFamily: 'SourceHanSans',
+                              fontFamily: null,
                               color: dc(0xFF333333)))),
                 ),
               ),

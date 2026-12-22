@@ -44,6 +44,44 @@ let PT_DENY_ATTACH: Int32 = 31
 class PayNotifyPlugin: NSObject, FlutterPlugin, UNUserNotificationCenterDelegate {
   static let shared = PayNotifyPlugin()
   private var keepAlivePlayer: AVAudioPlayer?
+  private var payNotifyPrepared = false
+  private var payNotifyGranted = false
+
+  /// 预请求通知授权并缓存结果，播报时直接下发本地通知，避免每次都等系统授权回调
+  private func preparePayNotify(_ completion: @escaping (Bool) -> Void) {
+    let center = UNUserNotificationCenter.current()
+    center.getNotificationSettings { settings in
+      let status = settings.authorizationStatus
+      if status == .notDetermined {
+        center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+          DispatchQueue.main.async {
+            self.payNotifyPrepared = true
+            self.payNotifyGranted = granted
+            completion(granted)
+          }
+        }
+      } else {
+        let ok = status == .authorized || status == .provisional || status == .ephemeral
+        DispatchQueue.main.async {
+          self.payNotifyPrepared = true
+          self.payNotifyGranted = ok
+          completion(ok)
+        }
+      }
+    }
+  }
+
+  private func schedulePayNotify(title: String, text: String, result: @escaping FlutterResult) {
+    let content = UNMutableNotificationContent()
+    content.title = title
+    content.body = text
+    content.sound = .default
+    let req = UNNotificationRequest(identifier: "sai-payment-sound", content: content, trigger: nil)
+    UNUserNotificationCenter.current().add(req) { error in
+      DispatchQueue.main.async { result(error == nil) }
+    }
+  }
+
   static func register(with registrar: FlutterPluginRegistrar) {
     UNUserNotificationCenter.current().delegate = shared
     let channel = FlutterMethodChannel(name: "pay_notify", binaryMessenger: registrar.messenger())
@@ -67,22 +105,23 @@ class PayNotifyPlugin: NSObject, FlutterPlugin, UNUserNotificationCenterDelegate
       result(true)
       return
     }
+    if call.method == "prepare" {
+      preparePayNotify { ok in result(ok) }
+      return
+    }
     guard call.method == "notify" else { result(FlutterMethodNotImplemented); return }
     let args = call.arguments as? [String: Any] ?? [:]
     let title = args["title"] as? String ?? ""
     let text = args["text"] as? String ?? ""
-    center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
-      guard granted else {
-        DispatchQueue.main.async { result(false) }
-        return
-      }
-      let content = UNMutableNotificationContent()
-      content.title = title
-      content.body = text
-      content.sound = .default
-      let req = UNNotificationRequest(identifier: "sai-payment-sound", content: content, trigger: nil)
-      center.add(req) { error in
-        DispatchQueue.main.async { result(error == nil) }
+    if payNotifyPrepared && payNotifyGranted {
+      schedulePayNotify(title: title, text: text, result: result)
+    } else {
+      preparePayNotify { granted in
+        if granted {
+          self.schedulePayNotify(title: title, text: text, result: result)
+        } else {
+          result(false)
+        }
       }
     }
   }

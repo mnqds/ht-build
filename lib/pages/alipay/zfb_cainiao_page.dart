@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 菜鸟（ali-cainiao）子页面。
 ///
@@ -31,7 +32,7 @@ class ZfbCainiaoPage extends StatelessWidget {
       ),
       child: DefaultTextStyle(
         style: const TextStyle(
-          fontFamily: 'SourceHanSans',
+          fontFamily: null,
           decoration: TextDecoration.none,
           decorationColor: Colors.transparent,
         ),
@@ -78,11 +79,11 @@ class ZfbCainiaoPage extends StatelessWidget {
         color: color,
         fontWeight: weight,
         height: 1.0,
-        fontFamily: 'SourceHanSans',
+        fontFamily: null,
       );
 
   Widget _img(String asset, double w, double h, double u, {BoxFit fit = BoxFit.fill}) =>
-      Image.asset(asset, width: w * u, height: h * u, fit: fit);
+      SecureImage.asset(asset, width: w * u, height: h * u, fit: fit);
 
   Widget _tap(VoidCallback onTap, Widget child) => GestureDetector(
         behavior: HitTestBehavior.opaque,

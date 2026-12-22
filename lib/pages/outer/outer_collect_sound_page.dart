@@ -8,6 +8,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../services/pay_sound.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 模拟收款声音：对标原版「小支收款 / 小微收款」自定义到账语音播报页。
 class OuterCollectSoundPage extends StatefulWidget {
@@ -29,6 +30,46 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
   double? _minAmt;
   double? _maxAmt;
   final Random _rnd = Random();
+  bool _notifyReady = false;
+  Future<void>? _prepFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    // 进页即预加载语音片段 + 预先申请通知权限/创建通知通道，播报时零等待
+    PaySound.warmUp();
+    _prepFuture = _prepareNotifyInternal();
+  }
+
+  Future<void> _prepareNotifyInternal() async {
+    if (!Platform.isAndroid && !Platform.isIOS) return;
+    bool nativeOk = true;
+    try {
+      nativeOk = (await _payNotify.invokeMethod<bool>('prepare')) ?? true;
+    } catch (_) {}
+    if (Platform.isAndroid) {
+      try {
+        final st = await Permission.notification.status;
+        bool ok = st.isGranted;
+        if (!ok) {
+          final r = await Permission.notification.request();
+          ok = r.isGranted;
+        }
+        _notifyReady = ok;
+      } catch (_) {
+        _notifyReady = false;
+      }
+    } else {
+      _notifyReady = nativeOk;
+    }
+  }
+
+  void _toggleNotify() {
+    setState(() => _notifyOn = !_notifyOn);
+    if (_notifyOn && !_notifyReady) {
+      _prepFuture = _prepareNotifyInternal();
+    }
+  }
 
   static const _blue = Color(0xFF176CFC);
   static const _boxBg = Color(0xFFF5F5F5);
@@ -44,29 +85,27 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
     return v.toStringAsFixed(2);
   }
 
-  /// 播报时若已勾选到账通知：按原版样式发系统通知（Android 通知栏 / iOS 本地通知）
+  /// 播报时若已勾选到账通知：按原版样式立即发系统通知（Android 通知栏 / iOS 本地通知）
+  /// 权限与通知通道已在进页时预准备，这里不再等待权限查询
   Future<void> _postArrivalNotify(String amt) async {
     if (!_notifyOn) return;
     if (!Platform.isAndroid && !Platform.isIOS) return;
+    if (!_notifyReady) {
+      await (_prepFuture ??= _prepareNotifyInternal());
+      if (!_notifyReady) return;
+    }
+    final String title;
+    final String text;
+    if (_tab == 0) {
+      title = '支付宝';
+      final kind = _customer == 0 ? '新顾客消费' : '老顾客消费';
+      text = '你已成功收款${_fmtAmount(amt)}元（$kind）\n已转入余额 店铺下单必备>>';
+    } else {
+      title = '微信';
+      final kind = _customer == 0 ? '个人' : '商家';
+      text = '微信支付：${kind}收款码到账 ¥${_fmtAmount(amt)}';
+    }
     try {
-      if (Platform.isAndroid) {
-        final status = await Permission.notification.status;
-        if (!status.isGranted) {
-          final r = await Permission.notification.request();
-          if (!r.isGranted) return;
-        }
-      }
-      final String title;
-      final String text;
-      if (_tab == 0) {
-        title = '支付宝';
-        final kind = _customer == 0 ? '新顾客消费' : '老顾客消费';
-        text = '你已成功收款${_fmtAmount(amt)}元（$kind）\n已转入余额 店铺下单必备>>';
-      } else {
-        title = '微信';
-        final kind = _customer == 0 ? '个人' : '商家';
-        text = '微信支付：${kind}收款码到账 ¥${_fmtAmount(amt)}';
-      }
       await _payNotify.invokeMethod('notify', {'title': title, 'text': text});
     } catch (_) {}
   }
@@ -132,8 +171,9 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
     if (_delaySec > 0) {
       await Future.delayed(Duration(seconds: _delaySec));
     }
-    final notifyFuture = _postArrivalNotify(amt);
+    // 语音与通知同时触发：语音先启动（已预热），通知通道立即下发
     final soundFuture = PaySound.play(amt, wechat: _tab == 1);
+    final notifyFuture = _postArrivalNotify(amt);
     await notifyFuture;
     await soundFuture;
   }
@@ -429,7 +469,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
                                 child: SizedBox(
                                   width: 34 * k,
                                   child: Center(
-                                    child: Image.asset(
+                                    child: SecureImage.asset(
                                         'assets/img/ps_back.png',
                                         height: 16 * k,
                                         fit: BoxFit.contain),
@@ -456,7 +496,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
                                 child: SizedBox(
                                   width: 30 * k,
                                   child: Center(
-                                    child: Image.asset(
+                                    child: SecureImage.asset(
                                         'assets/img/ps_clock.png',
                                         height: 17 * k,
                                         fit: BoxFit.contain),
@@ -573,7 +613,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
                           padding: EdgeInsets.symmetric(horizontal: padH),
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
-                            onTap: () => setState(() => _notifyOn = !_notifyOn),
+                            onTap: _toggleNotify,
                             child: Container(
                               height: 47.3 * k,
                               padding: EdgeInsets.symmetric(
@@ -584,7 +624,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
                               ),
                               child: Row(
                                 children: [
-                                  Image.asset(
+                                  SecureImage.asset(
                                     _notifyOn
                                         ? (_tab == 0
                                             ? 'assets/img/ps_checked_ali.png'
@@ -657,7 +697,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.asset(
+                        SecureImage.asset(
                             _infinite
                                 ? 'assets/img/ps_smile_active.png'
                                 : 'assets/img/ps_smile.png',
@@ -774,7 +814,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
               _amount.clear();
               _stopAll();
             }),
-            child: Image.asset('assets/img/ps_clear.png',
+            child: SecureImage.asset('assets/img/ps_clear.png',
                 width: 18.3 * k, height: 18.3 * k, fit: BoxFit.contain),
           ),
         ],
@@ -796,7 +836,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset('assets/img/ps_speaker.png',
+            SecureImage.asset('assets/img/ps_speaker.png',
                 height: 16 * k, fit: BoxFit.contain),
             SizedBox(width: 7 * k),
             Text('播报一次',

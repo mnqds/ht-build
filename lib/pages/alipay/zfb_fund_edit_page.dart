@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 基金编辑（zfb_act_fund_edit.xml）
 class ZfbFundEditPage extends StatefulWidget {
@@ -39,7 +40,7 @@ class _ZfbFundEditPageState extends State<ZfbFundEditPage> {
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
                                 color: Color(0xFF060708),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                       _label('请输入基金代码'),
                       _field(hint: '请输入基金编号'),
@@ -59,7 +60,7 @@ class _ZfbFundEditPageState extends State<ZfbFundEditPage> {
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
                                 color: Color(0xFF060708),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                       const SizedBox(height: 16),
                       _switchRow('富国基金财富号', _wealth,
@@ -76,12 +77,12 @@ class _ZfbFundEditPageState extends State<ZfbFundEditPage> {
                                 style: TextStyle(
                                     fontSize: 13,
                                     color: Color(0xFF000000),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                             Text('（二选一）',
                                 style: TextStyle(
                                     fontSize: 13,
                                     color: Color(0xFF999999),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ],
                         ),
                       ),
@@ -102,7 +103,7 @@ class _ZfbFundEditPageState extends State<ZfbFundEditPage> {
                             style: TextStyle(
                                 fontSize: 19,
                                 color: Colors.white,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ],
                   ),
@@ -127,7 +128,7 @@ class _ZfbFundEditPageState extends State<ZfbFundEditPage> {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.icBack,
+                child: SecureImage.asset(RImg.icBack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -138,7 +139,7 @@ class _ZfbFundEditPageState extends State<ZfbFundEditPage> {
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -150,7 +151,7 @@ class _ZfbFundEditPageState extends State<ZfbFundEditPage> {
       padding: const EdgeInsets.fromLTRB(10, 19, 10, 0),
       child: Text(text,
           style: const TextStyle(
-              fontSize: 13, color: Color(0xFF000000), fontFamily: 'SourceHanSans')),
+              fontSize: 13, color: Color(0xFF000000), fontFamily: null)),
     );
   }
 
@@ -162,12 +163,12 @@ class _ZfbFundEditPageState extends State<ZfbFundEditPage> {
           child: TextField(
             keyboardType: number ? TextInputType.number : TextInputType.text,
             style: const TextStyle(
-                fontSize: 13, color: Colors.black, fontFamily: 'SourceHanSans'),
+                fontSize: 13, color: Colors.black, fontFamily: null),
             decoration: InputDecoration(
               isDense: true,
               hintText: hint,
               hintStyle: const TextStyle(
-                  fontSize: 13, color: Color(0xFF999999), fontFamily: 'SourceHanSans'),
+                  fontSize: 13, color: Color(0xFF999999), fontFamily: null),
               border: InputBorder.none,
               contentPadding: const EdgeInsets.symmetric(vertical: 10),
             ),
@@ -200,7 +201,7 @@ class _ZfbFundEditPageState extends State<ZfbFundEditPage> {
           Expanded(
             child: Text(title,
                 style: const TextStyle(
-                    fontSize: 11, color: Color(0xFF000000), fontFamily: 'SourceHanSans')),
+                    fontSize: 11, color: Color(0xFF000000), fontFamily: null)),
           ),
           Switch(
             value: value,

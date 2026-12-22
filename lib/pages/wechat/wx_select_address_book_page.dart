@@ -5,6 +5,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「选择好友」页（对应 wei_act_select_address_book.xml）
 /// 原 SelectAddressBookActivity：
@@ -67,7 +68,7 @@ class _WxSelectAddressBookPageState extends State<WxSelectAddressBookPage> {
                                 fontSize: 10,
                                 color: dc(0xFF484848),
                                 height: 1.0,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                 ],
@@ -112,7 +113,7 @@ class _WxSelectAddressBookPageState extends State<WxSelectAddressBookPage> {
                         style: TextStyle(
                             fontSize: 17,
                             color: dc(0xFF333333),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   if (widget.multiSelect)
                     Container(
@@ -163,7 +164,7 @@ class _WxSelectAddressBookPageState extends State<WxSelectAddressBookPage> {
                 height: 50,
                 margin: const EdgeInsets.only(left: 5),
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 15, height: 30, fit: BoxFit.contain),
               ),
             ),
@@ -173,7 +174,7 @@ class _WxSelectAddressBookPageState extends State<WxSelectAddressBookPage> {
                 style: TextStyle(
                     fontSize: 17,
                     color: dc(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Align(
             alignment: Alignment.centerRight,
@@ -194,13 +195,13 @@ class _WxSelectAddressBookPageState extends State<WxSelectAddressBookPage> {
                           style: const TextStyle(
                               fontSize: 17,
                               color: Color(0xFF3484FF),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     )
                   : const Text('选择 ',
                       style: TextStyle(
                           fontSize: 17,
                           color: Color(0xFF3484FF),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
             ),
           ),
         ],

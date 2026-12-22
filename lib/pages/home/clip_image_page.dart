@@ -25,7 +25,7 @@ class ClipImagePage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 15,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   const Spacer(),
                   const Padding(
@@ -34,7 +34,7 @@ class ClipImagePage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 15,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ],
               ),

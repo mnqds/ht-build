@@ -34,7 +34,7 @@ class SecEnvironment {
   // 安卓：签名证书 SHA256（keytool -list -v -keystore ... 的 SHA256 去冒号小写）
   static const _kAndroidSig = String.fromEnvironment(
     'EXPECT_ANDROID_SIG',
-    defaultValue: 'bf1fbb51b8cb3dcc5fc203a3aa30e9624d2499c465dc71fbfd1811f969e5089f',
+    defaultValue: 'a0dfa4e138d686309917d4f2dc9752edc813ae2e1d1e91a7019c79c81362a0f1',
   );
   // iOS：bundleIdentifier 的 SHA256
   static const _kIosSig = String.fromEnvironment(
@@ -50,14 +50,8 @@ class SecEnvironment {
     _checked = true;
     lastCheckAt = DateTime.now();
 
-    // Windows 预览 / 桌面调试：跳过完整性与环境检测（真机 release 生效）
-    if (!_isRealDevice || kDebugMode) {
-      integrityOk = true;
-      risks = const [];
-      return;
-    }
-
     // 1) 复合设备指纹：原生采集多维原料，哈希在 Dart 完成（逻辑分散）
+    // 调试包也需要指纹才能走注册/登录，因此放在 debug 短路之前采集
     try {
       final parts = await DeviceInfo.getFingerprintParts();
       if (parts.isNotEmpty) {
@@ -69,6 +63,13 @@ class SecEnvironment {
         deviceFp = sha256Hex(utf8.encode(buf.toString()));
       }
     } catch (_) {}
+
+    // Windows 预览 / 桌面调试：跳过完整性与环境检测（真机 release 生效）
+    if (!_isRealDevice || kDebugMode) {
+      integrityOk = true;
+      risks = const [];
+      return;
+    }
 
     // 2) 包完整性：签名/包身份哈希比对（防二次打包）
     try {

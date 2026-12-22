@@ -8,6 +8,7 @@ import '../../widgets/common/wx_dialogs.dart';
 import '../../widgets/common/wx_edit_dialog.dart';
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 转账（原版 星图自媒体 · 商家版「转账」页，实测 1080×2344 @3x）
 /// 浅蓝渐变头部 + 保障条/转账记录 + 搜索框 + 三个转账入口 + 工具卡 +
@@ -175,7 +176,7 @@ class _ZfbMerchantTransferPageState extends State<ZfbMerchantTransferPage> {
         padding: const EdgeInsets.only(left: 12.7, right: 12.7),
         child: Row(
           children: [
-            Image.asset(RImg.mbAnquan, width: 17, height: 17),
+            SecureImage.asset(RImg.mbAnquan, width: 17, height: 17),
             const SizedBox(width: 4),
             const Text('转账保障中',
                 style: TextStyle(
@@ -502,7 +503,7 @@ class _ZfbMerchantTransferPageState extends State<ZfbMerchantTransferPage> {
                                 height: 1.2,
                                 fontWeight: FontWeight.w600,
                                 color: _text,
-                                fontFamily: 'WeChatSans')),
+                                fontFamily: null)),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -617,7 +618,7 @@ class _ZfbMerchantTransferPageState extends State<ZfbMerchantTransferPage> {
                   height: 22,
                   child: Center(
                     child: Image(
-                        image: AssetImage(RImg.mbEye), width: 20, height: 15),
+                        image: SecureAssetImage(RImg.mbEye), width: 20, height: 15),
                   ),
                 ),
               ),
@@ -925,7 +926,7 @@ class _AliPayGlyph extends StatelessWidget {
             height: 1.0,
             fontWeight: FontWeight.w700,
             color: Colors.white,
-            fontFamily: 'SourceHanSans'));
+            fontFamily: null));
   }
 }
 
@@ -942,7 +943,7 @@ class _CardSubText extends StatelessWidget {
             fontSize: 11,
             height: 1.2,
             color: Color(0xE6FFFFFF),
-            fontFamily: 'SourceHanSans'));
+            fontFamily: null));
   }
 }
 
@@ -1147,7 +1148,7 @@ class _AaIcon extends StatelessWidget {
               height: 1.0,
               fontWeight: FontWeight.w600,
               color: Color(0xFF333333),
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 }

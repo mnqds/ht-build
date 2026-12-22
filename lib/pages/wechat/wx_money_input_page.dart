@@ -15,6 +15,7 @@ import '../../widgets/common/wx_edit_dialog.dart';
 import '../../widgets/pay_verify_sheet.dart';
 import 'wx_trans_money_success_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 原 CreateTransMoneyActivity.realName 预设脱敏名数组（40 个）。
 /// realName 为空时进入页面随机取一个直接显示（不入库、不持久）。
@@ -263,7 +264,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                         color: dc(0xFF181818),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(height: 16),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20),
@@ -272,7 +273,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                       style: TextStyle(
                           fontSize: 15,
                           color: dc(0xFF181818),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 const SizedBox(height: 23),
                 Row(
@@ -293,7 +294,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                         style: TextStyle(
                             fontSize: 22,
                             color: dc(0xFF181818),
-                            fontFamily: 'SourceHanSans'),
+                            fontFamily: null),
                         decoration: const InputDecoration(
                           isCollapsed: true,
                           border: InputBorder.none,
@@ -307,13 +308,13 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                           style: TextStyle(
                               fontSize: 22,
                               color: dc(0xFF181818),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     Text('',
                         style: TextStyle(
                             fontSize: 22,
                             color: dc(0xFF181818),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                 ),
                 const SizedBox(height: 28),
@@ -332,7 +333,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                                     fontSize: 15,
                                     fontWeight: FontWeight.bold,
                                     color: dc(0xFF181818),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                       ),
@@ -347,7 +348,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                                     fontSize: 15,
                                     fontWeight: FontWeight.bold,
                                     color: dc(0xFFAFB8C9),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                       ),
@@ -429,7 +430,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                           height: 35,
                           margin: const EdgeInsets.only(left: 5),
                           padding: const EdgeInsets.all(10),
-                          child: Image.asset(da(RImg.icBack), fit: BoxFit.contain),
+                          child: SecureImage.asset(da(RImg.icBack), fit: BoxFit.contain),
                         ),
                       ),
                     ),
@@ -462,7 +463,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                                     height: 1.2,
                                     fontWeight: FontWeight.w500,
                                     color: Color(0xFF181818),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                           const SizedBox(height: 8.8),
                           if (_wxIdText.isNotEmpty)
@@ -475,7 +476,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                                   height: 1.2,
                                   fontWeight: FontWeight.w500,
                                   color: Color(0xFF888888),
-                                  fontFamily: 'SourceHanSans'),
+                                  fontFamily: null),
                             ),
                         ],
                       ),
@@ -512,7 +513,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                               height: 1.2,
                               fontWeight: FontWeight.w500,
                               color: dc(0xFF181818),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     // ll_money：¥ 文字 + 金额基线对齐
                     // 点击金额区弹出键盘弹层（对标原版 WechatTransMoneyDialog：
@@ -533,10 +534,8 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                                     height: 1.0,
                                     fontWeight: FontWeight.bold,
                                     color: dc(0xFF000000),
-                                    fontFamily: 'WeChatSans',
-                                    fontFamilyFallback: const [
-                                      'SourceHanSans'
-                                    ])),
+                                    fontFamily: null,
+                                    fontFamilyFallback: null)),
                             const SizedBox(width: 4),
                             Expanded(
                               child: Text(
@@ -546,8 +545,8 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                                   height: 1.0,
                                   fontWeight: FontWeight.bold,
                                   color: dc(0xFF000000),
-                                  fontFamily: 'WeChatSans',
-                                  fontFamilyFallback: const ['SourceHanSans'],
+                                  fontFamily: null,
+                                  fontFamilyFallback: null,
                                 ),
                               ),
                             ),
@@ -577,7 +576,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                               height: 1.2,
                               fontWeight: FontWeight.w500,
                               color: dc(0xFF576B95),
-                              fontFamily: 'SourceHanSans'),
+                              fontFamily: null),
                         ),
                       ),
                     ),
@@ -600,7 +599,7 @@ class _WxMoneyInputPageState extends State<WxMoneyInputPage> {
                                         fontSize: 14,
                                         fontWeight: FontWeight.w500,
                                         color: Color(0xFF07C160),
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                               ),
                               GestureDetector(
                                 behavior: HitTestBehavior.opaque,
@@ -643,7 +642,7 @@ class WechatPayLoading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Image.asset(RImg.gifWechatLoadingPay, width: 122, height: 122),
+      child: SecureImage.asset(RImg.gifWechatLoadingPay, width: 122, height: 122),
     );
   }
 }
@@ -701,8 +700,8 @@ class WxMoneyKeyboard extends StatelessWidget {
           height: 1.0,
           fontWeight: FontWeight.w500,
           color: Color(0xFF111111),
-          fontFamily: 'WeChatSans',
-          fontFamilyFallback: ['SourceHanSans']));
+          fontFamily: null,
+          fontFamilyFallback: null));
 
   Widget _android() {
     const gap = 7.67;
@@ -733,7 +732,7 @@ class WxMoneyKeyboard extends StatelessWidget {
               height: kh,
               child: _key(
                   'del',
-                  Image.asset(RImg.wxKeypadDelete,
+                  SecureImage.asset(RImg.wxKeypadDelete,
                       width: 19.5, height: 14, fit: BoxFit.contain)),
             ),
             for (var i = 0; i < 3; i++)
@@ -779,7 +778,7 @@ class WxMoneyKeyboard extends StatelessWidget {
                           height: 1.0,
                           fontWeight: FontWeight.w500,
                           color: Colors.white,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   isDone: true),
             ),
           ],
@@ -834,7 +833,7 @@ class WxPwdLetterKeyboard extends StatelessWidget {
           height: 1.0,
           fontWeight: FontWeight.w500,
           color: Color(0xFF111111),
-          fontFamily: 'SourceHanSans'));
+          fontFamily: null));
 
   Widget _row(List<Widget> cells) {
     final children = <Widget>[];
@@ -880,7 +879,7 @@ class WxPwdLetterKeyboard extends StatelessWidget {
               _cell(tag: '0', child: _digit('0')),
               _cell(
                 tag: 'del',
-                child: Image.asset(RImg.wxKeypadDelete,
+                child: SecureImage.asset(RImg.wxKeypadDelete,
                     width: 24, height: 24, fit: BoxFit.contain),
               ),
             ]),
@@ -951,7 +950,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                           onTap: () => Navigator.pop(ctx),
                           child: Padding(
                             padding: const EdgeInsets.all(4),
-                            child: Image.asset(RImg.iconWechatPayDownBg,
+                            child: SecureImage.asset(RImg.iconWechatPayDownBg,
                                 width: 16, height: 16, fit: BoxFit.contain),
                           ),
                         ),
@@ -961,7 +960,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                             style: TextStyle(
                                 fontSize: 15,
                                 color: dc(0xFF333333),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ],
                   ),
@@ -973,18 +972,18 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                   child: Row(
                     children: [
                       const SizedBox(width: 22),
-                      Image.asset(RImg.iconWechatLooseChange,
+                      SecureImage.asset(RImg.iconWechatLooseChange,
                           width: 20, height: 20, fit: BoxFit.contain),
                       const SizedBox(width: 16),
                       Text('零钱',
                           style: TextStyle(
                               fontSize: 15,
                               color: dc(0xFF333333),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       const Spacer(),
                       Padding(
                         padding: const EdgeInsets.only(right: 16),
-                        child: Image.asset(RImg.iconSelectChange,
+                        child: SecureImage.asset(RImg.iconSelectChange,
                             width: 18, height: 13, fit: BoxFit.contain),
                       ),
                     ],
@@ -1000,7 +999,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                         style: TextStyle(
                             fontSize: 15,
                             color: dc(0xFF707070),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
                 Row(
@@ -1021,14 +1020,14 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                                 style: TextStyle(
                                     fontSize: 15,
                                     color: dc(0xFF333333),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                             Padding(
                               padding: EdgeInsets.only(bottom: 14),
                               child: Text('由腾安公司提供货币基金销售服务',
                                   style: TextStyle(
                                       fontSize: 13,
                                       color: dc(0xFF707070),
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                             ),
                           ],
                         ),
@@ -1046,7 +1045,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                         style: TextStyle(
                             fontSize: 15,
                             color: dc(0xFF707070),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -1056,18 +1055,18 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                   child: Row(
                     children: [
                       const SizedBox(width: 22),
-                      Image.asset(RImg.iconWechatTransMoneyCard,
+                      SecureImage.asset(RImg.iconWechatTransMoneyCard,
                           width: 18, height: 15, fit: BoxFit.contain),
                       const SizedBox(width: 16),
                       Text('使用新卡支付',
                           style: TextStyle(
                               fontSize: 15,
                               color: dc(0xFF333333),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       const Spacer(),
                       Padding(
                         padding: const EdgeInsets.only(right: 22),
-                        child: Image.asset(RImg.iconArrawRight,
+                        child: SecureImage.asset(RImg.iconArrawRight,
                             width: 6, height: 12, fit: BoxFit.contain),
                       ),
                     ],
@@ -1081,7 +1080,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                         style: TextStyle(
                             fontSize: 10,
                             color: dc(0xFF707070),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
               ],
@@ -1124,7 +1123,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                 child: ColorFiltered(
                   colorFilter: ColorFilter.mode(
                       dc(0xFF333333), BlendMode.srcIn),
-                  child: Image.asset(RImg.iconDialogTransMoneyClose,
+                  child: SecureImage.asset(RImg.iconDialogTransMoneyClose,
                       fit: BoxFit.contain),
                 ),
               ),
@@ -1140,7 +1139,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                   height: 1.2,
                   fontWeight: FontWeight.w500,
                   color: dc(0xFF111111),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(height: 2),
           // 金额：¥ 30sp + 42sp bold（原版实测 ¥ 字形高约 25dp，数字约 28dp）
           SizedBox(
@@ -1156,8 +1155,8 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                         height: 1.0,
                         fontWeight: FontWeight.bold,
                         color: dc(0xFF111111),
-                        fontFamily: 'WeChatSans',
-                        fontFamilyFallback: const ['SourceHanSans'])),
+                        fontFamily: null,
+                        fontFamilyFallback: null)),
                 const SizedBox(width: 4),
                 Text(widget.amount,
                     style: TextStyle(
@@ -1165,8 +1164,8 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                         height: 1.0,
                         fontWeight: FontWeight.bold,
                         color: dc(0xFF111111),
-                        fontFamily: 'WeChatSans',
-                        fontFamilyFallback: const ['SourceHanSans'])),
+                        fontFamily: null,
+                        fontFamilyFallback: null)),
               ],
             ),
           ),
@@ -1185,7 +1184,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                     style: TextStyle(
                         fontSize: 15,
                         color: dc(0xFF888888),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const Spacer(),
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
@@ -1196,7 +1195,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                           style: TextStyle(
                               fontSize: 15,
                               color: dc(0xFF888888),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       const SizedBox(width: 3),
                       Icon(Icons.expand_more,
                           size: 18, color: dc(0xFF888888)),
@@ -1220,7 +1219,7 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
               child: Row(
                 children: [
                   const SizedBox(width: 12),
-                  Image.asset(RImg.wxPayBalanceCoin,
+                  SecureImage.asset(RImg.wxPayBalanceCoin,
                       width: 20, height: 20, fit: BoxFit.contain),
                   const SizedBox(width: 8),
                   Text('零钱',
@@ -1229,11 +1228,11 @@ class _TransMoneyPaySheetState extends State<_TransMoneyPaySheet> {
                           height: 1.15,
                           fontWeight: FontWeight.w500,
                           color: dc(0xFF111111),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const Spacer(),
                   Padding(
                     padding: const EdgeInsets.only(right: 16),
-                    child: Image.asset(RImg.wxPayCheck,
+                    child: SecureImage.asset(RImg.wxPayCheck,
                         width: 20, height: 20, fit: BoxFit.contain),
                   ),
                 ],

@@ -7,6 +7,7 @@ import '../../res/dark_colors.dart';
 import '../../res/fonts.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 腾讯位置服务 key（与 wx_location_search_page 同一个，需开通 WebServiceAPI）
 const String _kTencentMapKey = '3FRBZ-IIVOZ-H3HXC-75VR7-XOXRO-WTBPG';
@@ -80,7 +81,7 @@ class WxMessageItem extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 11,
                                   color: dc(0xFF878889),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                       _bubble(context),
                     ],
@@ -105,7 +106,7 @@ class WxMessageItem extends StatelessWidget {
   /// 发送失败红色感叹号（原 IS_FAILED=1 时展示，icon_send_fail 20×20）
   Widget _failIcon() => Padding(
         padding: const EdgeInsets.only(top: 10, left: 4, right: 4),
-        child: Image.asset(RImg.iconSendFail, width: 20, height: 20),
+        child: SecureImage.asset(RImg.iconSendFail, width: 20, height: 20),
       );
 
   /// 是否带指向头像的小三角（仅文字气泡；图片消息无气泡尾巴，
@@ -152,7 +153,7 @@ class WxMessageItem extends StatelessWidget {
               fontSize: 15,
               height: 1.5,
               color: dc(0xFF111111),
-              fontFamily: 'SourceHanSans',
+              fontFamily: null,
             ),
           ),
         );
@@ -255,7 +256,7 @@ class _MessageContent extends StatelessWidget {
       width: w,
       height: w,
       child: src.startsWith('assets/')
-          ? Image.asset(src, fit: BoxFit.cover)
+          ? SecureImage.asset(src, fit: BoxFit.cover)
           : Image.file(File(src), fit: BoxFit.cover),
     );
   }
@@ -273,7 +274,7 @@ class _MessageContent extends StatelessWidget {
     final subText =
         expired ? '已过期' : (opened ? (isSelf ? '已被领完' : '已领取') : null);
 
-    final Widget iconImg = Image.asset(RImg.wxC2cHongbao,
+    final Widget iconImg = SecureImage.asset(RImg.wxC2cHongbao,
         width: 32.3, height: 32.3, fit: BoxFit.contain);
     return Container(
       width: 218,
@@ -313,7 +314,7 @@ class _MessageContent extends StatelessWidget {
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                       color: Colors.white,
-                      fontFamily: F.han.first,
+                      fontFamily: null,
                     ),
                   ),
                   if (subText != null) ...[
@@ -322,7 +323,7 @@ class _MessageContent extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 13,
                             color: const Color(0xE6FFFFFF),
-                            fontFamily: F.wx.first)),
+                            fontFamily: null)),
                   ],
                 ],
               ),
@@ -336,7 +337,7 @@ class _MessageContent extends StatelessWidget {
                     fontSize: 11,
                     height: 1.0,
                     color: const Color(0xE6FFFFFF),
-                    fontFamily: F.wx.first)),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -391,7 +392,7 @@ class _MessageContent extends StatelessWidget {
           Positioned(
             left: 10.7,
             top: 12.7,
-            child: Image.asset(icon, width: 32, height: 32, fit: BoxFit.contain),
+            child: SecureImage.asset(icon, width: 32, height: 32, fit: BoxFit.contain),
           ),
           Positioned(
             left: 54,
@@ -409,7 +410,7 @@ class _MessageContent extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 15,
                           color: white,
-                          fontFamily: F.wx.first)),
+                          fontFamily: null)),
                   const SizedBox(height: 2),
                   Text(subText,
                       maxLines: 1,
@@ -417,7 +418,7 @@ class _MessageContent extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 12.5,
                           color: white,
-                          fontFamily: F.wx.first)),
+                          fontFamily: null)),
                 ],
               ),
             ),
@@ -430,7 +431,7 @@ class _MessageContent extends StatelessWidget {
                     fontSize: 11,
                     height: 1.0,
                     color: const Color(0xE6FFFFFF),
-                    fontFamily: F.wx.first)),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -497,19 +498,19 @@ class _MessageContent extends StatelessWidget {
                             fontSize: 15,
                             height: 1.25,
                             color: dc(0xFF000000),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   const SizedBox(height: 3),
                   Text(msg.fileSize ?? '',
                       style: TextStyle(
                           fontSize: 13,
                           color: dc(0xFFA4A4A4),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ],
               ),
             ),
             const SizedBox(width: 10),
-            Image.asset(_fileIcon(ext), width: 35, height: 43),
+            SecureImage.asset(_fileIcon(ext), width: 35, height: 43),
           ],
         ),
       ),
@@ -570,7 +571,7 @@ class _MessageContent extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 15,
                         color: dc(0xFF1A1A1A),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(height: 2),
                 Text(msg.locationAddr ?? '',
                     maxLines: 1,
@@ -578,7 +579,7 @@ class _MessageContent extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 12,
                         color: dc(0xFF737373),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ],
             ),
           ),
@@ -631,7 +632,7 @@ class _MessageContent extends StatelessWidget {
       width: 220,
       height: 90,
       fit: BoxFit.fill,
-      errorBuilder: (_, __, ___) => Image.asset(
+      errorBuilder: (_, __, ___) => SecureImage.asset(
           da(RImg.iconWechatDetailSourceLocationBg),
           width: 220,
           height: 90,
@@ -666,21 +667,21 @@ class _MessageContent extends StatelessWidget {
         children: [
           if (!isSelf) ...[
             const SizedBox(width: 10),
-            Image.asset(icon, width: 16, height: 16),
+            SecureImage.asset(icon, width: 16, height: 16),
             const SizedBox(width: 5),
             Text('${msg.voiceSeconds}″',
                 style: TextStyle(
                     fontSize: 12,
                     color: dc(0xFF090909),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ] else ...[
             Text('${msg.voiceSeconds}″',
                 style: TextStyle(
                     fontSize: 13,
                     color: dc(0xFF090909),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(width: 3),
-            Image.asset(icon, width: 16, height: 16),
+            SecureImage.asset(icon, width: 16, height: 16),
             const SizedBox(width: 10),
           ],
         ],
@@ -711,7 +712,7 @@ class _MessageContent extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 11,
                       color: dc(0xFFA8A7A9),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ];
 
@@ -778,17 +779,17 @@ class _MessageContent extends StatelessWidget {
         children: [
           if (!isSelf) ...[
             const SizedBox(width: 10),
-            Image.asset(icon, width: 20, height: 20),
+            SecureImage.asset(icon, width: 20, height: 20),
             const SizedBox(width: 5),
           ],
           Text(text,
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFF090909),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           if (isSelf) ...[
             const SizedBox(width: 5),
-            Image.asset(icon, width: 20, height: 20),
+            SecureImage.asset(icon, width: 20, height: 20),
             const SizedBox(width: 10),
           ],
         ],
@@ -830,7 +831,7 @@ class _MessageContent extends StatelessWidget {
               width: 100, height: 140, fit: BoxFit.cover),
           Positioned.fill(
             child: Center(
-              child: Image.asset(RImg.iconVideoCenter,
+              child: SecureImage.asset(RImg.iconVideoCenter,
                   width: 41, height: 41, fit: BoxFit.contain),
             ),
           ),
@@ -841,7 +842,7 @@ class _MessageContent extends StatelessWidget {
                 style: const TextStyle(
                     fontSize: 10,
                     color: Colors.white,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -881,7 +882,7 @@ class _MessageContent extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 17,
                             color: dc(0xFF191919),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ],
               ),
@@ -902,7 +903,7 @@ class _MessageContent extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 9,
                         color: dc(0xFF808080),
-                        fontFamily: F.wx.first)),
+                        fontFamily: null)),
               ),
             ),
           ),
@@ -940,7 +941,7 @@ class _MessageContent extends StatelessWidget {
                   fontSize: 15,
                   height: 1.3,
                   color: dc(0xFF000000),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(height: 2),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -952,7 +953,7 @@ class _MessageContent extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 13,
                         color: dc(0xFF747474),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               if (msg.linkImage != null) ...[
                 const SizedBox(width: 7),
@@ -987,7 +988,7 @@ class _MessageContent extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 9,
                           color: dc(0xFF747474),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
               ],
             ),
             const SizedBox(height: 6),
@@ -1029,16 +1030,16 @@ class _MessageContent extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 11,
                         color: dc(0xFF747474),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(width: 5),
-                Image.asset(RImg.iconWechatChatDetailPayTipBg,
+                SecureImage.asset(RImg.iconWechatChatDetailPayTipBg,
                     width: 10, height: 11, fit: BoxFit.contain),
                 const SizedBox(width: 18),
                 const Text('交易保障',
                     style: TextStyle(
                         fontSize: 10,
                         color: Color(0xFF26C270),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ],
             ),
           ),
@@ -1050,7 +1051,7 @@ class _MessageContent extends StatelessWidget {
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFF000000),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           // 大图
           if (msg.linkImage != null) ...[
             const SizedBox(height: 8),
@@ -1071,14 +1072,14 @@ class _MessageContent extends StatelessWidget {
           // 底部：mini app 图标 + 「小程序」
           Row(
             children: [
-              Image.asset(RImg.iconWechatChatDetailMiniAppBg,
+              SecureImage.asset(RImg.iconWechatChatDetailMiniAppBg,
                   width: 11, height: 11, fit: BoxFit.contain),
               const SizedBox(width: 1),
               Text('小程序',
                   style: TextStyle(
                       fontSize: 9,
                       color: dc(0xFF747474),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ],
           ),
           const SizedBox(height: 3),
@@ -1126,7 +1127,7 @@ class _AdaptiveChatImageState extends State<_AdaptiveChatImage> {
   void _resolveStream() {
     if (widget.src.isEmpty) return;
     final ImageProvider provider =
-        _isAsset ? AssetImage(widget.src) : FileImage(File(widget.src));
+        _isAsset ? SecureAssetImage(widget.src) : FileImage(File(widget.src));
     final stream = provider.resolve(createLocalImageConfiguration(context));
     if (_stream == stream) return;
     if (_stream != null && _listener != null) {
@@ -1188,7 +1189,7 @@ class _AdaptiveChatImageState extends State<_AdaptiveChatImage> {
       ),
       clipBehavior: Clip.antiAlias,
       child: _isAsset
-          ? Image.asset(widget.src, fit: BoxFit.cover)
+          ? SecureImage.asset(widget.src, fit: BoxFit.cover)
           : Image.file(File(widget.src), fit: BoxFit.cover),
     );
   }

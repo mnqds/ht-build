@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../widgets/common/ui.dart';
 import 'zfb_fund_sub_pages.dart';
+import '../../res/secure_assets.dart';
 
 /// 理财页「黄金」入口（对照原版 1080×2344 实跑截图）
 /// 底部三 tab：黄金 / 银行黄金 / 黄金基金，均支持点击修改数据。
@@ -157,7 +158,7 @@ class _ZfbGoldPageState extends State<ZfbGoldPage> {
                     onTap: () => showAppToast(context, '模拟页面'),
                     child: Padding(
                       padding: const EdgeInsets.all(7),
-                      child: Image.asset('${_img}home-more.png',
+                      child: SecureImage.asset('${_img}home-more.png',
                           width: 22, height: 22),
                     ),
                   ),
@@ -276,7 +277,7 @@ class _ZfbGoldPageState extends State<ZfbGoldPage> {
                 onTap: () => showAppToast(context, '资金安全'),
                 child: Row(
                   children: [
-                    Image.asset('${_img}home-shield.png',
+                    SecureImage.asset('${_img}home-shield.png',
                         width: 14, height: 14),
                     const SizedBox(width: 2),
                     const Text('资金安全',
@@ -699,7 +700,7 @@ class _ZfbGoldPageState extends State<ZfbGoldPage> {
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          Image.asset('${_img}gold-bank-${i == 0 ? 'xingchen' : 'yunfan'}.png',
+          SecureImage.asset('${_img}gold-bank-${i == 0 ? 'xingchen' : 'yunfan'}.png',
               width: 24, height: 24),
           const SizedBox(width: 8),
           Expanded(
@@ -1083,7 +1084,7 @@ class _ZfbGoldPageState extends State<ZfbGoldPage> {
         onTap: () => showAppToast(context, '模拟页面'),
         child: Column(
           children: [
-            Image.asset('${_img}$icon', width: 24, height: 24),
+            SecureImage.asset('${_img}$icon', width: 24, height: 24),
             const SizedBox(height: 6),
             Text(label,
                 style: const TextStyle(
@@ -1104,7 +1105,7 @@ class _ZfbGoldPageState extends State<ZfbGoldPage> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset('${_img}${on ? iconOn : icon}',
+              SecureImage.asset('${_img}${on ? iconOn : icon}',
                   width: 22, height: 22, fit: BoxFit.contain),
               const SizedBox(height: 3),
               Text(label,

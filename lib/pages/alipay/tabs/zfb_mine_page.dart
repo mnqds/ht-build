@@ -17,6 +17,7 @@ import '../zfb_zhima_credit_page.dart';
 import 'zfb_black_licai_page.dart' show showZfbBlackLevelMenu;
 import 'zfb_black_mine_page.dart' show showZfbUserInfoDialog;
 import 'zfb_mine_sections.dart';
+import '../../../res/secure_assets.dart';
 
 /// 支付宝正常版"我的"页（zfb_fm_zfb_main_4.xml + ZfbMain4Fragment）
 /// isUINew(no1.d.e0) 默认 false 且无切换入口，仅实现默认蓝色分支
@@ -153,9 +154,9 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
                             style: TextStyle(
                                 fontSize: 15,
                                 color: Color(0xFFABD7FF),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                         const SizedBox(width: 3),
-                        Image.asset(RImg.icZhiRightMineBg,
+                        SecureImage.asset(RImg.icZhiRightMineBg,
                             width: 7,
                             height: 12,
                             color: const Color(0xFFABD7FF),
@@ -188,7 +189,7 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
                               style: const TextStyle(
                                   fontSize: 11,
                                   color: Colors.white,
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -196,7 +197,7 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
                       SizedBox(
                         width: 23,
                         height: 50,
-                        child: Image.asset(RImg.iconAlipayMineServiceBg,
+                        child: SecureImage.asset(RImg.iconAlipayMineServiceBg,
                             fit: BoxFit.contain),
                       ),
                       const SizedBox(width: 9),
@@ -211,7 +212,7 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
                           child: SizedBox(
                             width: 23,
                             height: 23,
-                            child: Image.asset(RImg.iconSettingAli,
+                            child: SecureImage.asset(RImg.iconSettingAli,
                                 fit: BoxFit.contain),
                           ),
                         ),
@@ -246,7 +247,7 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(6),
                 child: store.blackMineHead.isEmpty
-                    ? Image.asset(RImg.iconWechatDefaultHeadImage,
+                    ? SecureImage.asset(RImg.iconWechatDefaultHeadImage,
                         width: 55, height: 55, fit: BoxFit.cover)
                     : avatarImage(store.blackMineHead,
                         width: 55, height: 55),
@@ -261,7 +262,7 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             // 手机号胶囊 marginTop4 marginStart8 + 证件胶囊 marginStart3
             Positioned(
@@ -281,7 +282,7 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
                         style: const TextStyle(
                             fontSize: 12,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   const SizedBox(width: 3),
                   Container(
@@ -294,16 +295,16 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Image.asset(RImg.iconAlipayMineDocumentHolderBg1,
+                        SecureImage.asset(RImg.iconAlipayMineDocumentHolderBg1,
                             width: 11, height: 11, fit: BoxFit.contain),
                         const SizedBox(width: 2),
                         const Text('证件',
                             style: TextStyle(
                                 fontSize: 12,
                                 color: Colors.white,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                         const SizedBox(width: 3),
-                        Image.asset(RImg.iconAlipayMineBackWhite,
+                        SecureImage.asset(RImg.iconAlipayMineBackWhite,
                             width: 7, height: 12, fit: BoxFit.contain),
                       ],
                     ),
@@ -315,7 +316,7 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
             Positioned(
               right: 24,
               top: 27,
-              child: Image.asset(RImg.iconAlipayMineBackWhite,
+              child: SecureImage.asset(RImg.iconAlipayMineBackWhite,
                   width: 6.76, height: 12.4, fit: BoxFit.contain),
             ),
           ],
@@ -408,16 +409,16 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
               child: Row(
                 children: [
                   const SizedBox(width: 10),
-                  Image.asset(RImg.iconAlipayMine0,
+                  SecureImage.asset(RImg.iconAlipayMine0,
                       width: 25, height: 25, fit: BoxFit.contain),
                   const SizedBox(width: 10),
                   const Text('支付宝会员',
                       style: TextStyle(
                           fontSize: 17,
                           color: Color(0xFF3E3E3E),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(width: 10),
-                  Image.asset(_gradeImg,
+                  SecureImage.asset(_gradeImg,
                       width: 53, height: 15, fit: BoxFit.fill),
                   const SizedBox(width: 10),
                   Expanded(
@@ -428,10 +429,10 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
                         style: const TextStyle(
                             fontSize: 15,
                             color: Color(0xFFACACAC),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   const SizedBox(width: 5),
-                  Image.asset(RImg.iconAlipayMineBackBlack,
+                  SecureImage.asset(RImg.iconAlipayMineBackBlack,
                       width: 7, height: 12, fit: BoxFit.contain),
                   const SizedBox(width: 10),
                 ],
@@ -452,7 +453,7 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
                     const SizedBox(width: 10),
                     Padding(
                       padding: const EdgeInsets.all(1),
-                      child: Image.asset(RImg.meMerchant,
+                      child: SecureImage.asset(RImg.meMerchant,
                           width: 23, height: 23, fit: BoxFit.contain),
                     ),
                     const SizedBox(width: 10),
@@ -460,10 +461,10 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
                         style: TextStyle(
                             fontSize: 17,
                             color: Color(0xFF3E3E3E),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                     const Spacer(),
                     const SizedBox(width: 5),
-                    Image.asset(RImg.iconAlipayMineBackBlack,
+                    SecureImage.asset(RImg.iconAlipayMineBackBlack,
                         width: 7, height: 12, fit: BoxFit.contain),
                     const SizedBox(width: 10),
                   ],
@@ -482,13 +483,13 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
                             style: TextStyle(
                                 fontSize: 12,
                                 color: Color(0xFFACACAC),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                         SizedBox(height: 3),
                         Text('0.00',
                             style: TextStyle(
                                 fontSize: 16,
                                 color: Color(0xFF3E3E3E),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ],
                     ),
                   ),
@@ -502,13 +503,13 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
                             style: TextStyle(
                                 fontSize: 12,
                                 color: Color(0xFFACACAC),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                         SizedBox(height: 3),
                         Text('0',
                             style: TextStyle(
                                 fontSize: 16,
                                 color: Color(0xFF3E3E3E),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ],
                     ),
                   ),
@@ -651,7 +652,7 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 34),
-          child: Image.asset(RImg.iconAliMineBottom,
+          child: SecureImage.asset(RImg.iconAliMineBottom,
               width: 89, height: 13, fit: BoxFit.contain),
         ),
       ],
@@ -736,22 +737,22 @@ class _ZfbMinePageState extends State<ZfbMinePage> {
       child: Row(
         children: [
           const SizedBox(width: 10),
-          Image.asset(icon, width: 25, height: 25, fit: BoxFit.contain),
+          SecureImage.asset(icon, width: 25, height: 25, fit: BoxFit.contain),
           const SizedBox(width: 10),
           Text(title,
               style: const TextStyle(
                   fontSize: 17,
                   color: Color(0xFF3E3E3E),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const Spacer(),
           if (hint != null)
             Text(hint,
                 style: TextStyle(
                     fontSize: 15,
                     color: hintColor ?? const Color(0xFFACACAC),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           const SizedBox(width: 5),
-          Image.asset(RImg.iconAlipayMineBackBlack,
+          SecureImage.asset(RImg.iconAlipayMineBackBlack,
               width: 7, height: 12, fit: BoxFit.contain),
           const SizedBox(width: 10),
         ],

@@ -5,6 +5,7 @@ import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart' show showWxTimeSelect;
+import '../../res/secure_assets.dart';
 
 /// 微信转账详情（按原版星图 APK 实测重排）
 /// - 自己发出待收款：蓝色时钟 wait + 「待{对方}收款」+ 提示行 + 转账时间
@@ -150,7 +151,7 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
                             height: 35,
                             margin: const EdgeInsets.only(left: 5),
                             padding: const EdgeInsets.all(10),
-                            child: Image.asset(RImg.wxNavBack,
+                            child: SecureImage.asset(RImg.wxNavBack,
                                 fit: BoxFit.contain),
                           ),
                         ),
@@ -164,7 +165,7 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
                             width: 50,
                             height: 50,
                             padding: const EdgeInsets.all(15),
-                            child: Image.asset(RImg.wxNavMore,
+                            child: SecureImage.asset(RImg.wxNavMore,
                                 fit: BoxFit.contain),
                           ),
                         ),
@@ -176,7 +177,7 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
             ),
             // 状态图标：原版顶部 94.3dp → 50 顶栏后 20.3dp
             const SizedBox(height: 20.3),
-            Image.asset(statusIcon, width: 46.7, height: 46.7),
+            SecureImage.asset(statusIcon, width: 46.7, height: 46.7),
             const SizedBox(height: 35),
             // 标题 17sp w600 #1F1F1F
             Padding(
@@ -190,7 +191,7 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
                       height: 1.2,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFF1F1F1F),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             const SizedBox(height: 24),
             // 金额：¥ 26sp + 数字 40sp，粗体（原版金额字形高约 27.7dp）
@@ -205,8 +206,8 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
                         height: 1.0,
                         fontWeight: FontWeight.bold,
                         color: dc(0xFF181818),
-                        fontFamily: 'WeChatSans',
-                        fontFamilyFallback: const ['SourceHanSans'])),
+                        fontFamily: null,
+                        fontFamilyFallback: null)),
                 const SizedBox(width: 2),
                 Text(widget.amount,
                     style: TextStyle(
@@ -214,8 +215,8 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
                         height: 1.0,
                         fontWeight: FontWeight.bold,
                         color: dc(0xFF181818),
-                        fontFamily: 'WeChatSans',
-                        fontFamilyFallback: const ['SourceHanSans'])),
+                        fontFamily: null,
+                        fontFamilyFallback: null)),
               ],
             ),
             const SizedBox(height: 27),
@@ -229,7 +230,7 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
                       style: TextStyle(
                           fontSize: pending ? 15 : 14,
                           color: dc(0xFF878787),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   if (hintLink != null)
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
@@ -245,7 +246,7 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
                                 fontSize: pending ? 15 : 14,
                                 fontWeight: FontWeight.w500,
                                 color: dc(0xFF576B95),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                 ],
@@ -271,7 +272,7 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
                       style: TextStyle(
                           fontSize: 15,
                           color: Colors.white,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             ],
@@ -299,7 +300,7 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
                                   color: pending && widget.selfSent
                                       ? dc(0xFF575757)
                                       : dc(0xFF878787),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           const Spacer(),
                           GestureDetector(
                             behavior: HitTestBehavior.opaque,
@@ -314,7 +315,7 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
                                     color: pending && widget.selfSent
                                         ? dc(0xFF575757)
                                         : dc(0xFF242424),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ],
                       ),
@@ -333,7 +334,7 @@ class _WxTransferDetailPageState extends State<WxTransferDetailPage> {
                     style: TextStyle(
                         fontSize: 14,
                         color: dc(0xFF576B95),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ],

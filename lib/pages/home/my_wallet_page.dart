@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 我的钱包页，对应 home_act_my_wallet.xml。
 class MyWalletPage extends StatelessWidget {
@@ -18,7 +19,7 @@ class MyWalletPage extends StatelessWidget {
               top: 0,
               left: 0,
               right: 0,
-              child: Image.asset(RImg.iconMineWalletTop,
+              child: SecureImage.asset(RImg.iconMineWalletTop,
                   width: double.infinity, height: 180, fit: BoxFit.fill),
             ),
             Column(
@@ -62,11 +63,11 @@ class MyWalletPage extends StatelessWidget {
                     fontSize: 43,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           const Text('钱包金额(元)',
               style: TextStyle(
-                  fontSize: 11, color: Color(0xFF8E8E8E), fontFamily: 'SourceHanSans')),
+                  fontSize: 11, color: Color(0xFF8E8E8E), fontFamily: null)),
           Container(
             width: 90,
             height: 32,
@@ -80,7 +81,7 @@ class MyWalletPage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 17,
                     color: Color(0xFF000511),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Padding(
             padding: const EdgeInsets.only(top: 10),
@@ -93,12 +94,12 @@ class MyWalletPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 19,
                               color: Color(0xFF000511),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       Text('累计收益(元)',
                           style: TextStyle(
                               fontSize: 10,
                               color: Color(0xFF8E8E8E),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                 ),
@@ -110,14 +111,14 @@ class MyWalletPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 19,
                               color: Color(0xFF000511),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       Padding(
                         padding: EdgeInsets.only(top: 2),
                         child: Text('冻结金额(元)',
                             style: TextStyle(
                                 fontSize: 10,
                                 color: Color(0xFF8E8E8E),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ],
                   ),
@@ -144,7 +145,7 @@ class MyWalletPage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             child: Row(
               children: [
-                Image.asset(RImg.iconRectangleMine,
+                SecureImage.asset(RImg.iconRectangleMine,
                     width: 2, height: 20, fit: BoxFit.fill),
                 const Padding(
                   padding: EdgeInsets.only(left: 5),
@@ -152,7 +153,7 @@ class MyWalletPage extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 15,
                           color: Color(0xFF000511),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ],
             ),

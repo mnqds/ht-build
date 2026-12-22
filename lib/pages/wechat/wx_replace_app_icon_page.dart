@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「修改应用图标」页（对应 wei_act_replace_app_icon.xml）
 class WxReplaceAppIconPage extends StatelessWidget {
@@ -48,7 +49,7 @@ class WxReplaceAppIconPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 15,
                               color: Color(0xFFFD2A4B),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ],
                 ),
@@ -64,7 +65,7 @@ class WxReplaceAppIconPage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(icon, width: 133, height: 109, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 133, height: 109, fit: BoxFit.contain),
         Padding(
           padding: const EdgeInsets.only(top: 12),
           child: Text(label,
@@ -72,7 +73,7 @@ class WxReplaceAppIconPage extends StatelessWidget {
               style: TextStyle(
                   fontSize: 13,
                   color: dc(0xFF000000),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
       ],
     );
@@ -92,7 +93,7 @@ class WxReplaceAppIconPage extends StatelessWidget {
           style: const TextStyle(
               fontSize: 17,
               color: Colors.white,
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 
@@ -110,7 +111,7 @@ class WxReplaceAppIconPage extends StatelessWidget {
           style: TextStyle(
               fontSize: 17,
               color: dc(0xFF262626),
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 }

@@ -17,6 +17,7 @@ import 'wx_friend_state_page.dart';
 import 'wx_friend_data_page.dart';
 import 'wx_moments_list_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 好友主页（对标原 APK 通讯录好友详情页 AddressBookDetailActivity：
 /// 头像/名字/性别/微信号/地区 + 好友状态条 + 朋友资料 + 朋友圈 + 发消息/音视频通话
@@ -98,7 +99,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                       style: TextStyle(
                           fontSize: 18,
                           color: Color(0xFF0076FF),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             ),
@@ -120,7 +121,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
             style: const TextStyle(
                 fontSize: 18,
                 color: Color(0xFF0076FF),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ),
     );
   }
@@ -194,7 +195,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
               Positioned.fill(
                 child: c.stateBackground.isNotEmpty
                     ? Image.file(File(c.stateBackground), fit: BoxFit.cover)
-                    : Image.asset(_bgAsset, fit: BoxFit.cover),
+                    : SecureImage.asset(_bgAsset, fit: BoxFit.cover),
               ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -244,7 +245,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                             height: 1.2,
                                             fontWeight: FontWeight.w500,
                                             color: dc(0xFF191919),
-                                            fontFamily: 'SourceHanSans'),
+                                            fontFamily: null),
                                       ),
                                     ),
                                     const SizedBox(width: 6),
@@ -252,7 +253,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                     Padding(
                                       padding:
                                           const EdgeInsets.only(top: 6),
-                                      child: Image.asset(
+                                      child: SecureImage.asset(
                                         c.sex == 1
                                             ? RImg.iconWoman
                                             : RImg.iconMan,
@@ -272,21 +273,21 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                         height: 1.33,
                                         fontWeight: FontWeight.w500,
                                         color: dc(0xFF666666),
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                                 Text('微信号：${c.wxId ?? ''}',
                                     style: TextStyle(
                                         fontSize: 15,
                                         height: 1.33,
                                         fontWeight: FontWeight.w500,
                                         color: dc(0xFF666666),
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                                 Text('地区：${c.region ?? ''}',
                                     style: TextStyle(
                                         fontSize: 15,
                                         height: 1.33,
                                         fontWeight: FontWeight.w500,
                                         color: dc(0xFF666666),
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                               ],
                             ),
                           ),
@@ -329,9 +330,9 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                       fontSize: 17,
                                       fontWeight: FontWeight.w500,
                                       color: belowTitle,
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                             ),
-                            Image.asset(RImg.iconArrawRight,
+                            SecureImage.asset(RImg.iconArrawRight,
                                 width: 6, height: 12, fit: BoxFit.contain),
                           ],
                         ),
@@ -344,7 +345,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                   fontSize: 16,
                                   height: 1.25,
                                   color: dc(0xFF7F7F7F),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           const SizedBox(width: 54),
                           Expanded(
                             child: Text(c.phone ?? '',
@@ -353,7 +354,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                     height: 1.25,
                                     fontWeight: FontWeight.w500,
                                     color: dc(0xFF576B95),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ],
                       ),
@@ -365,13 +366,13 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                 style: TextStyle(
                                     fontSize: 17,
                                     color: dc(0xFF737373),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                             const SizedBox(width: 50),
                             Text(c.tag!,
                                 style: TextStyle(
                                     fontSize: 16,
                                     color: belowTitle,
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ],
                         ),
                       ],
@@ -403,7 +404,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                         fontSize: 17,
                                         fontWeight: FontWeight.w500,
                                         color: belowTitle,
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                                 const SizedBox(width: 12),
                                 ListenableBuilder(
                                   listenable: WxMomentsStore.instance,
@@ -437,7 +438,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                                   left: i == 0 ? 0 : 7),
                                               child: thumbs[i]
                                                       .startsWith('assets/')
-                                                  ? Image.asset(thumbs[i],
+                                                  ? SecureImage.asset(thumbs[i],
                                                       width: 43,
                                                       height: 43,
                                                       fit: BoxFit.cover)
@@ -452,7 +453,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                   },
                                 ),
                                 const Spacer(),
-                                Image.asset(RImg.iconArrawRight,
+                                SecureImage.asset(RImg.iconArrawRight,
                                     width: 6, height: 12, fit: BoxFit.contain),
                               ],
                             ),
@@ -476,7 +477,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                           fontSize: 17,
                                           fontWeight: FontWeight.w500,
                                           color: belowTitle,
-                                          fontFamily: 'SourceHanSans')),
+                                          fontFamily: null)),
                                 ),
                                 Expanded(
                                   child: Text(
@@ -487,9 +488,9 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                           fontSize: 17,
                                           fontWeight: FontWeight.w500,
                                           color: belowTitle,
-                                          fontFamily: 'SourceHanSans')),
+                                          fontFamily: null)),
                                 ),
-                                Image.asset(RImg.iconArrawRight,
+                                SecureImage.asset(RImg.iconArrawRight,
                                     width: 6, height: 12, fit: BoxFit.contain),
                               ],
                             ),
@@ -519,7 +520,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Image.asset(RImg.iconSendMessage,
+                              SecureImage.asset(RImg.iconSendMessage,
                                   width: 18, height: 18, fit: BoxFit.contain),
                               const SizedBox(width: 8),
                               Text('发消息',
@@ -527,7 +528,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                       fontSize: 17,
                                       fontWeight: FontWeight.w500,
                                       color: dc(0xFF576B95),
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                             ],
                           ),
                         ),
@@ -542,7 +543,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Image.asset(RImg.icWechatProfileAudioVideo,
+                              SecureImage.asset(RImg.icWechatProfileAudioVideo,
                                   width: 18, height: 17, fit: BoxFit.contain),
                               const SizedBox(width: 8),
                               Text('音视频通话',
@@ -550,7 +551,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                                       fontSize: 17,
                                       fontWeight: FontWeight.w500,
                                       color: dc(0xFF576B95),
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                             ],
                           ),
                         ),
@@ -583,7 +584,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                 style: const TextStyle(
                     fontSize: 15,
                     color: Colors.white,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           if (c.stateAddress.isNotEmpty)
             Padding(
@@ -592,16 +593,16 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                   style: const TextStyle(
                       fontSize: 12,
                       color: Color(0x99FFFFFF),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           Padding(
             padding: const EdgeInsets.only(top: 15, left: 2),
             child: Row(
               children: [
-                Image.asset(kStateWhiteEmojiAssets[c.statePic.clamp(0, 30)],
+                SecureImage.asset(kStateWhiteEmojiAssets[c.statePic.clamp(0, 30)],
                     width: 22, height: 22, fit: BoxFit.contain),
                 const Spacer(),
-                Image.asset(RImg.iconStateLoveWhite,
+                SecureImage.asset(RImg.iconStateLoveWhite,
                     width: 17, height: 15, fit: BoxFit.contain),
               ],
             ),
@@ -631,7 +632,7 @@ class _WxFriendProfilePageState extends State<WxFriendProfilePage> {
                   height: 44,
                   padding: const EdgeInsets.only(left: 17),
                   alignment: Alignment.centerLeft,
-                  child: Image.asset(da(RImg.icBack),
+                  child: SecureImage.asset(da(RImg.icBack),
                       width: 10, height: 16, fit: BoxFit.contain),
                 ),
               ),

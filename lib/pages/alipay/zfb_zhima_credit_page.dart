@@ -5,6 +5,7 @@ import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 芝麻信用（新版整图模式：zfb_act_zhima_credit.xml）
 /// 根 bg #f0f2f5，NestedScrollView[zhima_top(iv_top fitXY) + iv_middle fitXY]
@@ -35,7 +36,7 @@ class _ZfbZhimaCreditPageState extends State<ZfbZhimaCreditPage> {
                         child: Column(
                           children: [
                             _topImage(context),
-                            Image.asset(
+                            SecureImage.asset(
                               RImg.zfbZhimaDetailMiddle,
                               width: double.infinity,
                               fit: BoxFit.fitWidth,
@@ -44,7 +45,7 @@ class _ZfbZhimaCreditPageState extends State<ZfbZhimaCreditPage> {
                         ),
                       ),
                     ),
-                    Image.asset(
+                    SecureImage.asset(
                       RImg.zfbZhimaDetailBottom,
                       width: double.infinity,
                       fit: BoxFit.fitWidth,
@@ -85,7 +86,7 @@ class _ZfbZhimaCreditPageState extends State<ZfbZhimaCreditPage> {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Image.asset(
+              SecureImage.asset(
                 RImg.zfbZhimaDetailTop,
                 width: w,
                 height: topH,
@@ -118,7 +119,7 @@ class _ZfbZhimaCreditPageState extends State<ZfbZhimaCreditPage> {
                       fontSize: w * 0.12,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
-                      fontFamily: 'WeChatSans',
+                      fontFamily: null,
                       height: 1.0,
                     ),
                   ),
@@ -145,7 +146,7 @@ class _ZfbZhimaCreditPageState extends State<ZfbZhimaCreditPage> {
                       fontSize: w * 0.065,
                       fontWeight: FontWeight.bold,
                       color: const Color(0xFF333333),
-                      fontFamily: 'WeChatSans',
+                      fontFamily: null,
                       height: 1.0,
                     ),
                   ),
@@ -172,7 +173,7 @@ class _ZfbZhimaCreditPageState extends State<ZfbZhimaCreditPage> {
                       fontSize: w * 0.065,
                       fontWeight: FontWeight.bold,
                       color: const Color(0xFF333333),
-                      fontFamily: 'WeChatSans',
+                      fontFamily: null,
                       height: 1.0,
                     ),
                   ),
@@ -199,7 +200,7 @@ class _ZfbZhimaCreditPageState extends State<ZfbZhimaCreditPage> {
                       fontSize: w * 0.065,
                       fontWeight: FontWeight.bold,
                       color: const Color(0xFF333333),
-                      fontFamily: 'WeChatSans',
+                      fontFamily: null,
                       height: 1.0,
                     ),
                   ),

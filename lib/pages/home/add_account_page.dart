@@ -33,7 +33,7 @@ class AddAccountPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 17,
                       color: Color(0xFF000511),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ],
         ),
@@ -53,7 +53,7 @@ class AddAccountPage extends StatelessWidget {
                 style: const TextStyle(
                     fontSize: 13,
                     color: Color(0xFF000511),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Expanded(
             child: Align(
@@ -64,7 +64,7 @@ class AddAccountPage extends StatelessWidget {
                     style: const TextStyle(
                         fontSize: 13,
                         color: Color(0xFFC1C1C1),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),

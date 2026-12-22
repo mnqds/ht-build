@@ -9,6 +9,7 @@ import '../../data/wx_profile_store.dart';
 import '../../models/chat.dart';
 import '../../widgets/common/ui.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 群红包/群转账创建结果（对标 WechatMainTransCreateActivity 发送字段）
 class WxGroupTransResult {
@@ -121,7 +122,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                         style: const TextStyle(
                             fontSize: 17,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans'),
+                            fontFamily: null),
                       ),
                     ),
                     if (selected)
@@ -174,7 +175,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                 onTap: () => Navigator.maybePop(context),
                 child: Padding(
                   padding: const EdgeInsets.all(13),
-                  child: Image.asset(RImg.iconBackMomentsBlack,
+                  child: SecureImage.asset(RImg.iconBackMomentsBlack,
                       width: 20, height: 20, fit: BoxFit.contain),
                 ),
               ),
@@ -185,7 +186,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             Align(
               alignment: Alignment.centerRight,
@@ -199,7 +200,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                       style: TextStyle(
                           fontSize: 17,
                           color: dc(0xFF000000),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             ),
@@ -220,7 +221,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
         children: [
           Text(tip,
               style: TextStyle(
-                  fontSize: 12, color: dc(0xFF000000), fontFamily: 'SourceHanSans')),
+                  fontSize: 12, color: dc(0xFF000000), fontFamily: null)),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -228,7 +229,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                   style: TextStyle(
                       fontSize: 21,
                       color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const SizedBox(width: 4),
               Expanded(
                 child: TextField(
@@ -239,7 +240,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                       fontSize: 48,
                       color: dc(0xFF333333),
                       fontFamily: 'AlipayNumber',
-                      fontFamilyFallback: ['SourceHanSans']),
+                      fontFamilyFallback: null),
                   decoration: InputDecoration(
                     isDense: true,
                     border: InputBorder.none,
@@ -248,7 +249,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                         fontSize: 48,
                         color: dc(0xFFB2B2B2),
                         fontFamily: 'AlipayNumber',
-                        fontFamilyFallback: ['SourceHanSans']),
+                        fontFamilyFallback: null),
                   ),
                 ),
               ),
@@ -272,14 +273,14 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
         style: TextStyle(
             fontSize: 13,
             color: dc(0xFF333333),
-            fontFamily: 'SourceHanSans'),
+            fontFamily: null),
         decoration: InputDecoration(
           border: InputBorder.none,
           hintText: hint,
           hintStyle: TextStyle(
               fontSize: 13,
               color: dc(0xFFB2B2B2),
-              fontFamily: 'SourceHanSans'),
+              fontFamily: null),
         ),
       ),
     );
@@ -305,7 +306,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                 style: TextStyle(
                     fontSize: 17,
                     color: dc(0xFF000000),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           SizedBox(
             height: 72,
@@ -320,7 +321,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(10),
                         child: other == null
-                            ? Image.asset(RImg.iconAddImage,
+                            ? SecureImage.asset(RImg.iconAddImage,
                                 width: 50, height: 50, fit: BoxFit.contain)
                             : avatarImage(other.avatar,
                                 width: 50, height: 50, fit: BoxFit.cover),
@@ -331,7 +332,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                           style: TextStyle(
                               fontSize: 12,
                               color: dc(0xFF000000),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                 ),
@@ -344,7 +345,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                       onTap: _pickOther,
                       child: Padding(
                         padding: const EdgeInsets.only(right: 60),
-                        child: Image.asset(
+                        child: SecureImage.asset(
                             _mine
                                 ? RImg.icMediaBtnUnselected
                                 : RImg.icMediaBtnSelected,
@@ -361,7 +362,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                     onTap: () => setState(() => _otherId = null),
                     child: Padding(
                       padding: const EdgeInsets.only(right: 60),
-                      child: Image.asset(
+                      child: SecureImage.asset(
                           _mine
                               ? RImg.icMediaBtnSelected
                               : RImg.icMediaBtnUnselected,
@@ -381,7 +382,7 @@ class _WxGroupTransCreatePageState extends State<WxGroupTransCreatePage> {
                         style: TextStyle(
                             fontSize: 12,
                             color: dc(0xFF000000),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                 ),
               ],

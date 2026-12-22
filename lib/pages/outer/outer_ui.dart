@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../res/r_img.dart';
+import '../../res/secure_assets.dart';
 
 /// 外层三页（首页 / 工具 / 我的）统一视觉规范（v2 渐变品牌风）。
 const Color kOuterBg = Color(0xFFF4F6FB);
@@ -51,7 +52,7 @@ const OuterGrad kOuterGradPink = OuterGrad(Color(0xFFFF6CB5), Color(0xFFE8329A))
 
 /// 列表右侧小箭头。
 Widget outerChevron({double k = 1, Color color = const Color(0xFFB9C0CD)}) {
-  return Image.asset(
+  return SecureImage.asset(
     RImg.saiPfChevron,
     width: 7 * k,
     height: 12 * k,
@@ -104,13 +105,14 @@ Widget outerAssetIcon(String path, double size,
   if (path.endsWith('.svg')) {
     return SvgPicture.asset(
       path,
+      bundle: SecureAssets.bundle,
       width: size,
       height: size,
       fit: BoxFit.contain,
       colorFilter: tint == null ? null : ColorFilter.mode(tint, BlendMode.srcIn),
     );
   }
-  final img = Image.asset(path, width: size, height: size, fit: BoxFit.contain);
+  final img = SecureImage.asset(path, width: size, height: size, fit: BoxFit.contain);
   if (tint == null || !tintPng) return img;
   return ColorFiltered(
     colorFilter: ColorFilter.mode(tint, BlendMode.srcIn),
@@ -329,7 +331,7 @@ class OuterHeaderDecor extends StatelessWidget {
               height: 1.0,
               fontWeight: FontWeight.w900,
               color: Colors.white.withValues(alpha: 0.07),
-              fontFamily: 'SourceHanSans',
+              fontFamily: null,
             ),
           ),
         ),
@@ -405,7 +407,7 @@ class OuterCell extends StatelessWidget {
                   fontSize: 13.5 * k,
                   fontWeight: FontWeight.w600,
                   color: kOuterCellText,
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
             ),
@@ -415,7 +417,7 @@ class OuterCell extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11.5 * k,
                   color: kOuterSub,
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
               SizedBox(width: 2 * k),

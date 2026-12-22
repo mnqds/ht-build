@@ -3,6 +3,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-支付首页（对标 wei_act_wechat_pay.xml）
 class WxPayPage extends StatelessWidget {
@@ -44,7 +45,7 @@ class WxPayPage extends StatelessWidget {
                       style: TextStyle(
                           fontSize: titleSize,
                           color: dc(0xFF171717),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 Positioned(
                   left: 5,
@@ -57,7 +58,7 @@ class WxPayPage extends StatelessWidget {
                       width: 30,
                       padding: const EdgeInsets.all(10),
                       alignment: Alignment.center,
-                      child: Image.asset(da(RImg.icBack),
+                      child: SecureImage.asset(da(RImg.icBack),
                           width: 15, height: 20, fit: BoxFit.contain),
                     ),
                   ),
@@ -70,12 +71,12 @@ class WxPayPage extends StatelessWidget {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(right: 30),
-                        child: Image.asset(da(RImg.iconSearch),
+                        child: SecureImage.asset(da(RImg.iconSearch),
                             width: 17, height: 17, fit: BoxFit.contain),
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 15),
-                        child: Image.asset(da(RImg.setting),
+                        child: SecureImage.asset(da(RImg.setting),
                             width: 20, height: 20, fit: BoxFit.contain),
                       ),
                     ],
@@ -97,7 +98,7 @@ class WxPayPage extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 13, 12, 0),
-            child: Image.asset(da(RImg.icInputPayTwo),
+            child: SecureImage.asset(da(RImg.icInputPayTwo),
                 width: iconSize, height: iconSize, fit: BoxFit.contain),
           ),
           const _divider(),
@@ -107,7 +108,7 @@ class WxPayPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: textSize,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           const _divider(),
@@ -117,7 +118,7 @@ class WxPayPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: textSize,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           const _divider(),
@@ -127,7 +128,7 @@ class WxPayPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: textSize,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ],

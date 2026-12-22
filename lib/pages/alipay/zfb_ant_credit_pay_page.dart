@@ -5,6 +5,7 @@ import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart' show showWxTimeSelect;
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 花呗（zfb_act_ant_credit_pay.xml + AntCreditPayActivity）
 /// v_title_bg 滚动渐显 alpha=scrollY/280；>=240 标题转黑；总计账单下还款日每月X日
@@ -87,7 +88,7 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
                       child: ColorFiltered(
                         colorFilter:
                             ColorFilter.mode(fg, BlendMode.srcIn),
-                        child: Image.asset(RImg.icCreditBack,
+                        child: SecureImage.asset(RImg.icCreditBack,
                             width: 20, height: 20, fit: BoxFit.contain),
                       ),
                     ),
@@ -97,7 +98,7 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
                           fontSize: 18,
                           fontWeight: FontWeight.w500,
                           color: fg,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   Container(
                     width: 1.5,
                     height: 17,
@@ -109,11 +110,11 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
                           fontSize: 18,
                           fontWeight: FontWeight.w500,
                           color: fg,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const Spacer(),
                   ColorFiltered(
                     colorFilter: ColorFilter.mode(fg, BlendMode.srcIn),
-                    child: Image.asset(RImg.iconAlipayMineServiceBg,
+                    child: SecureImage.asset(RImg.iconAlipayMineServiceBg,
                         width: 22, height: 22, fit: BoxFit.contain),
                   ),
                   const SizedBox(width: 20),
@@ -122,7 +123,7 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
                     child: ColorFiltered(
                       colorFilter:
                           ColorFilter.mode(fg, BlendMode.srcIn),
-                      child: Image.asset(RImg.icSetting,
+                      child: SecureImage.asset(RImg.icSetting,
                           width: 20, height: 20, fit: BoxFit.contain),
                     ),
                   ),
@@ -144,12 +145,12 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
         child: Column(
           children: [
             _head(context),
-            Image.asset(RImg.icAlipayCreditPayTipBg1,
+            SecureImage.asset(RImg.icAlipayCreditPayTipBg1,
                 width: double.infinity, height: 352, fit: BoxFit.fill),
-            Image.asset(RImg.icAlipayCreditPayTipBg2,
+            SecureImage.asset(RImg.icAlipayCreditPayTipBg2,
                 width: double.infinity, height: 190, fit: BoxFit.fill),
             _recordRow(context),
-            Image.asset(RImg.icPlaceholder,
+            SecureImage.asset(RImg.icPlaceholder,
                 width: double.infinity, fit: BoxFit.fitWidth),
           ],
         ),
@@ -171,7 +172,7 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
       child: Stack(
         children: [
           Positioned.fill(
-            child: Image.asset(RImg.icAlipayCreditPayTipBg3, fit: BoxFit.fill),
+            child: SecureImage.asset(RImg.icAlipayCreditPayTipBg3, fit: BoxFit.fill),
           ),
           // tv_month：{下月}月应还(元)，mt92 居中（点击修改月份）
           Positioned(
@@ -190,7 +191,7 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
                     style: const TextStyle(
                         fontSize: 13,
                         color: Color(0xFFB7D7FF),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),
@@ -220,7 +221,7 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
                     ColorFiltered(
                       colorFilter: const ColorFilter.mode(
                           Color(0xFFB7D7FF), BlendMode.srcIn),
-                      child: Image.asset(RImg.icArrowRight,
+                      child: SecureImage.asset(RImg.icArrowRight,
                           width: 9, height: 14, fit: BoxFit.fill),
                     ),
                   ],
@@ -234,7 +235,7 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
             left: 0,
             right: 0,
             child: Center(
-              child: Image.asset(RImg.icAlipayCreditPayTipBg5,
+              child: SecureImage.asset(RImg.icAlipayCreditPayTipBg5,
                   width: 137, height: 34, fit: BoxFit.fill),
             ),
           ),
@@ -255,12 +256,12 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
                       style: TextStyle(
                           fontSize: 15,
                           color: Colors.white,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   Text('还款日每月$dueDay日',
                       style: const TextStyle(
                           fontSize: 13,
                           color: Color(0xFFB9D7FC),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ],
               ),
             ),
@@ -282,14 +283,14 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
                       style: TextStyle(
                           fontSize: 15,
                           color: Colors.white,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(height: 2),
                   Text(
                       '${ZfbThemeStore.fmtMoney(s.blackAntTotal - s.blackAntUsed)}可用',
                       style: const TextStyle(
                           fontSize: 13,
                           color: Color(0xFFB9D7FC),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ],
               ),
             ),
@@ -311,7 +312,7 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
       ),
       child: Row(
         children: [
-          Image.asset(RImg.icCreditPoint,
+          SecureImage.asset(RImg.icCreditPoint,
               width: 12, height: 12, fit: BoxFit.contain),
           const SizedBox(width: 8),
           // tv_consumption_record：消费成功{X}元（点击编辑花呗消费）
@@ -327,7 +328,7 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
                 style: const TextStyle(
                     fontSize: 11,
                     color: Color(0xFF333435),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           const Spacer(),
           // tv_spend_time（点击时间选择写 SP C）
@@ -344,11 +345,11 @@ class _ZfbAntCreditPayPageState extends State<ZfbAntCreditPayPage> {
                   style: const TextStyle(
                       fontSize: 11,
                       color: Color(0xFF98999A),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           const SizedBox(width: 7),
-          Image.asset(RImg.icCreditNext,
+          SecureImage.asset(RImg.icCreditNext,
               width: 7, height: 11, fit: BoxFit.contain),
         ],
       ),

@@ -7,6 +7,7 @@ import '../../widgets/common/wx_dialogs.dart';
 import '../../widgets/common/wx_edit_dialog.dart';
 import 'wx_bill_month_ranking_list_create_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-收支统计（对标 wei_act_bill_statistics.xml，含 wei_fm_bill_month / wei_fm_bill_year）。
 /// 业务逻辑对标 BillMonthFragment / BillMonthFragment 的 na/ka/ma 适配器。
@@ -42,7 +43,7 @@ class _WxBillStatisticsPageState extends State<WxBillStatisticsPage> {
                       height: 38,
                       padding: const EdgeInsets.all(15),
                       alignment: Alignment.center,
-                      child: Image.asset(RImg.icClose,
+                      child: SecureImage.asset(RImg.icClose,
                           width: 15, height: 15, fit: BoxFit.contain),
                     ),
                   ),
@@ -92,7 +93,7 @@ class _WxBillStatisticsPageState extends State<WxBillStatisticsPage> {
               style: TextStyle(
                   fontSize: 17,
                   color: selected ? Colors.white : const Color(0x99FFFFFF),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(height: 4),
           Container(
             height: 2,
@@ -155,11 +156,11 @@ Widget _billHeadZone({
                         style: const TextStyle(
                             fontSize: 17,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                     const SizedBox(width: 3),
                     Transform.rotate(
                       angle: 4.71239,
-                      child: Image.asset(RImg.iconBackWhite,
+                      child: SecureImage.asset(RImg.iconBackWhite,
                           width: 13, height: 13, fit: BoxFit.contain),
                     ),
                   ],
@@ -183,7 +184,7 @@ Widget _billHeadZone({
         child: Stack(
           children: [
             Positioned.fill(
-              child: Image.asset(RImg.iconWeChatMonthBillBg,
+              child: SecureImage.asset(RImg.iconWeChatMonthBillBg,
                   fit: BoxFit.fill),
             ),
             // tv_expenditure_num + ll_money（其他态 billType=0 时均 gone）
@@ -200,7 +201,7 @@ Widget _billHeadZone({
                         style: const TextStyle(
                             fontSize: 12,
                             color: Color(0x99FFFFFF),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                     const SizedBox(height: 20),
                     // 金额行：总金额=构成之和自动联动，无需手动编辑
                     Row(
@@ -212,7 +213,7 @@ Widget _billHeadZone({
                               style: TextStyle(
                                   fontSize: 24,
                                   color: Colors.white,
-                                  fontFamily: 'WeChatSans',
+                                  fontFamily: null,
                                   fontWeight: FontWeight.w500)),
                         ),
                         const SizedBox(width: 5),
@@ -220,7 +221,7 @@ Widget _billHeadZone({
                             style: const TextStyle(
                                 fontSize: 30,
                                 color: Colors.white,
-                                fontFamily: 'WeChatSans',
+                                fontFamily: null,
                                 fontWeight: FontWeight.w500)),
                       ],
                     ),
@@ -269,7 +270,7 @@ Widget _pill(String t, {required bool selected, required VoidCallback onTap}) {
           style: TextStyle(
               fontSize: 12,
               color: selected ? Colors.white : const Color(0x99FFFFFF),
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     ),
   );
 }
@@ -352,7 +353,7 @@ Widget _constituteItem(
       child: Row(
         children: [
           const SizedBox(width: 4),
-          Image.asset(style.icon, width: 18, height: 18, fit: BoxFit.contain),
+          SecureImage.asset(style.icon, width: 18, height: 18, fit: BoxFit.contain),
           const SizedBox(width: 10),
           SizedBox(
             width: 80,
@@ -362,7 +363,7 @@ Widget _constituteItem(
                 style: TextStyle(
                     fontSize: 13,
                     color: dc(0xFF111111),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Expanded(
             child: barColor == null
@@ -393,10 +394,10 @@ Widget _constituteItem(
               style: TextStyle(
                   fontSize: 13,
                   color: dc(0xFF111111),
-                  fontFamily: 'WeChatSans',
+                  fontFamily: null,
                   fontWeight: FontWeight.w500)),
           const SizedBox(width: 8),
-          Image.asset(RImg.iconArrawRight, width: 5, height: 10,
+          SecureImage.asset(RImg.iconArrawRight, width: 5, height: 10,
               fit: BoxFit.contain),
         ],
       ),
@@ -422,7 +423,7 @@ Widget _yearConstituteItem(
       child: Row(
         children: [
           const SizedBox(width: 25),
-          Image.asset(style.icon, width: 20, height: 20, fit: BoxFit.contain),
+          SecureImage.asset(style.icon, width: 20, height: 20, fit: BoxFit.contain),
           const SizedBox(width: 10),
           SizedBox(
             width: 70,
@@ -432,7 +433,7 @@ Widget _yearConstituteItem(
                 style: TextStyle(
                     fontSize: 13,
                     color: dc(0xFF111111),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Expanded(
             child: barColor == null
@@ -463,12 +464,12 @@ Widget _yearConstituteItem(
               style: TextStyle(
                   fontSize: 13,
                   color: dc(0xFF111111),
-                  fontFamily: 'WeChatSans',
+                  fontFamily: null,
                   fontWeight: FontWeight.w500)),
           const SizedBox(width: 8),
           Padding(
             padding: const EdgeInsets.only(right: 18),
-            child: Image.asset(RImg.iconArrawRight,
+            child: SecureImage.asset(RImg.iconArrawRight,
                 width: 5, height: 10, fit: BoxFit.contain),
           ),
         ],
@@ -500,7 +501,7 @@ Widget _rankingItem(BuildContext context, int position, String title,
                   style: TextStyle(
                       fontSize: 13,
                       color: dc(0xFF666666),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           // iv_head @53
@@ -513,7 +514,7 @@ Widget _rankingItem(BuildContext context, int position, String title,
                   ? ClipOval(
                       child: avatarImage(headUrl,
                           width: 20, height: 20, fit: BoxFit.cover))
-                  : Image.asset(style!.icon,
+                  : SecureImage.asset(style!.icon,
                       width: 20, height: 20, fit: BoxFit.contain),
             ),
           ),
@@ -532,17 +533,17 @@ Widget _rankingItem(BuildContext context, int position, String title,
                       style: TextStyle(
                           fontSize: 13,
                           color: dc(0xFF333333),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 const SizedBox(width: 20),
                 Text('¥${(money / 100).toStringAsFixed(2)}',
                     style: TextStyle(
                         fontSize: 13,
                         color: dc(0xFF111111),
-                        fontFamily: 'WeChatSans',
+                        fontFamily: null,
                         fontWeight: FontWeight.w500)),
                 const SizedBox(width: 8),
-                Image.asset(RImg.iconArrawRight,
+                SecureImage.asset(RImg.iconArrawRight,
                     width: 5, height: 10, fit: BoxFit.contain),
               ],
             ),
@@ -794,7 +795,7 @@ class _MonthBillState extends State<_MonthBill> {
                     child: Row(
                       children: [
                         const SizedBox(width: 17),
-                        Image.asset(RImg.iconAccountBook,
+                        SecureImage.asset(RImg.iconAccountBook,
                             width: 19, height: 19, fit: BoxFit.contain),
                         const SizedBox(width: 13),
                         Expanded(
@@ -802,11 +803,11 @@ class _MonthBillState extends State<_MonthBill> {
                               style: TextStyle(
                                   fontSize: 13,
                                   color: dc(0xFF7B7B7B),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(right: 18),
-                          child: Image.asset(RImg.iconArrawRight,
+                          child: SecureImage.asset(RImg.iconArrawRight,
                               width: 5, height: 10, fit: BoxFit.contain),
                         ),
                       ],
@@ -824,7 +825,7 @@ class _MonthBillState extends State<_MonthBill> {
                         style: TextStyle(
                             fontSize: 20,
                             color: dc(0xFF111111),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   // recycle_bar：330×172 水平居中，marginTop50；
                   // 长按柱状图 → 「柱状图金额」弹窗（可改 6 个月金额）
@@ -861,7 +862,7 @@ class _MonthBillState extends State<_MonthBill> {
                         style: TextStyle(
                             fontSize: 13,
                             color: dc(0xFF111111),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   const SizedBox(height: 16),
                   // recycle_view 构成列表
@@ -888,7 +889,7 @@ class _MonthBillState extends State<_MonthBill> {
                             style: TextStyle(
                                 fontSize: 13,
                                 color: dc(0xFF111111),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   const SizedBox(height: 16),
@@ -967,7 +968,7 @@ class _MonthBillState extends State<_MonthBill> {
                       color: isCur
                           ? const Color(0xFF3CB371)
                           : const Color(0xFFCAECD5),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             // 柱
             Positioned(
@@ -1002,7 +1003,7 @@ class _MonthBillState extends State<_MonthBill> {
                       color: isCur
                           ? dc(0xFF111111)
                           : dc(0xFF959595),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             // 1月显示年份（tv_year1 右对齐）
             if (isJanuary)
@@ -1013,7 +1014,7 @@ class _MonthBillState extends State<_MonthBill> {
                     style: TextStyle(
                         fontSize: 9,
                         color: dc(0xFF959595),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
           ],
         ),
@@ -1153,7 +1154,7 @@ class _YearBillState extends State<_YearBill> {
                         style: TextStyle(
                             fontSize: 17,
                             color: dc(0xFF111111),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   const SizedBox(height: 14),
                   // recycle_view：年专用 item（48/20@25/70/117）
@@ -1198,7 +1199,7 @@ Future<Map<String, String>?> _showConstituteDialog(
                 style: TextStyle(
                     fontSize: 15,
                     color: dc(0xFF000000),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Flexible(
             child: SingleChildScrollView(
@@ -1221,7 +1222,7 @@ Future<Map<String, String>?> _showConstituteDialog(
                                 style: TextStyle(
                                     fontSize: 12,
                                     color: dc(0xFF333333),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                           const SizedBox(width: 4),
                           Expanded(
@@ -1233,7 +1234,7 @@ Future<Map<String, String>?> _showConstituteDialog(
                               style: TextStyle(
                                   fontSize: 12,
                                   color: dc(0xFF333333),
-                                  fontFamily: 'SourceHanSans'),
+                                  fontFamily: null),
                               decoration: const InputDecoration(
                                 isDense: true,
                                 border: InputBorder.none,
@@ -1263,7 +1264,7 @@ Future<Map<String, String>?> _showConstituteDialog(
                           style: TextStyle(
                               fontSize: 12,
                               color: dc(0xFF888888),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 ),
@@ -1279,7 +1280,7 @@ Future<Map<String, String>?> _showConstituteDialog(
                           style: TextStyle(
                               fontSize: 12,
                               color: dc(0xFF333333),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 ),
@@ -1323,7 +1324,7 @@ class _NormalConfirmDialog extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 17,
                       color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             Container(height: 0.5, color: dc(0xFFE5E5E5)),
             SizedBox(
@@ -1339,7 +1340,7 @@ class _NormalConfirmDialog extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 17,
                                 color: dc(0xFF333333),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -1356,7 +1357,7 @@ class _NormalConfirmDialog extends StatelessWidget {
                             style: const TextStyle(
                                 fontSize: 17,
                                 color: Color(0xFF3FB838),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 确认转账信息（zfb_act_trans_bank_card_sure.xml）
 class ZfbTransBankCardSurePage extends StatelessWidget {
@@ -26,13 +27,13 @@ class ZfbTransBankCardSurePage extends StatelessWidget {
                   alignment: Alignment.centerLeft,
                   child: Text('钱将转入对方账户，无法退款',
                       style: const TextStyle(
-                          fontSize: 13, color: Color(0xFF878889), fontFamily: 'SourceHanSans')),
+                          fontSize: 13, color: Color(0xFF878889), fontFamily: null)),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.only(top: 17),
                 child: Center(
-                  child: Image.asset(RImg.iconBtnAliConfirm,
+                  child: SecureImage.asset(RImg.iconBtnAliConfirm,
                       width: 340, height: 49, fit: BoxFit.fill),
                 ),
               ),
@@ -55,7 +56,7 @@ class ZfbTransBankCardSurePage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.icBack,
+                child: SecureImage.asset(RImg.icBack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -66,7 +67,7 @@ class ZfbTransBankCardSurePage extends StatelessWidget {
               padding: EdgeInsets.only(left: 36),
               child: Text('确认转账信息',
                   style: TextStyle(
-                      fontSize: 18, color: Color(0xFF333333), fontFamily: 'SourceHanSans')),
+                      fontSize: 18, color: Color(0xFF333333), fontFamily: null)),
             ),
           ),
           Positioned(
@@ -89,7 +90,7 @@ class ZfbTransBankCardSurePage extends StatelessWidget {
           const Center(
             child: Text('免服务费',
                 style: TextStyle(
-                    fontSize: 13, color: Color(0xFF878889), fontFamily: 'SourceHanSans')),
+                    fontSize: 13, color: Color(0xFF878889), fontFamily: null)),
           ),
           const SizedBox(height: 25),
           Container(height: 1, color: const Color(0xFFD9DADB)),
@@ -98,7 +99,7 @@ class ZfbTransBankCardSurePage extends StatelessWidget {
             child: Center(
               child: Text('预计2小时内到账',
                   style: TextStyle(
-                      fontSize: 15, color: Color(0xFFFB9926), fontFamily: 'SourceHanSans')),
+                      fontSize: 15, color: Color(0xFFFB9926), fontFamily: null)),
             ),
           ),
         ],
@@ -116,12 +117,12 @@ class ZfbTransBankCardSurePage extends StatelessWidget {
           const SizedBox(width: 27),
           const Text('备注',
               style: TextStyle(
-                  fontSize: 17, color: Colors.black, fontFamily: 'SourceHanSans')),
+                  fontSize: 17, color: Colors.black, fontFamily: null)),
           const SizedBox(width: 12),
           const Expanded(
             child: Text('选填',
                 style: TextStyle(
-                    fontSize: 17, color: Color(0xFFCBCCCD), fontFamily: 'SourceHanSans')),
+                    fontSize: 17, color: Color(0xFFCBCCCD), fontFamily: null)),
           ),
           const SizedBox(width: 27),
         ],

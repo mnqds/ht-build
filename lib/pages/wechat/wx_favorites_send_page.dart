@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 enum WxFavoriteKind { image, video, note, link, chatRecord }
 
@@ -113,7 +114,7 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                         width: 44,
                         height: 50,
                         alignment: Alignment.center,
-                        child: Image.asset(RImg.wxPayClose,
+                        child: SecureImage.asset(RImg.wxPayClose,
                             width: 20, height: 20, fit: BoxFit.contain),
                       ),
                     ),
@@ -124,7 +125,7 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
                             color: dc(0xFF111111),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ],
               ),
@@ -146,7 +147,7 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                       style: TextStyle(
                           fontSize: 15,
                           color: dc(0xFFB2B2B2),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ],
               ),
             ),
@@ -172,7 +173,7 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                                   color: _tab == i
                                       ? dc(0xFF111111)
                                       : dc(0xFF888888),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                       ),
                     ),
@@ -188,7 +189,7 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                         shape: BoxShape.circle,
                       ),
                       alignment: Alignment.center,
-                      child: Image.asset(RImg.wxQrChevronDown,
+                      child: SecureImage.asset(RImg.wxQrChevronDown,
                           width: 16, height: 16, fit: BoxFit.contain),
                     ),
                   ),
@@ -222,7 +223,7 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),
-                  child: Image.asset(it.image,
+                  child: SecureImage.asset(it.image,
                       width: 132, height: 132, fit: BoxFit.cover),
                 ),
                 if (it.kind == WxFavoriteKind.video)
@@ -232,7 +233,7 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                     decoration: const BoxDecoration(
                         color: Color(0xCC000000), shape: BoxShape.circle),
                     alignment: Alignment.center,
-                    child: Image.asset(RImg.wxFavPlay,
+                    child: SecureImage.asset(RImg.wxFavPlay,
                         width: 24, height: 24, fit: BoxFit.contain),
                   ),
               ],
@@ -242,7 +243,7 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                 style: TextStyle(
                     fontSize: 13,
                     color: dc(0xFF999999),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         );
         break;
@@ -255,7 +256,7 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
                     color: dc(0xFF111111),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 8),
             Text(it.desc,
                 maxLines: 2,
@@ -264,13 +265,13 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                     fontSize: 15,
                     height: 1.4,
                     color: dc(0xFF666666),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 12),
             Text('${it.source}    ${it.date}',
                 style: TextStyle(
                     fontSize: 13,
                     color: dc(0xFF999999),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         );
         break;
@@ -290,20 +291,20 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                               fontSize: 17,
                               fontWeight: FontWeight.w600,
                               color: dc(0xFF111111),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       const SizedBox(height: 6),
                       Text(it.desc,
                           style: TextStyle(
                               fontSize: 15,
                               color: dc(0xFF888888),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                 ),
                 const SizedBox(width: 10),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),
-                  child: Image.asset(it.image,
+                  child: SecureImage.asset(it.image,
                       width: 64, height: 64, fit: BoxFit.cover),
                 ),
               ],
@@ -313,7 +314,7 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                 style: TextStyle(
                     fontSize: 13,
                     color: dc(0xFF999999),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         );
         break;
@@ -326,7 +327,7 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
                     color: dc(0xFF111111),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 8),
             Text(it.desc,
                 maxLines: 2,
@@ -335,7 +336,7 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                     fontSize: 15,
                     height: 1.4,
                     color: dc(0xFF666666),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const SizedBox(height: 12),
             Row(
               children: [
@@ -344,9 +345,9 @@ class _WxFavoritesSendPageState extends State<WxFavoritesSendPage> {
                       style: TextStyle(
                           fontSize: 13,
                           color: dc(0xFF999999),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
-                Image.asset(RImg.wxFavChevron,
+                SecureImage.asset(RImg.wxFavChevron,
                     width: 12, height: 12, fit: BoxFit.contain),
               ],
             ),

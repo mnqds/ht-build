@@ -7,6 +7,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_edit_dialog.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 const _ink = Color(0xFF333333);
 const _sub = Color(0xFF999999);
@@ -481,7 +482,7 @@ class _BackIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(RImg.icBack, width: 20, height: 20, fit: BoxFit.contain);
+    return SecureImage.asset(RImg.icBack, width: 20, height: 20, fit: BoxFit.contain);
   }
 }
 

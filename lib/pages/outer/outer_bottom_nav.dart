@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
+import '../../res/secure_assets.dart';
 
 /// 星图外层底部导航：首页 / 工具 / 我的
 /// 选中项图标为黑色、文字 #1677FF；未选中为灰色。
@@ -48,7 +49,7 @@ class OuterBottomNav extends StatelessWidget {
               colorFilter: ColorFilter.mode(
                   active ? const Color(0xFF171717) : _inactive,
                   BlendMode.srcIn),
-              child: Image.asset(active ? activeIcon : icon,
+              child: SecureImage.asset(active ? activeIcon : icon,
                   width: 20, height: 20, fit: BoxFit.contain),
             ),
             const SizedBox(height: 1.5),
@@ -57,7 +58,7 @@ class OuterBottomNav extends StatelessWidget {
                     fontSize: 10.5,
                     height: 1.1,
                     color: active ? _active : _inactive,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),

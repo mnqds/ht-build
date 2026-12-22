@@ -3,6 +3,7 @@ import '../../data/zfb_theme_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 设置（zfb_act_setting.xml + ZfbSettingActivity）
 /// jumpType==2（黑金）隐藏「是否显示新样式」行（ll_choose_type_2）
@@ -74,7 +75,7 @@ class ZfbSettingPage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(13),
-                child: Image.asset(RImg.iconBackMomentsBlack,
+                child: SecureImage.asset(RImg.iconBackMomentsBlack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -85,7 +86,7 @@ class ZfbSettingPage extends StatelessWidget {
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -102,7 +103,7 @@ class ZfbSettingPage extends StatelessWidget {
           Expanded(
             child: Text(label,
                 style: const TextStyle(
-                    fontSize: 17, color: Color(0xFF181818), fontFamily: 'SourceHanSans')),
+                    fontSize: 17, color: Color(0xFF181818), fontFamily: null)),
           ),
           GestureDetector(
             behavior: HitTestBehavior.opaque,

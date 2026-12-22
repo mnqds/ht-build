@@ -10,6 +10,7 @@ import '../../widgets/common/wx_edit_dialog.dart' show showZfbEditDialog;
 import 'zfb_bill_detail_page.dart';
 import 'zfb_bill_edit_page.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 // ===========================================================================
 // 账单数据（取自星图原版 1080×2344 实机截图）
@@ -267,7 +268,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                                   fontSize: D(36),
                                   height: 1,
                                   color: const Color(0xFFB0B0B0),
-                                  fontFamily: 'SourceHanSans',
+                                  fontFamily: null,
                                   fontWeight: FontWeight.w400,
                                 ),
                               ),
@@ -369,7 +370,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                         fontSize: d(40),
                         height: 1,
                         color: const Color(0xFF999999),
-                        fontFamily: 'SourceHanSans',
+                        fontFamily: null,
                       ),
                     ),
                   ),
@@ -400,7 +401,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                     top: d(2),
                     width: d(108),
                     height: d(94),
-                    child: Image.asset(
+                    child: SecureImage.asset(
                       '${_img}ali_bl_sticker_head.png',
                       fit: BoxFit.fill,
                       filterQuality: FilterQuality.none,
@@ -487,7 +488,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                             style: TextStyle(
                               fontSize: d(40),
                               height: 1,
-                              fontFamily: 'SourceHanSans',
+                              fontFamily: null,
                               color: _filter == _chips[i]
                                   ? const Color(0xFF1677FF)
                                   : const Color(0xFF333333),
@@ -524,7 +525,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                           fontSize: d(40),
                           height: 1,
                           color: const Color(0xFF666666),
-                          fontFamily: 'SourceHanSans',
+                          fontFamily: null,
                         ),
                       ),
                       SizedBox(width: d(18)),
@@ -625,7 +626,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                   fontSize: D(34),
                   height: 1,
                   color: const Color(0xFF9A9EA6),
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
               SizedBox(height: D(28)),
@@ -651,7 +652,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                               color: _filter == label
                                   ? const Color(0xFF1677FF)
                                   : const Color(0xFF1A1A1A),
-                              fontFamily: 'SourceHanSans',
+                              fontFamily: null,
                             ),
                           ),
                         ),
@@ -674,7 +675,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                         height: 1,
                         fontWeight: FontWeight.w600,
                         color: const Color(0xFF1A1A1A),
-                        fontFamily: 'SourceHanSans',
+                        fontFamily: null,
                       ),
                     ),
                   ),
@@ -737,7 +738,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                           fontSize: D(46),
                           height: 1,
                           color: const Color(0xFF333333),
-                          fontFamily: 'SourceHanSans',
+                          fontFamily: null,
                         ),
                       ),
                     ),
@@ -916,7 +917,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                           fontSize: D(38),
                           height: 1,
                           color: const Color(0xFF1677FF),
-                          fontFamily: 'SourceHanSans',
+                          fontFamily: null,
                         ),
                       ),
                     ),
@@ -1051,7 +1052,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                               fontSize: D(42),
                               height: 1,
                               color: const Color(0xFF1A1A1A),
-                              fontFamily: 'SourceHanSans',
+                              fontFamily: null,
                             ),
                           ),
                         ),
@@ -1073,7 +1074,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                         fontSize: D(42),
                         height: 1,
                         color: const Color(0xFF1A1A1A),
-                        fontFamily: 'SourceHanSans',
+                        fontFamily: null,
                       ),
                     ),
                   ),
@@ -1194,7 +1195,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                   fontSize: d(38),
                   height: 1,
                   color: const Color(0xFF8F8F8F),
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
               SizedBox(width: d(7)),
@@ -1224,7 +1225,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                     fontSize: d(38),
                     height: 1,
                     color: const Color(0xFF8F8F8F),
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                   ),
                 ),
                 SizedBox(width: d(4)),
@@ -1282,7 +1283,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
               top: d(59),
               width: d(92),
               height: d(92),
-              child: Image.asset(
+              child: SecureImage.asset(
                 '${_img}${t.icon}',
                 fit: BoxFit.fill,
                 filterQuality: FilterQuality.none,
@@ -1312,7 +1313,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                   fontSize: d(38),
                   height: 1,
                   color: const Color(0xFF999999),
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -1354,7 +1355,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                     fontSize: d(38),
                     height: 1,
                     color: const Color(0xFFFF8F1F),
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                   ),
                 ),
               ),
@@ -1407,7 +1408,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
             top: d(28),
             width: d(92),
             height: d(90),
-            child: Image.asset(
+            child: SecureImage.asset(
               '${_img}ali_bl_icon_list.png',
               fit: BoxFit.fill,
               filterQuality: FilterQuality.none,
@@ -1422,7 +1423,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                 fontSize: d(40),
                 height: 1,
                 color: const Color(0xFF2E3035),
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -1432,7 +1433,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
             top: d(32),
             width: d(100),
             height: d(100),
-            child: Image.asset(
+            child: SecureImage.asset(
               '${_img}ali_bl_icon_pie.png',
               fit: BoxFit.fill,
               filterQuality: FilterQuality.none,
@@ -1447,7 +1448,7 @@ class _ZfbBillListPageState extends State<ZfbBillListPage> {
                 fontSize: d(40),
                 height: 1,
                 color: const Color(0xFF98ACB9),
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -1884,7 +1885,7 @@ class _CategoryRingPainter extends CustomPainter {
             fontSize: D(22),
             height: 1,
             color: const Color(0xFF8A8F99),
-            fontFamily: 'SourceHanSans',
+            fontFamily: null,
           ),
         ),
         textDirection: TextDirection.ltr,
@@ -2330,7 +2331,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                         fontSize: d(48),
                         height: 1.0,
                         color: const Color(0xFF1A1A1A),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             );
         return SafeArea(
@@ -2737,7 +2738,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                 fontSize: D(isToday ? 34 : 32),
                 height: 1,
                 color: isToday ? Colors.white : const Color(0xFF202021),
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -2749,7 +2750,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                   fontSize: D(24),
                   height: 1,
                   color: const Color(0xFF9A9A9A),
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
             ],
@@ -2874,7 +2875,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                     height: 1,
                     color: Colors.white.withOpacity(0.72),
                     fontWeight: FontWeight.w600,
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                     letterSpacing: D(2),
                   ),
                 ),
@@ -2885,7 +2886,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                 top: D(92),
                 width: D(160),
                 height: D(150),
-                child: Image.asset(
+                child: SecureImage.asset(
                   _income
                       ? '${_na}ali_an_week_inc_art.png'
                       : '${_na}ali_an_week_art.png',
@@ -2899,7 +2900,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                 bottom: _income ? D(20) : D(12),
                 width: _income ? D(428) : D(485),
                 height: _income ? D(232) : D(285),
-                child: Image.asset(
+                child: SecureImage.asset(
                   _income
                       ? '${_na}ali_an_month_inc_art.png'
                       : '${_na}ali_an_banner_art.png',
@@ -3179,7 +3180,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
               children: [
                 Transform.translate(
                   offset: Offset(-D(4.5), 0),
-                  child: Image.asset(
+                  child: SecureImage.asset(
                     '${_img}cal_icon.png',
                     width: D(60),
                     height: D(60),
@@ -3234,7 +3235,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                             fontSize: D(32),
                             height: 1.95,
                             color: const Color(0xFF1677FF),
-                            fontFamily: 'SourceHanSans',
+                            fontFamily: null,
                             fontWeight: FontWeight.w500,
                             decoration: TextDecoration.none,
                           ),
@@ -3247,7 +3248,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                   fontSize: D(32),
                   height: 1.95,
                   color: const Color(0xFF202021),
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -3444,7 +3445,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                     children: [
                       Transform.translate(
                         offset: Offset(-D(4.5), 0),
-                        child: Image.asset(
+                        child: SecureImage.asset(
                           '${_na}ali_an_icon_category.png',
                           width: D(60),
                           height: D(60),
@@ -3505,7 +3506,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                   fontSize: D(30),
                   height: 1.4,
                   color: const Color(0xFF202021),
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -3759,7 +3760,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                 children: [
                   Transform.translate(
                     offset: Offset(-D(4.5), 0),
-                    child: Image.asset(
+                    child: SecureImage.asset(
                       '${_img}cal_icon.png',
                       width: D(60),
                       height: D(60),
@@ -3961,7 +3962,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                 fontSize: D(30),
                 height: 1.4,
                 color: const Color(0xFF202021),
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -4064,7 +4065,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
           ),
           child: Row(
             children: [
-              Image.asset(
+              SecureImage.asset(
                 '${_na}$asset',
                 width: D(52),
                 height: D(52),
@@ -4285,7 +4286,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
           SizedBox(
             width: P(1170),
             height: D(90),
-            child: Image.asset(
+            child: SecureImage.asset(
               '${_na}ali_an_foot.png',
               fit: BoxFit.fill,
               filterQuality: FilterQuality.none,
@@ -4315,7 +4316,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
               children: [
                 Transform.translate(
                   offset: Offset(-D(4.5), 0),
-                  child: Image.asset(
+                  child: SecureImage.asset(
                     '${_img}cal_icon.png',
                     width: D(60),
                     height: D(60),
@@ -4521,7 +4522,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                               height: 1.0,
                               fontWeight: FontWeight.w600,
                               color: const Color(0xFF111111),
-                              fontFamily: 'SourceHanSans',
+                              fontFamily: null,
                               decoration: TextDecoration.none,
                             ),
                           ),
@@ -4536,7 +4537,7 @@ class _ZfbBillAnalysisPageState extends State<ZfbBillAnalysisPage> {
                                 height: 1.0,
                                 fontWeight: FontWeight.w600,
                                 color: const Color(0xFF1677FF),
-                                fontFamily: 'SourceHanSans',
+                                fontFamily: null,
                                 decoration: TextDecoration.none,
                               ),
                             ),

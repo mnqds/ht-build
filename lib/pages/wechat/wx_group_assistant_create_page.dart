@@ -4,6 +4,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「新建群发」页（对应 wei_act_group_assistant_create.xml）
 class WxGroupAssistantCreatePage extends StatelessWidget {
@@ -55,7 +56,7 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
                 height: 35,
                 margin: const EdgeInsets.only(left: 5),
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 15, height: 15, fit: BoxFit.contain),
               ),
             ),
@@ -69,7 +70,7 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           Align(
@@ -80,7 +81,7 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 15,
                       color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ],
@@ -105,13 +106,13 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 13,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const Spacer(),
               Text('刷新收件人',
                   style: TextStyle(
                       fontSize: 13,
                       color: Color(0xFF8BABFF),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ],
           ),
           const SizedBox(height: 9),
@@ -124,13 +125,13 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 13,
                         color: dc(0xFF7C7C7C),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const Spacer(),
                 Text('清空',
                     style: TextStyle(
                         fontSize: 13,
                         color: dc(0xFF7C7C7C),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ],
             ),
           ),
@@ -147,7 +148,7 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset(RImg.icPeopleAdd,
+              SecureImage.asset(RImg.icPeopleAdd,
                   width: 40, height: 40, fit: BoxFit.contain),
               Padding(
                 padding: EdgeInsets.only(top: 6),
@@ -155,7 +156,7 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 12,
                         color: dc(0xFF000000),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ],
           ),
@@ -176,7 +177,7 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const Spacer(),
           Padding(
             padding: const EdgeInsets.only(right: 14),
@@ -184,7 +185,7 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 15,
                     color: dc(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -203,7 +204,7 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const Spacer(),
           Transform.scale(
             scale: 0.7,
@@ -235,15 +236,15 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const Spacer(),
           Text('',
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFF7C7C7C),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(width: 4),
-          Image.asset(RImg.iconArrawRight,
+          SecureImage.asset(RImg.iconArrawRight,
               width: 6, height: 12, fit: BoxFit.contain),
         ],
       ),
@@ -263,7 +264,7 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
               style: TextStyle(
                   fontSize: 15,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           Container(
             width: double.infinity,
             height: 104,
@@ -295,14 +296,14 @@ class WxGroupAssistantCreatePage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(icon, width: 30, height: 30, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 30, height: 30, fit: BoxFit.contain),
         Padding(
           padding: const EdgeInsets.only(top: 4),
           child: Text(label,
               style: TextStyle(
                   fontSize: 12,
                   color: dc(0xFF000000),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
       ],
     );

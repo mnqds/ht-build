@@ -29,14 +29,14 @@ class AwardExplainPage extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 13,
                           color: Color(0xFF283149),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   Padding(
                     padding: EdgeInsets.only(top: 13),
                     child: Text('1、下级用户开通会员，则享受下级用户的消费返利；',
                         style: TextStyle(
                             fontSize: 10,
                             color: Color(0xFF6F6F6F),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   Padding(
                     padding: EdgeInsets.only(top: 10),
@@ -44,7 +44,7 @@ class AwardExplainPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 10,
                             color: Color(0xFF6F6F6F),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   Padding(
                     padding: EdgeInsets.only(top: 10),
@@ -53,7 +53,7 @@ class AwardExplainPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 10,
                             color: Color(0xFF6F6F6F),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ],
               ),

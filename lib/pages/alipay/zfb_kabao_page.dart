@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 小支首页 → 卡包（新版星图）
 ///
@@ -109,7 +110,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
             child: SizedBox(
               width: 36 * u,
               height: 36 * u,
-              child: Image.asset(RImg.AliCardbagBack, fit: BoxFit.contain),
+              child: SecureImage.asset(RImg.AliCardbagBack, fit: BoxFit.contain),
             ),
           ),
         ),
@@ -137,7 +138,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                   height: 1.0,
                   fontWeight: active ? FontWeight.w600 : FontWeight.w400,
                   color: active ? _blue : _inkDark,
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
             ),
@@ -174,7 +175,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                     fontSize: 18 * u,
                     height: 1.0,
                     color: _blue,
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                   ),
                 ),
               ),
@@ -213,7 +214,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
         top: 184 * u,
         width: 36 * u,
         height: 36 * u,
-        child: Image.asset(RImg.AliCardbagFilter, fit: BoxFit.contain),
+        child: SecureImage.asset(RImg.AliCardbagFilter, fit: BoxFit.contain),
       ),
     ];
   }
@@ -362,14 +363,14 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                   fontSize: 22 * u,
                   height: 1.0,
                   color: _inkDark,
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
               SizedBox(width: 6 * u),
               SizedBox(
                 width: 18 * u,
                 height: 18 * u,
-                child: Image.asset(RImg.AliCardbagFoldDown,
+                child: SecureImage.asset(RImg.AliCardbagFoldDown,
                     fit: BoxFit.contain),
               ),
             ],
@@ -442,7 +443,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
         top: (top + 3) * u,
         width: 40 * u,
         height: 40 * u,
-        child: Image.asset(icon, fit: BoxFit.contain),
+        child: SecureImage.asset(icon, fit: BoxFit.contain),
       ),
       _t(title, u, 96, top + 23, 26, _inkDark, weight: FontWeight.w600),
     ];
@@ -486,7 +487,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                 height: 1.0,
                 color: Colors.white,
                 fontWeight: FontWeight.w700,
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
               ),
             ),
           ),
@@ -552,7 +553,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
       top: (cy - 10) * u,
       width: 20 * u,
       height: 20 * u,
-      child: Image.asset(RImg.AliCardbagRuleArrow, fit: BoxFit.contain),
+      child: SecureImage.asset(RImg.AliCardbagRuleArrow, fit: BoxFit.contain),
     );
   }
 
@@ -572,7 +573,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
             fontSize: 18 * u,
             height: 1.0,
             color: _red,
-            fontFamily: 'SourceHanSans',
+            fontFamily: null,
           ),
         ),
       ),
@@ -597,7 +598,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
               fontSize: 24 * u,
               height: 1.0,
               color: Colors.white,
-              fontFamily: 'SourceHanSans',
+              fontFamily: null,
             ),
           ),
         ),
@@ -620,7 +621,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
             child: SizedBox(
               width: 38 * v,
               height: 38 * v,
-              child: Image.asset(RImg.AliCardbagBack, fit: BoxFit.contain),
+              child: SecureImage.asset(RImg.AliCardbagBack, fit: BoxFit.contain),
             ),
           ),
         ),
@@ -647,7 +648,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                 height: 1.0,
                 fontWeight: active ? FontWeight.w600 : FontWeight.w400,
                 color: active ? _blue : _inkDark,
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
               ),
             ),
           ),
@@ -686,7 +687,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                   height: 1.0,
                   fontWeight: FontWeight.w500,
                   color: Colors.white,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
       ),
     ));
@@ -727,7 +728,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                   height: 1.0,
                   fontWeight: weight,
                   color: color,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
       );
     }
@@ -754,7 +755,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
         top: 250 * v,
         width: 50 * v,
         height: 50 * v,
-        child: Image.asset(RImg.AliCardbagFilter, fit: BoxFit.contain),
+        child: SecureImage.asset(RImg.AliCardbagFilter, fit: BoxFit.contain),
       ),
     ];
   }
@@ -804,7 +805,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
         top: (top + 24) * v,
         width: 46 * v,
         height: 46 * v,
-        child: Image.asset(icon, fit: BoxFit.contain),
+        child: SecureImage.asset(icon, fit: BoxFit.contain),
       ),
       _nText(title, v, 112, top + 29, 36, _inkDark, w: FontWeight.w600),
     ];
@@ -845,7 +846,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                     height: 1.0,
                     color: Colors.white,
                     fontWeight: FontWeight.w700,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ),
       ),
@@ -900,7 +901,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                           fontSize: 19 * v,
                           height: 1.0,
                           color: _red,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 )
               : const SizedBox.shrink(),
         ),
@@ -920,7 +921,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                       fontSize: 25 * v,
                       height: 1.0,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ),
@@ -945,7 +946,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                   height: 1.0,
                   fontWeight: w,
                   color: c,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
       ];
     }
@@ -959,7 +960,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                     fontSize: 22 * v,
                     height: 1.0,
                     color: const Color(0xFF999999),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Positioned(
             left: (absLeft + 50) * v,
@@ -1060,12 +1061,12 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                       fontSize: 24 * v,
                       height: 1.0,
                       color: _inkDark,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               SizedBox(width: 6 * v),
               SizedBox(
                 width: 20 * v,
                 height: 20 * v,
-                child: Image.asset(RImg.AliCardbagFoldDown,
+                child: SecureImage.asset(RImg.AliCardbagFoldDown,
                     fit: BoxFit.contain),
               ),
             ],
@@ -1145,14 +1146,14 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                     height: 1.0,
                     fontWeight: FontWeight.w600,
                     color: _inkDark,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             SizedBox(width: 12 * v),
             Text('券后更划算',
                 style: TextStyle(
                     fontSize: 24 * v,
                     height: 1.0,
                     color: _gray,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             SizedBox(width: 14 * v),
             Container(width: 60 * v, height: 2 * v, color: _line),
           ],
@@ -1196,7 +1197,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                         height: 1.0,
                         fontWeight: FontWeight.w600,
                         color: _inkDark,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const Spacer(),
                 Container(
                   padding: EdgeInsets.symmetric(
@@ -1210,7 +1211,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                           fontSize: 20 * v,
                           height: 1.0,
                           color: Colors.white,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ],
             ),
@@ -1242,7 +1243,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                                   height: 1.0,
                                   fontWeight: FontWeight.w700,
                                   color: _red,
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           SizedBox(width: 2 * v),
                           Padding(
                             padding: EdgeInsets.only(bottom: 8 * v),
@@ -1251,7 +1252,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                                     fontSize: 24 * v,
                                     height: 1.0,
                                     color: _red,
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ],
                       ),
@@ -1261,7 +1262,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                               fontSize: 22 * v,
                               height: 1.0,
                               color: const Color(0xFF999999),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                 ),
@@ -1276,14 +1277,14 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                               height: 1.0,
                               fontWeight: FontWeight.w600,
                               color: _inkDark,
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       SizedBox(height: 14 * v),
                       Text('限部分场景可用',
                           style: TextStyle(
                               fontSize: 23 * v,
                               height: 1.0,
                               color: const Color(0xFF999999),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                 ),
@@ -1333,7 +1334,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                     height: 1.0,
                     color: Colors.white,
                     fontWeight: FontWeight.w700,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ),
       ),
@@ -1455,7 +1456,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
         top: top * u,
         width: 36 * u,
         height: 36 * u,
-        child: Image.asset(icon, fit: BoxFit.contain),
+        child: SecureImage.asset(icon, fit: BoxFit.contain),
       ),
       _t(title, u, 132, top + 18.5, 25, _inkDark, weight: FontWeight.w600),
     ];
@@ -1528,7 +1529,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
               fontSize: 24 * u,
               height: 1.0,
               color: Colors.white,
-              fontFamily: 'SourceHanSans',
+              fontFamily: null,
             ),
           ),
         ),
@@ -1570,7 +1571,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
         top: 200 * u,
         width: 19 * u,
         height: 18 * u,
-        child: Image.asset(RImg.AliCardbagCaret, fit: BoxFit.contain),
+        child: SecureImage.asset(RImg.AliCardbagCaret, fit: BoxFit.contain),
       ),
       Positioned(
         left: 144 * u,
@@ -1627,7 +1628,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
         top: 191 * u,
         width: 36 * u,
         height: 36 * u,
-        child: Image.asset(RImg.AliCardbagScan, fit: BoxFit.contain),
+        child: SecureImage.asset(RImg.AliCardbagScan, fit: BoxFit.contain),
       ),
     ];
 
@@ -1641,7 +1642,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
         top: 283 * u,
         width: 84 * u,
         height: 84 * u,
-        child: Image.asset(_cateItems[i][1], fit: BoxFit.contain),
+        child: SecureImage.asset(_cateItems[i][1], fit: BoxFit.contain),
       ));
       list.add(_tc(_cateItems[i][0], u, cx, 375, 26, _inkDark, width: w));
     }
@@ -1652,7 +1653,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
       top: 418 * u,
       width: 1206 * u,
       height: 249 * u,
-      child: Image.asset(RImg.AliCardbagBanner, fit: BoxFit.fill),
+      child: SecureImage.asset(RImg.AliCardbagBanner, fit: BoxFit.fill),
     ));
 
     // 推荐 chips
@@ -1694,7 +1695,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
         top: 985 * u,
         width: 186 * u,
         height: 134 * u,
-        child: Image.asset(RImg.AliCardbagEmpty, fit: BoxFit.contain),
+        child: SecureImage.asset(RImg.AliCardbagEmpty, fit: BoxFit.contain),
       ),
       _tc('暂无可点的店', u, 603, 1148, 30, _gray, width: 240),
       Positioned(
@@ -1744,7 +1745,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
         top: 801 * u,
         width: 15 * u,
         height: 15 * u,
-        child: Image.asset(RImg.AliCardbagCaret, fit: BoxFit.contain),
+        child: SecureImage.asset(RImg.AliCardbagCaret, fit: BoxFit.contain),
       ),
       _tc('离我最近', u, 279.5, 808, 28, _inkDark, width: 162),
       _jianBadge(u, 383, 793),
@@ -1773,7 +1774,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
               fontSize: 18 * u,
               height: 1.0,
               color: Colors.white,
-              fontFamily: 'SourceHanSans',
+              fontFamily: null,
             ),
           ),
         ),
@@ -1870,7 +1871,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
                   fontSize: 22 * u,
                   height: 1.0,
                   color: const Color(0xFF6B4E2E),
-                  fontFamily: 'SourceHanSans',
+                  fontFamily: null,
                 ),
               ),
             ),
@@ -1887,7 +1888,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
             top: (top + 103) * u,
             width: 31 * u,
             height: 30 * u,
-            child: Image.asset(_subIcons[subs[i][1]]!,
+            child: SecureImage.asset(_subIcons[subs[i][1]]!,
                 fit: BoxFit.contain),
           ));
           list.add(_t(subs[i][0], u, ix + 40, top + 118, 24, _gray));
@@ -1899,7 +1900,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
         top: (top + 35) * u,
         width: 19 * u,
         height: 27 * u,
-        child: Image.asset(RImg.AliCardbagArrowRight,
+        child: SecureImage.asset(RImg.AliCardbagArrowRight,
             fit: BoxFit.contain),
       ));
     }
@@ -1970,7 +1971,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
         top: (r[2] as double) * u,
         width: 56 * u,
         height: 56 * u,
-        child: Image.asset(r[1] as String, fit: BoxFit.contain),
+        child: SecureImage.asset(r[1] as String, fit: BoxFit.contain),
       ));
       list.add(_t(r[0] as String, u, 116, r[3] as double, 29, _inkDark));
     }
@@ -1990,7 +1991,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
         top: 641 * u,
         width: 15 * u,
         height: 21 * u,
-        child: Image.asset(RImg.AliCardbagArrowRight, fit: BoxFit.contain),
+        child: SecureImage.asset(RImg.AliCardbagArrowRight, fit: BoxFit.contain),
       ),
       _tc('已经到底了', u, 603, 760, 26, const Color(0xFFBBBBBB), width: 200),
     ]);
@@ -2018,7 +2019,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
           height: 1.0,
           color: color,
           fontWeight: weight,
-          fontFamily: 'SourceHanSans',
+          fontFamily: null,
         ),
       ),
     );
@@ -2046,7 +2047,7 @@ class _ZfbKabaoPageState extends State<ZfbKabaoPage> {
           height: 1.0,
           color: color,
           fontWeight: weight,
-          fontFamily: 'SourceHanSans',
+          fontFamily: null,
         ),
       ),
     );

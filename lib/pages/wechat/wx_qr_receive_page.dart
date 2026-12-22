@@ -7,6 +7,7 @@ import '../../data/wx_profile_store.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/fake_code.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「二维码收款」页（对标原版 MuMu 实跑截图：橙底 #EFB600）
 /// 个人收款码卡片（账号昵称 + 头像二维码 + 收款设置/保存收款码/更多设置 + 收款小账本）
@@ -77,7 +78,7 @@ class _WxQrReceivePageState extends State<WxQrReceivePage> {
                 width: 30 * k,
                 height: 35 * k,
                 padding: EdgeInsets.symmetric(horizontal: 9.5 * k, vertical: 7 * k),
-                child: Image.asset(RImg.icBack,
+                child: SecureImage.asset(RImg.icBack,
                     fit: BoxFit.contain,
                     color: Colors.white,
                     colorBlendMode: BlendMode.srcIn),
@@ -92,8 +93,8 @@ class _WxQrReceivePageState extends State<WxQrReceivePage> {
                   height: 1.2,
                   fontWeight: FontWeight.w500,
                   color: Colors.white,
-                  fontFamily: 'WeChatSans',
-                  fontFamilyFallback: const ['SourceHanSans'])),
+                  fontFamily: null,
+                  fontFamilyFallback: null)),
         ),
       ],
     );
@@ -135,7 +136,7 @@ class _WxQrReceivePageState extends State<WxQrReceivePage> {
                           fontSize: 16.5 * k,
                           height: 1.2,
                           color: _ink,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const Spacer(),
                   Transform.rotate(
                     angle: _personalOpen ? 0 : math.pi,
@@ -162,7 +163,7 @@ class _WxQrReceivePageState extends State<WxQrReceivePage> {
                     fontSize: 16 * k,
                     height: 1.2,
                     color: _ink,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             SizedBox(height: 20 * k),
             // 二维码 + 中心头像 + 绿色角标
             SizedBox(
@@ -229,7 +230,7 @@ class _WxQrReceivePageState extends State<WxQrReceivePage> {
                             fontSize: 16.5 * k,
                             height: 1.2,
                             color: _ink,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                     const Spacer(),
                     SizedBox(
                       width: 5.3 * k,
@@ -261,7 +262,7 @@ class _WxQrReceivePageState extends State<WxQrReceivePage> {
                 fontSize: 13 * k,
                 height: 1.2,
                 color: _blue,
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ),
     );
   }
@@ -302,7 +303,7 @@ class _WxQrReceivePageState extends State<WxQrReceivePage> {
                     fontSize: 16.5 * k,
                     height: 1.2,
                     color: _ink,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const Spacer(),
             SizedBox(
               width: 9.7 * k,
@@ -350,7 +351,7 @@ class _WxQrReceivePageState extends State<WxQrReceivePage> {
                             height: 1.2,
                             fontWeight: FontWeight.w500,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                     SizedBox(width: 6 * k),
                     Container(
                       padding: EdgeInsets.symmetric(
@@ -374,7 +375,7 @@ class _WxQrReceivePageState extends State<WxQrReceivePage> {
                         fontSize: 12 * k,
                         height: 1.2,
                         color: const Color(0xE6FFFFFF),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ],
             ),
             const Spacer(),

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../data/wx_bank_list.dart';
 import '../../data/zfb_theme_store.dart';
+import '../../res/secure_assets.dart';
 
 /// 原IPA「添加银行」页（仅iOS端，从支付密码弹窗银行卡行进入）：
 /// 导航（取消/添加银行/完成）+ 表单两行（银行名称/银行卡后四位）
@@ -49,7 +50,7 @@ class _ZfbBankEditPageState extends State<ZfbBankEditPage> {
               style: const TextStyle(
                   fontSize: 15,
                   color: Color(0xFF1A1A1A),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           Expanded(
             child: Align(alignment: Alignment.centerRight, child: right),
           ),
@@ -75,14 +76,14 @@ class _ZfbBankEditPageState extends State<ZfbBankEditPage> {
         height: 44,
         child: Row(children: [
           const SizedBox(width: 15),
-          Image.asset(logo, width: 24, height: 24, fit: BoxFit.contain),
+          SecureImage.asset(logo, width: 24, height: 24, fit: BoxFit.contain),
           const SizedBox(width: 12),
           Expanded(
             child: Text(name,
                 style: const TextStyle(
                     fontSize: 15,
                     color: Color(0xFF1A1A1A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           if (selected)
             Container(
@@ -119,7 +120,7 @@ class _ZfbBankEditPageState extends State<ZfbBankEditPage> {
                             fontSize: 17,
                             fontWeight: FontWeight.w500,
                             color: Colors.black,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   Positioned(
                     left: 6,
@@ -135,7 +136,7 @@ class _ZfbBankEditPageState extends State<ZfbBankEditPage> {
                             style: TextStyle(
                                 fontSize: 17,
                                 color: Colors.black,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -153,7 +154,7 @@ class _ZfbBankEditPageState extends State<ZfbBankEditPage> {
                             style: TextStyle(
                                 fontSize: 17,
                                 color: Colors.black,
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -170,7 +171,7 @@ class _ZfbBankEditPageState extends State<ZfbBankEditPage> {
                       style: const TextStyle(
                           fontSize: 15,
                           color: Color(0xFF999999),
-                          fontFamily: 'SourceHanSans'))),
+                          fontFamily: null))),
               _formRow(
                   '银行卡后四位',
                   TextField(
@@ -191,7 +192,7 @@ class _ZfbBankEditPageState extends State<ZfbBankEditPage> {
                       hintStyle: TextStyle(
                           fontSize: 15,
                           color: Color(0xFFBBBBBB),
-                          fontFamily: 'SourceHanSans'),
+                          fontFamily: null),
                     ),
                   )),
             ]),
@@ -206,7 +207,7 @@ class _ZfbBankEditPageState extends State<ZfbBankEditPage> {
                   style: TextStyle(
                       fontSize: 13,
                       color: Colors.black.withValues(alpha: 0.45),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           // 银行列表

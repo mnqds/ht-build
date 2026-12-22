@@ -73,10 +73,14 @@ android {
 
     defaultConfig {
         minSdk = 21
-        // 调试阶段只构建 x86_64（MuMu 模拟器主 ABI）：单 ABI 避免多 ABI 并发配置时
-        // 共享目录里 hash_key.txt 被并发读写导致的“拒绝访问”竞态。
+        // 与主工程目标 ABI 保持一致：release 默认 arm64-v8a，debug 默认 x86_64；
+        // 可用环境变量 TARGET_ABI 覆盖。单 ABI 避免并发配置 CMake 的竞态。
+        def targetAbi = System.getenv('TARGET_ABI')?.trim()
+        if (!targetAbi) {
+            targetAbi = gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') } ? 'arm64-v8a' : 'x86_64'
+        }
         ndk {
-            abiFilters 'x86_64'
+            abiFilters targetAbi
         }
     }
 }

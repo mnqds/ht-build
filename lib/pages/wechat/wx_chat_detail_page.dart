@@ -44,6 +44,7 @@ import 'package:record/record.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:path_provider/path_provider.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 enum _Panel { none, emoji, more }
 
@@ -237,7 +238,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         style: const TextStyle(
                             fontSize: 17,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans'),
+                            fontFamily: null),
                       ),
                     ),
                     if (selected)
@@ -451,7 +452,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
               left: 0,
               right: 0,
               bottom: 0,
-              child: Image.asset(
+              child: SecureImage.asset(
                   _cancelVoice
                       ? RImg.iconWechatVoiceBottomBgClose2
                       : RImg.iconWechatVoiceBottomBg2,
@@ -470,10 +471,10 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                   padding: const EdgeInsets.only(bottom: 8),
                   decoration: const BoxDecoration(
                     image: DecorationImage(
-                        image: AssetImage(RImg.iconWechatVoiceCenter),
+                        image: SecureAssetImage(RImg.iconWechatVoiceCenter),
                         fit: BoxFit.fill),
                   ),
-                  child: Image.asset(RImg.iconWechatVoiceGifCenter,
+                  child: SecureImage.asset(RImg.iconWechatVoiceGifCenter,
                       width: 100, height: 50),
                 ),
               ),
@@ -488,10 +489,10 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(
                     image: DecorationImage(
-                        image: AssetImage(RImg.iconWechatVoiceClose),
+                        image: SecureAssetImage(RImg.iconWechatVoiceClose),
                         fit: BoxFit.fill),
                   ),
-                  child: Image.asset(RImg.iconWechatVoiceGifClose,
+                  child: SecureImage.asset(RImg.iconWechatVoiceGifClose,
                       width: 100, height: 50),
                 ),
               ),
@@ -726,7 +727,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                                 style: TextStyle(
                                     fontSize: 19,
                                     color: dc(0xFF191919),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                         if (i != actions.length - 1)
@@ -752,7 +753,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         style: TextStyle(
                             fontSize: 19,
                             color: dc(0xFF191919),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
               ],
@@ -838,7 +839,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         fontSize: 18.5,
                         fontWeight: FontWeight.w500,
                         color: dc(0xFF111111),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),
@@ -874,7 +875,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                           height: 1.25,
                           fontWeight: FontWeight.w500,
                           color: dc(0xFF111111),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 Padding(
                   padding: const EdgeInsets.only(top: 4, bottom: 14),
@@ -883,7 +884,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                           fontSize: 13,
                           height: 1.2,
                           color: dc(0xFF999999),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 row('中文时间', () {
                   Navigator.pop(ctx);
@@ -923,7 +924,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                             fontSize: 18.5,
                             fontWeight: FontWeight.w500,
                             color: dc(0xFF111111),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
               ],
@@ -953,7 +954,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                         color: dc(0xFF191919),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(height: 12),
                 Row(
                   children: [
@@ -961,7 +962,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         style: TextStyle(
                             fontSize: 14,
                             color: dc(0xFF666666),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                     Expanded(
                       child: Slider(
                         value: v,
@@ -979,7 +980,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         style: TextStyle(
                             fontSize: 22,
                             color: dc(0xFF666666),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                 ),
                 Align(
@@ -990,7 +991,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         style: TextStyle(
                             fontSize: 16,
                             color: Color(0xFF07C160),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
               ],
@@ -1046,7 +1047,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: dc(0xFF191919),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   Expanded(
                     child: ReorderableListView.builder(
@@ -1077,7 +1078,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                                     style: TextStyle(
                                         fontSize: 15,
                                         color: dc(0xFF333333),
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                               ),
                               Icon(Icons.drag_handle,
                                   size: 20, color: dc(0xFF999999)),
@@ -1096,7 +1097,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         style: TextStyle(
                             fontSize: 16,
                             color: Color(0xFF07C160),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ],
               );
@@ -1191,8 +1192,8 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                           fontSize: 17.5,
                           fontWeight: FontWeight.w500,
                           color: C.wxNavTitle,
-                          fontFamily: 'WeChatSans',
-                          fontFamilyFallback: ['SourceHanSans'],
+                          fontFamily: null,
+                          fontFamilyFallback: null,
                         ),
                       ),
                     ),
@@ -1209,9 +1210,10 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                       child: Container(
                         width: 30,
                         height: 35,
+                        // 对齐原版返回箭头实测墨迹 34×63px（约 11.3×21dp）
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 9.5, vertical: 7),
-                        child: Image.asset(da(RImg.icBack),
+                            horizontal: 8.75, vertical: 5.5),
+                        child: SecureImage.asset(da(RImg.icBack),
                             fit: BoxFit.contain),
                       ),
                     ),
@@ -1276,7 +1278,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           const SizedBox(width: 8),
           const Expanded(
@@ -1284,7 +1286,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                 style: TextStyle(
                     fontSize: 12,
                     color: Color(0xFFBB1A1A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -1295,7 +1297,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                   style: TextStyle(
                       fontSize: 13,
                       color: Color(0xFF576B95),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           GestureDetector(
@@ -1401,7 +1403,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
             style: const TextStyle(
                 fontSize: 15,
                 color: Colors.white,
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ),
     );
   }
@@ -1493,7 +1495,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
               style: const TextStyle(
                   fontSize: 17,
                   color: Colors.white,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
       ),
     );
@@ -1596,7 +1598,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         style: const TextStyle(
                             fontSize: 17,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans'),
+                            fontFamily: null),
                       ),
                     ),
                     if (selected)
@@ -1819,7 +1821,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                           style: const TextStyle(
                               fontSize: 14,
                               color: Color(0xFF888888),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                       const SizedBox(width: 8),
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,
@@ -1846,7 +1848,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                               fontSize: 19,
                               fontWeight: FontWeight.w600,
                               color: Color(0xFF111111),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 Container(height: 8, color: const Color(0xFFEDEDED)),
@@ -1862,7 +1864,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                             fontSize: 19,
                             fontWeight: FontWeight.w600,
                             color: Color(0xFF111111),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
               ],
@@ -2072,7 +2074,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
           barrierDismissible: false,
           barrierColor: const Color(0x66000000),
           builder: (_) => Center(
-            child: Image.asset(RImg.gifWechatLoadingPay,
+            child: SecureImage.asset(RImg.gifWechatLoadingPay,
                 width: 122, height: 122),
           ),
         );
@@ -2145,7 +2147,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
           const SizedBox(width: 13),
           GestureDetector(
             onTap: _toggleVoice,
-            child: Image.asset(da(RImg.iconWechatInputbarRecord),
+            child: SecureImage.asset(da(RImg.iconWechatInputbarRecord),
                 width: 28, height: 28, fit: BoxFit.contain),
           ),
           const SizedBox(width: 14),
@@ -2174,7 +2176,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                           style: TextStyle(
                               fontSize: 14,
                               color: Color(0xFF1A1A1A),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   )
                 : Container(
@@ -2198,7 +2200,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                           style: const TextStyle(
                               fontSize: 16,
                               color: Color(0xFF191919),
-                              fontFamily: 'SourceHanSans'),
+                              fontFamily: null),
                           decoration: const InputDecoration(
                             isCollapsed: true,
                             border: InputBorder.none,
@@ -2214,7 +2216,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                                     style: const TextStyle(
                                         fontSize: 14,
                                         color: Color(0xFFBFBFBF),
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                               ),
                             ),
                           ),
@@ -2226,7 +2228,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
           if (!canSend)
             GestureDetector(
               onTap: () => _switchPanel(_Panel.emoji),
-              child: Image.asset(da(RImg.iconWechatInputbarFaces),
+              child: SecureImage.asset(da(RImg.iconWechatInputbarFaces),
                   width: 28, height: 28, fit: BoxFit.contain),
             )
           else
@@ -2244,14 +2246,14 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                     style: TextStyle(
                         color: Colors.white,
                         fontSize: 14,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           const SizedBox(width: 12),
           if (!canSend)
             GestureDetector(
               onTap: () => _switchPanel(_Panel.more),
-              child: Image.asset(da(RImg.iconWechatInputbarMore),
+              child: SecureImage.asset(da(RImg.iconWechatInputbarMore),
                   width: 30, height: 28, fit: BoxFit.contain),
             )
           else
@@ -2313,7 +2315,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                       HapticFeedback.selectionClick();
                       setState(() => _emojiTab = _EmojiTab.emoji);
                     },
-                    child: Image.asset(
+                    child: SecureImage.asset(
                         da(stickerTab
                             ? RImg.iconBottomSmilingFaceNo
                             : RImg.iconBottomSmilingFace),
@@ -2327,7 +2329,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                       HapticFeedback.selectionClick();
                       setState(() => _emojiTab = _EmojiTab.sticker);
                     },
-                    child: Image.asset(
+                    child: SecureImage.asset(
                         da(stickerTab
                             ? RImg.iconBottomHeart
                             : RImg.iconBottomHeartNo),
@@ -2412,7 +2414,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                 style: TextStyle(
                     fontSize: 15,
                     color: dc(0xFF000000),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Expanded(
             child: GridView.builder(
@@ -2431,7 +2433,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                       height: 80,
                       alignment: Alignment.center,
                       padding: const EdgeInsets.all(10),
-                      child: Image.asset(da(RImg.icWechatDetailFaceAddBg),
+                      child: SecureImage.asset(da(RImg.icWechatDetailFaceAddBg),
                           width: 60, height: 60, fit: BoxFit.contain),
                     ),
                   );
@@ -2478,7 +2480,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                   style: TextStyle(
                       fontSize: 15,
                       color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             Container(height: 0.5, color: dc(0xFFEEEEEE)),
             SizedBox(
@@ -2494,7 +2496,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                             style: TextStyle(
                                 fontSize: 15,
                                 color: dc(0xFF888888),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -2511,7 +2513,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                             style: TextStyle(
                                 fontSize: 15,
                                 color: dc(0xFF333333),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -2616,7 +2618,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                   alignment: Alignment.center,
                   padding: const EdgeInsets.only(top: 3),
                   child: it.iconWidget ??
-                      Image.asset(it.icon,
+                      SecureImage.asset(it.icon,
                           width: 27, height: 27, fit: BoxFit.contain),
                 ),
                 const SizedBox(height: 10),
@@ -2625,7 +2627,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                         fontSize: 12,
                         height: 1.0,
                         color: Color(0xFF333333),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 if (it.sub != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
@@ -2637,7 +2639,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                             fontSize: 8.5,
                             height: 1.0,
                             color: Color(0xFF6B7B99),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
               ],
             ),
@@ -2788,7 +2790,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
                             color: dc(0xFF444444),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
                 Container(height: 0.5, color: dc(0xFFE5E5E5)),
@@ -2821,7 +2823,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                                       fontSize: 17,
                                       fontWeight: FontWeight.w600,
                                       color: Color(0xFF111111),
-                                      fontFamily: 'SourceHanSans')),
+                                      fontFamily: null)),
                             ),
                           ),
                         ),
@@ -2840,7 +2842,7 @@ class _WxChatDetailPageState extends State<WxChatDetailPage>
                             fontSize: 19,
                             fontWeight: FontWeight.w600,
                             color: Color(0xFF111111),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
               ],
@@ -3248,7 +3250,7 @@ class _ImageBigView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final image = src.startsWith('assets/')
-        ? Image.asset(src, fit: BoxFit.contain)
+        ? SecureImage.asset(src, fit: BoxFit.contain)
         : Image.file(File(src), fit: BoxFit.contain);
     return PageAnnotated(
       darkIcons: true,

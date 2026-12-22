@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 小支首页 → 出行（新版星图）
 ///
@@ -108,7 +109,7 @@ class ZfbChuxingPage extends StatelessWidget {
                 child: SizedBox(
                   width: 32 * u,
                   height: 42.5 * u,
-                  child: Image.asset(RImg.AliTravelBack, fit: BoxFit.contain),
+                  child: SecureImage.asset(RImg.AliTravelBack, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -132,7 +133,7 @@ class ZfbChuxingPage extends StatelessWidget {
             top: 112 * u,
             width: 13 * u,
             height: 12 * u,
-            child: Image.asset(RImg.AliTravelCaret, fit: BoxFit.contain),
+            child: SecureImage.asset(RImg.AliTravelCaret, fit: BoxFit.contain),
           ),
           Positioned(
             left: 201 * u,
@@ -146,7 +147,7 @@ class ZfbChuxingPage extends StatelessWidget {
             top: 104 * u,
             width: 23 * u,
             height: 24 * u,
-            child: Image.asset(RImg.AliTravelSearch, fit: BoxFit.contain),
+            child: SecureImage.asset(RImg.AliTravelSearch, fit: BoxFit.contain),
           ),
           _t('两轮充电服务', u, 262, 117.5, 26, _inkDark),
           Positioned(
@@ -163,7 +164,7 @@ class ZfbChuxingPage extends StatelessWidget {
             top: 82 * u,
             width: 49 * u,
             height: 46 * u,
-            child: Image.asset(RImg.AliTravelMileage, fit: BoxFit.contain),
+            child: SecureImage.asset(RImg.AliTravelMileage, fit: BoxFit.contain),
           ),
           _tc('里程币', u, 933.5, 138.5, 18, const Color(0xFF273F73), width: 120),
           // 四个服务入口
@@ -186,7 +187,7 @@ class ZfbChuxingPage extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Positioned.fill(child: Image.asset(icon, fit: BoxFit.contain)),
+          Positioned.fill(child: SecureImage.asset(icon, fit: BoxFit.contain)),
           Positioned(
             left: (cx - left - 150) * u,
             top: 107 * u,
@@ -198,7 +199,7 @@ class ZfbChuxingPage extends StatelessWidget {
                 fontSize: 26.5 * u,
                 height: 1.0,
                 color: color,
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
               ),
             ),
           ),
@@ -276,7 +277,7 @@ class ZfbChuxingPage extends StatelessWidget {
               top: 249 * u,
               width: 94 * u,
               height: 95 * u,
-              child: Image.asset(RImg.AliTravelPin, fit: BoxFit.contain),
+              child: SecureImage.asset(RImg.AliTravelPin, fit: BoxFit.contain),
             ),
             // 地图右侧定位按钮
             Positioned(
@@ -284,7 +285,7 @@ class ZfbChuxingPage extends StatelessWidget {
               top: 279 * u,
               width: 82 * u,
               height: 83 * u,
-              child: Image.asset(RImg.AliTravelLocate, fit: BoxFit.contain),
+              child: SecureImage.asset(RImg.AliTravelLocate, fit: BoxFit.contain),
             ),
             // 领券行
             Positioned(
@@ -292,7 +293,7 @@ class ZfbChuxingPage extends StatelessWidget {
               top: 401 * u,
               width: 35 * u,
               height: 33 * u,
-              child: Image.asset(RImg.AliTravelCouponIcon, fit: BoxFit.contain),
+              child: SecureImage.asset(RImg.AliTravelCouponIcon, fit: BoxFit.contain),
             ),
             _ct('领券打车，立减5元', u, 90, 763, 24.5, const Color(0xFFA0461C)),
             _ct('一键领', u, 1069, 763, 24.5, const Color(0xFFF5361C)),
@@ -301,7 +302,7 @@ class ZfbChuxingPage extends StatelessWidget {
               top: 403 * u,
               width: 18 * u,
               height: 28 * u,
-              child: Image.asset(RImg.AliTravelCouponArrow, fit: BoxFit.contain),
+              child: SecureImage.asset(RImg.AliTravelCouponArrow, fit: BoxFit.contain),
             ),
             // 定位行
             Positioned(
@@ -320,7 +321,7 @@ class ZfbChuxingPage extends StatelessWidget {
               top: 500 * u,
               width: 19 * u,
               height: 25 * u,
-              child: Image.asset(RImg.AliTravelRowArrow, fit: BoxFit.contain),
+              child: SecureImage.asset(RImg.AliTravelRowArrow, fit: BoxFit.contain),
             ),
             // 你要去哪儿
             Positioned(
@@ -353,7 +354,7 @@ class ZfbChuxingPage extends StatelessWidget {
               top: 686 * u,
               width: 26 * u,
               height: 26 * u,
-              child: Image.asset(RImg.AliTravelMore, fit: BoxFit.contain),
+              child: SecureImage.asset(RImg.AliTravelMore, fit: BoxFit.contain),
             ),
             _ct('更多服务', u, 573, 1045, 25, const Color(0xFF2E2E2E)),
           ],
@@ -372,7 +373,7 @@ class ZfbChuxingPage extends StatelessWidget {
             top: 14 * u,
             width: 27 * u,
             height: 26 * u,
-            child: Image.asset(RImg.AliTravelSwitch, fit: BoxFit.contain),
+            child: SecureImage.asset(RImg.AliTravelSwitch, fit: BoxFit.contain),
           ),
         ],
       ),
@@ -435,7 +436,7 @@ class ZfbChuxingPage extends StatelessWidget {
             top: 1185 * u,
             width: 292 * u,
             height: 236 * u,
-            child: Image.asset(RImg.AliTravelEmpty, fit: BoxFit.contain),
+            child: SecureImage.asset(RImg.AliTravelEmpty, fit: BoxFit.contain),
           ),
           _tc('网络不太顺畅', u, 603, 1501, 30, const Color(0xFF979A99), width: 400),
           _tc('请刷新页面或检查网络设置', u, 603, 1543.5, 28, const Color(0xFF979A99),
@@ -482,7 +483,7 @@ class ZfbChuxingPage extends StatelessWidget {
               width: 95 * u,
               height: 95 * u,
               child: ClipOval(
-                child: Image.asset(RImg.AliTravelAvatar, fit: BoxFit.cover),
+                child: SecureImage.asset(RImg.AliTravelAvatar, fit: BoxFit.cover),
               ),
             ),
             _navIcon(u, 96, RImg.AliTravelNavHome),
@@ -506,7 +507,7 @@ class ZfbChuxingPage extends StatelessWidget {
       top: 13 * u,
       width: 49 * u,
       height: 46 * u,
-      child: Image.asset(icon, fit: BoxFit.contain),
+      child: SecureImage.asset(icon, fit: BoxFit.contain),
     );
   }
 
@@ -532,7 +533,7 @@ class ZfbChuxingPage extends StatelessWidget {
           height: 1.0,
           color: color,
           fontWeight: weight,
-          fontFamily: 'SourceHanSans',
+          fontFamily: null,
         ),
       ),
     );
@@ -561,7 +562,7 @@ class ZfbChuxingPage extends StatelessWidget {
           height: 1.0,
           color: color,
           fontWeight: weight,
-          fontFamily: 'SourceHanSans',
+          fontFamily: null,
         ),
       ),
     );
@@ -664,7 +665,7 @@ class _Watermarks extends StatelessWidget {
                       fontSize: 24 * u,
                       height: 1.0,
                       color: const Color(0xFFA9BCCF),
-                      fontFamily: 'SourceHanSans',
+                      fontFamily: null,
                     ),
                   ),
                 ),

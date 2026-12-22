@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-账单详情（对标 wei_act_bill_detail.xml + BillDetailActivity.updateBillInfo）
 class WxBillDetailPage extends StatelessWidget {
@@ -198,7 +199,7 @@ class WxBillDetailPage extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 15,
                                     color: dc(0xFF333333),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                           const SizedBox(height: 26),
                           Text(amount,
@@ -206,7 +207,7 @@ class WxBillDetailPage extends StatelessWidget {
                                   fontSize: 26,
                                   fontWeight: FontWeight.bold,
                                   color: dc(0xFF333333),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           const SizedBox(height: 45),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 28),
@@ -230,7 +231,7 @@ class WxBillDetailPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 11,
                               color: dc(0xFFA6A6A6),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ],
                 ),
@@ -246,7 +247,7 @@ class WxBillDetailPage extends StatelessWidget {
   /// 账单图标（updateBillInfo：type1=hongbao，其余=billHead 头像 circleCrop）
   Widget _icon() {
     if (type == 1) {
-      return Image.asset(RImg.hongbao, width: 43, height: 43, fit: BoxFit.fill);
+      return SecureImage.asset(RImg.hongbao, width: 43, height: 43, fit: BoxFit.fill);
     }
     return ClipOval(
       child: avatarImage(
@@ -277,7 +278,7 @@ class WxBillDetailPage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 12,
                     color: dc(0xFF8A8A8A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -285,7 +286,7 @@ class WxBillDetailPage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 12,
                     color: valueColor ?? dc(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -321,7 +322,7 @@ class WxBillDetailPage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 12,
                     color: dc(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Container(
             height: 1,
@@ -344,7 +345,7 @@ class WxBillDetailPage extends StatelessWidget {
             const EdgeInsets.only(left: 10, right: 15, top: 11, bottom: 11),
         child: Row(
           children: [
-            Image.asset(icon, width: 13, height: 13, fit: BoxFit.contain),
+            SecureImage.asset(icon, width: 13, height: 13, fit: BoxFit.contain),
             const SizedBox(width: 7),
             Flexible(
               child: Text(name,
@@ -353,7 +354,7 @@ class WxBillDetailPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 12,
                       color: dc(0xFF596F91),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ],
         ),
@@ -378,7 +379,7 @@ class WxBillDetailPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 17,
                       color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               Positioned(
                 left: 0,
                 top: 0,
@@ -392,7 +393,7 @@ class WxBillDetailPage extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 8, vertical: 10),
                     alignment: Alignment.center,
-                    child: Image.asset(RImg.iconWechatClose,
+                    child: SecureImage.asset(RImg.iconWechatClose,
                         fit: BoxFit.contain),
                   ),
                 ),

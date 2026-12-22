@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「设置自动回复」页（对应 wei_act_auto_reply_edit.xml）
 class WxAutoReplyEditPage extends StatelessWidget {
@@ -32,7 +33,7 @@ class WxAutoReplyEditPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 15,
                               color: dc(0xFF333333),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     _input('输入关键词', top: 11),
                     Padding(
@@ -41,7 +42,7 @@ class WxAutoReplyEditPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 15,
                               color: dc(0xFF333333),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     _input('输入时间间隔', top: 11),
                     Padding(
@@ -50,7 +51,7 @@ class WxAutoReplyEditPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 15,
                               color: dc(0xFF333333),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     _replyText(),
                     const SizedBox(height: 30),
@@ -95,7 +96,7 @@ class WxAutoReplyEditPage extends StatelessWidget {
           style: TextStyle(
               fontSize: 13,
               color: dc(0xFFA7A7A7),
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 
@@ -113,13 +114,13 @@ class WxAutoReplyEditPage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 13,
                     color: dc(0xFFA7A7A7),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Align(
             alignment: Alignment.bottomRight,
             child: Padding(
               padding: const EdgeInsets.only(right: 10),
-              child: Image.asset(RImg.iconWechatInputbarFaces,
+              child: SecureImage.asset(RImg.iconWechatInputbarFaces,
                   width: 34, height: 34, fit: BoxFit.contain),
             ),
           ),
@@ -132,12 +133,12 @@ class WxAutoReplyEditPage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(icon, width: 38, height: 38, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 38, height: 38, fit: BoxFit.contain),
         Padding(
           padding: const EdgeInsets.only(top: 7),
           child: Text(label,
               style: TextStyle(
-                  fontSize: 11, color: color, fontFamily: 'SourceHanSans')),
+                  fontSize: 11, color: color, fontFamily: null)),
         ),
       ],
     );

@@ -12,6 +12,7 @@ import 'zfb_friend_search_page.dart';
 import 'zfb_scale.dart';
 import 'zfb_select_address_book_page.dart' show zfbPinyinFirstLetter;
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 通讯录（zfb_act_address_book.xml + ZfbAddressBookActivity）：
 /// 标题栏「朋友」→ BottomMenuDialog（添加朋友/批量添加朋友）；
@@ -121,7 +122,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
                   style: TextStyle(
                       fontSize: 18,
                       color: Color(0xFF00161F),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             Container(
               height: 76,
@@ -166,7 +167,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
         ),
         child: Text(text,
             style: TextStyle(
-                fontSize: 17, color: fg, fontFamily: 'SourceHanSans')),
+                fontSize: 17, color: fg, fontFamily: null)),
       ),
     );
   }
@@ -216,7 +217,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
                                 style: const TextStyle(
                                     fontSize: 17,
                                     color: Color(0xFFA5A4A9),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                           const SizedBox(height: 7),
                           const SizedBox(
@@ -226,7 +227,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
                                 style: TextStyle(
                                     fontSize: 17,
                                     color: Color(0xFF1A8EE9),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                           const SizedBox(height: 20),
                         ],
@@ -261,7 +262,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.iconAlipayTitlebarBackBtnBlue,
+                child: SecureImage.asset(RImg.iconAlipayTitlebarBackBtnBlue,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -278,7 +279,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
                     style: TextStyle(
                         fontSize: 18,
                         color: Color(0xFF408CE2),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ),
@@ -288,7 +289,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -312,14 +313,14 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
         ),
         child: Row(
           children: [
-            Image.asset(RImg.iconAlipayAddressBookSearch,
+            SecureImage.asset(RImg.iconAlipayAddressBookSearch,
                 width: 12, height: 12, fit: BoxFit.contain),
             const SizedBox(width: 7),
             const Text('搜索',
                 style: TextStyle(
                     fontSize: 15,
                     color: Color(0xFF868686),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),
@@ -332,11 +333,11 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
       child: Row(
         children: [
           const SizedBox(width: 10),
-          Image.asset(icon, width: 36, height: 36, fit: BoxFit.contain),
+          SecureImage.asset(icon, width: 36, height: 36, fit: BoxFit.contain),
           const SizedBox(width: 10),
           Text(title,
               style: const TextStyle(
-                  fontSize: 17, color: Colors.black, fontFamily: 'SourceHanSans')),
+                  fontSize: 17, color: Colors.black, fontFamily: null)),
         ],
       ),
     );
@@ -363,7 +364,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
           style: const TextStyle(
               fontSize: 10,
               color: Color(0xFFA5A5A5),
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 
@@ -390,7 +391,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
                 style: const TextStyle(
                     fontSize: 17,
                     color: Color(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),
@@ -429,7 +430,7 @@ class _ZfbAddressBookPageState extends State<ZfbAddressBookPage> {
                         style: const TextStyle(
                             fontSize: 15,
                             color: Color(0xFF484848),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ),
             ],

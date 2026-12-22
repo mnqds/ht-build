@@ -8,6 +8,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「设置全局背景」页（对应 wei_act_set_background.xml + SetBackgroundActivity）
 class WxSetBackgroundPage extends StatelessWidget {
@@ -49,7 +50,7 @@ class WxSetBackgroundPage extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 17,
                                   color: dc(0xFF333333),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                         ),
                       ),
                       // img_bg：初始 GONE；选中后 centerCrop 显示
@@ -82,7 +83,7 @@ class WxSetBackgroundPage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 17,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ],
@@ -123,7 +124,7 @@ class WxSetBackgroundPage extends StatelessWidget {
                 height: 30,
                 margin: const EdgeInsets.only(left: 10),
                 padding: const EdgeInsets.all(5),
-                child: Image.asset(da(RImg.icBack),
+                child: SecureImage.asset(da(RImg.icBack),
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -134,7 +135,7 @@ class WxSetBackgroundPage extends StatelessWidget {
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                     color: dc(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),

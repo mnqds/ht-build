@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 支付宝「设置」页（我的页右上角齿轮进入）
 class ZfbAlipaySettingsPage extends StatelessWidget {
@@ -58,7 +59,7 @@ class ZfbAlipaySettingsPage extends StatelessWidget {
                               fontSize: 13,
                               height: 1.5,
                               color: const Color(0xFF1677FF),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     Center(
                       child: Text('《隐私权政策》',
@@ -66,7 +67,7 @@ class ZfbAlipaySettingsPage extends StatelessWidget {
                               fontSize: 13,
                               height: 1.5,
                               color: const Color(0xFF1677FF),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ],
                 ),
@@ -102,7 +103,7 @@ class ZfbAlipaySettingsPage extends StatelessWidget {
                     height: 1.0,
                     fontWeight: FontWeight.w500,
                     color: Color(0xFF000000),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -143,7 +144,7 @@ class ZfbAlipaySettingsPage extends StatelessWidget {
         child: Row(
           children: [
             const SizedBox(width: 13),
-            Image.asset('$_img$icon', width: 25, height: 25, fit: BoxFit.contain),
+            SecureImage.asset('$_img$icon', width: 25, height: 25, fit: BoxFit.contain),
             const SizedBox(width: 12.5),
             Text(label,
                 style: const TextStyle(
@@ -151,7 +152,7 @@ class ZfbAlipaySettingsPage extends StatelessWidget {
                     height: 1.0,
                     fontWeight: FontWeight.w500,
                     color: Color(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
             const Spacer(),
             if (hint != null)
               Text(hint,
@@ -159,9 +160,9 @@ class ZfbAlipaySettingsPage extends StatelessWidget {
                       fontSize: 14,
                       height: 1.0,
                       color: Color(0xFF9A9A9A),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             const SizedBox(width: 4),
-            Image.asset('${_img}row-chevron.png',
+            SecureImage.asset('${_img}row-chevron.png',
                 width: 5.5, height: 10, fit: BoxFit.contain),
             const SizedBox(width: 13),
           ],
@@ -183,7 +184,7 @@ class ZfbAlipaySettingsPage extends StatelessWidget {
                   height: 1.0,
                   fontWeight: FontWeight.w500,
                   color: Color(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
         ),
       ),
     );

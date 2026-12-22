@@ -8,6 +8,7 @@ import 'wx_bill_create_page.dart';
 import 'wx_bill_detail_page.dart';
 import 'wx_bill_statistics_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-账单列表（对标 wei_act_bill_list.xml + BillListActivity）
 class WxBillListPage extends StatefulWidget {
@@ -61,7 +62,7 @@ class _WxBillListPageState extends State<WxBillListPage> {
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
                             color: dc(0xFF2D2D2E),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                     Positioned(
                       left: 19,
                       top: 0,
@@ -71,7 +72,7 @@ class _WxBillListPageState extends State<WxBillListPage> {
                         onTap: () => Navigator.pop(ctx),
                         child: Padding(
                           padding: const EdgeInsets.all(5),
-                          child: Image.asset(RImg.icBillClose,
+                          child: SecureImage.asset(RImg.icBillClose,
                               width: 18, height: 18, fit: BoxFit.contain),
                         ),
                       ),
@@ -137,7 +138,7 @@ class _WxBillListPageState extends State<WxBillListPage> {
                     color: selected
                         ? const Color(0xFF11B762)
                         : dc(0xFF1E1F21),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ),
       ),
@@ -168,7 +169,7 @@ class _WxBillListPageState extends State<WxBillListPage> {
                           style: TextStyle(
                               fontSize: 15,
                               color: dc(0xFFA5A5A5),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     );
                   }
                   return ListView(
@@ -235,9 +236,9 @@ class _WxBillListPageState extends State<WxBillListPage> {
               style: TextStyle(
                   fontSize: 17,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(width: 5),
-          Image.asset(RImg.icBillArrowDown,
+          SecureImage.asset(RImg.icBillArrowDown,
               width: 10, height: 7, fit: BoxFit.contain),
           const Spacer(),
           if (hasData)
@@ -245,7 +246,7 @@ class _WxBillListPageState extends State<WxBillListPage> {
                 style: TextStyle(
                     fontSize: 12,
                     color: dc(0xFF868686),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
         ],
       ),
     );
@@ -294,7 +295,7 @@ class _WxBillListPageState extends State<WxBillListPage> {
                                 style: TextStyle(
                                     fontSize: 15,
                                     color: dc(0xFF333333),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 5, right: 15),
@@ -306,10 +307,8 @@ class _WxBillListPageState extends State<WxBillListPage> {
                                     color: out
                                         ? dc(0xFF333333)
                                         : const Color(0xFFEFB129),
-                                    fontFamily: 'WeChatSans',
-                                    fontFamilyFallback: const [
-                                      'SourceHanSans'
-                                    ])),
+                                    fontFamily: null,
+                                    fontFamilyFallback: null)),
                           ),
                         ],
                       ),
@@ -318,7 +317,7 @@ class _WxBillListPageState extends State<WxBillListPage> {
                           style: TextStyle(
                               fontSize: 13,
                               color: dc(0xFFA5A5A5),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ],
                   ),
                 ),
@@ -341,7 +340,7 @@ class _WxBillListPageState extends State<WxBillListPage> {
   Widget _head(BillDetail b) {
     if (b.type == 1) {
       return ClipOval(
-        child: Image.asset(RImg.hongbao,
+        child: SecureImage.asset(RImg.hongbao,
             width: 44, height: 44, fit: BoxFit.cover),
       );
     }
@@ -398,7 +397,7 @@ class _WxBillListPageState extends State<WxBillListPage> {
         shape: BoxShape.circle,
       ),
       alignment: Alignment.center,
-      child: Image.asset(asset, width: 24, height: 24, fit: BoxFit.contain),
+      child: SecureImage.asset(asset, width: 24, height: 24, fit: BoxFit.contain),
     );
   }
 
@@ -423,8 +422,8 @@ class _WxBillListPageState extends State<WxBillListPage> {
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                         color: dc(0xFF333333),
-                        fontFamily: 'WeChatSans',
-                        fontFamilyFallback: ['SourceHanSans'])),
+                        fontFamily: null,
+                        fontFamilyFallback: null)),
               ),
               // 左：关闭（icon_wechat_close 45dp / padding10）
               Positioned(
@@ -439,7 +438,7 @@ class _WxBillListPageState extends State<WxBillListPage> {
                     height: 45,
                     padding: const EdgeInsets.all(10),
                     alignment: Alignment.center,
-                    child: Image.asset(RImg.iconWechatClose,
+                    child: SecureImage.asset(RImg.iconWechatClose,
                         fit: BoxFit.contain),
                   ),
                 ),
@@ -461,7 +460,7 @@ class _WxBillListPageState extends State<WxBillListPage> {
                     height: 50,
                     padding: const EdgeInsets.all(15),
                     alignment: Alignment.center,
-                    child: Image.asset(da(RImg.iconMore), fit: BoxFit.contain),
+                    child: SecureImage.asset(da(RImg.iconMore), fit: BoxFit.contain),
                   ),
                 ),
               ),
@@ -498,9 +497,9 @@ class _WxBillListPageState extends State<WxBillListPage> {
                       style: TextStyle(
                           fontSize: 13,
                           color: dc(0xFF333333),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   const SizedBox(width: 5),
-                  Image.asset(RImg.icBillDown,
+                  SecureImage.asset(RImg.icBillDown,
                       width: 9, height: 5, fit: BoxFit.contain),
                 ],
               ),
@@ -524,14 +523,14 @@ class _WxBillListPageState extends State<WxBillListPage> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Image.asset(RImg.iconBottomSearch,
+                SecureImage.asset(RImg.iconBottomSearch,
                     width: 13, height: 13, fit: BoxFit.contain),
                 const SizedBox(width: 6),
                 Text('查找交易',
                     style: TextStyle(
                         fontSize: 13,
                         color: dc(0xFF333333),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ],
             ),
           ),
@@ -551,9 +550,9 @@ class _WxBillListPageState extends State<WxBillListPage> {
                     style: TextStyle(
                         fontSize: 13,
                         color: dc(0xFF868686),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(width: 3),
-                Image.asset(RImg.icBillRight,
+                SecureImage.asset(RImg.icBillRight,
                     width: 7, height: 10, fit: BoxFit.contain),
               ],
             ),

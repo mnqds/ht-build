@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 黑金支付宝首页 → 我的信用卡
 /// 全部尺寸取自 MuMu 实跑原版 1080×2344 截图像素实测；P(v) 把 1080 基准像素换算到当前屏。
@@ -208,7 +209,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
             onTap: () => Navigator.maybePop(context),
             child: Align(
               alignment: Alignment.centerLeft,
-              child: Image.asset(RImg.aliMobilehallBack,
+              child: SecureImage.asset(RImg.aliMobilehallBack,
                   width: P(38), height: P(58), fit: BoxFit.contain),
             ),
           ),
@@ -328,7 +329,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
           top: P(372),
           width: P(24),
           height: P(36),
-          child: Image.asset(RImg.aliCreditChevron,
+          child: SecureImage.asset(RImg.aliCreditChevron,
               fit: BoxFit.contain),
         ),
         // 可减6元
@@ -487,7 +488,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
             ),
           ),
           SizedBox(width: P(10)),
-          Image.asset(RImg.aliCreditChevron,
+          SecureImage.asset(RImg.aliCreditChevron,
               width: P(27), height: P(38), fit: BoxFit.contain),
         ],
       ),
@@ -503,7 +504,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
           top: P(39),
           width: P(51),
           height: P(51),
-          child: Image.asset(RImg.aliCreditIconConsume, fit: BoxFit.contain),
+          child: SecureImage.asset(RImg.aliCreditIconConsume, fit: BoxFit.contain),
         ),
         _cardTitle(P, 105, '本月消费'),
         _cardSub(P, 37, '有历史消费'),
@@ -520,7 +521,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
           top: P(38),
           width: P(56),
           height: P(56),
-          child: Image.asset(RImg.aliCreditIconPrivilege, fit: BoxFit.contain),
+          child: SecureImage.asset(RImg.aliCreditIconPrivilege, fit: BoxFit.contain),
         ),
         _cardTitle(P, 92, '宝藏特权'),
         _cardSub(P, 37, '领加油满减券'),
@@ -537,7 +538,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
           top: P(41),
           width: P(56),
           height: P(56),
-          child: Image.asset(RImg.aliCreditIconLoan, fit: BoxFit.contain),
+          child: SecureImage.asset(RImg.aliCreditIconLoan, fit: BoxFit.contain),
         ),
         _cardTitle(P, 105, '借款'),
         // 国家贴息 标签（原版宽度略窄，末字被裁切只露一半）
@@ -605,7 +606,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
           height: P(123),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(P(8)),
-            child: Image.asset(RImg.aliCreditLucky, fit: BoxFit.cover),
+            child: SecureImage.asset(RImg.aliCreditLucky, fit: BoxFit.cover),
           ),
         ),
         Positioned(
@@ -650,7 +651,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
           top: P(1127),
           width: P(79),
           height: P(80),
-          child: Image.asset(RImg.aliCreditIconRecords, fit: BoxFit.contain),
+          child: SecureImage.asset(RImg.aliCreditIconRecords, fit: BoxFit.contain),
         ),
         _midLabel(P, 461, '还款记录'),
         // 信用卡积分
@@ -659,7 +660,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
           top: P(1127),
           width: P(81),
           height: P(81),
-          child: Image.asset(RImg.aliCreditIconPoints, fit: BoxFit.contain),
+          child: SecureImage.asset(RImg.aliCreditIconPoints, fit: BoxFit.contain),
         ),
         _midLabel(P, 660, '信用卡积分'),
         Positioned(
@@ -692,7 +693,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
           top: P(1130),
           width: P(76),
           height: P(76),
-          child: Image.asset(RImg.aliCreditIconMore, fit: BoxFit.contain),
+          child: SecureImage.asset(RImg.aliCreditIconMore, fit: BoxFit.contain),
         ),
         _midLabel(P, 880, '查看更多'),
       ],
@@ -747,7 +748,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
                 child: ColorFiltered(
                   colorFilter: const ColorFilter.mode(
                       Color(0xFF6ED2ED), BlendMode.srcATop),
-                  child: Image.asset(RImg.aliCreditWmCcb, fit: BoxFit.fill),
+                  child: SecureImage.asset(RImg.aliCreditWmCcb, fit: BoxFit.fill),
                 ),
               ),
               // 银行名
@@ -785,7 +786,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
                 top: P(19),
                 width: P(26),
                 height: P(44),
-                child: Image.asset(RImg.aliCreditCardMenu, fit: BoxFit.contain),
+                child: SecureImage.asset(RImg.aliCreditCardMenu, fit: BoxFit.contain),
               ),
               // 金额
               Positioned(
@@ -837,7 +838,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
                       ),
                     ),
                     SizedBox(width: P(8)),
-                    Image.asset(RImg.aliCreditCardArrow,
+                    SecureImage.asset(RImg.aliCreditCardArrow,
                         width: P(20), height: P(27), fit: BoxFit.contain),
                   ],
                 ),
@@ -1018,7 +1019,7 @@ class _ZfbCreditCardPageState extends State<ZfbCreditCardPage> {
                     ),
                   ),
                   SizedBox(width: P(14)),
-                  Image.asset(RImg.aliCreditStripArrow,
+                  SecureImage.asset(RImg.aliCreditStripArrow,
                       width: P(20), height: P(24), fit: BoxFit.contain),
                 ],
               ),

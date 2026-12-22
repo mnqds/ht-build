@@ -4,6 +4,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-零钱提现（对标 wei_act_change_draw.xml）
 class WxChangeDrawPage extends StatelessWidget {
@@ -34,9 +35,9 @@ class WxChangeDrawPage extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 13,
                                 color: dc(0xFF000000),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                         const SizedBox(width: 13),
-                        Image.asset(RImg.iconBankLogoAbc5,
+                        SecureImage.asset(RImg.iconBankLogoAbc5,
                             width: 17, height: 17, fit: BoxFit.contain),
                         const SizedBox(width: 2),
                         Text('农业银行(9217)',
@@ -44,11 +45,11 @@ class WxChangeDrawPage extends StatelessWidget {
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
                                 color: dc(0xFF000000),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                         const Spacer(),
                         Padding(
                           padding: const EdgeInsets.only(right: 15),
-                          child: Image.asset(RImg.iconChangeThroughArrowsGrey,
+                          child: SecureImage.asset(RImg.iconChangeThroughArrowsGrey,
                               width: 6, height: 12, fit: BoxFit.contain),
                         ),
                       ],
@@ -61,7 +62,7 @@ class WxChangeDrawPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 13,
                             color: dc(0xFFB4B4B4),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ],
               ),
@@ -86,7 +87,7 @@ class WxChangeDrawPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 12,
                               color: dc(0xFF000000),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     const SizedBox(height: 13),
                     Padding(
@@ -94,7 +95,7 @@ class WxChangeDrawPage extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          Image.asset(da(RImg.iconMoneySymbol),
+                          SecureImage.asset(da(RImg.iconMoneySymbol),
                               width: 27, height: 50, fit: BoxFit.contain),
                           const SizedBox(width: 7),
                         ],
@@ -119,7 +120,7 @@ class WxChangeDrawPage extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 12,
                                   color: dc(0xFF808080),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           ),
                         ),
                         GestureDetector(
@@ -132,7 +133,7 @@ class WxChangeDrawPage extends StatelessWidget {
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
                                     color: dc(0xFF566B95),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                       ],
@@ -161,7 +162,7 @@ class WxChangeDrawPage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 17,
                         color: dc(0xFF333333),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               Positioned(
                 left: 5,
@@ -174,7 +175,7 @@ class WxChangeDrawPage extends StatelessWidget {
                     width: 40,
                     padding: const EdgeInsets.all(10),
                     alignment: Alignment.centerLeft,
-                    child: Image.asset(da(RImg.icBack),
+                    child: SecureImage.asset(da(RImg.icBack),
                         height: 18, fit: BoxFit.contain),
                   ),
                 ),
@@ -190,7 +191,7 @@ class WxChangeDrawPage extends StatelessWidget {
                     width: 50,
                     padding: const EdgeInsets.all(15),
                     alignment: Alignment.center,
-                    child: Image.asset(da(RImg.iconMore),
+                    child: SecureImage.asset(da(RImg.iconMore),
                         width: 20, height: 20, fit: BoxFit.contain),
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 添加商品页，对应 home_act_add_product.xml。
 class AddProductPage extends StatelessWidget {
@@ -43,7 +44,7 @@ class AddProductPage extends StatelessWidget {
                         margin: const EdgeInsets.only(top: 13, left: 23),
                         decoration: BoxDecoration(
                           image: DecorationImage(
-                              image: AssetImage(RImg.iconAddProductTwo),
+                              image: SecureAssetImage(RImg.iconAddProductTwo),
                               fit: BoxFit.fill),
                         ),
                       ),
@@ -63,7 +64,7 @@ class AddProductPage extends StatelessWidget {
               ),
               child: const Text('完成',
                   style: TextStyle(
-                      fontSize: 19, color: Colors.white, fontFamily: 'SourceHanSans')),
+                      fontSize: 19, color: Colors.white, fontFamily: null)),
             ),
           ],
         ),
@@ -94,7 +95,7 @@ class AddProductPage extends StatelessWidget {
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: GestureDetector(
@@ -102,7 +103,7 @@ class AddProductPage extends StatelessWidget {
                     onTap: () => Navigator.maybePop(context),
                     child: Padding(
                       padding: const EdgeInsets.all(10),
-                      child: Image.asset(RImg.iconBackWhite,
+                      child: SecureImage.asset(RImg.iconBackWhite,
                           width: 20, height: 20, fit: BoxFit.contain),
                     ),
                   ),
@@ -118,7 +119,7 @@ class AddProductPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 15,
                               color: Colors.white,
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 ),
@@ -135,7 +136,7 @@ class AddProductPage extends StatelessWidget {
       padding: EdgeInsets.only(top: top),
       child: Text(text,
           style: const TextStyle(
-              fontSize: 15, color: Colors.black, fontFamily: 'SourceHanSans')),
+              fontSize: 15, color: Colors.black, fontFamily: null)),
     );
   }
 
@@ -149,7 +150,7 @@ class AddProductPage extends StatelessWidget {
             padding: const EdgeInsets.only(left: 10),
             child: Text(text,
                 style: const TextStyle(
-                    fontSize: 15, color: Colors.black, fontFamily: 'SourceHanSans')),
+                    fontSize: 15, color: Colors.black, fontFamily: null)),
           ),
         ],
       ),
@@ -170,7 +171,7 @@ class AddProductPage extends StatelessWidget {
           style: const TextStyle(
               fontSize: 15,
               color: Color(0xFFC1C1C1),
-              fontFamily: 'SourceHanSans')),
+              fontFamily: null)),
     );
   }
 }

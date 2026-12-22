@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../res/colors.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信/支付宝风格数字键盘（纯自绘，无第三方包）
 /// 回调 [onKey]：'0'~'9'、'.'、'del'
@@ -99,7 +100,7 @@ class NumKeyboard extends StatelessWidget {
                   child: Container(
                     alignment: Alignment.center,
                     child: isDel
-                        ? Image.asset(RImg.inputDel,
+                        ? SecureImage.asset(RImg.inputDel,
                             width: 22, height: 22, fit: BoxFit.contain,
                             color: Color(0xFF333333))
                         : Column(
@@ -112,7 +113,7 @@ class NumKeyboard extends StatelessWidget {
                                   color: _textColor,
                                   fontWeight: FontWeight.w400,
                                   fontFamily: 'AlipayNumber',
-                                  fontFamilyFallback: const ['SourceHanSans'],
+                                  fontFamilyFallback: null,
                                 ),
                               ),
                               if (_letters[k]?.isNotEmpty ?? false)
@@ -123,7 +124,7 @@ class NumKeyboard extends StatelessWidget {
                                       color: _textColor,
                                       height: 1.1,
                                       letterSpacing: 1,
-                                      fontFamily: 'SourceHanSans'),
+                                      fontFamily: null),
                                 ),
                             ],
                           ),

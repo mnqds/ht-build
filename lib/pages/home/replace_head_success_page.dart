@@ -37,7 +37,7 @@ class ReplaceHeadSuccessPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 15,
                             color: Colors.white,
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                   Container(
                     width: 144,
@@ -53,7 +53,7 @@ class ReplaceHeadSuccessPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 15,
                             color: Color(0xFF19AE57),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ],
               ),

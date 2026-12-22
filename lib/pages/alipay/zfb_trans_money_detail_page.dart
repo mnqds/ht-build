@@ -10,6 +10,7 @@ import '../../widgets/common/wx_dialogs.dart';
 import '../../widgets/common/wx_edit_dialog.dart';
 import 'zfb_scale.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 转账-账单详情（zfb_act_trans_money_detail.xml + ZfbTransMoneyDetailActivity）
 class ZfbTransMoneyDetailPage extends StatefulWidget {
@@ -198,7 +199,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.icAlipayLeftArrow,
+                child: SecureImage.asset(RImg.icAlipayLeftArrow,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -209,7 +210,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
               padding: EdgeInsets.only(left: 35),
               child: Text('账单详情',
                   style: TextStyle(
-                      fontSize: 17, color: Colors.black, fontFamily: 'SourceHanSans')),
+                      fontSize: 17, color: Colors.black, fontFamily: null)),
             ),
           ),
           const Align(
@@ -218,7 +219,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
               padding: EdgeInsets.only(right: 12),
               child: Text('全部账单',
                   style: TextStyle(
-                      fontSize: 17, color: Colors.black, fontFamily: 'SourceHanSans')),
+                      fontSize: 17, color: Colors.black, fontFamily: null)),
             ),
           ),
         ],
@@ -249,9 +250,9 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                   style: const TextStyle(
                       fontSize: 15,
                       color: ZfbTransMoneyDetailPage._black,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const SizedBox(width: 3),
-              Image.asset(RImg.iconArrawRight,
+              SecureImage.asset(RImg.iconArrawRight,
                   width: 6, height: 10, fit: BoxFit.contain),
             ],
           ),
@@ -264,7 +265,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
           const SizedBox(height: 5),
           const Text('交易成功',
               style: TextStyle(
-                  fontSize: 15, color: Colors.black, fontFamily: 'SourceHanSans')),
+                  fontSize: 15, color: Colors.black, fontFamily: null)),
           const SizedBox(height: 24),
           // 创建时间 → TimeSelectDialog「转账时间」
           GestureDetector(
@@ -318,13 +319,13 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                 style: const TextStyle(
                     fontSize: 13,
                     color: ZfbTransMoneyDetailPage._gray,
-                    fontFamily: 'SourceHanSans'))),
+                    fontFamily: null))),
         Expanded(
             child: Text(value,
                 style: const TextStyle(
                     fontSize: 13,
                     color: ZfbTransMoneyDetailPage._black,
-                    fontFamily: 'SourceHanSans'))),
+                    fontFamily: null))),
       ],
     );
   }
@@ -339,14 +340,14 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                 style: const TextStyle(
                     fontSize: 13,
                     color: ZfbTransMoneyDetailPage._gray,
-                    fontFamily: 'SourceHanSans'))),
+                    fontFamily: null))),
         Text(value,
             style: const TextStyle(
                 fontSize: 13,
                 color: ZfbTransMoneyDetailPage._black,
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         const SizedBox(width: 8),
-        Image.asset(RImg.iconArrawRight,
+        SecureImage.asset(RImg.iconArrawRight,
             width: 10, height: 12, fit: BoxFit.contain),
       ],
     );
@@ -361,7 +362,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
             style: TextStyle(
                 fontSize: 13,
                 color: ZfbTransMoneyDetailPage._gray,
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
         const SizedBox(height: 9),
         Container(
           height: 40,
@@ -377,11 +378,11 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                     style: TextStyle(
                         fontSize: 12,
                         color: Color(0xFF144174),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               Padding(
                 padding: const EdgeInsets.only(right: 12),
-                child: Image.asset(RImg.iconArrawRight,
+                child: SecureImage.asset(RImg.iconArrawRight,
                     width: 10, height: 10, fit: BoxFit.contain),
               ),
             ],
@@ -409,7 +410,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF313131),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Container(
             height: 40,
@@ -426,11 +427,11 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                       style: TextStyle(
                           fontSize: 12,
                           color: Color(0xFFB3924F),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 Padding(
                   padding: const EdgeInsets.only(right: 12),
-                  child: Image.asset(RImg.iconArrawRight,
+                  child: SecureImage.asset(RImg.iconArrawRight,
                       width: 10, height: 10, fit: BoxFit.contain),
                 ),
               ],
@@ -463,15 +464,15 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                 style: const TextStyle(
                     fontSize: 13,
                     color: ZfbTransMoneyDetailPage._black,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Text(value,
               style: const TextStyle(
                   fontSize: 13,
                   color: ZfbTransMoneyDetailPage._gray,
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(width: 5),
-          Image.asset(RImg.iconArrawRight,
+          SecureImage.asset(RImg.iconArrawRight,
               width: 10, height: 12, fit: BoxFit.contain),
         ],
       ),
@@ -491,9 +492,9 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                   style: TextStyle(
                       fontSize: 13,
                       color: ZfbTransMoneyDetailPage._black,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
-            Image.asset(
+            SecureImage.asset(
               _isInclude
                   ? RImg.icAlipayBillDetailIncludeSwitchOpen
                   : RImg.icAlipayBillDetailIncludeSwitchClose,
@@ -539,13 +540,13 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
         final n = items[i];
         return Row(
           children: [
-            Image.asset(icons[n]!, width: 15, height: 15, fit: BoxFit.contain),
+            SecureImage.asset(icons[n]!, width: 15, height: 15, fit: BoxFit.contain),
             const SizedBox(width: 8),
             Text(texts[n]!,
                 style: const TextStyle(
                     fontSize: 13,
                     color: Color(0xFF0B3C80),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         );
       },
@@ -567,7 +568,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
         alignment: Alignment.center,
         child: const Text('再转一笔',
             style: TextStyle(
-                fontSize: 17, color: Colors.white, fontFamily: 'SourceHanSans')),
+                fontSize: 17, color: Colors.white, fontFamily: null)),
       ),
     );
   }
@@ -671,7 +672,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                           style: const TextStyle(
                               fontSize: 17,
                               color: Color(0xFF333333),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     childCount: _billTypes.length,
                   ),
@@ -691,7 +692,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                             style: TextStyle(
                                 fontSize: 12,
                                 color: Color(0xFF888888),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -708,7 +709,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                             style: TextStyle(
                                 fontSize: 12,
                                 color: Color(0xFF333333),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -761,7 +762,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                                 style: TextStyle(
                                     fontSize: 12,
                                     color: Color(0xFF7B7B7B),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                       ),
@@ -787,7 +788,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                                 style: TextStyle(
                                     fontSize: 12,
                                     color: Colors.white,
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                       ),
@@ -820,7 +821,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
               style: const TextStyle(
                   fontSize: 12,
                   color: Color(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(width: 4),
           Expanded(
             child: TextField(
@@ -828,7 +829,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
               style: const TextStyle(
                   fontSize: 12,
                   color: Color(0xFF333333),
-                  fontFamily: 'SourceHanSans'),
+                  fontFamily: null),
               decoration: InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
@@ -836,7 +837,7 @@ class _ZfbTransMoneyDetailPageState extends State<ZfbTransMoneyDetailPage> {
                 hintStyle: const TextStyle(
                     fontSize: 12,
                     color: Color(0xFF9E9E9E),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
                 contentPadding: const EdgeInsets.symmetric(vertical: 8),
               ),
             ),

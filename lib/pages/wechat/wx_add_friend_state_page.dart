@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「好友的状态」页（对应 wei_act_add_friend_state.xml）
 class WxAddFriendStatePage extends StatelessWidget {
@@ -28,7 +29,7 @@ class WxAddFriendStatePage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 15,
                               color: Color(0xFF2E2E2E),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     const SizedBox(height: 10),
                     // recycle_view 表情网格（5 列，28 项，对应 hc2.a/d + getData 的 emojiPos 顺序）
@@ -55,7 +56,7 @@ class WxAddFriendStatePage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 15,
                               color: Color(0xFFA7A7A7),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                     Container(
                       margin: const EdgeInsets.fromLTRB(18, 13, 18, 0),
@@ -66,7 +67,7 @@ class WxAddFriendStatePage extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          Image.asset(RImg.iconLocationState,
+                          SecureImage.asset(RImg.iconLocationState,
                               width: 17, height: 21, fit: BoxFit.contain),
                           const Padding(
                             padding: EdgeInsets.only(left: 18),
@@ -74,7 +75,7 @@ class WxAddFriendStatePage extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 15,
                                     color: Color(0xFFAAAAAA),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ],
                       ),
@@ -83,7 +84,7 @@ class WxAddFriendStatePage extends StatelessWidget {
                       padding: const EdgeInsets.fromLTRB(18, 13, 18, 0),
                       child: Row(
                         children: [
-                          Image.asset(RImg.iconPhotographState,
+                          SecureImage.asset(RImg.iconPhotographState,
                               width: 22, height:18, fit: BoxFit.contain),
                           const SizedBox(width: 20),
                           Container(
@@ -139,13 +140,13 @@ class WxAddFriendStatePage extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Image.asset(icon, width: 30, height: 30, fit: BoxFit.contain),
+        SecureImage.asset(icon, width: 30, height: 30, fit: BoxFit.contain),
         const SizedBox(height: 2),
         Text(label,
             style: const TextStyle(
                 fontSize: 10,
                 color: Color(0xFF333333),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       ],
     );
   }
@@ -165,7 +166,7 @@ class WxAddFriendStatePage extends StatelessWidget {
                 height: 36,
                 margin: const EdgeInsets.only(left: 12),
                 padding: const EdgeInsets.all(5),
-                child: Image.asset(RImg.iconStateLeft,
+                child: SecureImage.asset(RImg.iconStateLeft,
                     width: 26, height: 26, fit: BoxFit.contain),
               ),
             ),
@@ -176,7 +177,7 @@ class WxAddFriendStatePage extends StatelessWidget {
                     fontSize: 17,
                     color: Color(0xFF171717),
                     fontWeight: FontWeight.bold,
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           Align(
             alignment: Alignment.centerRight,
@@ -187,7 +188,7 @@ class WxAddFriendStatePage extends StatelessWidget {
               alignment: Alignment.center,
               decoration: const BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage(RImg.iconButtonBgYellow),
+                  image: SecureAssetImage(RImg.iconButtonBgYellow),
                   fit: BoxFit.fill,
                 ),
               ),
@@ -195,7 +196,7 @@ class WxAddFriendStatePage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 15,
                       color: Colors.white,
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ],

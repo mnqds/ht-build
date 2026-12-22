@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'zfb_scale.dart';
+import '../../res/secure_assets.dart';
 
 /// 选择到账时间（zfb_act_trans_bank_card_time.xml）
 class ZfbTransBankCardTimePage extends StatelessWidget {
@@ -44,7 +45,7 @@ class ZfbTransBankCardTimePage extends StatelessWidget {
               onTap: () => Navigator.maybePop(context),
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.icBack,
+                child: SecureImage.asset(RImg.icBack,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -55,7 +56,7 @@ class ZfbTransBankCardTimePage extends StatelessWidget {
               padding: EdgeInsets.only(left: 36),
               child: Text('选择到账时间',
                   style: TextStyle(
-                      fontSize: 18, color: Color(0xFF333333), fontFamily: 'SourceHanSans')),
+                      fontSize: 18, color: Color(0xFF333333), fontFamily: null)),
             ),
           ),
           Positioned(
@@ -79,11 +80,11 @@ class ZfbTransBankCardTimePage extends StatelessWidget {
         children: [
           Text(title,
               style: const TextStyle(
-                  fontSize: 17, color: Color(0xFF000001), fontFamily: 'SourceHanSans')),
+                  fontSize: 17, color: Color(0xFF000001), fontFamily: null)),
           const SizedBox(height: 4),
           Text(sub,
               style: const TextStyle(
-                  fontSize: 12, color: Color(0xFF878889), fontFamily: 'SourceHanSans')),
+                  fontSize: 12, color: Color(0xFF878889), fontFamily: null)),
         ],
       ),
     );

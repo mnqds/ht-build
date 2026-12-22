@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信「锁屏通知预览」页（对应 wei_act_lock_screen_notify_preview.xml）
 class WxLockScreenNotifyPreviewPage extends StatelessWidget {
@@ -27,7 +28,7 @@ class WxLockScreenNotifyPreviewPage extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Image.asset(RImg.iconInformPreviewWeChat,
+                      SecureImage.asset(RImg.iconInformPreviewWeChat,
                           width: 25, height: 25, fit: BoxFit.contain),
                       const Padding(
                         padding: EdgeInsets.only(left: 9),
@@ -35,7 +36,7 @@ class WxLockScreenNotifyPreviewPage extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 17,
                                 color: Color(0xFF000001),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                       const Spacer(),
                       const Padding(
@@ -44,7 +45,7 @@ class WxLockScreenNotifyPreviewPage extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 9,
                                 color: Color(0xFFA8A4A4),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ],
                   ),
@@ -54,7 +55,7 @@ class WxLockScreenNotifyPreviewPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 15,
                             color: Color(0xFF616464),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ],
               ),

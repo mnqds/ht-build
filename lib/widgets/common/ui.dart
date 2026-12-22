@@ -9,12 +9,13 @@ import '../../res/fonts.dart';
 import '../../res/r_img.dart';
 import '../../res/app_transitions.dart';
 import '../../res/motion.dart';
+import '../../res/secure_assets.dart';
 
 /// 头像图片：内置 asset 或相册选择的本地文件路径均支持
-Image avatarImage(String path,
+Widget avatarImage(String path,
     {double? width, double? height, BoxFit fit = BoxFit.cover}) {
   if (path.startsWith('assets/')) {
-    return Image.asset(path, width: width, height: height, fit: fit);
+    return SecureImage.asset(path, width: width, height: height, fit: fit);
   }
   return Image.file(File(path), width: width, height: height, fit: fit);
 }
@@ -119,7 +120,7 @@ Widget wxIosSearchBar({VoidCallback? onTap}) {
                 style: TextStyle(
                     fontSize: 13,
                     color: dc(0xFFB3B3B3),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),
@@ -165,7 +166,7 @@ void showAppToast(BuildContext context, String text) {
                 style: const TextStyle(
                     fontSize: 15,
                     color: Colors.white,
-                    fontFamily: 'SourceHanSans',
+                    fontFamily: null,
                     decoration: TextDecoration.none,
                     fontWeight: FontWeight.w400)),
           ),
@@ -208,7 +209,7 @@ Future<void> showFraudRiskDialog(BuildContext context) {
                     fontSize: 15,
                     fontWeight: FontWeight.w300,
                     color: dc(0xFF333333),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
               ),
             ),
             Container(height: 0.5, color: dc(0xFFE5E5E5)),
@@ -224,7 +225,7 @@ Future<void> showFraudRiskDialog(BuildContext context) {
                             style: TextStyle(
                                 fontSize: 17,
                                 color: dc(0xFF333333),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -244,7 +245,7 @@ Future<void> showFraudRiskDialog(BuildContext context) {
                             style: TextStyle(
                                 fontSize: 17,
                                 color: dc(0xFF576B95),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -340,8 +341,8 @@ class WxNavBar extends StatelessWidget {
                         fontSize: titleSize,
                         fontWeight: titleWeight,
                         color: dc(0xFF333333),
-                        fontFamily: F.wx.first,
-                        fontFamilyFallback: F.wx.skip(1).toList(),
+                        fontFamily: null,
+                        fontFamilyFallback: null,
                       ),
                     ),
                   ),
@@ -360,7 +361,7 @@ class WxNavBar extends StatelessWidget {
                         height: height,
                         padding: const EdgeInsets.only(left: 6, right: 14),
                         alignment: Alignment.centerLeft,
-                        child: Image.asset(
+                        child: SecureImage.asset(
                           da(RImg.icBack),
                           height: 18,
                           fit: BoxFit.contain,
@@ -433,8 +434,8 @@ class UnreadBadge extends StatelessWidget {
           fontSize: 11,
           height: 1.1,
           fontWeight: FontWeight.w500,
-          fontFamily: 'WeChatSans',
-          fontFamilyFallback: ['SourceHanSans'],
+          fontFamily: null,
+          fontFamilyFallback: null,
         ),
         textAlign: TextAlign.center,
       ),
@@ -495,7 +496,7 @@ class CellRow extends StatelessWidget {
               children: [
                 SizedBox(width: iconLeft),
                 if (icon != null)
-                  Image.asset(icon!,
+                  SecureImage.asset(icon!,
                       width: iconSize, height: iconSize, fit: BoxFit.contain),
                 SizedBox(width: iconSize == 18 ? 15 : 16),
                 Expanded(
@@ -506,8 +507,8 @@ class CellRow extends StatelessWidget {
                     style: TextStyle(
                       fontSize: titleSize,
                       color: _titleColor,
-                      fontFamily: F.wx.first,
-                      fontFamilyFallback: F.wx.skip(1).toList(),
+                      fontFamily: null,
+                      fontFamilyFallback: null,
                     ),
                   ),
                 ),
@@ -515,7 +516,7 @@ class CellRow extends StatelessWidget {
                 if (showArrow)
                   Padding(
                     padding: EdgeInsets.only(right: arrowRight),
-                    child: Image.asset(RImg.iconArrawRight,
+                    child: SecureImage.asset(RImg.iconArrawRight,
                         width: 6, height: 12, fit: BoxFit.contain),
                   )
                 else
@@ -576,8 +577,8 @@ class ChatTimeTip extends StatelessWidget {
           style: TextStyle(
             color: dc(0xFF999999),
             fontSize: 12.5,
-            fontFamily: 'WeChatSans',
-            fontFamilyFallback: ['SourceHanSans'],
+            fontFamily: null,
+            fontFamilyFallback: null,
           ),
         ),
       ),
@@ -602,7 +603,7 @@ class ChatSystemTip extends StatelessWidget {
           ? Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Image.asset(RImg.iconWechatCommonsRedPackage,
+                SecureImage.asset(RImg.iconWechatCommonsRedPackage,
                     width: 16, height: 16, fit: BoxFit.contain),
                 const SizedBox(width: 6),
                 Flexible(child: _tipText()),
@@ -619,7 +620,7 @@ class ChatSystemTip extends StatelessWidget {
     final baseStyle = TextStyle(
       color: dc(0xFF999999),
       fontSize: 12,
-      fontFamily: 'SourceHanSans',
+      fontFamily: null,
     );
     final pattern = RegExp(r"<font color='(#[0-9A-Fa-f]{6})'>(.*?)</font>");
     final matches = pattern.allMatches(text);
@@ -724,7 +725,7 @@ class WxPopupMenu {
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 15,
-                fontFamily: 'SourceHanSans',
+                fontFamily: null,
               ),
             ),
           ),
@@ -790,7 +791,7 @@ class AppTitleBar extends StatelessWidget {
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
                       color: _titleColor,
-                      fontFamily: 'SourceHanSans',
+                      fontFamily: null,
                     ),
                   ),
                 ),
@@ -803,7 +804,7 @@ class AppTitleBar extends StatelessWidget {
                       width: 44,
                       height: 44,
                       child: Center(
-                        child: Image.asset(
+                        child: SecureImage.asset(
                           backIcon ??
                               (backWhite
                                   ? RImg.iconBackWhite
@@ -826,14 +827,14 @@ class AppTitleBar extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 15, vertical: 8),
                         child: rightIcon != null
-                            ? Image.asset(rightIcon!,
+                            ? SecureImage.asset(rightIcon!,
                                 width: 22, height: 22, fit: BoxFit.contain)
                             : Text(
                                 rightText!,
                                 style: TextStyle(
                                   fontSize: 15,
                                   color: _rightColor,
-                                  fontFamily: 'SourceHanSans',
+                                  fontFamily: null,
                                 ),
                               ),
                       ),

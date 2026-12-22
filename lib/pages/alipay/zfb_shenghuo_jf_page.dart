@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 小支首页 → 生活缴费（原版 1080px 截图实测坐标重建）
 class ZfbShenghuoJfPage extends StatefulWidget {
@@ -89,7 +90,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                               height: 1.0,
                               fontWeight: FontWeight.w600,
                               color: const Color(0xFF1A1A1A),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                   // 能量胶囊
@@ -110,7 +111,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Image.asset(RImg.AliUtilitiesEnergyIcon,
+                            SecureImage.asset(RImg.AliUtilitiesEnergyIcon,
                                 width: d(50), height: d(50),
                                 fit: BoxFit.contain),
                             SizedBox(width: d(6)),
@@ -120,7 +121,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                                     height: 1.0,
                                     fontWeight: FontWeight.w600,
                                     color: const Color(0xFF2B8F16),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                             SizedBox(width: d(6)),
                             _dualCircle(d(44)),
                           ],
@@ -167,7 +168,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => showAppToast(context, '生活缴费得能量'),
-                child: Image.asset(RImg.AliUtilitiesBanner, fit: BoxFit.fill),
+                child: SecureImage.asset(RImg.AliUtilitiesBanner, fit: BoxFit.fill),
               ),
             ),
 
@@ -239,8 +240,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                                                             FontWeight.w500,
                                                         color: const Color(
                                                             0xFF1A1A1A),
-                                                        fontFamily:
-                                                            'SourceHanSans')),
+                                                        fontFamily: null)),
                                                 TextSpan(
                                                     text: '100积分可抵0.50元',
                                                     style: TextStyle(
@@ -249,8 +249,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                                                             FontWeight.w600,
                                                         color: const Color(
                                                             0xFFFF2D3A),
-                                                        fontFamily:
-                                                            'SourceHanSans')),
+                                                        fontFamily: null)),
                                               ]),
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
@@ -365,7 +364,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                                   onTap: () => showAppToast(context, '缴电费领红包'),
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(d(20)),
-                                    child: Image.asset(
+                                    child: SecureImage.asset(
                                         RImg.AliUtilitiesAbaoBanner,
                                         width: double.infinity,
                                         height: d(257),
@@ -395,7 +394,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                                                 fontSize: d(46),
                                                 fontWeight: FontWeight.w600,
                                                 color: const Color(0xFF1A1A1A),
-                                                fontFamily: 'SourceHanSans')),
+                                                fontFamily: null)),
                                         Row(
                                           children: [
                                             Text('全部',
@@ -403,8 +402,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                                                     fontSize: d(36),
                                                     color: const Color(
                                                         0xFF8C8C8C),
-                                                    fontFamily:
-                                                        'SourceHanSans')),
+                                                    fontFamily: null)),
                                             Icon(Icons.chevron_right,
                                                 size: d(40),
                                                 color: const Color(0xFF8C8C8C)),
@@ -525,7 +523,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                       color: active
                           ? const Color(0xFF1A1A1A)
                           : const Color(0xFF555555),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
             SizedBox(height: d(16)),
             Container(
@@ -580,7 +578,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Image.asset(icon, width: d(54), height: d(54), fit: BoxFit.contain),
+            SecureImage.asset(icon, width: d(54), height: d(54), fit: BoxFit.contain),
             SizedBox(width: d(32)),
             Expanded(
               child: Column(
@@ -593,7 +591,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                           height: 1.0,
                           fontWeight: FontWeight.w600,
                           color: const Color(0xFF1A1A1A),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                   if (link.isNotEmpty) ...[
                     SizedBox(height: d(30)),
                     Text(link,
@@ -602,7 +600,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                             height: 1.0,
                             fontWeight: FontWeight.w500,
                             color: const Color(0xFF6E9BFF),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                   if (desc.isNotEmpty) ...[
                     SizedBox(height: link.isEmpty ? d(34) : d(38)),
@@ -611,7 +609,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                             fontSize: d(34),
                             height: 1.45,
                             color: const Color(0xFF9A9A9A),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                 ],
               ),
@@ -630,7 +628,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(icon, width: d(76), height: d(76), fit: BoxFit.contain),
+            SecureImage.asset(icon, width: d(76), height: d(76), fit: BoxFit.contain),
             SizedBox(height: d(16)),
             Text(label,
                 style: TextStyle(
@@ -638,7 +636,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                     height: 1.0,
                     fontWeight: FontWeight.w500,
                     color: const Color(0xFF1A1A1A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),
@@ -687,7 +685,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                     height: 1.0,
                     fontWeight: FontWeight.w500,
                     color: const Color(0xFF1A1A1A),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -703,7 +701,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(icon, width: d(54), height: d(54), fit: BoxFit.contain),
+            SecureImage.asset(icon, width: d(54), height: d(54), fit: BoxFit.contain),
             SizedBox(height: d(8)),
             Text(label,
                 style: TextStyle(
@@ -714,7 +712,7 @@ class _ZfbShenghuoJfPageState extends State<ZfbShenghuoJfPage> {
                     color: active
                         ? const Color(0xFF1677FF)
                         : const Color(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ],
         ),
       ),

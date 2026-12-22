@@ -10,6 +10,7 @@ import 'zfb_bill_create_page.dart';
 import 'zfb_pay_widgets.dart';
 import 'zfb_scale.dart';
 import 'zfb_xiao_he_bao_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 余额（zfb_act_balance.xml）
 class ZfbBalancePage extends StatelessWidget {
@@ -37,7 +38,7 @@ class ZfbBalancePage extends StatelessWidget {
                     child: Stack(
                       children: [
                         // 原 iv_bg：185dp bg_alipay_balance 顶图 fitXY
-                        Image.asset(RImg.bgAlipayBalance,
+                        SecureImage.asset(RImg.bgAlipayBalance,
                             width: double.infinity,
                             height: 185,
                             fit: BoxFit.fill),
@@ -52,7 +53,7 @@ class ZfbBalancePage extends StatelessWidget {
                                 child: Stack(
                                   children: [
                                     Positioned.fill(
-                                      child: Image.asset(
+                                      child: SecureImage.asset(
                                           RImg.iconAlipayBalanceTabBg,
                                           width: double.infinity,
                                           height: 87,
@@ -85,7 +86,7 @@ class ZfbBalancePage extends StatelessWidget {
                                     style: TextStyle(
                                         fontSize: 17,
                                         color: Color(0xFF596F91),
-                                        fontFamily: 'SourceHanSans')),
+                                        fontFamily: null)),
                               ),
                             ),
                           ],
@@ -119,7 +120,7 @@ class ZfbBalancePage extends StatelessWidget {
                   onTap: () => Navigator.maybePop(context),
                   child: Padding(
                     padding: const EdgeInsets.all(10),
-                    child: Image.asset(RImg.iconAlipayTitlebarBackBtnWhite,
+                    child: SecureImage.asset(RImg.iconAlipayTitlebarBackBtnWhite,
                         width: 20, height: 20, fit: BoxFit.contain),
                   ),
                 ),
@@ -128,7 +129,7 @@ class ZfbBalancePage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 18,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ],
             ),
           ),
@@ -141,7 +142,7 @@ class ZfbBalancePage extends StatelessWidget {
                       showBalanceTip: !ZfbThemeStore.instance.blackShowBalanceTip)),
               child: Padding(
                 padding: const EdgeInsets.all(15),
-                child: Image.asset(RImg.iconAlipayTitlebarMore1,
+                child: SecureImage.asset(RImg.iconAlipayTitlebarMore1,
                     width: 20, height: 20, fit: BoxFit.contain),
               ),
             ),
@@ -168,16 +169,16 @@ class ZfbBalancePage extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset(RImg.icBalanceSafeTipBg,
+                SecureImage.asset(RImg.icBalanceSafeTipBg,
                     width: 10, height: 12, fit: BoxFit.contain),
                 const SizedBox(width: 4),
                 const Text('资金安全有保障',
                     style: TextStyle(
                         fontSize: 12,
                         color: Color(0xFF2D81ED),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(width: 3),
-                Image.asset(RImg.icBalanceSafeTipRightBg,
+                SecureImage.asset(RImg.icBalanceSafeTipRightBg,
                     width: 5, height: 8, fit: BoxFit.contain),
               ],
             ),
@@ -190,9 +191,9 @@ class ZfbBalancePage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 15,
                       color: Color(0xFF323232),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
               const SizedBox(width: 4),
-              Image.asset(RImg.icEyes, width: 18, height: 12, fit: BoxFit.fill),
+              SecureImage.asset(RImg.icEyes, width: 18, height: 12, fit: BoxFit.fill),
             ],
           ),
           const SizedBox(height: 12),
@@ -266,7 +267,7 @@ class ZfbBalancePage extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 11),
                 child: Row(
                   children: [
-                    Image.asset(RImg.iconAlipayBalanceNoticeTipBg,
+                    SecureImage.asset(RImg.iconAlipayBalanceNoticeTipBg,
                         width: 32, height: 32, fit: BoxFit.contain),
                     const SizedBox(width: 11),
                     Expanded(
@@ -277,7 +278,7 @@ class ZfbBalancePage extends StatelessWidget {
                         style: const TextStyle(
                             fontSize: 15,
                             color: Color(0xFF000000),
-                            fontFamily: 'SourceHanSans'),
+                            fontFamily: null),
                       ),
                     ),
                     Container(
@@ -292,7 +293,7 @@ class ZfbBalancePage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 11,
                               color: Colors.white,
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ],
                 ),
@@ -321,7 +322,7 @@ class ZfbBalancePage extends StatelessWidget {
         ),
         child: Text(text,
             style: TextStyle(
-                fontSize: 18, color: fg, fontFamily: 'SourceHanSans')),
+                fontSize: 18, color: fg, fontFamily: null)),
       ),
     );
   }
@@ -363,17 +364,17 @@ class ZfbBalancePage extends StatelessWidget {
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF333333),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const Spacer(),
                 const Text('全部',
                     style: TextStyle(
                         fontSize: 15,
                         color: Color(0xFF999999),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 const SizedBox(width: 7),
                 Padding(
                   padding: const EdgeInsets.only(right: 17),
-                  child: Image.asset(RImg.icArrowRight,
+                  child: SecureImage.asset(RImg.icArrowRight,
                       width: 7, height: 9, fit: BoxFit.fill),
                 ),
               ],
@@ -429,7 +430,7 @@ class ZfbBalancePage extends StatelessWidget {
                       style: const TextStyle(
                           fontSize: 13,
                           color: Color(0xFF333333),
-                          fontFamily: 'SourceHanSans'),
+                          fontFamily: null),
                     ),
                   ),
                   const SizedBox(width: 6),
@@ -441,7 +442,7 @@ class ZfbBalancePage extends StatelessWidget {
                         color: income
                             ? const Color(0xFFFD5300)
                             : const Color(0xFF333333),
-                        fontFamily: 'SourceHanSans'),
+                        fontFamily: null),
                   ),
                 ],
               ),
@@ -454,7 +455,7 @@ class ZfbBalancePage extends StatelessWidget {
                 style: const TextStyle(
                     fontSize: 12,
                     color: Color(0xFF999999),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
               ),
             ),
             Positioned(
@@ -465,7 +466,7 @@ class ZfbBalancePage extends StatelessWidget {
                 style: const TextStyle(
                     fontSize: 12,
                     color: Color(0xFF999999),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
               ),
             ),
             const Positioned(

@@ -3,6 +3,7 @@ import '../../res/dark_assets.dart';
 import '../../res/dark_colors.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-微信支付（关怀/大字版，对标 wei_act_wechat_pay_care.xml）
 class WxWechatPayCarePage extends StatelessWidget {
@@ -32,7 +33,7 @@ class WxWechatPayCarePage extends StatelessWidget {
         children: [
           Container(
             margin: const EdgeInsets.only(left: 12, top: 13, right: 12),
-            child: Image.asset(RImg.icInputPayTwo,
+            child: SecureImage.asset(RImg.icInputPayTwo,
                 width: 29, height: 29, fit: BoxFit.contain),
           ),
           Container(
@@ -46,7 +47,7 @@ class WxWechatPayCarePage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 20,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           Container(
@@ -60,7 +61,7 @@ class WxWechatPayCarePage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 20,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           Container(
@@ -74,7 +75,7 @@ class WxWechatPayCarePage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 20,
                       color: dc(0xFF000000),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ],
@@ -97,7 +98,7 @@ class WxWechatPayCarePage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 18,
                         color: dc(0xFF333333),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               Positioned(
                 left: 5,
@@ -111,7 +112,7 @@ class WxWechatPayCarePage extends StatelessWidget {
                     height: 35,
                     padding: const EdgeInsets.all(9),
                     alignment: Alignment.center,
-                    child: Image.asset(da(RImg.icBack),
+                    child: SecureImage.asset(da(RImg.icBack),
                         width: 18, height: 18, fit: BoxFit.contain),
                   ),
                 ),
@@ -121,7 +122,7 @@ class WxWechatPayCarePage extends StatelessWidget {
                 top: 0,
                 bottom: 0,
                 child: Center(
-                  child: Image.asset(da(RImg.iconSearch),
+                  child: SecureImage.asset(da(RImg.iconSearch),
                       width: 20, height: 20, fit: BoxFit.contain),
                 ),
               ),
@@ -136,7 +137,7 @@ class WxWechatPayCarePage extends StatelessWidget {
                     width: 50,
                     padding: const EdgeInsets.all(13),
                     alignment: Alignment.center,
-                    child: Image.asset(RImg.setting,
+                    child: SecureImage.asset(RImg.setting,
                         width: 22, height: 22, fit: BoxFit.contain),
                   ),
                 ),

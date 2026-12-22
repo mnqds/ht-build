@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 /// 名片信息页，对应 home_act_connection_info.xml。
 class ConnectionInfoPage extends StatelessWidget {
@@ -78,7 +79,7 @@ class ConnectionInfoPage extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 17,
                         color: Colors.white,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: GestureDetector(
@@ -86,7 +87,7 @@ class ConnectionInfoPage extends StatelessWidget {
                     onTap: () => Navigator.maybePop(context),
                     child: Padding(
                       padding: const EdgeInsets.all(10),
-                      child: Image.asset(RImg.iconBackWhite,
+                      child: SecureImage.asset(RImg.iconBackWhite,
                           width: 20, height: 20, fit: BoxFit.contain),
                     ),
                   ),
@@ -108,7 +109,7 @@ class ConnectionInfoPage extends StatelessWidget {
         margin: const EdgeInsets.symmetric(horizontal: 4),
         decoration: BoxDecoration(
           image: DecorationImage(
-              image: AssetImage(RImg.iconConnectionCardWhite),
+              image: SecureAssetImage(RImg.iconConnectionCardWhite),
               fit: BoxFit.fill),
         ),
         child: Row(
@@ -130,7 +131,7 @@ class ConnectionInfoPage extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 19,
                                 color: Color(0xFF060708),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                         Container(width: 20, height: 20, margin: const EdgeInsets.only(left: 5)),
                       ],
                     ),
@@ -141,7 +142,7 @@ class ConnectionInfoPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 15,
                             color: Color(0xFF060708),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ),
                 ],
               ),
@@ -157,7 +158,7 @@ class ConnectionInfoPage extends StatelessWidget {
       padding: EdgeInsets.only(left: 9, top: top),
       child: Text(text,
           style: const TextStyle(
-              fontSize: 15, color: Color(0xFF060708), fontFamily: 'SourceHanSans')),
+              fontSize: 15, color: Color(0xFF060708), fontFamily: null)),
     );
   }
 
@@ -166,14 +167,14 @@ class ConnectionInfoPage extends StatelessWidget {
       padding: EdgeInsets.only(left: 9, top: top),
       child: Row(
         children: [
-          Image.asset(icon, width: 16, height: 16, fit: BoxFit.contain),
+          SecureImage.asset(icon, width: 16, height: 16, fit: BoxFit.contain),
           const Padding(
             padding: EdgeInsets.only(left: 7),
             child: Text('',
                 style: TextStyle(
                     fontSize: 15,
                     color: Color(0xFF576B95),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
           const Spacer(),
           const Padding(
@@ -182,7 +183,7 @@ class ConnectionInfoPage extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 13,
                     color: Color(0xFF3C9AED),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),

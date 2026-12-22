@@ -46,7 +46,7 @@ class WxLocationWebViewPage extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 15,
                             color: dc(0xFF999999),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                   ],
                 ),
               ),
@@ -73,7 +73,7 @@ class WxLocationWebViewPage extends StatelessWidget {
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
           const Spacer(),
@@ -86,7 +86,7 @@ class WxLocationWebViewPage extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 15,
                       color: dc(0xFF333333),
-                      fontFamily: 'SourceHanSans')),
+                      fontFamily: null)),
             ),
           ),
         ],

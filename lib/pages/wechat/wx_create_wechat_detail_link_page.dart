@@ -8,6 +8,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart';
 import 'wx_official_icon_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 链接结果（原 CreateWechatDetailLinkActivity setResult 的 wechatMsg）
 /// 字段映射与原 APK WechatMsgEntity 完全一致：
@@ -78,11 +79,11 @@ class _WxCreateWechatDetailLinkPageState
   Widget _appIconChild() {
     final p = _effectiveAppIcon;
     if (p == null) {
-      return Image.asset(RImg.icPlus,
+      return SecureImage.asset(RImg.icPlus,
           width: 45, height: 45, fit: BoxFit.contain);
     }
     if (p.startsWith('assets/')) {
-      return Image.asset(p, width: 45, height: 45, fit: BoxFit.cover);
+      return SecureImage.asset(p, width: 45, height: 45, fit: BoxFit.cover);
     }
     return Image.file(File(p), width: 45, height: 45, fit: BoxFit.cover);
   }
@@ -191,7 +192,7 @@ class _WxCreateWechatDetailLinkPageState
                       style: TextStyle(
                           fontSize: 15,
                           color: Colors.white,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             ),
@@ -225,7 +226,7 @@ class _WxCreateWechatDetailLinkPageState
               style: TextStyle(
                   fontSize: 17,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans'),
+                  fontFamily: null),
               decoration: InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
@@ -233,7 +234,7 @@ class _WxCreateWechatDetailLinkPageState
                 hintStyle: TextStyle(
                     fontSize: 17,
                     color: dc(0xFF666666),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
               ),
             ),
           ),
@@ -263,7 +264,7 @@ class _WxCreateWechatDetailLinkPageState
             child: _linkImagePath != null
                 ? Image.file(File(_linkImagePath!),
                     width: 150, height: 150, fit: BoxFit.cover)
-                : Image.asset(RImg.icPlus,
+                : SecureImage.asset(RImg.icPlus,
                     width: 150, height: 150, fit: BoxFit.contain),
           ),
         ),
@@ -286,7 +287,7 @@ class _WxCreateWechatDetailLinkPageState
                 height: 35,
                 margin: const EdgeInsets.only(left: 5),
                 padding: const EdgeInsets.all(10),
-                child: Image.asset(RImg.iconBackBlack,
+                child: SecureImage.asset(RImg.iconBackBlack,
                     width: 15, height: 15, fit: BoxFit.contain),
               ),
             ),
@@ -297,7 +298,7 @@ class _WxCreateWechatDetailLinkPageState
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                     color: dc(0xFF333333),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
           ),
         ],
       ),
@@ -312,7 +313,7 @@ class _WxCreateWechatDetailLinkPageState
           if (withIcon)
             Padding(
               padding: const EdgeInsets.only(left: 10),
-              child: Image.asset(RImg.icPlus,
+              child: SecureImage.asset(RImg.icPlus,
                   width: 45, height: 45, fit: BoxFit.contain),
             )
           else
@@ -325,7 +326,7 @@ class _WxCreateWechatDetailLinkPageState
                 style: TextStyle(
                     fontSize: 17,
                     color: dc(0xFF333333),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
                 decoration: InputDecoration(
                   isDense: true,
                   border: InputBorder.none,
@@ -333,7 +334,7 @@ class _WxCreateWechatDetailLinkPageState
                   hintStyle: TextStyle(
                       fontSize: 17,
                       color: dc(0xFF666666),
-                      fontFamily: 'SourceHanSans'),
+                      fontFamily: null),
                 ),
               ),
             )
@@ -342,7 +343,7 @@ class _WxCreateWechatDetailLinkPageState
                 style: TextStyle(
                     fontSize: 17,
                     color: dc(0xFF666666),
-                    fontFamily: 'SourceHanSans')),
+                    fontFamily: null)),
         ],
       ),
     );

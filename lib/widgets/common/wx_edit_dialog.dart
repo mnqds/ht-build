@@ -59,7 +59,7 @@ Future<String?> showWxEditTextDialog(
                         style: TextStyle(
                             fontSize: 12,
                             color: dc(0xFF333333),
-                            fontFamily: 'SourceHanSans')),
+                            fontFamily: null)),
                     const SizedBox(width: 4),
                     Expanded(
                       child: TextField(
@@ -68,7 +68,7 @@ Future<String?> showWxEditTextDialog(
                         style: TextStyle(
                             fontSize: 12,
                             color: dc(0xFF333333),
-                            fontFamily: 'SourceHanSans'),
+                            fontFamily: null),
                         decoration: InputDecoration(
                           isDense: true,
                           border: InputBorder.none,
@@ -76,7 +76,7 @@ Future<String?> showWxEditTextDialog(
                           hintStyle: TextStyle(
                               fontSize: 12,
                               color: dc(0xFFBBBBBB),
-                              fontFamily: 'SourceHanSans'),
+                              fontFamily: null),
                           contentPadding:
                               const EdgeInsets.symmetric(vertical: 8),
                         ),
@@ -175,7 +175,7 @@ Future<String?> showZfbEditDialog(
                         height: 1.0,
                         fontWeight: FontWeight.w600,
                         color: color,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           );
@@ -205,7 +205,7 @@ Future<String?> showZfbEditDialog(
                           height: 1.0,
                           fontWeight: FontWeight.w700,
                           color: ink,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 SizedBox(height: d(60)),
                 Container(
@@ -233,7 +233,7 @@ Future<String?> showZfbEditDialog(
                               height: maxLines == 1 ? 1.0 : 1.25,
                               fontWeight: FontWeight.w500,
                               color: ink,
-                              fontFamily: 'SourceHanSans'),
+                              fontFamily: null),
                           decoration: InputDecoration(
                             isDense: true,
                             border: InputBorder.none,
@@ -242,7 +242,7 @@ Future<String?> showZfbEditDialog(
                                 fontSize: d(40),
                                 height: 1.0,
                                 color: const Color(0xFF9A9A9A),
-                                fontFamily: 'SourceHanSans'),
+                                fontFamily: null),
                             contentPadding: maxLines == 1
                                 ? EdgeInsets.symmetric(horizontal: d(28))
                                 : EdgeInsets.symmetric(
@@ -325,7 +325,7 @@ Future<String?> showZfbBlackDataDialog(
                         height: 1.0,
                         fontWeight: FontWeight.w600,
                         color: blue,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           );
@@ -349,7 +349,7 @@ Future<String?> showZfbBlackDataDialog(
                         height: 1.0,
                         fontWeight: FontWeight.w700,
                         color: ink,
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
                 if (subtitle != null) ...[
                   SizedBox(height: d(35)),
                   Text(subtitle,
@@ -357,7 +357,7 @@ Future<String?> showZfbBlackDataDialog(
                           fontSize: d(38),
                           height: 1.0,
                           color: const Color(0xFF666666),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ],
                 SizedBox(height: d(subtitle != null ? 93 : 96)),
                 Container(
@@ -478,7 +478,7 @@ class _WxEditBtn extends StatelessWidget {
         ),
         child: Text(text,
             style: TextStyle(
-                fontSize: 12, color: fg, fontFamily: 'SourceHanSans')),
+                fontSize: 12, color: fg, fontFamily: null)),
       ),
     );
   }

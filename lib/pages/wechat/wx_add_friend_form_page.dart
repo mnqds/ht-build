@@ -12,6 +12,7 @@ import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_new_edit_dialog.dart';
 import 'wx_create_dialogs.dart';
 import 'wx_friend_profile_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 添加朋友（原版星图 MuMu 实测 2026-12-19）：
 /// 白底；导航「添加朋友」18sp Medium 居中，右「批量添加」17sp，返回箭头同 wxNavBack；
@@ -67,7 +68,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
       height: 1.0,
       fontWeight: FontWeight.w500,
       color: dc(0xFF191919),
-      fontFamily: 'SourceHanSans');
+      fontFamily: null);
 
   Future<void> _pickGender() async {
     HapticFeedback.selectionClick();
@@ -93,7 +94,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                           height: 1.2,
                           fontWeight: FontWeight.w500,
                           color: dc(0xFF111111),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 for (final o in ['男', '女'])
                   GestureDetector(
@@ -107,7 +108,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                           style: TextStyle(
                               fontSize: 16,
                               color: dc(0xFF111111),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 Container(height: 0.5, color: dc(0xFFEEEEEE)),
@@ -121,7 +122,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                           style: TextStyle(
                               fontSize: 16,
                               color: dc(0xFF576B95),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 ),
@@ -159,7 +160,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                           height: 1.2,
                           fontWeight: FontWeight.w500,
                           color: dc(0xFF111111),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 for (final o in _verifyOptions)
                   GestureDetector(
@@ -173,7 +174,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                           style: TextStyle(
                               fontSize: 16,
                               color: dc(0xFF111111),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 Container(height: 0.5, color: dc(0xFFEEEEEE)),
@@ -187,7 +188,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                           style: TextStyle(
                               fontSize: 16,
                               color: dc(0xFF576B95),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 ),
@@ -225,7 +226,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                           height: 1.2,
                           fontWeight: FontWeight.w500,
                           color: dc(0xFF111111),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 Flexible(
                   child: GridView.builder(
@@ -260,7 +261,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                           style: TextStyle(
                               fontSize: 16,
                               color: dc(0xFF576B95),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     ),
                   ),
                 ),
@@ -402,7 +403,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                           height: 1.3,
                           fontWeight: FontWeight.w500,
                           color: dc(0xFF111111),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
                 Container(height: 0.5, color: dc(0xFFE5E5E5)),
                 SizedBox(
@@ -419,7 +420,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                                     fontSize: 17,
                                     fontWeight: FontWeight.w500,
                                     color: dc(0xFF111111),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                       ),
@@ -434,7 +435,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                                     fontSize: 17,
                                     fontWeight: FontWeight.w500,
                                     color: dc(0xFF576B95),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ),
                       ),
@@ -483,7 +484,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                                 height: 1.0,
                                 fontWeight: FontWeight.w500,
                                 color: dc(0xFF111111),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -498,7 +499,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                         width: 52,
                         alignment: Alignment.centerLeft,
                         padding: const EdgeInsets.only(left: 16),
-                        child: Image.asset(RImg.wxNavBack,
+                        child: SecureImage.asset(RImg.wxNavBack,
                             width: 17, height: 17, fit: BoxFit.contain),
                       ),
                     ),
@@ -522,7 +523,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                                 height: 1.0,
                                 fontWeight: FontWeight.w500,
                                 color: dc(0xFF111111),
-                                fontFamily: 'SourceHanSans')),
+                                fontFamily: null)),
                       ),
                     ),
                   ),
@@ -537,7 +538,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                         fontSize: 15,
                         height: 1.2,
                         color: dc(0xFFFF4B4B),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
             const SizedBox(height: 21.6),
@@ -589,7 +590,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                         fontSize: 15,
                         height: 1.2,
                         color: dc(0xFFFF4B4B),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               const SizedBox(height: 12),
             ] else
@@ -612,7 +613,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                           height: 1.0,
                           fontWeight: FontWeight.w500,
                           color: Colors.white,
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             ),
@@ -629,7 +630,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                           height: 1.2,
                           fontWeight: FontWeight.w500,
                           color: dc(0xFF576B95),
-                          fontFamily: 'SourceHanSans')),
+                          fontFamily: null)),
                 ),
               ),
             ),
@@ -648,7 +649,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                 fontSize: 17,
                 height: 1.0,
                 color: dc(0xFFFF4B4B),
-                fontFamily: 'SourceHanSans')),
+                fontFamily: null)),
       );
 
   Widget _avatarRow() {
@@ -747,7 +748,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                         color: value.isEmpty
                             ? dc(0xFFB2B2B2)
                             : dc(0xFF191919),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
             ),
           ],
@@ -794,7 +795,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                     fontSize: 17,
                     height: 1.0,
                     color: dc(0xFF191919),
-                    fontFamily: 'SourceHanSans'),
+                    fontFamily: null),
                 cursorColor: dc(0xFF07C160),
                 decoration: InputDecoration(
                   isCollapsed: true,
@@ -804,7 +805,7 @@ class _WxAddFriendFormPageState extends State<WxAddFriendFormPage> {
                       fontSize: 17,
                       height: 1.0,
                       color: dc(0xFFB2B2B2),
-                      fontFamily: 'SourceHanSans'),
+                      fontFamily: null),
                 ),
               ),
             ),

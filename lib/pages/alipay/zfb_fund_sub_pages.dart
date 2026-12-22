@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../widgets/common/ui.dart';
+import '../../res/secure_assets.dart';
 
 const String _fundImg = 'assets/img/ali_fund_';
 
@@ -42,7 +43,7 @@ Future<String?> zfbEditTextDialog(
                         fontSize: 13.5,
                         height: 1.0,
                         color: Color(0xFF8A8A8E),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ],
               const SizedBox(height: 20),
               Container(
@@ -63,7 +64,7 @@ Future<String?> zfbEditTextDialog(
                             fontSize: 16.5,
                             height: 1.0,
                             color: Color(0xFF111111),
-                            fontFamily: 'SourceHanSans'),
+                            fontFamily: null),
                         decoration: const InputDecoration(
                           border: InputBorder.none,
                           isCollapsed: true,
@@ -722,7 +723,7 @@ class _ZfbFundHoldPageState extends State<ZfbFundHoldPage> {
         onTap: () => showAppToast(context, '模拟页面'),
         child: Column(
           children: [
-            Image.asset('$_fundImg$icon', width: 26, height: 26),
+            SecureImage.asset('$_fundImg$icon', width: 26, height: 26),
             const SizedBox(height: 6),
             Text(label,
                 style: const TextStyle(
@@ -883,7 +884,7 @@ class _ZfbFundHoldPageState extends State<ZfbFundHoldPage> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.asset('$_fundImg${icons[i]}',
+                        SecureImage.asset('$_fundImg${icons[i]}',
                             width: 22,
                             height: 22,
                             fit: BoxFit.contain,

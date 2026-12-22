@@ -6,6 +6,7 @@ import '../../res/r_img.dart';
 import '../../widgets/common/ui.dart';
 import 'wx_red_packet_detail_page.dart';
 import '../../res/app_transitions.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信红包拆开弹窗（对标 qc2 + dialog_wechat_red_package.xml）
 /// 全屏透明 Dialog：CENTER gravity + MATCH_PARENT + setCanceledOnTouchOutside(false)
@@ -140,7 +141,7 @@ class _WxRedPacketPageState extends State<WxRedPacketPage>
                   height: bgH,
                   decoration: const BoxDecoration(
                     image: DecorationImage(
-                      image: AssetImage(RImg.iconWechatRedPackageBg),
+                      image: SecureAssetImage(RImg.iconWechatRedPackageBg),
                       fit: BoxFit.fill,
                     ),
                   ),
@@ -160,8 +161,8 @@ class _WxRedPacketPageState extends State<WxRedPacketPage>
                               style: const TextStyle(
                                   fontSize: 12,
                                   color: Color(0xFFFAE3B7),
-                                  fontFamily: 'WeChatSans',
-                                  fontFamilyFallback: ['SourceHanSans'])),
+                                  fontFamily: null,
+                                  fontFamilyFallback: null)),
                         ],
                       ),
                       const SizedBox(height: 10),
@@ -169,8 +170,8 @@ class _WxRedPacketPageState extends State<WxRedPacketPage>
                           style: const TextStyle(
                               fontSize: 18,
                               color: Color(0xFFFAE3B7),
-                              fontFamily: 'WeChatSans',
-                              fontFamilyFallback: ['SourceHanSans'])),
+                              fontFamily: null,
+                              fontFamilyFallback: null)),
                       // rl_anim_wechat_red_package：weight 1，红包图贴底
                       Expanded(
                         child: Align(
@@ -186,12 +187,12 @@ class _WxRedPacketPageState extends State<WxRedPacketPage>
                                   GestureDetector(
                                     behavior: HitTestBehavior.opaque,
                                     onTap: _onPacketTap,
-                                    child: Image.asset(RImg.bkp,
+                                    child: SecureImage.asset(RImg.bkp,
                                         width: img, height: img),
                                   ),
                                 // img_anim_wechat_red_package
                                 if (_opened)
-                                  Image.asset(frame, width: img, height: img),
+                                  SecureImage.asset(frame, width: img, height: img),
                               ],
                             ),
                           ),
@@ -211,7 +212,7 @@ class _WxRedPacketPageState extends State<WxRedPacketPage>
                     width: 46,
                     height: 46,
                     padding: const EdgeInsets.all(10),
-                    child: Image.asset(RImg.iconWechatRedPackageClose,
+                    child: SecureImage.asset(RImg.iconWechatRedPackageClose,
                         fit: BoxFit.contain),
                   ),
                 ),

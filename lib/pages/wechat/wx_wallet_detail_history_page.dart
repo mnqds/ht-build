@@ -6,6 +6,7 @@ import '../../widgets/common/ui.dart';
 import '../../widgets/common/wx_dialogs.dart' show showWxBottomMenu, showWxTimeSelect;
 import '../alipay/zfb_pay_widgets.dart' show showZfbConfirmDialog;
 import 'wx_bill_detail_page.dart';
+import '../../res/secure_assets.dart';
 
 /// 微信-零钱明细（对标 wei_act_wallet_detail_history.xml + item_wallet_detail_history
 /// / item_wallet_detail_history_head + dy0 适配器 + WalletDetailHistoryActivity）
@@ -32,7 +33,7 @@ class WxWalletDetailHistoryPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize: 15,
                               color: dc(0xFFA5A5A5),
-                              fontFamily: 'SourceHanSans')),
+                              fontFamily: null)),
                     );
                   }
                   return ListView(
@@ -76,9 +77,9 @@ class WxWalletDetailHistoryPage extends StatelessWidget {
               style: TextStyle(
                   fontSize: 17,
                   color: dc(0xFF333333),
-                  fontFamily: 'SourceHanSans')),
+                  fontFamily: null)),
           const SizedBox(width: 5),
-          Image.asset(RImg.icBillArrowDown,
+          SecureImage.asset(RImg.icBillArrowDown,
               width: 10, height: 7, fit: BoxFit.contain),
         ],
       ),
@@ -142,7 +143,7 @@ class WxWalletDetailHistoryPage extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 15,
                                     color: dc(0xFF333333),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                           // 金额（对标 dy0：无¥符号；入账 + #FFEFB129，出账 - #333333）
                           Padding(
@@ -155,10 +156,8 @@ class WxWalletDetailHistoryPage extends StatelessWidget {
                                     color: inMoney
                                         ? const Color(0xFFEFB129)
                                         : dc(0xFF333333),
-                                    fontFamily: 'WeChatSans',
-                                    fontFamilyFallback: const [
-                                      'SourceHanSans'
-                                    ])),
+                                    fontFamily: null,
+                                    fontFamilyFallback: null)),
                           ),
                         ],
                       ),
@@ -170,7 +169,7 @@ class WxWalletDetailHistoryPage extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 13,
                                   color: dc(0xFFA5A5A5),
-                                  fontFamily: 'SourceHanSans')),
+                                  fontFamily: null)),
                           const Spacer(),
                           Padding(
                             padding: const EdgeInsets.only(right: 15),
@@ -179,7 +178,7 @@ class WxWalletDetailHistoryPage extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 13,
                                     color: dc(0xFFA5A5A5),
-                                    fontFamily: 'SourceHanSans')),
+                                    fontFamily: null)),
                           ),
                         ],
                       ),
@@ -205,17 +204,17 @@ class WxWalletDetailHistoryPage extends StatelessWidget {
   Widget _icon(BalanceDetail d) {
     if (d.describe.startsWith('转账') && d.peerAvatar != null) {
       return ClipOval(
-        child: Image.asset(d.peerAvatar!, width: 44, height: 44,
+        child: SecureImage.asset(d.peerAvatar!, width: 44, height: 44,
             fit: BoxFit.cover, errorBuilder: (_, __, ___) =>
-                Image.asset(RImg.iconWechatPayDetailTop, width: 44, height: 44,
+                SecureImage.asset(RImg.iconWechatPayDetailTop, width: 44, height: 44,
                     fit: BoxFit.contain)),
       );
     }
     if (d.describe.startsWith('微信红包')) {
-      return Image.asset(RImg.iconWechatPayDetailTop, width: 44, height: 44,
+      return SecureImage.asset(RImg.iconWechatPayDetailTop, width: 44, height: 44,
           fit: BoxFit.contain);
     }
-    return Image.asset(RImg.icWechatWithdrawHeadTipBg, width: 44, height: 44,
+    return SecureImage.asset(RImg.icWechatWithdrawHeadTipBg, width: 44, height: 44,
         fit: BoxFit.contain);
   }
 
@@ -255,7 +254,7 @@ class WxWalletDetailHistoryPage extends StatelessWidget {
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                         color: dc(0xFF333333),
-                        fontFamily: 'SourceHanSans')),
+                        fontFamily: null)),
               ),
               Positioned(
                 left: 5,
@@ -269,7 +268,7 @@ class WxWalletDetailHistoryPage extends StatelessWidget {
                     height: 50,
                     padding: const EdgeInsets.all(2),
                     alignment: Alignment.center,
-                    child: Image.asset(RImg.iconWechatClose,
+                    child: SecureImage.asset(RImg.iconWechatClose,
                         fit: BoxFit.contain),
                   ),
                 ),
