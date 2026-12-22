@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'data/app_persist.dart';
+import 'data/app_settings_store.dart';
 import 'data/font_scale_store.dart';
 import 'data/ios_preview_flag.dart';
 import 'data/wx_dark_store.dart';
@@ -31,6 +32,8 @@ void main() async {
   await AppPersist.instance.loadAll();
   // 加载 App 内字体缩放设置（聊天「+」面板 → 字体大小）
   await FontScaleStore.instance.load();
+  // 加载 APP 设置（第一页面 / 应用图标 / 禁止修改模式等）
+  await AppSettingsStore.instance.load();
   // 首次启动随机初始化「我」的头像/昵称/微信号（已设置过则不覆盖）
   await ensureRandomWxProfile();
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(

@@ -24,6 +24,7 @@ class PaySound {
 
   static final AudioPlayer _player = AudioPlayer();
   static bool _playing = false;
+  static int _gen = 0;
   static final Map<String, int> _durCache = {};
 
   /// 读取 wav 素材时长（毫秒）：解析 RIFF 头字节率与 data 长度，
@@ -137,6 +138,7 @@ class PaySound {
   }) async {
     if (_playing) return;
     _playing = true;
+    final myGen = ++_gen;
     final dir = speeds[speed] ?? 'rate-1.0';
     final segs = <String>[
       if (wechat) 'tts_wxsuccess' else 'tts_success',
@@ -144,20 +146,29 @@ class PaySound {
     ];
     try {
       for (final seg in segs) {
+        // 被 stop()/新播报打断后立即结束，避免停止后仍继续播报
+        if (myGen != _gen) return;
         final asset = 'audio/payment_sound/$dir/$seg.wav';
         final ms = await _wavDurationMs(asset);
+        if (myGen != _gen) return;
         await _player.play(AssetSource(asset));
+        if (myGen != _gen) return;
         // 按素材真实时长等待播完再播下一段，保证整串金额完整播报
         await Future.delayed(Duration(milliseconds: ms + 70));
       }
+    } catch (_) {
+      // 单次播放失败不抛给调用方，避免循环播报中断
     } finally {
-      _playing = false;
+      if (myGen == _gen) _playing = false;
     }
   }
 
-  /// 停止
+  /// 停止（立即中断尚未播完的语音序列）
   static Future<void> stop() async {
+    _gen++;
     _playing = false;
-    await _player.stop();
+    try {
+      await _player.stop();
+    } catch (_) {}
   }
 }

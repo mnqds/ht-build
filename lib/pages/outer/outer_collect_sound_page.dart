@@ -25,7 +25,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
   int _delaySec = 0;
   bool _looping = false;
   bool _infinite = false;
-  Timer? _loopTimer;
+  int _loopGen = 0;
   double? _minAmt;
   double? _maxAmt;
   final Random _rnd = Random();
@@ -71,11 +71,23 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
     } catch (_) {}
   }
 
+  /// 循环播报期间保持屏幕熄灭后继续运行：
+  /// Android 持 PARTIAL_WAKE_LOCK，iOS 播放静音音频 + audio 后台模式
+  Future<void> _setKeepAwake(bool on) async {
+    if (!Platform.isAndroid && !Platform.isIOS) return;
+    try {
+      await _payNotify.invokeMethod(on ? 'keepAwake' : 'releaseAwake');
+    } catch (_) {}
+  }
+
   @override
   void dispose() {
-    _loopTimer?.cancel();
+    _loopGen++;
+    _looping = false;
+    _infinite = false;
     _amount.dispose();
     PaySound.stop();
+    _setKeepAwake(false);
     super.dispose();
   }
 
@@ -111,6 +123,21 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
     return _formatLoopAmount(mn, mx);
   }
 
+  /// 单次播报：系统通知与语音同时触发（通知不等待语音播完才发）
+  Future<void> _announceOnce(String amt, {bool fromLoop = false}) async {
+    if (amt.isEmpty) {
+      if (!fromLoop && mounted) showAppToast(context, '请输入收款金额');
+      return;
+    }
+    if (_delaySec > 0) {
+      await Future.delayed(Duration(seconds: _delaySec));
+    }
+    final notifyFuture = _postArrivalNotify(amt);
+    final soundFuture = PaySound.play(amt, wechat: _tab == 1);
+    await notifyFuture;
+    await soundFuture;
+  }
+
   Future<void> _playOnce({String? amtOverride}) async {
     String amt;
     if (amtOverride != null) {
@@ -121,15 +148,18 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
           ? _formatLoopAmount(parsed[0], parsed[1])
           : _cleanAmount;
     }
-    if (amt.isEmpty) {
-      showAppToast(context, '请输入收款金额');
-      return;
+    await _announceOnce(amt);
+  }
+
+  /// 循环播报：串行执行（播完一段再等下一条），避免定时器重叠导致漏播
+  Future<void> _runLoop(int gen) async {
+    while (mounted && _looping && gen == _loopGen) {
+      final amt = _nextLoopAmount();
+      if (amt.isEmpty) break;
+      await _announceOnce(amt, fromLoop: true);
+      if (!mounted || !_looping || gen != _loopGen) break;
+      await Future.delayed(const Duration(milliseconds: 1800));
     }
-    if (_delaySec > 0) {
-      await Future.delayed(Duration(seconds: _delaySec));
-    }
-    await PaySound.play(amt, wechat: _tab == 1);
-    await _postArrivalNotify(amt);
   }
 
   /// 循环播报前让用户设定/确认金额范围（原版循环播报按范围内随机金额播报）
@@ -268,12 +298,7 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
 
   Future<bool> _toggleLoop() async {
     if (_looping) {
-      setState(() {
-        _looping = false;
-        _infinite = false;
-      });
-      _loopTimer?.cancel();
-      PaySound.stop();
+      setState(_stopAll);
       return false;
     }
     final raw = _amount.text.trim();
@@ -298,11 +323,15 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
       _maxAmt = max;
       _looping = true;
     });
-    _loopTimer?.cancel();
-    _loopTimer = Timer.periodic(const Duration(seconds: 3), (_) {
-      if (mounted) _playOnce(amtOverride: _nextLoopAmount());
-    });
-    _playOnce(amtOverride: _nextLoopAmount());
+    _loopGen++;
+    final gen = _loopGen;
+    await _setKeepAwake(true);
+    if (!mounted || !_looping || gen != _loopGen) {
+      // 启动途中已被停止
+      await _setKeepAwake(false);
+      return false;
+    }
+    unawaited(_runLoop(gen));
     return true;
   }
 
@@ -667,9 +696,11 @@ class _OuterCollectSoundPageState extends State<OuterCollectSoundPage> {
   }
 
   void _stopAll() {
-    _loopTimer?.cancel();
     _looping = false;
+    _infinite = false;
+    _loopGen++;
     PaySound.stop();
+    _setKeepAwake(false);
   }
 
   Widget _tabItem(String label, int index, double k) {

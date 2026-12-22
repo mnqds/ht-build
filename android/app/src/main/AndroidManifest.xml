@@ -22,6 +22,8 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <!-- 模拟收款声音：播报到账通知 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 模拟收款声音循环播报：息屏后保持 CPU 运行继续播报/发通知 -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <application
         android:label="幻图"
         android:name="${applicationName}"
